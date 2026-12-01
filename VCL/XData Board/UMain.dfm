@@ -1873,7 +1873,7 @@ object Main: TMain
       AutoFillAppearance.HandleStroke.Color = 12413967
       AutoFillAppearance.PreviewFill.Color = 12413967
       AutoFillAppearance.PreviewStroke.Color = 12413967
-      ControlLook = gclFluent
+      Look = lkFluent
       ProgressAppearance.Font.Charset = DEFAULT_CHARSET
       ProgressAppearance.Font.Color = 7365723
       ProgressAppearance.Font.Height = -12
@@ -2013,7 +2013,7 @@ object Main: TMain
       ColumnsAppearance.FooterStroke.Color = 15592168
       ColumnsAppearance.Fill.Color = 16381942
       ColumnsAppearance.Stroke.Color = 15592168
-      ColumnsAppearance.Look = tnlFluent
+      Look = lkFluent
       ItemsAppearance.Font.Charset = DEFAULT_CHARSET
       ItemsAppearance.Font.Color = 2630431
       ItemsAppearance.Font.Height = -14

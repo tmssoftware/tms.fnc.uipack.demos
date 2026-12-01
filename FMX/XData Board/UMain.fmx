@@ -1672,7 +1672,7 @@ object Main: TMain
       AutoFillAppearance.HandleStroke.Color = xFF0F6CBD
       AutoFillAppearance.PreviewFill.Color = xFF0F6CBD
       AutoFillAppearance.PreviewStroke.Color = xFF0F6CBD
-      ControlLook = gclFluent
+      Look = lkFluent
       ProgressAppearance.Font.Family = 'Segoe UI Variable Text'
       ProgressAppearance.Font.Color = xFF5B6470
       ProgressAppearance.Font.Name = 'Segoe UI Variable Text'
@@ -1770,7 +1770,7 @@ object Main: TMain
       ColumnsAppearance.FooterStroke.Color = xFFE8EAED
       ColumnsAppearance.Fill.Color = xFFF6F7F9
       ColumnsAppearance.Stroke.Color = xFFE8EAED
-      ColumnsAppearance.Look = tnlFluent
+      Look = lkFluent
       ItemsAppearance.Font.Family = 'Segoe UI Variable Text'
       ItemsAppearance.Font.Size = 14.000000000000000000
       ItemsAppearance.Font.Color = xFF1F2328
