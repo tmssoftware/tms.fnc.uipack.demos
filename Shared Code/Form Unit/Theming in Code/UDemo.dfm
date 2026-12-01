@@ -64,7 +64,7 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Acme Light and Acme Dark are registered in code; the theme manager, set up in the Object Inspector, gives them to the FNC controls and to Delphi''s own controls.'
+      Text = 'Acme Light and Acme Dark are registered in code; everything else is set up in the designer.'
     end
   end
   object SettingsPanel: TTMSFNCPanel
@@ -105,7 +105,7 @@ object Form1: TForm1
       Left = 16
       Top = 48
       Width = 228
-      Height = 80
+      Height = 96
       Margins.Left = 16
       Margins.Top = 8
       Margins.Right = 16
@@ -117,7 +117,7 @@ object Form1: TForm1
       WordWrapping = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'TButton, TCheckBox, TEdit and TListBox are Delphi''s own controls: SyncPlatformStyle with PlatformStyleMatch psmAllThemes recolors the platform style to the theme in effect.'
+      Text = 'Delphi''s own controls: the theme manager recolors their platform style (SyncPlatformStyle, psmAllThemes).'
     end
     object SaveButton: TButton
       AlignWithMargins = True
@@ -202,7 +202,7 @@ object Form1: TForm1
     AlignWithMargins = True
     Left = 292
     Top = 72
-    Width = 340
+    Width = 380
     Height = 384
     Margins.Left = 16
     Margins.Top = 0
@@ -213,7 +213,7 @@ object Form1: TForm1
     Columns = <
       item
         Text = 'Name'
-        Width = 170.000000000000000000
+        Width = 190.000000000000000000
       end
       item
         Text = 'Size'
@@ -325,32 +325,32 @@ object Form1: TForm1
     TabOrder = 4
     Items = <
       item
-        Text = 'Team room 2.14'
-        Title = 'Sprint planning'
+        Text = 'Room 2.14'
+        Title = 'Planning'
         StartTime = 46363.375000000000000000
         EndTime = 46363.437500000000000000
       end
       item
         Text = 'Fabrikam'
-        Title = 'Customer call'
+        Title = 'Call'
         StartTime = 46364.458333333335758653
         EndTime = 46364.500000000000000000
       end
       item
-        Text = 'Website redesign'
-        Title = 'Design review'
+        Text = 'Website'
+        Title = 'Review'
         StartTime = 46365.416666666664241347
         EndTime = 46365.500000000000000000
       end
       item
         Text = 'Board room'
-        Title = 'Quarterly review'
+        Title = 'Q4 review'
         StartTime = 46366.541666666664241347
         EndTime = 46366.604166666664241347
       end
       item
         Text = 'Cafeteria'
-        Title = 'Lunch and learn'
+        Title = 'Lunch talk'
         StartTime = 46367.500000000000000000
         EndTime = 46367.541666666664241347
       end
