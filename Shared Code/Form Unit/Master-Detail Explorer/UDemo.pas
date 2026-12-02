@@ -450,7 +450,7 @@ begin
   projects := TTMSFNCSampleData.Projects;
   tasks := TTMSFNCSampleData.ProjectTasks;
   FTreeGrid.BeginUpdate;
-  FTreeGrid.TreeOptions.Enabled := False;
+  FTreeGrid.Options.Tree.Enabled := False;
   FTreeGrid.ColumnCount := 6;
   FTreeGrid.RowCount := 1 + Length(projects);
   if not FLazyCheck.Checked then
@@ -496,18 +496,18 @@ begin
   FTreeGrid.Options.Column.Stretching.Enabled := True;
   FTreeGrid.Options.Column.Stretching.Mode := gstmIndex;
   FTreeGrid.Options.Column.Stretching.Index := 2;
-  FTreeGrid.TreeOptions.KeyColumn := 0;
-  FTreeGrid.TreeOptions.ParentColumn := 1;
-  FTreeGrid.TreeOptions.TreeColumn := 2;
-  FTreeGrid.TreeOptions.LazyLoad := FLazyCheck.Checked;
+  FTreeGrid.Options.Tree.KeyColumn := 0;
+  FTreeGrid.Options.Tree.ParentColumn := 1;
+  FTreeGrid.Options.Tree.TreeColumn := 2;
+  FTreeGrid.Options.Tree.LazyLoad := FLazyCheck.Checked;
   if FAggregateCheck.Checked then
-    FTreeGrid.TreeOptions.AggregateColumns := '4'
+    FTreeGrid.Options.Tree.AggregateColumns := '4'
   else
-    FTreeGrid.TreeOptions.AggregateColumns := '';
-  FTreeGrid.TreeOptions.Enabled := True;
+    FTreeGrid.Options.Tree.AggregateColumns := '';
+  FTreeGrid.Options.Tree.Enabled := True;
   if FLazyCheck.Checked then
     for P := 0 to High(projects) do
-      FTreeGrid.TreeOptions.SetHasChildren(FTreeGrid.TreeOptions.FindRow('P' + IntToStr(P + 1)));
+      FTreeGrid.SetTreeHasChildren(FTreeGrid.FindTreeRow('P' + IntToStr(P + 1)));
   FTreeGrid.EndUpdate;
 end;
 
@@ -526,7 +526,7 @@ begin
   for I := 0 to High(tasks) do
     if tasks[I].Project = projects[P] then
     begin
-      r := FTreeGrid.TreeOptions.AddChild(ARow);
+      r := FTreeGrid.AddTreeChild(ARow);
       FTreeGrid.Cells[0, r] := 'T' + IntToStr(I + 1);
       FTreeGrid.Cells[1, r] := AKey;
       FTreeGrid.Cells[2, r] := tasks[I].Task;
@@ -534,7 +534,7 @@ begin
       FTreeGrid.Cells[4, r] := 4 + (I * 3) mod 9;
       FTreeGrid.Cells[5, r] := tasks[I].Status;
     end;
-  FTreeGrid.TreeOptions.UpdateAggregates;
+  FTreeGrid.UpdateTreeAggregates;
 end;
 
 function TForm1.ActiveGrid: TTMSFNCDataGrid;
