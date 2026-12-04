@@ -18,7 +18,7 @@ uses
   {$IFDEF VCL}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, System.IOUtils,
   Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCEdit,
   VCL.TMSFNCComboBox, VCL.TMSFNCSwitch, VCL.TMSFNCProgressBar, VCL.TMSFNCTrackBar, VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView,
   VCL.TMSFNCSegmentedControl, VCL.TMSFNCAccentSelector, VCL.TMSFNCThemeEditor, VCL.TMSFNCTheme,
@@ -31,7 +31,7 @@ uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.IOUtils,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls, FMX.Edit, FMX.ListBox,
   FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCEdit,
   FMX.TMSFNCComboBox, FMX.TMSFNCSwitch, FMX.TMSFNCProgressBar, FMX.TMSFNCTrackBar, FMX.TMSFNCListBox, FMX.TMSFNCCustomTreeView,
   FMX.TMSFNCSegmentedControl, FMX.TMSFNCAccentSelector, FMX.TMSFNCThemeEditor, FMX.TMSFNCTheme,
@@ -41,7 +41,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCControlLook, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCSwitch,
   WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCTrackBar, WEBLib.TMSFNCListBox, WEBLib.TMSFNCCustomTreeView,
   WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
@@ -144,7 +144,7 @@ begin
   FThemes.Parent := FSettings;
   FLayout.Place(FThemes, daTop, 150, 16, 0, 16, 0);
   FThemes.Header.Visible := False;
-  FThemes.ItemsAppearance.Look := tnlFluent;
+  FThemes.Look := lkFluent;
   FThemes.ItemsAppearance.HeightMode := lihmFixed;
   FThemes.ItemsAppearance.FixedHeight := FLayout.Size(26);
   FThemes.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}ThemeSelected;
@@ -302,7 +302,7 @@ begin
   FClassicButton := FLayout.AddButton(card, 'A classic button', nil);
   { the developer owns this value: a theme leaves it alone }
   TTMSFNCTheme.KeepValues(FClassicButton, ['Look']);
-  FClassicButton.Look := btlClassic;
+  FClassicButton.Look := lkClassic;
   {$ENDIF}
 
   FOwnThemePanel := AddCard(AParent, 'Always Fluent Dark', '', 132);

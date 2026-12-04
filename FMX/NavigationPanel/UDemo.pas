@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCCustomScrollControl, FMX.TMSFNCDataGridData, FMX.TMSFNCCustomGrid,
   FMX.TMSFNCDataGrid, FMX.TMSFNCImage, FMX.TMSFNCTreeViewBase,
   FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
-  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl,
+  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
   FMX.TMSFNCNavigationPanel, FMX.TMSFNCPanel, FMX.ListBox, FMX.TMSFNCColorPicker,
   FMX.TMSFNCCalendar, FMX.TMSFNCButton, FMX.TMSFNCTrackBar, FMX.TMSFNCColorSelector, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
   FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, System.Rtti,
@@ -64,7 +64,7 @@ const
 begin
   TMSFNCDataGrid1.LoadFromCSVData('CARS.csv');
   { 8.0: pill shaped items of the Fluent look and the brand logo of the theme in the header }
-  TMSFNCNavigationPanel1.Look := nplFluent;
+  TMSFNCNavigationPanel1.Look := lkFluent;
   TMSFNCNavigationPanel1.ShowBrandLogo := True;
   for I := 0 to Length(pnls) -  1 do
   begin

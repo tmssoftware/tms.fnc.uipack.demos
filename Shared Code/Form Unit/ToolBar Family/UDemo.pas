@@ -14,7 +14,7 @@ uses
   {$IFDEF VCL}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCPopup, VCL.TMSFNCToolBar, VCL.TMSFNCToolBars, VCL.TMSFNCToolBarPopup, VCL.TMSFNCRichEditorBase,
   VCL.TMSFNCRichEditor, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
@@ -23,7 +23,7 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCPopup, FMX.TMSFNCToolBar, FMX.TMSFNCToolBars, FMX.TMSFNCToolBarPopup, FMX.TMSFNCRichEditorBase,
   FMX.TMSFNCRichEditor, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
@@ -212,12 +212,12 @@ end;
 
 procedure TForm1.ApplySettings;
 var
-  lk: TTMSFNCToolBarLook;
+  lk: TTMSFNCControlLook;
 begin
   if FFluentRadio.Checked then
-    lk := tlbFluent
+    lk := lkFluent
   else
-    lk := tlbClassic;
+    lk := lkClassic;
   FDock.BeginUpdate;
   FFontBar.Look := lk;
   FParagraphBar.Look := lk;
