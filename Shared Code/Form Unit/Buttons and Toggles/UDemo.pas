@@ -224,9 +224,9 @@ begin
   begin
     {$IFNDEF WEBLIB}
     if FClassicRadio.Checked then
-      FSwitches[I].Look := swlClassic
+      FSwitches[I].Look := lkClassic
     else
-      FSwitches[I].Look := swlFluent;
+      FSwitches[I].Look := lkFluent;
     {$ENDIF}
     if I < 2 then
       FSwitches[I].Enabled := FEnabledCheck.Checked;
