@@ -15,7 +15,7 @@ uses
   {$IFDEF VCL}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCEdit, VCL.TMSFNCSegmentedControl, VCL.TMSFNCBreadcrumb, VCL.TMSFNCDataGrid,
   VCL.TMSFNCDataGridRenderer, VCL.TMSFNCTreeView, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView,
@@ -25,7 +25,7 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCEdit, FMX.TMSFNCSegmentedControl, FMX.TMSFNCBreadcrumb, FMX.TMSFNCDataGrid,
   FMX.TMSFNCDataGridRenderer, FMX.TMSFNCTreeView, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView,
@@ -35,7 +35,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCControlLook, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCSegmentedControl,
   WEBLib.TMSFNCBreadcrumb, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCTreeView,
   WEBLib.TMSFNCTreeViewData, WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCListBox, WEBLib.TMSFNCMasterDetail,
@@ -406,7 +406,7 @@ begin
   FParts.Parent := FPageHosts[apParts];
   FLayout.Place(FParts, daClient, 0, 0, 0, 0, 0);
   FParts.Header.Visible := False;
-  FParts.ItemsAppearance.Look := tnlFluent;
+  FParts.Look := lkFluent;
   FillParts;
 end;
 

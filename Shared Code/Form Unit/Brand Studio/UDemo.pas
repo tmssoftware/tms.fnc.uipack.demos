@@ -16,7 +16,7 @@ uses
   {$IFDEF VCL}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCEdit, VCL.TMSFNCProgressBar,
   VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView, VCL.TMSFNCSegmentedControl, VCL.TMSFNCBrand, VCL.TMSFNCBrandLogo,
   VCL.TMSFNCBrandEditor, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
@@ -25,7 +25,7 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCEdit, FMX.TMSFNCProgressBar,
   FMX.TMSFNCListBox, FMX.TMSFNCCustomTreeView, FMX.TMSFNCSegmentedControl, FMX.TMSFNCBrand, FMX.TMSFNCBrandLogo,
   FMX.TMSFNCBrandEditor, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
@@ -34,7 +34,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCControlLook, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCEdit, WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCListBox,
   WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCBrand, WEBLib.TMSFNCBrandLogo,
   WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
@@ -207,7 +207,7 @@ begin
   FBrands.Parent := FSettings;
   FLayout.Place(FBrands, daTop, 170, 16, 0, 16, 0);
   FBrands.Header.Visible := False;
-  FBrands.ItemsAppearance.Look := tnlFluent;
+  FBrands.Look := lkFluent;
   FBrands.ItemsAppearance.HeightMode := lihmFixed;
   FBrands.ItemsAppearance.FixedHeight := FLayout.Size(28);
   FBrands.Items.Add.Text := 'No brand';

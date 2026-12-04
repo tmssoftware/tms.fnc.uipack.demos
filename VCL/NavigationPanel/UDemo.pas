@@ -8,7 +8,7 @@ uses
   VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
   VCL.TMSFNCImage, VCL.TMSFNCCustomScrollControl, VCL.TMSFNCDataGridData,
   VCL.TMSFNCCustomGrid, VCL.TMSFNCDataGrid, Vcl.ExtCtrls, VCL.TMSFNCCustomComponent,
-  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
+  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
   Vcl.StdCtrls, Vcl.ComCtrls, Vcl.TMSFNCColorPicker, VCL.TMSFNCColorSelector,
   VCL.TMSFNCCalendar, VCL.TMSFNCButton, VCL.TMSFNCTrackBar, VCL.TMSFNCTypes, VCL.TMSFNCUtils,
   VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridCell,
@@ -63,7 +63,7 @@ const
 begin
   TMSFNCDataGrid1.LoadFromCSVData('CARS.csv');
   { 8.0: pill shaped items of the Fluent look and the brand logo of the theme in the header }
-  TMSFNCNavigationPanel1.Look := nplFluent;
+  TMSFNCNavigationPanel1.Look := lkFluent;
   TMSFNCNavigationPanel1.ShowBrandLogo := True;
   for I := 0 to Length(pnls) -  1 do
   begin
