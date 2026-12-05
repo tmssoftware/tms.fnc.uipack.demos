@@ -219,9 +219,9 @@ begin
   else
     ABadge.Text := Format(#$2212'%.1f%%', [100 * (APrevious - ANow) / APrevious]);
   if ANow >= APrevious then
-    ABadge.Kind := tskSuccess
+    ABadge.BadgeKind := tskSuccess
   else
-    ABadge.Kind := tskError;
+    ABadge.BadgeKind := tskError;
 end;
 
 procedure TForm1.WebFormCreate(Sender: TObject);
@@ -344,9 +344,9 @@ begin
   OpenValue.Text := IntToStr(k.OpenOrders);
   OpenDelta.Text := IntToStr(k.LateOrders) + ' late';
   if k.LateOrders > 0 then
-    OpenDelta.Kind := tskWarning
+    OpenDelta.BadgeKind := tskWarning
   else
-    OpenDelta.Kind := tskSuccess;
+    OpenDelta.BadgeKind := tskSuccess;
   CustomersValue.Text := IntToStr(k.Customers);
   CustomersDelta.Text := '+' + IntToStr(k.NewCustomers) + ' new';
   AverageValue.Text := Format('$%.0n', [k.AvgOrder]);
@@ -419,7 +419,7 @@ begin
   FulfilmentBar.Value := OrdersFulfilment.AsInteger;
   DetailsStatus.Text := OrdersStatus.AsString;
   if s >= 0 then
-    DetailsStatus.Kind := StatusKinds[s];
+    DetailsStatus.BadgeKind := StatusKinds[s];
 end;
 
 procedure TForm1.SaveButtonClick(Sender: TObject);

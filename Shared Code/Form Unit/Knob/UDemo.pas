@@ -127,7 +127,7 @@ begin
   Result.Max := AMax;
   Result.Value := AValue;
   Result.ResetValue := AValue;
-  Result.Caption := ACaption;
+  Result.Text := ACaption;
   Result.OnChange := {$IFDEF WEBLIB}@{$ENDIF}KnobChange;
   SetLength(FKnobs, Length(FKnobs) + 1);
   FKnobs[High(FKnobs)] := Result;
@@ -250,7 +250,7 @@ begin
   s := '';
   for I := 0 to High(FKnobs) do
   begin
-    s := s + FKnobs[I].Caption + ': <b>' + FormatFloat('0.0#', FKnobs[I].Value) + '</b>';
+    s := s + FKnobs[I].Text + ': <b>' + FormatFloat('0.0#', FKnobs[I].Value) + '</b>';
     if Odd(I) then
       s := s + '<br>'
     else

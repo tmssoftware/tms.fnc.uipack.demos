@@ -293,7 +293,7 @@ object Form1: TForm1
         Appearance.Rounding = 15
         AutoSize = True
         Text = '+39.1%'
-        Kind = tskSuccess
+        BadgeKind = tskSuccess
         Shape = bshPill
       end
     end
@@ -375,7 +375,7 @@ object Form1: TForm1
         Appearance.Rounding = 15
         AutoSize = True
         Text = '10 late'
-        Kind = tskWarning
+        BadgeKind = tskWarning
         Shape = bshPill
       end
     end
@@ -457,7 +457,7 @@ object Form1: TForm1
         Appearance.Rounding = 15
         AutoSize = True
         Text = '+3 new'
-        Kind = tskSuccess
+        BadgeKind = tskSuccess
         Shape = bshPill
       end
     end
@@ -539,7 +539,7 @@ object Form1: TForm1
         Appearance.Rounding = 15
         AutoSize = True
         Text = '+32.3%'
-        Kind = tskSuccess
+        BadgeKind = tskSuccess
         Shape = bshPill
       end
     end
@@ -853,7 +853,7 @@ object Form1: TForm1
           Appearance.Font.Color = clWhite
           Appearance.Rounding = 15
           Text = 'Open'
-          Kind = tskInfo
+          BadgeKind = tskInfo
           Shape = bshPill
           ShowDot = True
         end
@@ -1861,7 +1861,7 @@ object Form1: TForm1
       Appearance.Font.Color = clWhite
       Appearance.Rounding = 15
       Text = 'PS'
-      Kind = tskAccent
+      BadgeKind = tskAccent
       Shape = bshCircle
     end
     object AppMark: TTMSFNCBadge
@@ -1882,7 +1882,7 @@ object Form1: TForm1
       Appearance.Rounding = 15
       Text = ''
       Bitmap.ThemeTint = bttAccent
-      Kind = tskAccent
+      BadgeKind = tskAccent
     end
     object ThemeSelector: TTMSFNCThemeSelector
       AlignWithMargins = True
