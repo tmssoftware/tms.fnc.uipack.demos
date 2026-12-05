@@ -9,7 +9,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes,
   VCL.TMSFNCScrollControl, VCL.TMSFNCRichEditorBase, VCL.TMSFNCPageControl,
   VCL.TMSFNCTabSet, VCL.TMSFNCHTMLText, VCL.TMSFNCToolBar,
-  VCL.TMSFNCCustomControl, VCL.TMSFNCStatusBar,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook, VCL.TMSFNCStatusBar,
   VCL.TMSFNCTheme;
 
 type
@@ -213,9 +213,9 @@ begin
 
   rb := TMSFNCRibbon1;
   rb.Parent := Self;
-  { 8.0: rbtModern takes the light or dark layout and the accent of the application theme; the brand mark of the
+  { 8.0: the Modern look takes the light or dark layout and the accent of the application theme; the brand mark of the
     theme in the caption }
-  rb.Theme := rbtModern;
+  rb.Look := lkModern;
   rb.BrandMark := True;
   rb.SystemMenu.Visible := False;
   rb.Rebuild;

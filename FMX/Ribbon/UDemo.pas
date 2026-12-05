@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCScrollControl, FMX.TMSFNCRichEditorBase, FMX.TMSFNCPageControl,
   FMX.TMSFNCTabSet, FMX.TMSFNCHTMLText, FMX.TMSFNCToolBar,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCStatusBar,
+  FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook, FMX.TMSFNCStatusBar,
   FMX.TMSFNCTheme;
 
 type
@@ -201,9 +201,9 @@ begin
 
   rb := TMSFNCRibbon1;
   rb.Parent := Self;
-  { 8.0: rbtModern takes the light or dark layout and the accent of the application theme; the brand mark of the
+  { 8.0: the Modern look takes the light or dark layout and the accent of the application theme; the brand mark of the
     theme in the caption }
-  rb.Theme := rbtModern;
+  rb.Look := lkModern;
   rb.BrandMark := True;
   rb.Rebuild;
   rb.PageControl.Collapsable := True;
