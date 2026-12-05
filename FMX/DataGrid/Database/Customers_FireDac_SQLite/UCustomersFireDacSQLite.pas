@@ -51,7 +51,7 @@ type
     procedure OptionsChanged(Sender: TObject);
     procedure ValidateCell(Sender: TObject; ACell: TTMSFNCDataGridCellCoord; AField: TField;
       var AValue: TTMSFNCDataGridCellValue; var AError: string);
-    procedure PostError(Sender: TObject; AError: Exception; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
+    procedure PostError(Sender: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
   public
     { Public declarations }
     procedure SetText;
@@ -176,7 +176,7 @@ begin
     FStatus.Text := 'Saved ' + AField.FieldName + ' of ' + TMSFNCDataGridDatabaseAdapter1.DataSource.DataSet.FieldByName('CompanyName').AsString + '.';
 end;
 
-procedure TForm130.PostError(Sender: TObject; AError: Exception; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
+procedure TForm130.PostError(Sender: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
 begin
   FStatus.Text := '<font color="var(--error)">The record was not saved: ' + AError.Message + '</font>';
   AAction := dpeKeepEditing;
