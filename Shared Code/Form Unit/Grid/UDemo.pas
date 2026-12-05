@@ -2,7 +2,7 @@
 
 { TMS FNC UI Pack - Grid
 
-  The classic TTMSFNCGrid under a theme: the Fluent look, sorting on a header click, a filter drop-down in the
+  The classic TTMSFNCGrid under a theme: the Modern look, sorting on a header click, a filter drop-down in the
   header row, in-place editing with the tool bar pop-up above the active cell, the database adapter that binds
   the grid to a dataset, and the PDF and print components. The PDF and the print-out of a dark theme come out
   light unless "Export as on screen" is set. }
@@ -57,7 +57,7 @@ type
     FSettings: TTMSFNCPanel;
     FContent: TTMSFNCPanel;
     FClassicRadio: TTMSFNCRadioButton;
-    FFluentRadio: TTMSFNCRadioButton;
+    FModernRadio: TTMSFNCRadioButton;
     FSortCheck: TTMSFNCCheckBox;
     FFilterCheck: TTMSFNCCheckBox;
     FEditCheck: TTMSFNCCheckBox;
@@ -147,7 +147,7 @@ begin
 
   FLayout.AddCaption(FSettings, 'Look');
   FClassicRadio := FLayout.AddRadio(FSettings, 'Classic', 'Look', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FFluentRadio := FLayout.AddRadio(FSettings, 'Fluent', 'Look', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
+  FModernRadio := FLayout.AddRadio(FSettings, 'Modern', 'Look', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
 
   FLayout.AddCaption(FSettings, 'Interaction');
   FSortCheck := FLayout.AddCheck(FSettings, 'Sort on a header click', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
@@ -251,8 +251,8 @@ end;
 procedure TForm1.ApplySettings;
 begin
   FGrid.BeginUpdate;
-  if FFluentRadio.Checked then
-    FGrid.Look := lkFluent
+  if FModernRadio.Checked then
+    FGrid.Look := lkModern
   else
     FGrid.Look := lkClassic;
   if FSortCheck.Checked then

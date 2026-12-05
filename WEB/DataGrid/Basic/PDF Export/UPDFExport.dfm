@@ -723,8 +723,8 @@ object Form130: TForm130
       TabOrder = 3
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
   end
   object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
@@ -838,7 +838,7 @@ object Form130: TForm130
     Options.PageNumberFont.Name = 'Arial'
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 760
     Top = 160
   end

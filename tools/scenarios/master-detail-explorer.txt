@@ -13,16 +13,16 @@ click|TTMSFNCDataGrid#1|tl:120,89
 key|down
 segment|TTMSFNCSegmentedControl#1|1|4
 segment|TTMSFNCSegmentedControl#1|3|4
-theme|Fluent Dark
-theme|Fluent Light
+theme|Modern Dark
+theme|Modern Light
 segment|TTMSFNCSegmentedControl#1|0|4
 segment|TTMSFNCSegmentedControl#2|2|3
 click|TTMSFNCDataGrid#1|tl:32,55
 wait|600
 shot|drilled into a customer
-theme|Fluent Dark
+theme|Modern Dark
 click|TTMSFNCDataGrid#1|tl:30,15
-theme|Fluent Light
+theme|Modern Light
 segment|TTMSFNCSegmentedControl#2|0|3
 click|Order lines as cards
 click|Without a database

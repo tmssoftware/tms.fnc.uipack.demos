@@ -4,7 +4,7 @@
 
   A page slider shows one page at a time and slides to the next: a tour of four pages, each with a header and a
   footer, filled with controls. Move with the buttons, the keyboard (left and right arrows, Home and End), a
-  swipe or drag, or by setting the page index; OnPageChanging can refuse a move. The Fluent look follows the
+  swipe or drag, or by setting the page index; OnPageChanging can refuse a move. The Modern look follows the
   theme. }
 
 interface

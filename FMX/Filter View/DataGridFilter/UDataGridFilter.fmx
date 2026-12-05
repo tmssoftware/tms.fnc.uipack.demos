@@ -30,8 +30,8 @@ object FilterViewDataGridForm: TFilterViewDataGridForm
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Anchors = [akLeft, akTop, akRight]
@@ -1326,7 +1326,7 @@ object FilterViewDataGridForm: TFilterViewDataGridForm
     Margins.Bottom = 16.000000000000000000
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

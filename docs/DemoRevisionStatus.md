@@ -2,7 +2,7 @@
 
 Generated 2026-10-31 by group U8 from the demos repository (branch `work/demos-u8`), `tools/demoscan.py` and the result folders `TMS FNC Theming/results/demos-*` of the theming harness.
 
-Columns: per framework `TM` = the main form has a `TTMSFNCThemeManager`, `no TM` = it has none, `layout` = LCL (no theme manager, layout rules only), `-` = the demo does not exist for that framework. Compile: the last result per target (Win32/Win64 for Delphi 13 and 12, macOS/iOS/Android for FMX, TMS WEB Core for WEB; the number is the targets checked). Shot: the last `democheck.py shoot` (as shipped, no theme, Fluent Light, Fluent Dark), with the low-contrast text flags summed over the modes and the result folder.
+Columns: per framework `TM` = the main form has a `TTMSFNCThemeManager`, `no TM` = it has none, `layout` = LCL (no theme manager, layout rules only), `-` = the demo does not exist for that framework. Compile: the last result per target (Win32/Win64 for Delphi 13 and 12, macOS/iOS/Android for FMX, TMS WEB Core for WEB; the number is the targets checked). Shot: the last `democheck.py shoot` (as shipped, no theme, Modern Light, Modern Dark), with the low-contrast text flags summed over the modes and the result folder.
 
 | Demo | FMX | VCL | WEB | LCL | Compile | Last shot |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ data; most are in demos about colour or drawing (Timeline, HotSpotImage, Calenda
 
 ## Product findings (U8)
 
-- VCL, Fluent Dark: the Theming Dashboard search box (`TTMSFNCEditButton`) shows its text hint at 2.4:1
+- VCL, Modern Dark: the Theming Dashboard search box (`TTMSFNCEditButton`) shows its text hint at 2.4:1
   and its search icon (`Bitmap.ThemeTint = bttTextSecondary`) black on the dark input; FMX is fine.
-- Kanban board items: an HTML link (`<a>`) keeps the default blue in Fluent Dark (not themed); the
+- Kanban board items: an HTML link (`<a>`) keeps the default blue in Modern Dark (not themed); the
   template uses bold text instead.

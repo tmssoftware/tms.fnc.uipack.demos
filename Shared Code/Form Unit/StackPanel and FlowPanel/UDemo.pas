@@ -82,7 +82,7 @@ implementation
 {$ENDIF}
 
 const
-  Tags: array[0..13] of string = ('Delphi', 'FMX', 'VCL', 'WEB Core', 'Cross-platform', 'Themes', 'Fluent',
+  Tags: array[0..13] of string = ('Delphi', 'FMX', 'VCL', 'WEB Core', 'Cross-platform', 'Themes', 'Modern',
     'High DPI', 'Dark mode', 'Accessibility', 'Touch', 'Keyboard', 'Data binding', 'Layout');
 
 procedure TForm1.FormCreate(Sender: TObject);

@@ -8,9 +8,9 @@ unit DemoShot;
     none     no theme at all (TTMSFNCTheme.Apply(''))
     <theme>  a TTMSFNCThemeManager injected on the main form with Theme = <theme>
     smoke    no capture: the form came up and the demo ends (the start check of democheck smoke)
-    click    the click-through of democheck click: under 'Fluent Light' every reachable control is clicked
+    click    the click-through of democheck click: under 'Modern Light' every reachable control is clicked
              once (newly shown controls first), pop-ups and dialogs are captured and closed, the keyboard
-             walks the tab order, the form is resized; then 'Fluent Dark' with the pop-ups opened again.
+             walks the tab order, the form is resized; then 'Modern Dark' with the pop-ups opened again.
              Writes click.json (steps, exceptions, windows, geometry issues, focus walk) and NN-*.png.
              DEMOSHOT_PPI emulates a DPI from the start (VCL: GetDpiForMonitor and GetDpiForWindow detours,
              so the form scales when it loads and CurrentPPI reports the emulated DPI, as on a monitor of that
@@ -1487,9 +1487,9 @@ begin
           Settle('click');
           TypeText('Test 12');
           Settle('type');
-          SetTheme(AForm, 'Fluent Dark');
+          SetTheme(AForm, 'Modern Dark');
           Settle('dark while editing');
-          SetTheme(AForm, 'Fluent Light');
+          SetTheme(AForm, 'Modern Light');
           Keys(Ord('Z'), True);
           Settle('ctrl+z');
           Keys(VK_ESCAPE);
@@ -1506,10 +1506,10 @@ begin
           Settle('double click', True);
           TypeText('7');
           Settle('type', True);
-          SetTheme(AForm, 'Fluent Dark');
+          SetTheme(AForm, 'Modern Dark');
           Settle('dark while editing', True);
           Keys(VK_ESCAPE);
-          SetTheme(AForm, 'Fluent Light');
+          SetTheme(AForm, 'Modern Light');
           Settle('escape');
           Keys(VK_F2);
           Settle('f2', True);
@@ -1530,11 +1530,11 @@ begin
           { the drop-down button sits at the right end of a combo box or picker }
           Mouse(AControl, maClick, Max(0, (VisiblePart(AControl).Width div 2) - 14), 0);
           Settle('open', True);
-          SetTheme(AForm, 'Fluent Dark');
+          SetTheme(AForm, 'Modern Dark');
           Settle('dark while open', True);
           Keys(VK_DOWN);
           Keys(VK_RETURN);
-          SetTheme(AForm, 'Fluent Light');
+          SetTheme(AForm, 'Modern Light');
           Settle('pick');
         end;
       tgSlider:
@@ -1867,7 +1867,7 @@ begin
       res.AddPair('scaledAfterStart', TJSONBool.Create(True));
     end;
     {$ENDIF}
-    SetTheme(AForm, 'Fluent Light');
+    SetTheme(AForm, 'Modern Light');
     res.AddPair('width', TJSONNumber.Create(Round(AForm.ClientWidth)));
     res.AddPair('height', TJSONNumber.Create(Round(AForm.ClientHeight)));
     CaptureAll(nil, 'light');
@@ -1877,7 +1877,7 @@ begin
     if GetEnvironmentVariable('DEMOSHOT_SCENARIO') <> '' then
     begin
       RunScenario(AForm, GetEnvironmentVariable('DEMOSHOT_SCENARIO'), StepLog);
-      SetTheme(AForm, 'Fluent Light');
+      SetTheme(AForm, 'Modern Light');
     end;
 
     { every reachable control once; controls a click revealed first }
@@ -1943,7 +1943,7 @@ begin
     Pump(300);
 
     { dark, with the pop-ups opened again }
-    SetTheme(AForm, 'Fluent Dark');
+    SetTheme(AForm, 'Modern Dark');
     CaptureAll(nil, 'dark');
     res.AddPair('geometryDark', GeometryOf(AForm));
     for k in popupKeys do
@@ -1954,7 +1954,7 @@ begin
         if TargetKey(c) = k then
         begin
           step := RunStep(AForm, c, k);
-          step.AddPair('theme', 'Fluent Dark');
+          step.AddPair('theme', 'Modern Dark');
           StepLog.AddElement(step);
           Break;
         end;
@@ -1988,7 +1988,7 @@ begin
     end;
     modes := GetEnvironmentVariable('DEMOSHOT_MODES').Split(['|']);
     if Length(modes) = 0 then
-      modes := ['asis', 'Fluent Light', 'Fluent Dark'];
+      modes := ['asis', 'Modern Light', 'Modern Dark'];
     DefaultsDone := TDictionary<TClass, Boolean>.Create;
     DefaultsJson := TJSONObject.Create;
     try

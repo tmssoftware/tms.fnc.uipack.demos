@@ -17,8 +17,8 @@ key|enter
 wait|5000
 shot|premium plan
 click|Apply all
-theme|Fluent Dark
-theme|Fluent Light
+theme|Modern Dark
+theme|Modern Light
 click|Undo
 # the edit line is the upper half of the field: a click in the middle of the control misses it
 click|TTMSFNCAIPromptEdit#1|tl:40,15
@@ -29,5 +29,5 @@ wait|2000
 shot|interpretation of the phrase
 key|enter
 click|Try the sample CSV
-theme|Fluent Dark
-theme|Fluent Light
+theme|Modern Dark
+theme|Modern Light

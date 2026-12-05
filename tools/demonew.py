@@ -6,7 +6,7 @@
 Creates FMX/<Name>/Demo.dpr|.dproj|.res|TMSLogo.ico, VCL/<Name>/..., WEB/<Name>/TMSWeb_<web-name>.dpr|.dproj|index.html
 and Shared Code/Form Unit/<Name>/UDemo.pas|.fmx|.dfm|.html (plus a one-line README.md per folder) from the TreeView Database Adapter demo (the layout
 reference of docs/DemoGuidelines.md): header with title, description and theme selector, a ThemeManager on
-'Fluent Light', the shared layout helpers of Shared Code/Business Logic/Demo Layout in the uses clause and an empty
+'Modern Light', the shared layout helpers of Shared Code/Business Logic/Demo Layout in the uses clause and an empty
 FormCreate. --data adds Data.DB and the in-memory dataset units (FireDAC on desktop, TWebClientDataSet on WEB).
 Nothing is overwritten: an existing folder stops the script.
 """

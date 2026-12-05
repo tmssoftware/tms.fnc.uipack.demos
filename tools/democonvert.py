@@ -20,7 +20,7 @@ their encoding and line endings).
                       frameworks ({$IFDEF FMX}/{$IFDEF VCL}) are reported, not changed.
   --theme-manager [THEME]  add a TTMSFNCThemeManager named ThemeManager to the form (Theme = THEME)
   --header TITLE DESCRIPTION  add the guideline header (DemoHeader: title, one-line description, a
-                      TTMSFNCThemeSelector linked to the ThemeManager - added with 'Fluent Light'
+                      TTMSFNCThemeSelector linked to the ThemeManager - added with 'Modern Light'
                       when missing; --no-selector leaves the selector out; LCL: a native header);
                       controls that are not aligned move down by the header height
 
@@ -28,7 +28,7 @@ Everything else (TListBox, TTrackBar, TMemo, TPageControl, ...) is reported as m
 
 Usage:
   python -I tools/democonvert.py <form or folder>... [--colors default|theme|developer] [--native]
-                                 [--theme-manager "Fluent Light"] [--write]
+                                 [--theme-manager "Modern Light"] [--write]
 """
 
 import argparse
@@ -331,7 +331,7 @@ class Conversion:
                 L += ["  object DemoThemeSelector: TTMSFNCThemeSelector", "    Align = Right", f"    Margins.Top = {f(18)}",
                       f"    Margins.Right = {f(24)}", f"    Margins.Bottom = {f(18)}", f"    Size.Width = {f(selw)}",
                       f"    Size.Height = {f(36)}", "    Size.PlatformDefault = False", "    TabOrder = 0",
-                      "    ThemeManager = ThemeManager", "    Themes.Strings = (", "      'Fluent Light=Light'", "      'Fluent Dark=Dark')",
+                      "    ThemeManager = ThemeManager", "    Themes.Strings = (", "      'Modern Light=Light'", "      'Modern Dark=Dark')",
                       "  end"]
             L += ["  object DemoTitle: TTMSFNCHTMLText", "    Anchors = [akLeft, akTop, akRight]", f"    Position.X = {f(24)}",
                   f"    Position.Y = {f(12)}", f"    Size.Width = {f(tw)}", f"    Size.Height = {f(30)}",
@@ -352,7 +352,7 @@ class Conversion:
                       f"    Left = {W - 24 - selw}", "    Top = 18", f"    Width = {selw}", "    Height = 36",
                       "    Margins.Left = 0", "    Margins.Top = 18", "    Margins.Right = 24", "    Margins.Bottom = 18",
                       "    Align = alRight", "    TabOrder = 0", "    ThemeManager = ThemeManager",
-                      "    Themes.Strings = (", "      'Fluent Light=Light'", "      'Fluent Dark=Dark')", "  end"]
+                      "    Themes.Strings = (", "      'Modern Light=Light'", "      'Modern Dark=Dark')", "  end"]
             L += ["  object DemoTitle: TTMSFNCHTMLText", "    Left = 24", "    Top = 12", f"    Width = {tw}", "    Height = 30",
                   "    Anchors = [akLeft, akTop, akRight]", "    Font.Height = -20", "    Font.Name = 'Segoe UI Semibold'",
                   "    TabOrder = 1",
@@ -404,7 +404,7 @@ class Conversion:
                 cls = "TPanel" if name == "DemoHeader" else "TLabel"
             self.converted[name] = (None, cls)
         if selw and not self.find("ThemeManager") and "ThemeManager" not in self.converted:
-            self.theme_manager("Fluent Light")
+            self.theme_manager("Modern Light")
         self.report.append(f"header: added ({'with' if selw else 'without'} theme selector); {moved} controls moved down {H}")
 
     # ---------------------------------------------------------------- output

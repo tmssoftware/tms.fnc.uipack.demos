@@ -15,7 +15,7 @@ For every form (.fmx, .dfm, .lfm) under the given folders it lists
   * whether the form has a TTMSFNCThemeManager (and its Theme).
 
 The classes 'default'/'theme'/'developer' need the run-time data democheck.py shoot wrote
-(<results>/<tag>/<fw>-<demo>/defaults.json and fluent-light.json); without it the scanner only
+(<results>/<tag>/<fw>-<demo>/defaults.json and modern-light.json); without it the scanner only
 separates null colours from the rest.
 
 Exemptions: a comment in the form unit (.pas) such as
@@ -126,7 +126,7 @@ def runtime(form, results, tags):
                 defaults = json.loads((d / "defaults.json").read_text(encoding="utf-8-sig"))
                 idents = {k.lower(): v for k, v in defaults.pop("#colors", {}).items()}
                 dev = {}
-                lj = d / "fluent-light.json"
+                lj = d / "modern-light.json"
                 if lj.exists():
                     for c in json.loads(lj.read_text(encoding="utf-8-sig")).get("controls", []):
                         if "developer" in c:

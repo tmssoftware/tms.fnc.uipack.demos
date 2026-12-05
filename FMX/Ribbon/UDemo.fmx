@@ -1625,7 +1625,7 @@ object Form130: TForm130
     BitmapContainer = TMSFNCBitmapContainer1
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

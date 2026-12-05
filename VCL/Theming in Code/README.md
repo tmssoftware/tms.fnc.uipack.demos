@@ -1,7 +1,7 @@
 # TMS FNC UI Pack - Theming in Code
 
 Themes registered in code (Acme Light and Dark) for the FNC controls and Delphi's own
-controls. Click *Switch to Acme* / *Switch to Fluent* in the header; switch Windows between
+controls. Click *Switch to Acme* / *Switch to Modern* in the header; switch Windows between
 light and dark mode: `FollowSystem` picks the light or dark theme, the standard controls follow.
 
 VCL: the project links the 'Windows10' and 'Windows10 Dark' VCL Styles (Project > Options >

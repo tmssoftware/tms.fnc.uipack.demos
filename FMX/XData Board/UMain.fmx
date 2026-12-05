@@ -29,8 +29,8 @@ object Main: TMain
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Anchors = [akLeft, akTop, akRight]
@@ -1672,7 +1672,7 @@ object Main: TMain
       AutoFillAppearance.HandleStroke.Color = xFF0F6CBD
       AutoFillAppearance.PreviewFill.Color = xFF0F6CBD
       AutoFillAppearance.PreviewStroke.Color = xFF0F6CBD
-      Look = lkFluent
+      Look = lkModern
       ProgressAppearance.Font.Family = 'Segoe UI Variable Text'
       ProgressAppearance.Font.Color = xFF5B6470
       ProgressAppearance.Font.Name = 'Segoe UI Variable Text'
@@ -1709,7 +1709,7 @@ object Main: TMain
       Options.Sorting.Enabled = True
       RowCount = 122
       Stroke.Color = xFFE8EAED
-      ThemeDropLook = 'Fluent Light'
+      ThemeDropLook = 'Modern Light'
     end
     object TMSFNCKanbanBoard1: TTMSFNCKanbanBoard
       Align = Client
@@ -1770,7 +1770,7 @@ object Main: TMain
       ColumnsAppearance.FooterStroke.Color = xFFE8EAED
       ColumnsAppearance.Fill.Color = xFFF6F7F9
       ColumnsAppearance.Stroke.Color = xFFE8EAED
-      Look = lkFluent
+      Look = lkModern
       ItemsAppearance.Font.Family = 'Segoe UI Variable Text'
       ItemsAppearance.Font.Size = 14.000000000000000000
       ItemsAppearance.Font.Color = xFF1F2328
@@ -1791,11 +1791,11 @@ object Main: TMain
       ItemsAppearance.DisabledFill.Color = xFFF6F7F9
       ItemsAppearance.DisabledStroke.Color = xFFE8EAED
       ItemsAppearance.FixedHeight = 25.000000000000000000
-      ThemeDropLook = 'Fluent Light'
+      ThemeDropLook = 'Modern Light'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

@@ -58,7 +58,7 @@ runs `democheck.py shoot` through `heavy.py`.
 
 ## Before the rounds start (Sol)
 
-1. Decide the shipped default (guideline section 2: themed 'Fluent Light' with a Light/Dark
+1. Decide the shipped default (guideline section 2: themed 'Modern Light' with a Light/Dark
    selector, recommended) - the pilot implements it.
 2. LCL: decide whether LCL demos are compiled anywhere (no Lazarus FNC packages on this machine).
 3. WEB: the command-line TMS WEB compiler cannot build units shared through `{$IFDEF}` form classes
@@ -74,6 +74,6 @@ runs `democheck.py shoot` through `heavy.py`.
 2. FMX macOS x64: `FMX.TMSFNCDigitalTimePicker.pas` line 407 calls `GetMXCSR` under `{$IFDEF CPUX64}`
    (Windows only); the Pickers demo fails for osx64.
 3. A form without FNC controls is not coloured by the theme manager (Core demos colour it themselves).
-4. Fluent Dark: the DataGrid expand/collapse icons are not visible (VCL); under a theme the TreeView
+4. Modern Dark: the DataGrid expand/collapse icons are not visible (VCL); under a theme the TreeView
    node check box overlaps the node image (TreeView demo, FMX and VCL).
 5. `TTMSFNCDatePicker` at its default width (90) clips the date under a theme.

@@ -62,8 +62,8 @@ const
   pnls: array[0..2] of string = ('Grid', 'Treeview', 'Image');
 begin
   TMSFNCDataGrid1.LoadFromCSVData('CARS.csv');
-  { 8.0: pill shaped items of the Fluent look and the brand logo of the theme in the header }
-  TMSFNCNavigationPanel1.Look := lkFluent;
+  { 8.0: pill shaped items of the Modern look and the brand logo of the theme in the header }
+  TMSFNCNavigationPanel1.Look := lkModern;
   TMSFNCNavigationPanel1.ShowBrandLogo := True;
   for I := 0 to Length(pnls) -  1 do
   begin

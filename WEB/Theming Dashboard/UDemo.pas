@@ -14,7 +14,7 @@ unit UDemo;
   only loads its icons in the colors of the current theme (WEB draws images as loaded): ThemeChanged.
 
   Bootstrap: the page loads Bootstrap 5.3 (index.html, link 'bootstrap-css'). 'Bootstrap' is a theme the
-  engine reads from the page's CSS variables: the theme selector offers it next to the Fluent themes (its
+  engine reads from the page's CSS variables: the theme selector offers it next to the Modern themes (its
   Themes in the form file), no code registers it. While it is the theme, the Bootstrap bar shows its
   options: the mode selector (a TTMSFNCThemeSelector with Kind tskModes) gives the page its color mode
   (Light, Dark, or Auto following prefers-color-scheme: the theme manager's PageMode sets data-bs-theme),

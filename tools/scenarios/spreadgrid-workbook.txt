@@ -10,7 +10,7 @@ key|enter
 segment|TTMSFNCSegmentedControl#1|0|2
 click|TTMSFNCSpreadGrid#1|tl:200,150
 click|Show formulas in the cells
-theme|Fluent Dark
+theme|Modern Dark
 click|Show formulas in the cells
-theme|Fluent Light
+theme|Modern Light
 click|Start again
