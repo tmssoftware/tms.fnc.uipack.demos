@@ -242,7 +242,7 @@ begin
   e := TTMSFNCEdit.Create(Self);
   e.Parent := card;
   FLayout.Place(e, daTop, 32, 16, 4, 16, 4);
-  e.Text := 'Northwind Traders';
+  e.Text := 'Larkhaven Traders';
   e := TTMSFNCEdit.Create(Self);
   e.Parent := card;
   FLayout.Place(e, daTop, 32, 16, 4, 16, 4);

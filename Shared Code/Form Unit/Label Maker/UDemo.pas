@@ -326,7 +326,7 @@ begin
 
   s := '<font face="' + FFontName + '"><font color="' + acc + '" size="' + HTMLSize(11) + '"><b>' +
     UpperCase(FCarrier.Items[NotBelowZero(FCarrier.ItemIndex)]) + '</b></font><br><br>' +
-    '<b>Northwind Traders</b><br>Ms. Maria Anders<br>Obere Str. 57<br>12209 Berlin, Germany';
+    '<b>Larkhaven Traders</b><br>Ms. Maria Anders<br>Obere Str. 57<br>12209 Berlin, Germany';
   if FPrint.Checked[3] then
     s := s + '<br>+49 30 0074321';
   if FPrint.Checked[2] then
