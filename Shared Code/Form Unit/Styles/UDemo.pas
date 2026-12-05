@@ -469,11 +469,11 @@ begin
   begin
     { then an application theme in dark and in light mode: the demo follows with the dark style and back }
     case FThemeStep of
-      0: TTMSFNCTheme.Apply('Fluent Dark');
+      0: TTMSFNCTheme.Apply('Modern Dark');
       1:
         begin
           SaveImage(TPath.Combine(FOutput, 'theme-dark.png'));
-          TTMSFNCTheme.Apply('Fluent Light');
+          TTMSFNCTheme.Apply('Modern Light');
         end;
     else
       SaveImage(TPath.Combine(FOutput, 'theme-light.png'));

@@ -60,8 +60,8 @@ object Form43: TForm43
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
   end
   object WebPanel1: TTMSFNCPanel
@@ -288,7 +288,7 @@ object Form43: TForm43
     OnAfterSendMessage = TMSFNCChat1SendMessage
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

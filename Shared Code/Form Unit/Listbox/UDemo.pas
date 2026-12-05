@@ -2,7 +2,7 @@
 
 { TMS FNC UI Pack - Listbox
 
-  A small mail client made of list boxes. The folder list shows tinted theme icons, a Fluent pill selection and an
+  A small mail client made of list boxes. The folder list shows tinted theme icons, a Modern pill selection and an
   unread count as a badge per folder (accent for the inbox, warning for spam). The message list shows sender,
   subject and snippet as HTML in rows of variable height with a badge for the first label; type a letter to jump
   to a sender (lookup), filter with the search box, sort with the segmented control and drag a message onto a
@@ -176,7 +176,7 @@ begin
   FLayout.Place(FFolders, daLeft, 200, 16, 0, 0, 16);
   FFolders.Header.Text := 'Mail';
   FFolders.Header.HorizontalTextAlign := gtaLeading;
-  FFolders.Look := lkFluent;
+  FFolders.Look := lkModern;
   FFolders.ItemsAppearance.TintBitmaps := True;
   FFolders.Interaction.DragDropMode := ldmMove;
   FFolders.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}FolderSelected;
@@ -212,7 +212,7 @@ begin
   FList.Parent := Self;
   FLayout.Place(FList, daClient, 0, 16, 0, 16, 16);
   FList.Header.HorizontalTextAlign := gtaLeading;
-  FList.Look := lkFluent;
+  FList.Look := lkModern;
   FList.ItemsAppearance.HeightMode := lihmVariable;
   FList.Interaction.Lookup.Enabled := True;
   FList.Interaction.DragDropMode := ldmMove;

@@ -70,8 +70,8 @@ object Form43: TForm43
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object NavCaption: TTMSFNCHTMLText
       AlignWithMargins = True
@@ -598,7 +598,7 @@ object Form43: TForm43
       end>
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 760
     Top = 160
   end

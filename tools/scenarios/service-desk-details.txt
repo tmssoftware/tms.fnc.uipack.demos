@@ -33,8 +33,8 @@ click|Tool bar
 segment|TTMSFNCSegmentedControl#1|1|3
 wait|300
 shot|below the tree
-theme|Fluent Dark
-theme|Fluent Light
+theme|Modern Dark
+theme|Modern Light
 segment|TTMSFNCSegmentedControl#1|2|3
 click|TTMSFNCTreeView#1|tl:80,74
 key|enter
@@ -77,9 +77,9 @@ shot|agent: open and done
 click|Tool bar
 wait|300
 shot|agent: tabs under the tool bar
-theme|Fluent Dark
+theme|Modern Dark
 shot|dark
-theme|Fluent Light
+theme|Modern Light
 click|Tool bar
 click|Grid of the detail records
 click|Customers
@@ -97,9 +97,9 @@ type|Northwind Traders Ltd
 key|enter
 wait|500
 shot|customer: the company edited in the form, the tree follows
-theme|Fluent Dark
+theme|Modern Dark
 shot|dark: the form
-theme|Fluent Light
+theme|Modern Light
 # a data grid of customers: captions over its columns, the sections in the rows
 click|Customer grid
 wait|600
@@ -111,9 +111,9 @@ shot|grid: a customer open on its tickets
 click|TTMSFNCDataGrid#1|tl:165,115
 wait|500
 shot|grid: the Details section in the row
-theme|Fluent Dark
+theme|Modern Dark
 shot|dark: the grid with sections and column groups
-theme|Fluent Light
+theme|Modern Light
 click|Customers and their tickets
 # wave 2: a chip per section on the rows of the grid, the badge of the open tickets in the warning colour, the
 # section bar as captions under each other and as a list, the placement switch of the tool bar
@@ -129,9 +129,9 @@ shot|grid: the sections under each other
 segment|TTMSFNCSegmentedControl#2|3|4
 wait|600
 shot|grid: the sections in a list
-theme|Fluent Dark
+theme|Modern Dark
 shot|dark: the list and the chips
-theme|Fluent Light
+theme|Modern Light
 segment|TTMSFNCSegmentedControl#2|1|4
 click|Tool bar
 wait|600

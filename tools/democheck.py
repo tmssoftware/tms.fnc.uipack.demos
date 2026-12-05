@@ -5,7 +5,7 @@ Subcommands
                          compile the project's units without linking). Exit 1 when one fails.
   shoot    <project>...  build Win32 with tools/delphi/DemoShot.pas linked in, run it on the hidden
                          desktop (harness tools/hidden_desktop.py) with each mode (as shipped, no
-                         theme, a TTMSFNCThemeManager injected with 'Fluent Light' / 'Fluent Dark'),
+                         theme, a TTMSFNCThemeManager injected with 'Modern Light' / 'Modern Dark'),
                          save <mode>.png + <mode>.json and analyse the contrast of every visible
                          text-bearing control (PIL). Writes <out>/<tag>/<demo>/summary.json.
   sheet                  contact sheet of a results folder: one row per demo, columns per tag/mode.
@@ -18,8 +18,8 @@ Subcommands
                          144 192) start the demo on the hidden desktop with DPI emulation; first the demo's own
                          scenario (tools/scenarios/<demo slug>.txt, the syntax is in DemoShot.pas) when there is
                          one, the person-like sequence that reaches its states; then DemoShot clicks every
-                         reachable control under Fluent Light (pop-ups and dialogs captured and closed), walks
-                         the tab order, resizes, switches to Fluent Dark and opens the pop-ups again. Writes
+                         reachable control under Modern Light (pop-ups and dialogs captured and closed), walks
+                         the tab order, resizes, switches to Modern Dark and opens the pop-ups again. Writes
                          <out>/click/<fw>-<demo>/<ppi>/click.json + PNGs and issues.json (exceptions, dialogs,
                          windows that did not close, controls outside their parent or overlapping, a stuck tab
                          order, a hang). Exit 1 when a run has an exception, a hang or a crash.
@@ -73,7 +73,7 @@ COMPILERS = {
     "android64": ("dccaarm64", "Androidapi;Posix", False),
 }
 FW_NS = {"fmx": "FMX", "vcl": "Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell"}
-MODES = ["asis", "none", "Fluent Light", "Fluent Dark"]
+MODES = ["asis", "none", "Modern Light", "Modern Dark"]
 TEXT_CLASSES = re.compile(r"(Label|HTMLText|CheckBox|RadioButton|Button|Edit|ComboBox|GroupBox|Switch|Memo|ListBox|"
                           r"StatusBar|TabSet|SegmentedControl|ThemeSelector|Selector|Picker)$", re.I)
 
@@ -1103,7 +1103,7 @@ def main():
     st.add_argument("--width", type=int, default=480)
     h = sub.add_parser("sheet")
     h.add_argument("--tags", nargs="+", default=["before", "after"])
-    h.add_argument("--modes", nargs="+", default=["asis", "Fluent Dark"])
+    h.add_argument("--modes", nargs="+", default=["asis", "Modern Dark"])
     h.add_argument("--only", nargs="*")
     h.add_argument("--width", type=int, default=520)
     h.add_argument("--name")

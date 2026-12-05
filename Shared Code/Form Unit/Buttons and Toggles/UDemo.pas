@@ -2,7 +2,7 @@
 
 { TMS FNC UI Pack - Buttons and Toggles
 
-  The controls every form is made of, under the theme: buttons in the classic and the Fluent look with a primary
+  The controls every form is made of, under the theme: buttons in the classic and the Modern look with a primary
   default button, switches, check boxes and radio buttons, enabled and disabled. Switch the theme in the header
   and the look of every control changes with it; clear the theme to see the released appearance. }
 
@@ -47,7 +47,7 @@ type
     FSettings: TTMSFNCPanel;
     FContent: TTMSFNCPanel;
     FThemedCheck: TTMSFNCCheckBox;
-    FFluentRadio: TTMSFNCRadioButton;
+    FModernRadio: TTMSFNCRadioButton;
     FClassicRadio: TTMSFNCRadioButton;
     FEnabledCheck: TTMSFNCCheckBox;
     FStatus: TTMSFNCHTMLText;
@@ -98,7 +98,7 @@ begin
   FLayout.AddText(FSettings, 'Off: the manager''s Theme is cleared and every control shows its own Look.', 44);
 
   FLayout.AddCaption(FSettings, 'Look without a theme');
-  FFluentRadio := FLayout.AddRadio(FSettings, 'Fluent', 'Look', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
+  FModernRadio := FLayout.AddRadio(FSettings, 'Modern', 'Look', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
   FClassicRadio := FLayout.AddRadio(FSettings, 'Classic', 'Look', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
 
   FLayout.AddCaption(FSettings, 'State');
@@ -215,7 +215,7 @@ begin
     if FClassicRadio.Checked then
       FButtons[I].Look := lkClassic
     else
-      FButtons[I].Look := lkFluent;
+      FButtons[I].Look := lkModern;
     {$ENDIF}
     if FButtons[I].Text <> 'Disabled' then
       FButtons[I].Enabled := FEnabledCheck.Checked;
@@ -226,7 +226,7 @@ begin
     if FClassicRadio.Checked then
       FSwitches[I].Look := lkClassic
     else
-      FSwitches[I].Look := lkFluent;
+      FSwitches[I].Look := lkModern;
     {$ENDIF}
     if I < 2 then
       FSwitches[I].Enabled := FEnabledCheck.Checked;

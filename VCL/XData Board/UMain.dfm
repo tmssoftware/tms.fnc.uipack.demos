@@ -36,8 +36,8 @@ object Main: TMain
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Left = 24
@@ -1873,7 +1873,7 @@ object Main: TMain
       AutoFillAppearance.HandleStroke.Color = 12413967
       AutoFillAppearance.PreviewFill.Color = 12413967
       AutoFillAppearance.PreviewStroke.Color = 12413967
-      Look = lkFluent
+      Look = lkModern
       ProgressAppearance.Font.Charset = DEFAULT_CHARSET
       ProgressAppearance.Font.Color = 7365723
       ProgressAppearance.Font.Height = -12
@@ -1916,7 +1916,7 @@ object Main: TMain
       Options.Sorting.Enabled = True
       RowCount = 122
       Stroke.Color = 15592168
-      ThemeDropLook = 'Fluent Light'
+      ThemeDropLook = 'Modern Light'
     end
     object TMSFNCKanbanBoard1: TTMSFNCKanbanBoard
       AlignWithMargins = True
@@ -2013,7 +2013,7 @@ object Main: TMain
       ColumnsAppearance.FooterStroke.Color = 15592168
       ColumnsAppearance.Fill.Color = 16381942
       ColumnsAppearance.Stroke.Color = 15592168
-      Look = lkFluent
+      Look = lkModern
       ItemsAppearance.Font.Charset = DEFAULT_CHARSET
       ItemsAppearance.Font.Color = 2630431
       ItemsAppearance.Font.Height = -14
@@ -2035,11 +2035,11 @@ object Main: TMain
       ItemsAppearance.DisabledFill.Color = 16381942
       ItemsAppearance.DisabledStroke.Color = 15592168
       ItemsAppearance.FixedHeight = 25.000000000000000000
-      ThemeDropLook = 'Fluent Light'
+      ThemeDropLook = 'Modern Light'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

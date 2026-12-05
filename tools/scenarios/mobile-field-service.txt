@@ -21,7 +21,7 @@ click|TTMSFNCBreadcrumb#1|tl:30,18
 segment|TTMSFNCSegmentedControl#1|2|3
 click|TTMSFNCEdit#1
 type|filter
-theme|Fluent Dark
+theme|Modern Dark
 key|escape
-theme|Fluent Light
+theme|Modern Light
 segment|TTMSFNCSegmentedControl#1|0|3

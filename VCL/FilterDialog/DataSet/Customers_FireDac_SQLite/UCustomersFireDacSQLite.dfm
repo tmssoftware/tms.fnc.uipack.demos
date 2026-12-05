@@ -43,8 +43,8 @@ object Form130: TForm130
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Left = 24
@@ -512,7 +512,7 @@ object Form130: TForm130
     Top = 210
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

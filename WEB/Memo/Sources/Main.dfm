@@ -30,8 +30,8 @@ object Form4: TForm4
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
   end
   object TMSFNCMemo1: TTMSFNCMemo
@@ -237,7 +237,7 @@ object Form4: TForm4
     Align = alTop
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

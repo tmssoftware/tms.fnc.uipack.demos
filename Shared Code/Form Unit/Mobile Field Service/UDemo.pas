@@ -406,7 +406,7 @@ begin
   FParts.Parent := FPageHosts[apParts];
   FLayout.Place(FParts, daClient, 0, 0, 0, 0, 0);
   FParts.Header.Visible := False;
-  FParts.Look := lkFluent;
+  FParts.Look := lkModern;
   FillParts;
 end;
 

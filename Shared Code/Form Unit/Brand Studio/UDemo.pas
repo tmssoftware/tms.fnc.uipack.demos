@@ -207,7 +207,7 @@ begin
   FBrands.Parent := FSettings;
   FLayout.Place(FBrands, daTop, 170, 16, 0, 16, 0);
   FBrands.Header.Visible := False;
-  FBrands.Look := lkFluent;
+  FBrands.Look := lkModern;
   FBrands.ItemsAppearance.HeightMode := lihmFixed;
   FBrands.ItemsAppearance.FixedHeight := FLayout.Size(28);
   FBrands.Items.Add.Text := 'No brand';

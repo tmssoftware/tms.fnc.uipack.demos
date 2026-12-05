@@ -56,8 +56,8 @@ object Form1: TForm1
       TabOrder = 20
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object ExportCaption: TTMSFNCHTMLText
       Left = 16
@@ -2998,7 +2998,7 @@ object Form1: TForm1
     Top = 488
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 760
     Top = 160
   end

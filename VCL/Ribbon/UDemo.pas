@@ -213,9 +213,9 @@ begin
 
   rb := TMSFNCRibbon1;
   rb.Parent := Self;
-  { 8.0: rbtFluent takes the light or dark layout and the accent of the application theme; the brand mark of the
+  { 8.0: rbtModern takes the light or dark layout and the accent of the application theme; the brand mark of the
     theme in the caption }
-  rb.Theme := rbtFluent;
+  rb.Theme := rbtModern;
   rb.BrandMark := True;
   rb.SystemMenu.Visible := False;
   rb.Rebuild;

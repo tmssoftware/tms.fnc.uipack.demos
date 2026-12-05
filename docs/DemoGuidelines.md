@@ -18,13 +18,13 @@ leaves nothing unreadable.** Concretely:
   `Theme`) and the classic FNC look appears, nothing is lost.
 
 `python -I tools/democheck.py shoot <project>` verifies it: it runs the demo as shipped, without a
-theme and with a manager injected for 'Fluent Light' and 'Fluent Dark', saves the screenshots and
+theme and with a manager injected for 'Modern Light' and 'Modern Dark', saves the screenshots and
 flags text whose contrast to its background is below 3:1.
 
 ## 2. Theme manager: shipped themed
 
 Demos ship **themed by default**: a `TTMSFNCThemeManager` named `ThemeManager` on the main form with
-`Theme = 'Fluent Light'` and `Scope = tsApplication` (the default), exactly as the Theming Dashboard.
+`Theme = 'Modern Light'` and `Scope = tsApplication` (the default), exactly as the Theming Dashboard.
 
 Why not ship it with an empty `Theme` (which keeps the released appearance)? The professional 8.0 look
 *is* the theme: FNC controls placed without a theme show the classic look of earlier versions, and a
@@ -34,7 +34,7 @@ as well, so deleting the manager, clearing its `Theme` or dropping your own mana
 theme all work. A developer who wants the classic look sets `Theme` to ''.
 
 The header (section 5) carries a `TTMSFNCThemeSelector` linked to the manager (`ThemeManager`
-property) that offers 'Fluent Light' and 'Fluent Dark'; demos that need the room may leave it out.
+property) that offers 'Modern Light' and 'Modern Dark'; demos that need the room may leave it out.
 LCL has no theme manager (no LCL theme unit): LCL demos follow the layout rules only.
 
 Core demos: Core has no chrome controls (button, label, panel are UI Pack). Core demos keep native
@@ -89,7 +89,7 @@ field types, uses clause and `IsChecked`/`Caption` accesses; the rest is reporte
 
 ```
 +--------------------------------------------------------------------------+
-| Title (20 pt semibold)                           [Fluent Light|Dark]     |  header 72
+| Title (20 pt semibold)                           [Modern Light|Dark]     |  header 72
 | One-line description (secondary)                                          |
 +-------------------+------------------------------------------------------+
 | Settings panel    |                                                      |

@@ -4,7 +4,7 @@
 
   An on-screen keyboard that types into the control with the focus: QWERTY, AZERTY, QWERTZ, DVORAK, a numeric
   pad and a phone layout, with the caps and AltGr keys highlighted and the keys scaling with the control.
-  The pop-up keyboard appears on request below the form and closes by itself; the Fluent look follows the
+  The pop-up keyboard appears on request below the form and closes by itself; the Modern look follows the
   theme. }
 
 interface

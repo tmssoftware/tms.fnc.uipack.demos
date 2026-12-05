@@ -4,10 +4,10 @@ shot|swimlanes on
 click|Swimlanes
 wait|300
 shot|swimlanes off
-theme|Fluent Dark
+theme|Modern Dark
 wait|300
 shot|swimlanes off, dark
-theme|Fluent Light
+theme|Modern Light
 wait|300
 shot|swimlanes off, light again
 click|Swimlanes

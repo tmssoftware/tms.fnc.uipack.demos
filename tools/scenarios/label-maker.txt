@@ -22,6 +22,6 @@ shot|theme colour picker
 key|escape
 segment|TTMSFNCBitmapSelector#1|2|6
 wheel|TTMSFNCSpinner#1
-theme|Fluent Dark
+theme|Modern Dark
 click|TTMSFNCColorSelector#1|40,0
-theme|Fluent Light
+theme|Modern Light

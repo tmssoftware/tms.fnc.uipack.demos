@@ -44,7 +44,7 @@ type
     FSettings: TTMSFNCPanel;
     FContent: TTMSFNCPanel;
     FClassicRadio: TTMSFNCRadioButton;
-    FFluentRadio: TTMSFNCRadioButton;
+    FModernRadio: TTMSFNCRadioButton;
     FFontCheck: TTMSFNCCheckBox;
     FParagraphCheck: TTMSFNCCheckBox;
     FClipboardCheck: TTMSFNCCheckBox;
@@ -105,7 +105,7 @@ begin
 
   FLayout.AddCaption(FSettings, 'Look');
   FClassicRadio := FLayout.AddRadio(FSettings, 'Classic', 'Look', False, SettingChanged);
-  FFluentRadio := FLayout.AddRadio(FSettings, 'Fluent', 'Look', True, SettingChanged);
+  FModernRadio := FLayout.AddRadio(FSettings, 'Modern', 'Look', True, SettingChanged);
 
   FLayout.AddCaption(FSettings, 'Editor tool bars');
   FFontCheck := FLayout.AddCheck(FSettings, 'Font', True, SettingChanged);
@@ -214,8 +214,8 @@ procedure TForm1.ApplySettings;
 var
   lk: TTMSFNCControlLook;
 begin
-  if FFluentRadio.Checked then
-    lk := lkFluent
+  if FModernRadio.Checked then
+    lk := lkModern
   else
     lk := lkClassic;
   FDock.BeginUpdate;

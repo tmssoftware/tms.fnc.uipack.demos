@@ -36,8 +36,8 @@ object Form1: TForm1
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Left = 24
@@ -66,11 +66,11 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'The classic grid with the Fluent look, a themed filter drop-down, a database adapter, PDF and print export and the tool bar pop-up'
+      Text = 'The classic grid with the Modern look, a themed filter drop-down, a database adapter, PDF and print export and the tool bar pop-up'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

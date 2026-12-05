@@ -396,7 +396,7 @@ object Form1: TForm1
     TimeLine.DisplayEnd = 35
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     FollowSystem = True
     SyncPlatformStyle = True
     PlatformStyleMatch = psmAllThemes

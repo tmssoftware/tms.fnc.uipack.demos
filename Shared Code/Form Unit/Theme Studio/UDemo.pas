@@ -144,7 +144,7 @@ begin
   FThemes.Parent := FSettings;
   FLayout.Place(FThemes, daTop, 150, 16, 0, 16, 0);
   FThemes.Header.Visible := False;
-  FThemes.Look := lkFluent;
+  FThemes.Look := lkModern;
   FThemes.ItemsAppearance.HeightMode := lihmFixed;
   FThemes.ItemsAppearance.FixedHeight := FLayout.Size(26);
   FThemes.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}ThemeSelected;
@@ -305,8 +305,8 @@ begin
   FClassicButton.Look := lkClassic;
   {$ENDIF}
 
-  FOwnThemePanel := AddCard(AParent, 'Always Fluent Dark', '', 132);
-  FOwnThemePanel.ThemeName := 'Fluent Dark';
+  FOwnThemePanel := AddCard(AParent, 'Always Modern Dark', '', 132);
+  FOwnThemePanel.ThemeName := 'Modern Dark';
   e := TTMSFNCEdit.Create(Self);
   e.Parent := FOwnThemePanel;
   FLayout.Place(e, daTop, 32, 16, 4, 16, 4);
@@ -428,7 +428,7 @@ begin
   if FAllThemesCheck.Checked then
     ThemeManager.PlatformStyleMatch := psmAllThemes
   else
-    ThemeManager.PlatformStyleMatch := psmFluentOnly;
+    ThemeManager.PlatformStyleMatch := psmModernOnly;
   FAllThemesCheck.Enabled := FPlatformCheck.Checked;
   {$ENDIF}
   UpdateStatus;

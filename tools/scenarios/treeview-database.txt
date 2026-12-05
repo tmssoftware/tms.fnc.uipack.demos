@@ -9,5 +9,5 @@ shot|vendor lookup editor
 key|down
 key|enter
 shot|vendor changed
-theme|Fluent Dark
-theme|Fluent Light
+theme|Modern Dark
+theme|Modern Light

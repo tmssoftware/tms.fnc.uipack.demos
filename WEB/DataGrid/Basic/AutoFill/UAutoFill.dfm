@@ -60,8 +60,8 @@ object FormAutoFill: TFormAutoFill
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+        'Modern Light=Light'
+        'Modern Dark=Dark')
     end
   end
   object TMSFNCDataGrid1: TTMSFNCDataGrid
@@ -527,7 +527,7 @@ object FormAutoFill: TFormAutoFill
       3E3C2F7376673E}
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 760
     Top = 160
   end

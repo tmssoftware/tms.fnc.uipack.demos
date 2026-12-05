@@ -6,7 +6,7 @@
   TTMSFNCTreeView. Copy the project, rename the form and replace the sample nodes with your own.
 
   Theme
-    ThemeManager (Theme = 'Fluent Light', Scope = tsApplication) themes every FNC control of the
+    ThemeManager (Theme = 'Modern Light', Scope = tsApplication) themes every FNC control of the
     application: tree, columns, header. DemoThemeSelector switches between Light and Dark; its
     "Follow system" switch makes the application follow the light/dark setting of the operating
     system (TTMSFNCTheme.SetFollowSystem(True) does the same in code).
@@ -106,7 +106,7 @@ begin
   if n <> '' then
     Result := TTMSFNCTheme.Resolve(n);
   if not Assigned(Result) then
-    Result := TTMSFNCTheme.Resolve('Fluent Light');
+    Result := TTMSFNCTheme.Resolve('Modern Light');
 end;
 
 { the selected node or one of its parents }
