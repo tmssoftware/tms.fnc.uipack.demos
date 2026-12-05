@@ -296,7 +296,7 @@ begin
   b := TTMSFNCBadge.Create(Self);
   b.Parent := Result;
   FLayout.Place(b, daLeft, 80, 4, 12, 0, 12);
-  b.Kind := AKind;
+  b.BadgeKind := AKind;
   b.ShowDot := True;
   b.Text := ABadge;
 end;
@@ -635,7 +635,7 @@ begin
   FTeamTask.Text := FTasks[AIndex].Project + ': ' + FTasks[AIndex].Task + ', ' +
     IntToStr(FTasks[AIndex].Progress) + '% done';
   FTeamBadge.Text := FTasks[AIndex].Status;
-  FTeamBadge.Kind := FTasks[AIndex].Kind;
+  FTeamBadge.BadgeKind := FTasks[AIndex].Kind;
 end;
 
 procedure TForm1.TeamClick(Sender: TObject; AIndex: Integer; AControl: TControl);
