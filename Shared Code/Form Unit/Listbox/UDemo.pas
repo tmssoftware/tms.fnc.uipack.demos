@@ -149,7 +149,7 @@ begin
     'opens 24 hours before departure.', '08:15', True, 2);
   Add(0, 'Ben Okafor', 'Lunch on Thursday?', 'The new place next to the station has a terrace. 12:30?', '07:58',
     False, 0);
-  Add(0, 'Northwind Power', 'Invoice October', 'Your invoice of 84.20 EUR is ready. It is paid by direct debit ' +
+  Add(0, 'Larkhaven Power', 'Invoice October', 'Your invoice of 84.20 EUR is ready. It is paid by direct debit ' +
     'on the 28th.', 'Yesterday', True, 4);
   Add(0, 'Chen Wei', 'Theme colours for the dashboard', 'I tried the dark theme with the accent of the brand; ' +
     'screenshots attached.', 'Yesterday', False, 1);
@@ -163,7 +163,7 @@ begin
   Add(2, 'Me', 'Holiday request', 'I would like to take the week of the 22nd off.', 'Wed', False, 1);
   Add(3, 'Me', 'Re: Theme colours', 'Looks good, keep the contrast of the badges.', 'Tue', False, 1);
   Add(3, 'Me', 'Photos', 'Here are the photos of the trip.', 'Mon', False, 8);
-  Add(4, 'Northwind Power', 'Invoice September', 'Your invoice of 79.10 EUR is ready.', 'Sep 28', False, 4);
+  Add(4, 'Larkhaven Power', 'Invoice September', 'Your invoice of 79.10 EUR is ready.', 'Sep 28', False, 4);
   Add(4, 'Ana Ruiz', 'Kick-off 8.0', 'Agenda for the kick-off meeting.', 'Sep 2', False, 1);
   Add(FolderSpam, 'Prize Desk', 'You have won!', 'Click here to claim your prize.', 'Tue', True, 0);
   Add(FolderSpam, 'Account Team', 'Verify your password', 'Your mailbox is almost full.', 'Mon', True, 0);

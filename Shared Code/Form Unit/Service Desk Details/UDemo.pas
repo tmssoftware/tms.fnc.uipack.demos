@@ -129,8 +129,8 @@ uses
   System.Math;
 
 const
-  Companies: array[0..5] of string = ('Northwind Traders', 'Blue Harbor Hotels', 'Contoso Clinics', 'Fabrikam Labs',
-    'Alpine Ski House', 'Tailspin Air');
+  Companies: array[0..5] of string = ('Larkhaven Traders', 'Blue Harbor Hotels', 'Brightvale Clinics', 'Ferrowick Labs',
+    'Frostpeak Ski House', 'Kitewell Air');
   Cities: array[0..5] of string = ('Seattle', 'Ghent', 'Lyon', 'Graz', 'Innsbruck', 'Porto');
   Countries: array[0..5] of string = ('United States', 'Belgium', 'France', 'Austria', 'Austria', 'Portugal');
   Agents: array[0..3] of string = ('Ann Peeters', 'Bart Claes', 'Chen Li', 'Dana Novak');

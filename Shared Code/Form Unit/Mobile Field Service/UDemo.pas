@@ -124,7 +124,7 @@ const
   { a phone narrower than this opens a job in place of the list }
   PhoneWidth = 520;
   Jobs: array[0..8] of TJob = (
-    (Slot: '08:00'; Number: 'J-2041'; Customer: 'Northwind Bakery'; Address: 'Market Street 12'; Kind: 'Oven service';
+    (Slot: '08:00'; Number: 'J-2041'; Customer: 'Larkhaven Bakery'; Address: 'Market Street 12'; Kind: 'Oven service';
       Technician: 'Ava Lindqvist'; Status: 'Done'; Minutes: 45),
     (Slot: '09:15'; Number: 'J-2042'; Customer: 'Harbor Dental'; Address: 'Quay 3, unit 7'; Kind: 'Compressor repair';
       Technician: 'Ava Lindqvist'; Status: 'Done'; Minutes: 60),
