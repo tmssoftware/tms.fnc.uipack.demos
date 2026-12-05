@@ -599,7 +599,7 @@ begin
     FToast.ShowInfo('Reloading', 'The dashboard shows its skeleton until the data is back.');
   end
   else if s = 'About' then
-    FToast.Show('TMS FNC UI Pack 8.0', 'The new controls in one shell: switch the theme in the header.', toastNeutral)
+    FToast.Show('TMS FNC UI Pack 8.0', 'The new controls in one shell: switch the theme in the header.', tskNone)
   else if s = 'Exit' then
     FToast.ShowWarning('Not in the demo', 'Exit closes the application; here it only tells you so.')
   else
@@ -640,7 +640,7 @@ end;
 
 procedure TForm1.TeamClick(Sender: TObject; AIndex: Integer; AControl: TControl);
 begin
-  FToast.ShowAction(FTasks[AIndex].Owner, FTasks[AIndex].Task, 'Open', toastInfo);
+  FToast.ShowAction(FTasks[AIndex].Owner, FTasks[AIndex].Task, 'Open', tskInfo);
 end;
 
 procedure TForm1.CardClick(Sender: TObject; APart: TTMSFNCCardPanelPart);

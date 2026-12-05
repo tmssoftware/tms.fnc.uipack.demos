@@ -115,7 +115,7 @@ begin
   { warn about overdue tasks on load }
   for I := 0 to 5 do
     if Tasks[I].Overdue and not Tasks[I].Done then
-      FToast.Show(Tasks[I].Name, 'Due ' + Tasks[I].Due + ' - past due', toastWarning, 6000);
+      FToast.Show(Tasks[I].Name, 'Due ' + Tasks[I].Due + ' - past due', tskWarning, 6000);
 end;
 
 procedure TForm1.CreateContent;
@@ -241,7 +241,7 @@ begin
   idx := (Sender as TTMSFNCButton).Tag;
   FTaskDone[idx] := True;
   (Sender as TTMSFNCButton).Enabled := False;
-  FToast.Show(Tasks[idx].Name, 'Task completed by ' + Tasks[idx].Owner, toastSuccess);
+  FToast.Show(Tasks[idx].Name, 'Task completed by ' + Tasks[idx].Owner, tskSuccess);
 end;
 
 procedure TForm1.AssignClick(Sender: TObject);
@@ -253,17 +253,17 @@ begin
   idx := (Sender as TTMSFNCButton).Tag;
   owners[0] := 'Olivia'; owners[1] := 'Noah'; owners[2] := 'Ava'; owners[3] := 'Mateo';
   I := (idx + 1) mod 4;
-  FToast.Show(Tasks[idx].Name, 'Reassigned to ' + owners[I], toastInfo);
+  FToast.Show(Tasks[idx].Name, 'Reassigned to ' + owners[I], tskInfo);
 end;
 
 procedure TForm1.SamplerClick(Sender: TObject);
 begin
-  FToast.Show('Information', 'The build started on the CI server.', toastInfo, 4000);
-  FToast.Show('Success', 'All 42 tests passed.', toastSuccess, 4000);
-  FToast.Show('Warning', 'Disk space below 10 %.', toastWarning, 4000);
-  FToast.Show('Error', 'Deploy failed: permission denied.', toastError, 4000);
+  FToast.Show('Information', 'The build started on the CI server.', tskInfo, 4000);
+  FToast.Show('Success', 'All 42 tests passed.', tskSuccess, 4000);
+  FToast.Show('Warning', 'Disk space below 10 %.', tskWarning, 4000);
+  FToast.Show('Error', 'Deploy failed: permission denied.', tskError, 4000);
   FToast.ShowAction('Update ready', 'Version 2.4.1 is available.', 'Install now',
-    toastNeutral, 8000);
+    tskNone, 8000);
 end;
 
 procedure TForm1.PositionChanged(Sender: TObject);
@@ -277,7 +277,7 @@ end;
 
 procedure TForm1.ToastActionClick(Sender: TObject; AItem: TTMSFNCToastItem);
 begin
-  FToast.Show('Installing', 'Update 2.4.1 is being installed...', toastInfo, 3000);
+  FToast.Show('Installing', 'Update 2.4.1 is being installed...', tskInfo, 3000);
 end;
 
 end.

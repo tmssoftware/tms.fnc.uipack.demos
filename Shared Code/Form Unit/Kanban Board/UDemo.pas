@@ -545,7 +545,7 @@ begin
   AItem.Column.Items.Delete(AItem.Index);
   ShowCard(nil);
   UpdateTotals;
-  FToast.ShowAction('Card deleted', '"' + FDeleted.Title + '" was removed from the board.', 'Undo', toastInfo);
+  FToast.ShowAction('Card deleted', '"' + FDeleted.Title + '" was removed from the board.', 'Undo', tskInfo);
 end;
 
 procedure TForm1.BoardSelectItem(Sender: TObject; AColumn: TTMSFNCKanbanBoardColumn; AItem: TTMSFNCKanbanBoardItem);
