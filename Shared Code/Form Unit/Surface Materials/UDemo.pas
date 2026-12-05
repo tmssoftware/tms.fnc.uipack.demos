@@ -6,7 +6,8 @@ unit UDemo;
   pop-ups and dialogs, with the system preferences that switch them off. Pick a theme in the header (Modern has a
   Mica window, Glass has glass on the window and its chrome, Tonal Expressive has expressive motion and no
   translucency), a window backdrop and the system preferences on the left; the text under them says what shows and
-  why something does not. }
+  why something does not. On the web the page is the window: the form takes the color of the backdrop, glass and
+  acrylic surfaces blur the page behind them live, and the dialog opens on the page. }
 
 interface
 
@@ -27,6 +28,15 @@ uses
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCSurfaceMaterial,
   FMX.TMSFNCSurfaceMaterialPainter, FMX.TMSFNCWindowBackdrop, FMX.TMSFNCSystemPreferences,
+  {$ENDIF}
+
+  {$IFDEF WEBLIB}
+  SysUtils, Classes, JS, Web, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCPopup, WEBLib.TMSFNCSurfaceMaterial, WEBLib.TMSFNCSurfaceMaterialPainter,
+  WEBLib.TMSFNCWindowBackdrop, WEBLib.TMSFNCSystemPreferences,
   {$ENDIF}
   UDemoLayout;
 
@@ -54,9 +64,14 @@ type
     FStatus: TTMSFNCHTMLText;
     FPopup: TTMSFNCPopup;
     FPopupButton: TTMSFNCButton;
+    {$IFDEF WEBLIB}
+    FDialog: TDemoDialogContent;
+    procedure CloseDialog(Sender: TObject);
+    {$ENDIF}
     procedure CreateSettings;
     procedure CreateContent;
     procedure CreatePopup;
+    procedure FillDialog(AContent: TDemoDialogContent);
     procedure BackdropClick(Sender: TObject);
     procedure PreferenceClick(Sender: TObject);
     procedure ThemeChanged(Sender: TObject);
@@ -77,12 +92,19 @@ implementation
 {$IFDEF VCL}
 {$R *.dfm}
 {$ENDIF}
+{$IFDEF WEBLIB}
+{$R *.dfm}
+{$ENDIF}
 
 const
   BackdropCaptions: array[TTMSFNCWindowBackdrop] of string = ('None', 'Auto: the backdrop of the theme', 'Mica',
     'Mica Alt', 'Acrylic', 'Glass');
   PreferenceCaptions: array[TTMSFNCSystemPreference] of string = ('Reduce motion', 'Reduce transparency',
     'Increase contrast', 'Power saving', 'Remote session');
+  {$IFDEF WEBLIB}
+  { the class index.html gives the page behind the surfaces: a busy picture, so the live blur of glass shows }
+  SceneClass = 'demo-scene';
+  {$ENDIF}
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -90,14 +112,14 @@ begin
   CreateSettings;
   CreateContent;
   CreatePopup;
-  TTMSFNCTheme.AddChangeListener(ThemeChanged);
+  TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeManager.WindowBackdrop := wbdAuto;
   UpdateStatus;
 end;
 
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-  TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
+  TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   FLayout.Free;
 end;
 
@@ -109,14 +131,14 @@ begin
   FLayout.AddCaption(FSettings, 'Window backdrop');
   for b := Low(TTMSFNCWindowBackdrop) to High(TTMSFNCWindowBackdrop) do
   begin
-    FBackdrops[b] := FLayout.AddRadio(FSettings, BackdropCaptions[b], 'Backdrop', b = wbdAuto, BackdropClick);
+    FBackdrops[b] := FLayout.AddRadio(FSettings, BackdropCaptions[b], 'Backdrop', b = wbdAuto, {$IFDEF WEBLIB}@{$ENDIF}BackdropClick);
     FBackdrops[b].Tag := Ord(b);
   end;
   FLayout.AddCaption(FSettings, 'System preferences');
   FLayout.AddText(FSettings, 'As if the system had them on: materials become solid, motion instant.', 40);
-  FPreferences[sprReduceTransparency] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceTransparency], False, PreferenceClick);
-  FPreferences[sprIncreaseContrast] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprIncreaseContrast], False, PreferenceClick);
-  FPreferences[sprReduceMotion] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceMotion], False, PreferenceClick);
+  FPreferences[sprReduceTransparency] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceTransparency], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
+  FPreferences[sprIncreaseContrast] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprIncreaseContrast], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
+  FPreferences[sprReduceMotion] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceMotion], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
   FPreferences[sprReduceTransparency].Tag := Ord(sprReduceTransparency);
   FPreferences[sprIncreaseContrast].Tag := Ord(sprIncreaseContrast);
   FPreferences[sprReduceMotion].Tag := Ord(sprReduceMotion);
@@ -129,17 +151,26 @@ var
   bar: TDemoBar;
   pane: TDemoPane;
   card: TTMSFNCPanel;
+  {$IFDEF WEBLIB}
+  scene: TJSHTMLElement;
+  {$ENDIF}
 begin
   FContent := FLayout.AddContentPanel(Self);
+  {$IFDEF WEBLIB}
+  { the page behind the surfaces: over the content's own canvas, under every child added after it }
+  scene := TJSHTMLElement(document.createElement('div'));
+  scene.className := SceneClass;
+  FContent.ElementHandle.appendChild(scene);
+  {$ENDIF}
 
   { a bar: tool bars, menu bars, tab strips and status bars have this role }
   bar := TDemoBar.Create(Self);
   bar.Parent := FContent;
   FLayout.Place(bar, daTop, 56, 0, 0, 0, 8);
   bar.Header.Visible := False;
-  FPopupButton := FLayout.AddButton(bar, 'Show pop-up', ShowPopup);
+  FPopupButton := FLayout.AddButton(bar, 'Show pop-up', {$IFDEF WEBLIB}@{$ENDIF}ShowPopup);
   FLayout.Place(FPopupButton, daLeft, 140, 12, 12, 0, 12);
-  FLayout.Place(FLayout.AddButton(bar, 'Show dialog', ShowDialog), daLeft, 140, 8, 12, 0, 12);
+  FLayout.Place(FLayout.AddButton(bar, 'Show dialog', {$IFDEF WEBLIB}@{$ENDIF}ShowDialog), daLeft, 140, 8, 12, 0, 12);
 
   { a pane: side navigation and split view panes }
   pane := TDemoPane.Create(Self);
@@ -155,8 +186,13 @@ begin
   FLayout.AddText(card, 'Panels, lists, grids and trees hold content: every theme draws them solid.', 60);
   card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
   FLayout.AddCaption(card, 'Window');
+  {$IFDEF WEBLIB}
+  FLayout.AddText(card, 'The page takes the color of the window backdrop around the surfaces. Bars, panes, pop-ups '
+    + 'and dialogs of the Glass themes blur the page behind them.', 80);
+  {$ELSE}
   FLayout.AddText(card, 'The form shows the window backdrop around the surfaces: Mica (Modern), glass (Glass) or '
     + 'the color of the theme. Move the window: Mica follows the wallpaper behind it.', 80);
+  {$ENDIF}
 end;
 
 procedure TForm1.CreatePopup;
@@ -182,6 +218,37 @@ begin
   FPopup.IsOpen := True;
 end;
 
+procedure TForm1.FillDialog(AContent: TDemoDialogContent);
+begin
+  AContent.Header.Visible := False;
+  FLayout.AddCaption(AContent, 'Dialog');
+  FLayout.AddText(AContent, 'Dialogs, sheets and run-time editors: glass themes draw them as glass over the form.', 60);
+end;
+
+{$IFDEF WEBLIB}
+procedure TForm1.ShowDialog(Sender: TObject);
+begin
+  { the page is the window: the dialog opens on it, over the content it blurs }
+  if not Assigned(FDialog) then
+  begin
+    FDialog := TDemoDialogContent.Create(Self);
+    FDialog.Parent := FContent;
+    FDialog.Width := FLayout.Size(420);
+    FDialog.Height := FLayout.Size(240);
+    FillDialog(FDialog);
+    FLayout.AddButton(FDialog, 'Close', @CloseDialog);
+  end;
+  FDialog.Left := (FContent.Width - FDialog.Width) div 2;
+  FDialog.Top := (FContent.Height - FDialog.Height) div 2;
+  FDialog.Visible := True;
+  FDialog.BringToFront;
+end;
+
+procedure TForm1.CloseDialog(Sender: TObject);
+begin
+  FDialog.Visible := False;
+end;
+{$ELSE}
 procedure TForm1.ShowDialog(Sender: TObject);
 var
   d: TForm;
@@ -200,9 +267,7 @@ begin
     content := TDemoDialogContent.Create(d);
     content.Parent := d;
     FLayout.Place(content, daClient, 0, 0, 0, 0, 0);
-    content.Header.Visible := False;
-    FLayout.AddCaption(content, 'Dialog');
-    FLayout.AddText(content, 'Dialogs, sheets and run-time editors: glass themes draw them as glass over the form.', 60);
+    FillDialog(content);
     FLayout.AddButton(content, 'Close', nil).ModalResult := mrOk;
     TTMSFNCSurfacePainter.SetWindowBehind(d, Self);
     d.ShowModal;
@@ -211,6 +276,7 @@ begin
     d.Free;
   end;
 end;
+{$ENDIF}
 
 procedure TForm1.BackdropClick(Sender: TObject);
 begin
@@ -249,7 +315,7 @@ begin
   if b = wbdNone then
     s := 'No window backdrop: the form shows the window color of the theme.'
   else
-    s := BackdropCaptions[b] + ' in the title bar and the window.';
+    s := BackdropCaptions[b] + {$IFDEF WEBLIB}'.'{$ELSE}' in the title bar and the window.'{$ENDIF};
   limits := TTMSFNCWindowBackdropProvider.Limits(Self, ThemeManager.WindowBackdrop, t);
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then
