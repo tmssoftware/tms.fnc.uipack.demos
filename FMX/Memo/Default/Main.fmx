@@ -49,7 +49,7 @@ object Form2: TForm2
       Text = 'Code editor'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000

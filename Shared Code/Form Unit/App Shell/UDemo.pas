@@ -376,7 +376,7 @@ begin
   FTeamTask.Fill.Kind := gfkNone;
   FTeamTask.Stroke.Kind := gskNone;
   FTeamTask.HorizontalTextAlign := gtaLeading;
-  FTeamTask.TextRole := htrSecondary;
+  FTeamTask.TextRole := gtrSecondary;
   FTeamBadge := TTMSFNCBadge.Create(Self);
   FTeamBadge.Parent := FTeam;
   FTeamBadge.SetBounds(FLayout.Size(620), FLayout.Size(18), FLayout.Size(100), FLayout.Size(24));

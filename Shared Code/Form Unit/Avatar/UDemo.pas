@@ -258,19 +258,19 @@ begin
   FDetailTitle.Parent := FDetailPanel;
   FLayout.Place(FDetailTitle, daTop, 24, 16, 2, 16, 2);
   FDetailTitle.HorizontalTextAlign := gtaCenter;
-  FDetailTitle.TextRole := htrSecondary;
+  FDetailTitle.TextRole := gtrSecondary;
 
   FDetailDept := TTMSFNCHTMLText.Create(Self);
   FDetailDept.Parent := FDetailPanel;
   FLayout.Place(FDetailDept, daTop, 24, 16, 2, 16, 8);
   FDetailDept.HorizontalTextAlign := gtaCenter;
-  FDetailDept.TextRole := htrTertiary;
+  FDetailDept.TextRole := gtrTertiary;
 
   FDetailEmail := TTMSFNCHTMLText.Create(Self);
   FDetailEmail.Parent := FDetailPanel;
   FLayout.Place(FDetailEmail, daTop, 24, 16, 0, 16, 16);
   FDetailEmail.HorizontalTextAlign := gtaCenter;
-  FDetailEmail.TextRole := htrSecondary;
+  FDetailEmail.TextRole := gtrSecondary;
 
   FLayout.AddCaption(FDetailPanel, 'Presence', 4);
   for I := 0 to 4 do

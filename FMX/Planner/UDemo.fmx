@@ -50,7 +50,7 @@ object Form130: TForm130
       Text = 'Planner'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -167,7 +167,7 @@ object Form130: TForm130
       Text = 'Layout'
     end
     object Label4: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 8.000000000000000000
@@ -205,7 +205,7 @@ object Form130: TForm130
       OnChange = ComboBox1Change
     end
     object Label2: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 8.000000000000000000
@@ -255,7 +255,7 @@ object Form130: TForm130
       Text = 'Today'
     end
     object Label1: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 8.000000000000000000
@@ -271,7 +271,7 @@ object Form130: TForm130
       Text = ''
     end
     object HintText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 16.000000000000000000

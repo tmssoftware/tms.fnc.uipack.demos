@@ -160,7 +160,7 @@ begin
   FLayout.Place(body, daClient, 0, 0, 0, 0, 0);
   body.Gap := 8;
   t := FLayout.AddText(body, '312 of 340 tests passed, 2 skipped', 24);
-  t.TextRole := htrPrimary;
+  t.TextRole := gtrPrimary;
   p := TTMSFNCProgressBar.Create(Self);
   p.Parent := body;
   FLayout.Place(p, daTop, 20, 16, 0, 16, 0);
@@ -170,7 +170,7 @@ begin
   c := AddCard(row, 'Quarterly report', 'PDF, 2.4 MB', 'Click to open');
   c.Footer.TextAlign := gtaTrailing;
   t := FLayout.AddText(c, 'Revenue, costs and headcount per region with the comparison to last year.', 60);
-  t.TextRole := htrPrimary;
+  t.TextRole := gtrPrimary;
 
   FLayout.AddText(FContent, 'The cards keep their size; the row is a stack panel with a gap of 16. The header ' +
     'description and the footer use the secondary text colour of the theme.', 44);

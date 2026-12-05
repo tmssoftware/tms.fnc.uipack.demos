@@ -196,7 +196,7 @@ object Form1: TForm1
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -625,7 +625,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -669,7 +669,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -713,7 +713,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -757,7 +757,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -835,7 +835,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -879,7 +879,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -923,7 +923,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -967,7 +967,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -1011,7 +1011,7 @@ object Form1: TForm1
         Width = 112
         Height = 32
         Align = alLeft
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone

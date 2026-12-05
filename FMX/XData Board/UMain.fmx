@@ -49,7 +49,7 @@ object Main: TMain
       Text = 'Orders and team tasks from TMS XData'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -107,7 +107,7 @@ object Main: TMain
       Size.Height = 112.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -146,7 +146,7 @@ object Main: TMain
       Size.Height = 132.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 3
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -185,7 +185,7 @@ object Main: TMain
       Size.Height = 132.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 5
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True

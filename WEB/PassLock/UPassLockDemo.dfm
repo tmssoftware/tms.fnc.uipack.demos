@@ -53,7 +53,7 @@ object Form1: TForm1
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -242,7 +242,7 @@ object Form1: TForm1
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       WordWrapping = True
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object WebButton1: TTMSFNCButton
       Anchors = [akLeft, akTop, akRight]

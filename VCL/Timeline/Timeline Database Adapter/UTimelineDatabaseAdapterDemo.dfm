@@ -55,7 +55,7 @@ object Form1: TForm1
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -121,7 +121,7 @@ object Form1: TForm1
       Margins.Right = 16
       Margins.Bottom = 0
       Align = alTop
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone

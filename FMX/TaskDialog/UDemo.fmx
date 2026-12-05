@@ -50,7 +50,7 @@ object Form130: TForm130
       Text = 'TaskDialog'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -104,7 +104,7 @@ object Form130: TForm130
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       WordWrapping = True
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Button2: TTMSFNCButton
       Anchors = [akLeft, akTop, akRight]

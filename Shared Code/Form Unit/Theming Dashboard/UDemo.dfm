@@ -124,7 +124,7 @@ object Form1: TForm1
       Text = 'Overview'
     end
     object PageSubtitle: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Left = 0
       Top = 32
       Width = 600
@@ -361,7 +361,7 @@ object Form1: TForm1
         280
         126)
       object RevenueTitle: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 21
         Top = 18
         Width = 238
@@ -406,7 +406,7 @@ object Form1: TForm1
         Text = '$128.4K'
       end
       object RevenueNote: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 89
         Top = 86
         Width = 170
@@ -552,7 +552,7 @@ object Form1: TForm1
         280
         126)
       object OpenTitle: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 21
         Top = 18
         Width = 238
@@ -597,7 +597,7 @@ object Form1: TForm1
         Text = '22'
       end
       object OpenNote: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 89
         Top = 86
         Width = 170
@@ -743,7 +743,7 @@ object Form1: TForm1
         280
         126)
       object CustomersTitle: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 21
         Top = 18
         Width = 238
@@ -788,7 +788,7 @@ object Form1: TForm1
         Text = '20'
       end
       object CustomersNote: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 89
         Top = 86
         Width = 170
@@ -934,7 +934,7 @@ object Form1: TForm1
         280
         126)
       object AverageTitle: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 21
         Top = 18
         Width = 238
@@ -979,7 +979,7 @@ object Form1: TForm1
         Text = '$3,132'
       end
       object AverageNote: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Left = 89
         Top = 86
         Width = 170
@@ -1690,7 +1690,7 @@ object Form1: TForm1
           Text = 'Fulfilment'
         end
         object FulfilmentValue: TTMSFNCHTMLText
-          TextRole = htrSecondary
+          TextRole = gtrSecondary
           Left = 243
           Top = 272
           Width = 60
@@ -1927,7 +1927,7 @@ object Form1: TForm1
           Text = 'Revenue target'
         end
         object RevenueGoalValue: TTMSFNCHTMLText
-          TextRole = htrSecondary
+          TextRole = gtrSecondary
           Left = 243
           Top = 56
           Width = 60
@@ -1998,7 +1998,7 @@ object Form1: TForm1
           Text = 'On-time delivery'
         end
         object OnTimeGoalValue: TTMSFNCHTMLText
-          TextRole = htrSecondary
+          TextRole = gtrSecondary
           Left = 243
           Top = 104
           Width = 60
@@ -2069,7 +2069,7 @@ object Form1: TForm1
           Text = 'Customer retention'
         end
         object RetentionGoalValue: TTMSFNCHTMLText
-          TextRole = htrSecondary
+          TextRole = gtrSecondary
           Left = 243
           Top = 152
           Width = 60
@@ -3222,7 +3222,7 @@ object Form1: TForm1
           820
           275)
         object ProjectsNote: TTMSFNCHTMLText
-          TextRole = htrSecondary
+          TextRole = gtrSecondary
           Left = 560
           Top = 18
           Width = 240

@@ -47,7 +47,7 @@ Use the FNC control wherever one exists; keep a native control only where FNC ha
 
 | Native | FNC | Notes |
 | --- | --- | --- |
-| TLabel, TStaticText, TText | TTMSFNCHTMLText | `HorizontalTextAlign = gtaLeading`, `Fill.Kind = gfkNone`, `Stroke.Kind = gskNone`; secondary text: `TextRole = htrSecondary` (never a grey font colour) |
+| TLabel, TStaticText, TText | TTMSFNCHTMLText | `HorizontalTextAlign = gtaLeading`, `Fill.Kind = gfkNone`, `Stroke.Kind = gskNone`; secondary text: `TextRole = gtrSecondary` (never a grey font colour) |
 | TButton, TSpeedButton, TBitBtn | TTMSFNCButton | `Default` on the primary action |
 | TCheckBox | TTMSFNCCheckBox | FMX `IsChecked` / VCL `Checked` -> `Checked`; VCL `OnClick` -> `OnChange` |
 | TRadioButton | TTMSFNCRadioButton | VCL groups by parent -> `GroupName` |
@@ -83,7 +83,7 @@ field types, uses clause and `IsChecked`/`Caption` accesses; the rest is reporte
   tokens through the control's defaults, or keep it only when the colour is the subject.
 - Fonts come from the theme: no `Font.Name`, no `Font.Color`. Sizes and weight may be set for
   hierarchy only: title 20 pt semibold, section captions 13 pt semibold, body default, secondary text
-  `TextRole = htrSecondary`.
+  `TextRole = gtrSecondary`.
 
 ## 5. Layout
 

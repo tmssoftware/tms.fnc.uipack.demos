@@ -52,7 +52,7 @@ object Form1: TForm1
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -496,7 +496,7 @@ object Form1: TForm1
     Top = 24
   end
   object WebLabel1: TTMSFNCHTMLText
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
     Left = 24
     Top = 88
     Width = 280
@@ -510,7 +510,7 @@ object Form1: TForm1
     Text = 'TTMSFNCTreeView:'
   end
   object WebLabel3: TTMSFNCHTMLText
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
     Left = 336
     Top = 88
     Width = 280
@@ -524,7 +524,7 @@ object Form1: TForm1
     Text = 'Basic content for TListBox with events:'
   end
   object WebLabel2: TTMSFNCHTMLText
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
     Left = 24
     Top = 168
     Width = 280
@@ -538,7 +538,7 @@ object Form1: TForm1
     Text = 'TTMSFNCListEditor:'
   end
   object WebLabel4: TTMSFNCHTMLText
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
     Left = 336
     Top = 168
     Width = 280

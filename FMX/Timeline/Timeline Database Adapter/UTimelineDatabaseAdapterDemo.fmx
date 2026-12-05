@@ -50,7 +50,7 @@ object Form1: TForm1
       Text = 'Timeline Database Adapter: history'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -107,7 +107,7 @@ object Form1: TForm1
       OnClick = ConnectBtnClick
     end
     object InfoText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 16.000000000000000000
