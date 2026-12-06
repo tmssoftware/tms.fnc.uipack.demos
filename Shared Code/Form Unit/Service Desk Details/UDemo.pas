@@ -507,7 +507,7 @@ begin
     if ATemplate <> mdtTabs then
       s.Template := ATemplate;
     s := ASettings.Sections.Add;
-    s.Caption := 'Details';
+    s.Text := 'Details';
     s.Content := mdscMasterRecord;
   finally
     ASettings.Sections.EndUpdate;

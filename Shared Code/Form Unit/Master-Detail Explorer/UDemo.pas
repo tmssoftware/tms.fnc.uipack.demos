@@ -624,7 +624,7 @@ begin
       lvl.Template := t;
       lvl := g.MasterDetail.Levels.Add;
       lvl.Template := mdtCards;
-      lvl.Caption := 'Lines';
+      lvl.Text := 'Lines';
     end;
     g.MasterDetail.Cards.Columns := 2;
 
