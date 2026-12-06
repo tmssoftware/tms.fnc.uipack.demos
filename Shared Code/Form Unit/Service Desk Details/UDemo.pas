@@ -494,16 +494,16 @@ begin
     if AMaster = dmAgents then
     begin
       s := ASettings.Sections.Add;
-      s.Caption := 'Open';
+      s.Text := 'Open';
       s.Content := mdscCustom;
       s := ASettings.Sections.Add;
-      s.Caption := 'Done';
+      s.Text := 'Done';
       s.Content := mdscCustom;
       Exit;
     end;
 
     s := ASettings.Sections.Add;
-    s.Caption := ARecords;
+    s.Text := ARecords;
     if ATemplate <> mdtTabs then
       s.Template := ATemplate;
     s := ASettings.Sections.Add;

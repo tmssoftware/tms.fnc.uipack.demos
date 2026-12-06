@@ -350,7 +350,7 @@ begin
   {$IFNDEF WEBLIB}
   FDataGrid := NewGrid(FContent);
   FDataGrid.MasterDetail.Summary := '%count:order|orders% ' + MiddleDot + ' %sum:Total%';
-  FDataGrid.MasterDetail.DrillDown.RootCaption := 'Customers';
+  FDataGrid.MasterDetail.DrillDown.RootText := 'Customers';
   FDataGrid.MasterDetail.ToolBar.CountFormat := '%count:order|orders%';
   FDataGrid.DataSource := FCustomersSource;
   FDataGrid.MasterDetail.Enabled := True;
@@ -359,7 +359,7 @@ begin
   FPlainGrid := NewGrid(FContent);
   FillPlainGrid;
   FPlainGrid.MasterDetail.Tabs.Text := 'Orders'#13#10'Contacts';
-  FPlainGrid.MasterDetail.DrillDown.RootCaption := 'Customers';
+  FPlainGrid.MasterDetail.DrillDown.RootText := 'Customers';
   FPlainGrid.OnGetDetailData := {$IFDEF WEBLIB}@{$ENDIF}GetDetailData;
   FPlainGrid.MasterDetail.Enabled := True;
   FPlainGrid.MasterDetail.Load;
