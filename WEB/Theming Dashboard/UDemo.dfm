@@ -1111,7 +1111,7 @@ object Form1: TForm1
           TabOrder = 1
           Bitmap.ThemeTint = bttTextSecondary
           ButtonSize = 30
-          ButtonPosition = ebpLeft
+          ButtonPosition = edbpLeft
           Text = ''
         end
         object OrdersGrid: TTMSFNCDataGrid

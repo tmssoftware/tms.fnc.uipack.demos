@@ -2043,7 +2043,7 @@ object Form1: TForm1
             31302E3520332033222F3E3C2F7376673E0D0A}
           Bitmap.ThemeTint = bttTextSecondary
           ButtonSize = 30
-          ButtonPosition = ebpLeft
+          ButtonPosition = edbpLeft
         end
         object OrdersGrid: TTMSFNCDataGrid
           Align = Client

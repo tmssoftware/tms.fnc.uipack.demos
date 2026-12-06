@@ -2375,7 +2375,7 @@ object Form1: TForm1
             3C2F7376673E}
           Bitmap.ThemeTint = bttTextSecondary
           ButtonSize = 30
-          ButtonPosition = ebpLeft
+          ButtonPosition = edbpLeft
           Text = ''
         end
         object OrdersGrid: TTMSFNCDataGrid
