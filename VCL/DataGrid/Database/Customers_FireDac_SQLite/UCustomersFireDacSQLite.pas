@@ -107,7 +107,7 @@ begin
   FStatus.Margins.SetBounds(Round(824 * CurrentPPI / 96), Round(8 * CurrentPPI / 96), Round(12 * CurrentPPI / 96),
     Round(8 * CurrentPPI / 96));
   FStatus.HorizontalTextAlign := gtaLeading;
-  FStatus.TextRole := htrSecondary;
+  FStatus.TextRole := gtrSecondary;
   FStatus.WordWrapping := True;
   FStatus.Text := 'Edit a company name or phone number: an empty name or letters in a phone number are refused.';
 

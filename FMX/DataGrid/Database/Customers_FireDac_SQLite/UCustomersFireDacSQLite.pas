@@ -102,7 +102,7 @@ begin
   FStatus.Align := TAlignLayout.Client;
   FStatus.Margins.Rect := RectF(824, 8, 12, 8);
   FStatus.HorizontalTextAlign := gtaLeading;
-  FStatus.TextRole := htrSecondary;
+  FStatus.TextRole := gtrSecondary;
   FStatus.WordWrapping := True;
   FStatus.Text := 'Edit a company name or phone number: an empty name or letters in a phone number are refused.';
 

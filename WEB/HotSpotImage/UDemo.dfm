@@ -234,7 +234,7 @@ object Form2: TForm2
       Font.Name = 'Segoe UI Semibold'
     end
     object HelpText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       AlignWithMargins = True
       Left = 16
       Top = 516

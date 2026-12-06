@@ -51,7 +51,7 @@ object Form1: TForm1
       Text = 'Planner TV Guide'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -108,7 +108,7 @@ object Form1: TForm1
       OnItemSelected = TMSFNCComboBox1ItemSelected
     end
     object ChannelText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 4.000000000000000000
@@ -141,7 +141,7 @@ object Form1: TForm1
       Text = 'Legend'
     end
     object LegendText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 4.000000000000000000
@@ -157,7 +157,7 @@ object Form1: TForm1
       Text = 'Shows on air now are green. Hover a show to see its start and end time. The planner is read-only.'
     end
     object StatusText: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Align = Top
       Margins.Left = 16.000000000000000000
       Margins.Top = 16.000000000000000000

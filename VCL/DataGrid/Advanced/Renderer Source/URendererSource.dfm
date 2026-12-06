@@ -62,7 +62,7 @@ object FormRendererSource: TFormRendererSource
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone

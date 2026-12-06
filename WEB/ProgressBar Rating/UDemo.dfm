@@ -51,7 +51,7 @@ object Form2: TForm2
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -141,7 +141,7 @@ object Form2: TForm2
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       Text = '(Slide from progress start)'
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object WebLabel3: TTMSFNCHTMLText
       Left = 24
@@ -168,7 +168,7 @@ object Form2: TForm2
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       Text = '(Click to set value)'
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object WebLabel5: TTMSFNCHTMLText
       Left = 24
@@ -208,7 +208,7 @@ object Form2: TForm2
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       Text = '*Can only be 3 or more'
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object TMSFNCRating1: TTMSFNCRating
       Left = 24

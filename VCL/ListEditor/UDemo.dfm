@@ -64,7 +64,7 @@ object Form130: TForm130
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -113,7 +113,7 @@ object Form130: TForm130
       AutoSize = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
     end
     object TMSFNCListEditor1: TTMSFNCListEditor
@@ -212,7 +212,7 @@ object Form130: TForm130
       AutoSize = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
     end
     object Label4: TTMSFNCHTMLText

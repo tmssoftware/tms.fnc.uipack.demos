@@ -197,7 +197,7 @@ object Form2: TForm2
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -256,7 +256,7 @@ object Form2: TForm2
       AutoSize = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Label3: TTMSFNCHTMLText
       Left = 24
@@ -279,7 +279,7 @@ object Form2: TForm2
       AutoSize = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Label5: TTMSFNCHTMLText
       Left = 24
@@ -313,7 +313,7 @@ object Form2: TForm2
       AutoSize = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object TMSFNCRating1: TTMSFNCRating
       Left = 24

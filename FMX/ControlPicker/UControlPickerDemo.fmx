@@ -50,7 +50,7 @@ object Form2: TForm2
       Text = 'ControlPicker'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -331,7 +331,7 @@ object Form2: TForm2
     HorizontalTextAlign = gtaLeading
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
   end
   object Label2: TTMSFNCHTMLText
     Position.X = 24.000000000000000000
@@ -344,7 +344,7 @@ object Form2: TForm2
     HorizontalTextAlign = gtaLeading
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
   end
   object TMSFNCControlPicker2: TTMSFNCControlPicker
     Position.X = 24.000000000000000000
@@ -369,7 +369,7 @@ object Form2: TForm2
     HorizontalTextAlign = gtaLeading
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
   end
   object TMSFNCControlPicker3: TTMSFNCControlPicker
     Position.X = 336.000000000000000000
@@ -477,7 +477,7 @@ object Form2: TForm2
     HorizontalTextAlign = gtaLeading
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
-    TextRole = htrSecondary
+    TextRole = gtrSecondary
   end
   object ThemeManager: TTMSFNCThemeManager
     Theme = 'Modern Light'

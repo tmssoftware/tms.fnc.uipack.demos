@@ -53,7 +53,7 @@ object Form1: TForm1
       Text = 'Theming in Code'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Left = 24
       Top = 42
@@ -100,7 +100,7 @@ object Form1: TForm1
       Text = 'Standard controls'
     end
     object StandardNote: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       AlignWithMargins = True
       Left = 16
       Top = 48

@@ -63,7 +63,7 @@ object Form130: TForm130
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -283,7 +283,7 @@ object Form130: TForm130
       Width = 240
       Height = 48
       WordWrapping = True
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       VerticalTextAlign = gtaLeading
       Text = 
         'To clear the signature, click the clear icon in the bottom left ' +
@@ -301,7 +301,7 @@ object Form130: TForm130
       Width = 240
       Height = 48
       WordWrapping = True
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       VerticalTextAlign = gtaLeading
       Text = 'The images and files are saved to this demo'#39's folder.'
       WordWrapping = True

@@ -61,7 +61,7 @@ object Main: TMain
       Height = 20
       Anchors = [akLeft, akTop, akRight]
       TabOrder = 2
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
@@ -115,7 +115,7 @@ object Main: TMain
       Margins.Bottom = 0
       Align = alTop
       TabOrder = 1
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -156,7 +156,7 @@ object Main: TMain
       Margins.Bottom = 0
       Align = alTop
       TabOrder = 3
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -197,7 +197,7 @@ object Main: TMain
       Margins.Bottom = 0
       Align = alTop
       TabOrder = 5
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True

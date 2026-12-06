@@ -160,7 +160,7 @@ begin
   FMail.Fill.Kind := gfkNone;
   FMail.Stroke.Kind := gskNone;
   FMail.HorizontalTextAlign := gtaLeading;
-  FMail.TextRole := htrSecondary;
+  FMail.TextRole := gtrSecondary;
   FSwitch := TTMSFNCSwitch.Create(Self);
   FSwitch.Parent := FList;
   FSwitch.SetBounds(FLayout.Size(300), FLayout.Size(18), FLayout.Size(48), FLayout.Size(24));

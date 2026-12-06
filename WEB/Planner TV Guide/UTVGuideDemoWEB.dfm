@@ -98,7 +98,7 @@ object Form1: TForm1
       Margins.Bottom = 0
       AlignWithMargins = True
       Align = alTop
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone
@@ -135,7 +135,7 @@ object Form1: TForm1
       Margins.Bottom = 0
       AlignWithMargins = True
       Align = alTop
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone
@@ -153,7 +153,7 @@ object Form1: TForm1
       Margins.Bottom = 0
       AlignWithMargins = True
       Align = alTop
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       HorizontalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone

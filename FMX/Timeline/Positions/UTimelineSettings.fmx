@@ -49,7 +49,7 @@ object Form3: TForm3
       Text = 'Timeline positions'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -354,7 +354,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object TimelinePositionLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -394,7 +394,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object DivisionPositionLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -434,7 +434,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object DivisionTextLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -474,7 +474,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object DivisionAngleLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -544,7 +544,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object AnnotationPositionLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -584,7 +584,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object AnnotationAlignLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -624,7 +624,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object TextHorizontalLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -664,7 +664,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object TextVerticalLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
@@ -704,7 +704,7 @@ object Form3: TForm3
       Stroke.Kind = gskNone
       Header.Visible = False
       object TextAngleLabel: TTMSFNCHTMLText
-        TextRole = htrSecondary
+        TextRole = gtrSecondary
         Align = Left
         Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000

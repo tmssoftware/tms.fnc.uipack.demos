@@ -339,7 +339,7 @@ class Conversion:
                   "    Font.StyleExt = {00060000000000000004000000}", "    HorizontalTextAlign = gtaLeading",
                   "    Trimming = gttCharacter", "    Fill.Kind = gfkNone", "    Stroke.Kind = gskNone", f"    Text = {esc(title)}",
                   "  end",
-                  "  object DemoDescription: TTMSFNCHTMLText", "    TextRole = htrSecondary", "    Anchors = [akLeft, akTop, akRight]",
+                  "  object DemoDescription: TTMSFNCHTMLText", "    TextRole = gtrSecondary", "    Anchors = [akLeft, akTop, akRight]",
                   f"    Position.X = {f(24)}", f"    Position.Y = {f(42)}", f"    Size.Width = {f(tw)}", f"    Size.Height = {f(20)}",
                   "    Size.PlatformDefault = False", "    TabOrder = 2", f"    Font.Size = {f(13)}",
                   "    HorizontalTextAlign = gtaLeading", "    Trimming = gttCharacter", "    Fill.Kind = gfkNone",
@@ -359,7 +359,7 @@ class Conversion:
                   "    HorizontalTextAlign = gtaLeading", "    Trimming = gttCharacter", "    Fill.Kind = gfkNone",
                   "    Stroke.Kind = gskNone", f"    Text = {esc(title)}", "  end",
                   "  object DemoDescription: TTMSFNCHTMLText", "    Left = 24", "    Top = 42", f"    Width = {tw}", "    Height = 20",
-                  "    Anchors = [akLeft, akTop, akRight]", "    TabOrder = 2", "    TextRole = htrSecondary",
+                  "    Anchors = [akLeft, akTop, akRight]", "    TabOrder = 2", "    TextRole = gtrSecondary",
                   "    HorizontalTextAlign = gtaLeading", "    Trimming = gttCharacter", "    Fill.Kind = gfkNone",
                   "    Stroke.Kind = gskNone", f"    Text = {esc(description)}", "  end", "end"]
         else:  # lcl: no theme manager; native header

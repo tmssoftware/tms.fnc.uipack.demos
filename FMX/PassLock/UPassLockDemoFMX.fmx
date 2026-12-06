@@ -50,7 +50,7 @@ object Form1: TForm1
       Text = 'PassLock'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -263,7 +263,7 @@ object Form1: TForm1
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       WordWrapping = True
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Button1: TTMSFNCButton
       Anchors = [akLeft, akTop, akRight]

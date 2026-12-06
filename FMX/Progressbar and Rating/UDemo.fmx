@@ -49,7 +49,7 @@ object Form2: TForm2
       Text = 'Progress bar and rating'
     end
     object DemoDescription: TTMSFNCHTMLText
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
@@ -201,7 +201,7 @@ object Form2: TForm2
       HorizontalTextAlign = gtaLeading
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Label3: TTMSFNCHTMLText
       Position.X = 24.000000000000000000
@@ -326,7 +326,7 @@ object Form2: TForm2
       HorizontalTextAlign = gtaLeading
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object Button1: TTMSFNCButton
       Position.X = 24.000000000000000000
@@ -626,7 +626,7 @@ object Form2: TForm2
       HorizontalTextAlign = gtaLeading
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = htrSecondary
+      TextRole = gtrSecondary
     end
     object TMSFNCWaitingIndicator1: TTMSFNCWaitingIndicator
       Position.X = 160.000000000000000000

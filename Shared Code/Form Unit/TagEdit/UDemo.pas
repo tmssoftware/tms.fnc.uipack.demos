@@ -5,7 +5,7 @@
   Tags as chips in an edit field: type a tag and press Enter or a comma, pick one from the suggestions that
   appear while typing, remove one with its cross or with Backspace. Uniform or automatic colours per tag, a
   maximum number of tags with a counter, a clear button, a single line that scrolls instead of wrapping, and
-  OnValidateTag to refuse or correct what is typed. }
+  OnBeforeAddTag to refuse or correct what is typed. }
 
 interface
 
@@ -126,8 +126,8 @@ begin
   for I := 0 to High(ATags) do
     Result.Tags.Add(ATags[I]);
   Result.EndUpdate;
-  Result.OnTagAdded := {$IFDEF WEBLIB}@{$ENDIF}TagAdded;
-  Result.OnTagRemoved := {$IFDEF WEBLIB}@{$ENDIF}TagRemoved;
+  Result.OnAfterAddTag := {$IFDEF WEBLIB}@{$ENDIF}TagAdded;
+  Result.OnAfterRemoveTag := {$IFDEF WEBLIB}@{$ENDIF}TagRemoved;
   Result.OnTagClick := {$IFDEF WEBLIB}@{$ENDIF}TagClick;
   SetLength(FEdits, Length(FEdits) + 1);
   FEdits[High(FEdits)] := Result;
@@ -153,10 +153,10 @@ begin
     '"WEB Core",Windows';
   FSkills.MaxTags := 6;
 
-  { every recipient must look like an address; OnValidateTag lower cases it }
+  { every recipient must look like an address; OnBeforeAddTag lower cases it }
   FRecipients := AddTagEdit(stack, 'Recipients (an address with @, lower cased)', ['anna@example.com', 'bart@example.com']);
   FRecipients.Placeholder := 'name@example.com';
-  FRecipients.OnValidateTag := {$IFDEF WEBLIB}@{$ENDIF}RecipientValidate;
+  FRecipients.OnBeforeAddTag := {$IFDEF WEBLIB}@{$ENDIF}RecipientValidate;
 
   { labels with their own colours }
   te := AddTagEdit(stack, 'Labels (own colours, first one not removable)', ['bug', 'feature', 'ui', 'backend', 'urgent', 'docs']);

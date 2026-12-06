@@ -283,7 +283,7 @@ begin
   Result.Parent := AParent;
   Place(Result, daTop, AHeight, 16, 4, 16, 4);
   Result.Width := InnerWidth(AParent);
-  Result.TextRole := htrSecondary;
+  Result.TextRole := gtrSecondary;
   Result.HorizontalTextAlign := gtaLeading;
   Result.VerticalTextAlign := gtaLeading;
   Result.WordWrapping := True;

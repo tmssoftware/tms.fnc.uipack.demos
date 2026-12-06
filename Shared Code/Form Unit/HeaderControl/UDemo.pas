@@ -147,7 +147,7 @@ begin
   FRows.Stroke.Kind := gskNone;
   FRows.HorizontalTextAlign := gtaLeading;
   FRows.VerticalTextAlign := gtaLeading;
-  FRows.TextRole := htrSecondary;
+  FRows.TextRole := gtrSecondary;
 
   { a wide table: a fixed row number, the rest scrolls under it }
   FLayout.AddCaption(FContent, 'Table wider than its window', 8);

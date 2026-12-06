@@ -169,7 +169,7 @@ begin
   page := AddPage('Welcome', 'Page 1 of 4');
   t := FLayout.AddText(page, '<b>A short tour</b><br>Four pages slide through this control. Use the buttons ' +
     'below, the arrow keys while the slider has the focus, or drag a page sideways.', 80);
-  t.TextRole := htrPrimary;
+  t.TextRole := gtrPrimary;
   FLayout.AddText(page, 'Each page is a container: put any controls on it, as on a panel.', 40);
 
   page := AddPage('Your details', 'Page 2 of 4');
@@ -195,7 +195,7 @@ begin
   page := AddPage('Done', 'Page 4 of 4');
   t := FLayout.AddText(page, '<b>That is the tour.</b><br>Home and End jump to the first and last page; ' +
     'the page index is a property the application can set at any time.', 80);
-  t.TextRole := htrPrimary;
+  t.TextRole := gtrPrimary;
 
   FSlider.EndUpdate;
   FSlider.ActivePageIndex := 0;

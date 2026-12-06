@@ -280,7 +280,7 @@ var
     card := FLayout.AddPanel(row, daLeft, 160, 0, 0, 0, 0);
     card.Width := FLayout.Size(160);
     card.Height := FLayout.Size(64);
-    FLayout.AddCaption(card, ACaption, 6).TextRole := htrSecondary;
+    FLayout.AddCaption(card, ACaption, 6).TextRole := gtrSecondary;
     t := TTMSFNCHTMLText.Create(Self);
     t.Parent := card;
     FLayout.Place(t, daClient, 0, 16, 0, 16, 6);
@@ -314,7 +314,7 @@ function TForm1.FieldLabel(AParent: TDemoParent; const AText: string): TTMSFNCHT
 begin
   Result := FLayout.AddCaption(AParent, AText, 6);
   Result.Font.Style := [];
-  Result.TextRole := htrSecondary;
+  Result.TextRole := gtrSecondary;
 end;
 
 procedure TForm1.CreateForm(AParent: TDemoParent);
