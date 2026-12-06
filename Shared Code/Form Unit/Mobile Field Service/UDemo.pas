@@ -296,7 +296,7 @@ begin
   { a job opens its tasks }
   FJobs.OnGetDetailData := {$IFDEF WEBLIB}@{$ENDIF}GetJobTasks;
   FJobs.MasterDetail.Template := mdtGrid;
-  FJobs.MasterDetail.DrillDown.RootCaption := 'Jobs';
+  FJobs.MasterDetail.DrillDown.RootText := 'Jobs';
   FJobs.MasterDetail.Summary := '%count% tasks';
   FJobs.MasterDetail.MultipleExpand := False;
   FJobs.MasterDetail.Enabled := True;
