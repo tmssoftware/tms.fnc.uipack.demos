@@ -114,7 +114,7 @@ begin
   Result := TTMSFNCStackPanel.Create(Self);
   Result.Parent := FContent;
   FLayout.Place(Result, daTop, AHeight, 16, 0, 16, 8);
-  Result.Orientation := spoHorizontal;
+  Result.Orientation := spnoHorizontal;
   Result.Alignment := lpaCenter;
   Result.Gap := 16;
   Result.Appearance.Stroke.Kind := gskNone;

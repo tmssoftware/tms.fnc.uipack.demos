@@ -234,7 +234,7 @@ begin
   row.Parent := right;
   row.Width := FLayout.Size(300);
   row.Height := FLayout.Size(150);
-  row.Orientation := spoHorizontal;
+  row.Orientation := spnoHorizontal;
   row.Alignment := lpaStart;
   row.Gap := 24;
   row.Appearance.Stroke.Kind := gskNone;

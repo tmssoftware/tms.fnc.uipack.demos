@@ -123,7 +123,7 @@ begin
   Result := TTMSFNCGroupBox.Create(Self);
   Result.Parent := AParent;
   FLayout.Place(Result, daTop, AHeight, 0, 0, 0, 12);
-  Result.Caption := ACaption;
+  Result.Text := ACaption;
   Result.Description := ADescription;
   Result.OnCheckChanged := {$IFDEF WEBLIB}@{$ENDIF}GroupCheckChanged;
   Result.OnAfterCollapse := {$IFDEF WEBLIB}@{$ENDIF}GroupToggled;
@@ -217,9 +217,9 @@ var
 begin
   g := TTMSFNCGroupBox(Sender);
   if g.Checked then
-    FStatus.Text := '<b>' + g.Caption + '</b> switched on'
+    FStatus.Text := '<b>' + g.Text + '</b> switched on'
   else
-    FStatus.Text := '<b>' + g.Caption + '</b> switched off';
+    FStatus.Text := '<b>' + g.Text + '</b> switched off';
 end;
 
 procedure TForm1.GroupToggled(Sender: TObject);
@@ -228,9 +228,9 @@ var
 begin
   g := TTMSFNCGroupBox(Sender);
   if g.Collapsed then
-    FStatus.Text := '<b>' + g.Caption + '</b> collapsed'
+    FStatus.Text := '<b>' + g.Text + '</b> collapsed'
   else
-    FStatus.Text := '<b>' + g.Caption + '</b> expanded';
+    FStatus.Text := '<b>' + g.Text + '</b> expanded';
 end;
 
 procedure TForm1.OptionChanged(Sender: TObject);

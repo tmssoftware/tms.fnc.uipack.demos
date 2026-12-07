@@ -1571,7 +1571,7 @@ object Form1: TForm1
                 'Done=Info'
                 'In progress=Warning'
                 'At risk=Error')
-              StatusShowDot = False
+              ShowStatusDot = False
             end>
           Nodes = <>
           ColumnsAppearance.Layouts = []

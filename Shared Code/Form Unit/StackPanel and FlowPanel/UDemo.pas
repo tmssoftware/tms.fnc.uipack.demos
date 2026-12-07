@@ -165,7 +165,7 @@ begin
   FRow := TTMSFNCStackPanel.Create(Self);
   FRow.Parent := FContent;
   FLayout.Place(FRow, daTop, 56, 16, 0, 16, 16);
-  FRow.Orientation := spoHorizontal;
+  FRow.Orientation := spnoHorizontal;
   FRow.Appearance.Rounding := 8;
   FRow.ContentPadding.Rect := RectF(12, 8, 12, 8);
   AddChip(FRow, 'Draft');

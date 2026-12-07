@@ -155,7 +155,7 @@ begin
   it.Hint := 'Not available offline';
   FSplit.Items.AddSeparator;
   it := FSplit.Items.Add('Settings', 'Settings');
-  it.Footer := True;
+  it.InFooter := True;
   FSplit.EndUpdate;
   FSplit.ItemIndex := 0;
   FSplit.OnItemIndexChanged := {$IFDEF WEBLIB}@{$ENDIF}ItemIndexChanged;
@@ -175,9 +175,9 @@ begin
   else
     FSplit.CloseStyle := svcsCompact;
   if FRightRadio.Checked then
-    FSplit.Placement := svpRight
+    FSplit.Placement := svplRight
   else
-    FSplit.Placement := svpLeft;
+    FSplit.Placement := svplLeft;
   FSplit.ShowHamburger := FHamburgerCheck.Checked;
   FSplit.LightDismiss := FDismissCheck.Checked;
   FSplit.Animate := FAnimateCheck.Checked;

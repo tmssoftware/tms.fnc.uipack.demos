@@ -239,7 +239,7 @@ begin
   AddRailItem('Recent', '', -2);
   AddRailItem('Website redesign', 'Document', 1);
   AddRailItem('Mobile app', 'Document', 1);
-  AddRailItem(PageNames[3], 'Settings', 3).Footer := True;
+  AddRailItem(PageNames[3], 'Settings', 3).InFooter := True;
   FSplit.EndUpdate;
   FSplit.ItemIndex := 0;
   FSplit.OnItemIndexChanged := {$IFDEF WEBLIB}@{$ENDIF}RailChanged;
@@ -452,7 +452,7 @@ begin
     FAccordion[I] := TTMSFNCGroupBox.Create(Self);
     FAccordion[I].Parent := APage;
     FLayout.Place(FAccordion[I], daTop, 150, 0, 0, 0, 12);
-    FAccordion[I].Caption := Groups[I];
+    FAccordion[I].Text := Groups[I];
     FAccordion[I].Description := Details[I];
     FAccordion[I].Collapsible := True;
     FAccordion[I].Collapsed := I > 0;
@@ -460,7 +460,7 @@ begin
     row := TTMSFNCStackPanel.Create(Self);
     row.Parent := FAccordion[I];
     FLayout.Place(row, daClient, 0, 0, 0, 0, 0);
-    row.Orientation := spoHorizontal;
+    row.Orientation := spnoHorizontal;
     row.Alignment := lpaCenter;
     row.Gap := 16;
     row.Appearance.Stroke.Kind := gskNone;
