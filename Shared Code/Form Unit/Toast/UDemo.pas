@@ -210,7 +210,7 @@ begin
     row := TTMSFNCStackPanel.Create(Self);
     row.Parent := card;
     FLayout.Place(row, daBottom, 36, 8, 0, 8, 8);
-    row.Orientation := spoHorizontal;
+    row.Orientation := spnoHorizontal;
     row.Gap := 8;
     row.Appearance.Fill.Kind := gfkNone;
     row.Appearance.Stroke.Kind := gskNone;

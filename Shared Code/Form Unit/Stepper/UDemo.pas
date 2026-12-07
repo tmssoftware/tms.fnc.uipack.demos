@@ -143,7 +143,7 @@ begin
   FSideStepper.Steps.AddStep('Shipping', 'Where to deliver');
   FSideStepper.Steps.AddStep('Payment', 'How to pay');
   FSideStepper.Steps.AddStep('Review', 'Not available yet').State := sstDisabled;
-  FSideStepper.ClickMode := scmNone;
+  FSideStepper.ClickMode := stcmNone;
 
   { the horizontal stepper above the page it drives }
   FStepper := TTMSFNCStepper.Create(Self);
@@ -193,9 +193,9 @@ begin
   else
     FStepper.LabelPlacement := slpBelow;
   if FClickCheck.Checked then
-    FStepper.ClickMode := scmDone
+    FStepper.ClickMode := stcmDone
   else
-    FStepper.ClickMode := scmNone;
+    FStepper.ClickMode := stcmNone;
   FStepper.Animate := FAnimateCheck.Checked;
   if FErrorCheck.Checked then
     FStepper.Steps[3].State := sstError

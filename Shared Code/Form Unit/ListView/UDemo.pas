@@ -62,7 +62,7 @@ type
     procedure SettingChanged(Sender: TObject);
     procedure FilesSelectionChanged(Sender: TObject);
     procedure FilesCheckChanged(Sender: TObject; AIndex: Integer);
-    procedure FilesAfterEdit(Sender: TObject; AIndex: Integer; var AText: string; var AAllow: Boolean);
+    procedure FilesBeforeUpdateItem(Sender: TObject; AItemIndex: Integer; var AText: string; var ACanUpdate: Boolean);
     procedure OrdersData(Sender: TObject; AIndex: Integer; AItem: TTMSFNCListViewItem);
     procedure OrdersItemIndexChanged(Sender: TObject);
     procedure SortSizeClick(Sender: TObject);
@@ -151,7 +151,7 @@ begin
   FFiles.EndUpdate;
   FFiles.OnSelectionChanged := {$IFDEF WEBLIB}@{$ENDIF}FilesSelectionChanged;
   FFiles.OnItemCheckChanged := {$IFDEF WEBLIB}@{$ENDIF}FilesCheckChanged;
-  FFiles.OnAfterEdit := {$IFDEF WEBLIB}@{$ENDIF}FilesAfterEdit;
+  FFiles.OnBeforeUpdateItem := {$IFDEF WEBLIB}@{$ENDIF}FilesBeforeUpdateItem;
 
   FLayout.AddCaption(FContent, 'Orders: a virtual list of 1,000,000 rows', 8);
   FOrders := TTMSFNCListView.Create(Self);
@@ -217,11 +217,11 @@ begin
     FStatus.Text := '<b>' + FFiles.Items[AIndex].Text + '</b> unchecked';
 end;
 
-procedure TForm1.FilesAfterEdit(Sender: TObject; AIndex: Integer; var AText: string; var AAllow: Boolean);
+procedure TForm1.FilesBeforeUpdateItem(Sender: TObject; AItemIndex: Integer; var AText: string; var ACanUpdate: Boolean);
 begin
   { an empty name is refused; the item keeps its old text }
-  AAllow := Trim(AText) <> '';
-  if AAllow then
+  ACanUpdate := Trim(AText) <> '';
+  if ACanUpdate then
     FStatus.Text := 'Renamed to <b>' + AText + '</b>'
   else
     FStatus.Text := 'An empty name is not accepted';

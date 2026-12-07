@@ -139,7 +139,7 @@ begin
   row := TTMSFNCStackPanel.Create(Self);
   row.Parent := FContent;
   FLayout.Place(row, daTop, 250, 0, 8, 0, 0);
-  row.Orientation := spoHorizontal;
+  row.Orientation := spnoHorizontal;
   row.Alignment := lpaStart;
   row.Gap := 16;
 

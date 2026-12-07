@@ -300,7 +300,7 @@ begin
   row := TTMSFNCStackPanel.Create(Self);
   row.Parent := AParent;
   FLayout.Place(row, daTop, 64, 0, 0, 0, 8);
-  row.Orientation := spoHorizontal;
+  row.Orientation := spnoHorizontal;
   row.Gap := 8;
   row.Appearance.Stroke.Kind := gskNone;
   row.Appearance.Fill.Kind := gfkNone;
