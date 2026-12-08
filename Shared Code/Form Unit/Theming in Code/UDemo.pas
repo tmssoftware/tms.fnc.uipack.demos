@@ -19,7 +19,7 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCTreeView, VCL.TMSFNCPlanner,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemeStyleRecolor;
+  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemePlatformStyle;
   {$ENDIF}
 
   {$IFDEF FMX}

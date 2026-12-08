@@ -19,7 +19,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCKanbanBoard, VCL.TMSFNCPlanner, VCL.TMSFNCPlannerData, VCL.TMSFNCTimeline, VCL.TMSFNCDataGrid,
-  VCL.TMSFNCDataNavigator, VCL.TMSFNCSampleData, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  VCL.TMSFNCDataNavigator, VCL.TMSFNCDataTools, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -30,7 +30,7 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCKanbanBoard, FMX.TMSFNCPlanner, FMX.TMSFNCPlannerData, FMX.TMSFNCTimeline, FMX.TMSFNCDataGrid,
-  FMX.TMSFNCDataNavigator, FMX.TMSFNCSampleData, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  FMX.TMSFNCDataNavigator, FMX.TMSFNCDataTools, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -39,7 +39,7 @@ uses
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCPlanner,
   WEBLib.TMSFNCPlannerData, WEBLib.TMSFNCTimeline, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataNavigator,
-  WEBLib.TMSFNCSampleData, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;
 

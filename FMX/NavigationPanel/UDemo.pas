@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCCustomScrollControl, FMX.TMSFNCDataGridData, FMX.TMSFNCCustomGrid,
   FMX.TMSFNCDataGrid, FMX.TMSFNCImage, FMX.TMSFNCTreeViewBase,
   FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
-  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
+  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
   FMX.TMSFNCNavigationPanel, FMX.TMSFNCPanel, FMX.ListBox, FMX.TMSFNCColorPicker,
   FMX.TMSFNCCalendar, FMX.TMSFNCButton, FMX.TMSFNCTrackBar, FMX.TMSFNCColorSelector, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
   FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, System.Rtti,

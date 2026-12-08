@@ -14,7 +14,7 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCAvatar, VCL.TMSFNCSampleData,
+  VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCAvatar, VCL.TMSFNCDataTools,
   VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -23,7 +23,7 @@ uses
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCAvatar, FMX.TMSFNCSampleData,
+  FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCAvatar, FMX.TMSFNCDataTools,
   FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -32,7 +32,7 @@ uses
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
-  WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCSampleData,
+  WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCDataTools,
   WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;

@@ -15,7 +15,7 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCRepeater, VCL.TMSFNCAvatar, VCL.TMSFNCSwitch, VCL.TMSFNCSampleData, VCL.TMSFNCTheme,
+  VCL.TMSFNCRepeater, VCL.TMSFNCAvatar, VCL.TMSFNCSwitch, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
   VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -24,7 +24,7 @@ uses
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCRepeater, FMX.TMSFNCAvatar, FMX.TMSFNCSwitch, FMX.TMSFNCSampleData, FMX.TMSFNCTheme,
+  FMX.TMSFNCRepeater, FMX.TMSFNCAvatar, FMX.TMSFNCSwitch, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
   FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -33,7 +33,7 @@ uses
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCRepeater, WEBLib.TMSFNCAvatar,
-  WEBLib.TMSFNCSwitch, WEBLib.TMSFNCSampleData, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCSwitch, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;
 

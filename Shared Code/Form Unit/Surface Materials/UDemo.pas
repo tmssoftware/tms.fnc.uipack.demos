@@ -17,26 +17,21 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup, VCL.TMSFNCSurfaceMaterial,
-  VCL.TMSFNCSurfaceMaterialPainter, VCL.TMSFNCWindowBackdrop, VCL.TMSFNCSystemPreferences,
+  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup, VCL.TMSFNCLooks,
   {$ENDIF}
-
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCSurfaceMaterial,
-  FMX.TMSFNCSurfaceMaterialPainter, FMX.TMSFNCWindowBackdrop, FMX.TMSFNCSystemPreferences,
+  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCLooks,
   {$ENDIF}
-
   {$IFDEF WEBLIB}
   SysUtils, Classes, JS, Web, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
-  WEBLib.TMSFNCPopup, WEBLib.TMSFNCSurfaceMaterial, WEBLib.TMSFNCSurfaceMaterialPainter,
-  WEBLib.TMSFNCWindowBackdrop, WEBLib.TMSFNCSystemPreferences,
+  WEBLib.TMSFNCPopup, WEBLib.TMSFNCLooks,
   {$ENDIF}
   UDemoLayout;
 

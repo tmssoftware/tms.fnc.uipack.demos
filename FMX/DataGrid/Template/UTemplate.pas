@@ -12,7 +12,7 @@ uses
   FMX.TMSFNCDataGrid, System.Rtti, FMX.TMSFNCDataGridBase,
   FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.Controls.Presentation,
   FMX.StdCtrls, TMS.TMSFNCFilterBuilder,
-  FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCSampleData;
+  FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCDataTools;
 
 type
   TForm1 = class(TForm)

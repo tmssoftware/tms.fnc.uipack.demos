@@ -8,7 +8,7 @@ uses
   VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
   VCL.TMSFNCImage, VCL.TMSFNCCustomScrollControl, VCL.TMSFNCDataGridData,
   VCL.TMSFNCCustomGrid, VCL.TMSFNCDataGrid, Vcl.ExtCtrls, VCL.TMSFNCCustomComponent,
-  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
+  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
   Vcl.StdCtrls, Vcl.ComCtrls, Vcl.TMSFNCColorPicker, VCL.TMSFNCColorSelector,
   VCL.TMSFNCCalendar, VCL.TMSFNCButton, VCL.TMSFNCTrackBar, VCL.TMSFNCTypes, VCL.TMSFNCUtils,
   VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridCell,

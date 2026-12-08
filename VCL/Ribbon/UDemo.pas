@@ -9,7 +9,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes,
   VCL.TMSFNCScrollControl, VCL.TMSFNCRichEditorBase, VCL.TMSFNCPageControl,
   VCL.TMSFNCTabSet, VCL.TMSFNCHTMLText, VCL.TMSFNCToolBar,
-  VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook, VCL.TMSFNCStatusBar,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCLooks, VCL.TMSFNCStatusBar,
   VCL.TMSFNCTheme;
 
 type

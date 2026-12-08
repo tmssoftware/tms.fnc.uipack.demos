@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCScrollControl, FMX.TMSFNCRichEditorBase, FMX.TMSFNCPageControl,
   FMX.TMSFNCTabSet, FMX.TMSFNCHTMLText, FMX.TMSFNCToolBar,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook, FMX.TMSFNCStatusBar,
+  FMX.TMSFNCCustomControl, FMX.TMSFNCLooks, FMX.TMSFNCStatusBar,
   FMX.TMSFNCTheme;
 
 type

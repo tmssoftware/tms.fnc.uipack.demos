@@ -19,7 +19,7 @@ uses
   VCL.TMSFNCSplitView, VCL.TMSFNCBreadcrumb, VCL.TMSFNCScrollBox, VCL.TMSFNCStackPanel, VCL.TMSFNCCardPanel,
   VCL.TMSFNCRepeater, VCL.TMSFNCListView, VCL.TMSFNCHeaderControl, VCL.TMSFNCGroupBox, VCL.TMSFNCStepper,
   VCL.TMSFNCSkeleton, VCL.TMSFNCToast, VCL.TMSFNCAvatar, VCL.TMSFNCBadge, VCL.TMSFNCDivider, VCL.TMSFNCBrandLogo,
-  VCL.TMSFNCThemeSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCSampleData, VCL.TMSFNCTheme,
+  VCL.TMSFNCThemeSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -30,7 +30,7 @@ uses
   FMX.TMSFNCSplitView, FMX.TMSFNCBreadcrumb, FMX.TMSFNCScrollBox, FMX.TMSFNCStackPanel, FMX.TMSFNCCardPanel,
   FMX.TMSFNCRepeater, FMX.TMSFNCListView, FMX.TMSFNCHeaderControl, FMX.TMSFNCGroupBox, FMX.TMSFNCStepper,
   FMX.TMSFNCSkeleton, FMX.TMSFNCToast, FMX.TMSFNCAvatar, FMX.TMSFNCBadge, FMX.TMSFNCDivider, FMX.TMSFNCBrandLogo,
-  FMX.TMSFNCThemeSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCSampleData, FMX.TMSFNCTheme,
+  FMX.TMSFNCThemeSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -41,7 +41,7 @@ uses
   WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCRepeater,
   WEBLib.TMSFNCListView, WEBLib.TMSFNCHeaderControl, WEBLib.TMSFNCGroupBox, WEBLib.TMSFNCStepper,
   WEBLib.TMSFNCSkeleton, WEBLib.TMSFNCToast, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCBadge, WEBLib.TMSFNCDivider,
-  WEBLib.TMSFNCBrandLogo, WEBLib.TMSFNCThemeSelector, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCSampleData,
+  WEBLib.TMSFNCBrandLogo, WEBLib.TMSFNCThemeSelector, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCDataTools,
   WEBLib.TMSFNCTheme,
   {$ENDIF}
   UDemoLayout;
