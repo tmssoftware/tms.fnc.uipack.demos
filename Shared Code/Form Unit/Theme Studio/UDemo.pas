@@ -24,7 +24,7 @@ uses
   VCL.TMSFNCSegmentedControl, VCL.TMSFNCAccentSelector, VCL.TMSFNCThemeEditor, VCL.TMSFNCTheme,
   VCL.TMSFNCThemeSelector,
   { links the recoloring of the VCL Style for 'Standard controls follow ... under every theme' (psmAllThemes) }
-  VCL.TMSFNCThemePlatformStyle,
+  VCL.TMSFNCThemeStyles,
   {$ENDIF}
 
   {$IFDEF FMX}

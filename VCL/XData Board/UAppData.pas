@@ -3,7 +3,7 @@ unit UAppData;
 interface
 
 uses
-  System.SysUtils, System.Classes, Data.DB, TMS.TMSFNCDataSettings, VCL.TMSFNCRuntimeEditor,
+  System.SysUtils, System.Classes, Data.DB, TMS.TMSFNCDataSettings, VCL.TMSFNCRuntimeEditors,
   TMS.TMSFNCCustomDataLink, TMS.TMSFNCDataLinkJSON, VCL.TMSFNCDataLinkREST,
   TMS.TMSFNCDataSet;
 

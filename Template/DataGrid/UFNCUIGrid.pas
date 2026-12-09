@@ -17,7 +17,7 @@
     - ThemeManager.Brand (stored in the form) or ThemeManager.BrandFile := 'mybrand.fncbrand' (a
       .fncbrand file loaded at run time; a relative name is next to the executable): your own Light
       and Dark themes, used following ThemeManager.BrandMode (default: follow the system).
-    - ThemeManager.TitleBar := tbTheme (or tbBrand): the window title bar in the theme's colors.
+    - ThemeManager.TitleBar := tbTheme (or tbAccent): the window title bar in the theme's colors.
     - DemoTitle / DemoDescription: your application's name and a one-line description.
     Do not set colors or font names on the controls in the Object Inspector: such a value is yours
     and survives every theme switch (white panels in Dark). Custom drawing takes its colors from the

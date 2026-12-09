@@ -5,7 +5,7 @@
   A brand turns the colours, fonts and logo of a company into a light and a dark theme for every FNC control. Pick
   one of the sample brands (TTMSFNCBrand.PresetNames, LoadPreset) or open a .fncbrand file (LoadFromFile), let the
   brand follow light and dark of Windows or keep one mode (ThemeManager.BrandMode), colour the title bar with the
-  brand (TitleBar tbBrand), import design tokens from CSS custom properties (ImportTokens) or edit the brand in the
+  brand (TitleBar tbAccent), import design tokens from CSS custom properties (ImportTokens) or edit the brand in the
   brand editor at run time (TTMSFNCBrandEditor; FMX and VCL, as the .fncbrand files). The brand board shows the logo and mark (TTMSFNCBrandLogo), the
   brand colours and a small app in the brand; Save writes the brand as a .fncbrand file. The sample brands get a
   logo, a dark logo and a mark here: SVG drawn from the brand colours and the application name, as data URIs. }
@@ -460,7 +460,7 @@ begin
   end;
   {$IFNDEF WEBLIB}
   if FTitleCheck.Checked then
-    ThemeManager.TitleBar := tbBrand
+    ThemeManager.TitleBar := tbAccent
   else
     ThemeManager.TitleBar := tbSystem;
   {$ENDIF}
