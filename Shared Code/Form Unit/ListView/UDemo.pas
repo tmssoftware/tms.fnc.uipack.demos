@@ -177,7 +177,7 @@ begin
     if FViewRadios[vs].Checked then
       FFiles.ViewStyle := vs;
   FFiles.ShowGroups := FGroupsCheck.Checked;
-  FFiles.CheckBoxes := FChecksCheck.Checked;
+  FFiles.ShowCheckBoxes := FChecksCheck.Checked;
   FFiles.MultiSelect := FMultiCheck.Checked;
   FFiles.AllowRename := FRenameCheck.Checked;
   FFiles.Appearance.ShowGridLines := FGridCheck.Checked;

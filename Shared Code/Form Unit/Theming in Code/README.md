@@ -7,8 +7,8 @@ Acme red accent, a 6 px control radius and the data grid's column headers in the
 
 Everything else is set in the designer:
 
-- `ThemeManager`: `Scope` tsApplication, `Theme` 'Modern Light', `FollowSystem` True,
-  `SyncPlatformStyle` True, `PlatformStyleMatch` psmAllThemes.
+- `ThemeManager`: `Scope` tsApplication, `Theme` 'Modern Light', `FollowSystem` True;
+  it recolors the platform style of the standard controls with every theme.
 - The FNC tree view, planner and data grid with their data; the grid shows the `Projects`
   memory table, stored in the form (`ResourceOptions.Persistent`), through `ProjectsSource`.
 - Delphi's own `TButton`, `TCheckBox`, `TEdit` and `TListBox`: they follow the theme through the

@@ -1,3 +1,3 @@
 # TMS FNC UI Pack - Brand Studio
 
-Pick a sample brand, follow light and dark, import design tokens: the logo, the colours and a small app follow the brand. The brand editor and .fncbrand files are in the FMX and VCL demo.
+Generate a light and a dark theme from brand material with `TTMSFNCThemeGenerator`: pick a sample recipe (colours, neutral greys, corners, font and logo), import CSS design tokens into it, switch light, dark or auto in the header; the logo (`TTMSFNCThemeLogo`), the colours and a small app follow the theme. Theme files are opened and saved in the FMX and VCL demo.

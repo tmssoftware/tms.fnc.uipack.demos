@@ -95,9 +95,9 @@ type
     procedure NextDayClick(Sender: TObject);
     procedure TaskPosted(DataSet: TDataSet);
     procedure NewTask(DataSet: TDataSet);
-    procedure BoardDataError(Sender: TObject; AItem: TTMSFNCKanbanBoardItem; const AMessage: string; var AHandled: Boolean);
-    procedure PlannerDataError(Sender: TObject; AItem: TTMSFNCPlannerItem; const AMessage: string; var AHandled: Boolean);
-    procedure TimelineDataError(Sender: TObject; AItem: TCollectionItem; const AMessage: string; var AHandled: Boolean);
+    procedure BoardDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
+    procedure PlannerDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
+    procedure TimelineDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
     procedure ShowError(const AMessage: string);
   public
   end;
@@ -297,7 +297,7 @@ begin
   FLayout.Place(FBoard, daClient, 0, 0, 0, 0, 0);
   FBoard.Interaction.DragDropMode := kbdmMove;
   FBoard.DataOptions.KeyField := 'ID';
-  FBoard.DataOptions.StatusField := 'Status';
+  FBoard.DataOptions.ColumnField := 'Status';
   FBoard.DataOptions.TitleField := 'Title';
   FBoard.DataOptions.TextField := 'Notes';
   FBoard.DataOptions.OrderField := 'Position';
@@ -312,7 +312,7 @@ begin
   FBoard.MasterDetail.DetailFields := 'TaskID';
   FBoard.MasterDetail.Target := FChecklistGrid;
   FBoard.MasterDetail.Enabled := True;
-  FBoard.OnDataError := {$IFDEF WEBLIB}@{$ENDIF}BoardDataError;
+  FBoard.OnDataPostError := {$IFDEF WEBLIB}@{$ENDIF}BoardDataError;
   BoardSettingChanged(nil);
   FBoard.DataSource := FTasksSource;
 end;
@@ -339,7 +339,7 @@ begin
   FPlanner.MasterDetail.DetailFields := 'TaskID';
   FPlanner.MasterDetail.Target := FChecklistGrid;
   FPlanner.MasterDetail.Enabled := True;
-  FPlanner.OnDataError := {$IFDEF WEBLIB}@{$ENDIF}PlannerDataError;
+  FPlanner.OnDataPostError := {$IFDEF WEBLIB}@{$ENDIF}PlannerDataError;
   FPlanner.DataSource := FTasksSource;
 end;
 
@@ -359,7 +359,7 @@ begin
   FTimeline.MasterDetail.DetailFields := 'TaskID';
   FTimeline.MasterDetail.Target := FChecklistGrid;
   FTimeline.MasterDetail.Enabled := True;
-  FTimeline.OnDataError := {$IFDEF WEBLIB}@{$ENDIF}TimelineDataError;
+  FTimeline.OnDataPostError := {$IFDEF WEBLIB}@{$ENDIF}TimelineDataError;
   FTimeline.DataSource := FTasksSource;
 end;
 
@@ -500,22 +500,22 @@ begin
   FStatus.Text := 'Not written: ' + AMessage;
 end;
 
-procedure TForm1.BoardDataError(Sender: TObject; AItem: TTMSFNCKanbanBoardItem; const AMessage: string; var AHandled: Boolean);
+procedure TForm1.BoardDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
 begin
   ShowError(AMessage);
-  AHandled := True;
+  AAction := dpeCancel;
 end;
 
-procedure TForm1.PlannerDataError(Sender: TObject; AItem: TTMSFNCPlannerItem; const AMessage: string; var AHandled: Boolean);
+procedure TForm1.PlannerDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
 begin
   ShowError(AMessage);
-  AHandled := True;
+  AAction := dpeCancel;
 end;
 
-procedure TForm1.TimelineDataError(Sender: TObject; AItem: TCollectionItem; const AMessage: string; var AHandled: Boolean);
+procedure TForm1.TimelineDataError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
 begin
   ShowError(AMessage);
-  AHandled := True;
+  AAction := dpeCancel;
 end;
 
 end.

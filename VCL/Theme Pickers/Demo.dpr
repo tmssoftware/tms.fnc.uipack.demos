@@ -3,6 +3,7 @@ program Demo;
 uses
   Vcl.Forms,
   UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UThemeSamples in '..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas',
   UDemo in '..\..\Shared Code\Form Unit\Theme Pickers\UDemo.pas';
 
 {$R *.res}

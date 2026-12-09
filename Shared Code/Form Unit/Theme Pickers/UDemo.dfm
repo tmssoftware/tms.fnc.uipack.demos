@@ -66,7 +66,7 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'The theme, swatch and accent selectors, a segmented control and the brand logo, all linked to the theme manager of the form'
+      Text = 'The theme, swatch and accent selectors, a segmented control and the theme logo, all linked to the theme manager of the form'
     end
   end
   object ThemeManager: TTMSFNCThemeManager

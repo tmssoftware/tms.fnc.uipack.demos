@@ -3,9 +3,11 @@
 { TMS FNC UI Pack - Theme Pickers
 
   The controls an application offers its users to pick a look, all linked to the theme manager of the form: the
-  theme selector with every built-in theme and the "follow the system" option, the accent selector with the
-  system and theme accents, a swatch selector that sets the accent from a brand palette, a segmented control
-  that switches the density and the brand logo that shows the application name in the theme's colours. }
+  theme selector with every registered theme and the "follow the system" option, the accent selector with the
+  system and theme accents, a swatch selector that sets the accent from a palette of your own
+  (TTMSFNCTheme.SetThemeAccent), a segmented control that switches the density and the theme logo that shows the
+  logo of the theme in effect. The theme list includes a Light and Dark theme generated from brand material
+  (UThemeSamples), which carry a logo. }
 
 interface
 
@@ -16,7 +18,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCEdit, VCL.TMSFNCProgressBar, VCL.TMSFNCSwitch, VCL.TMSFNCStackPanel, VCL.TMSFNCCardPanel,
-  VCL.TMSFNCSwatchSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCSegmentedControl, VCL.TMSFNCBrandLogo,
+  VCL.TMSFNCSwatchSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCSegmentedControl, VCL.TMSFNCThemeLogo,
   VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -26,7 +28,7 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCEdit, FMX.TMSFNCProgressBar, FMX.TMSFNCSwitch, FMX.TMSFNCStackPanel, FMX.TMSFNCCardPanel,
-  FMX.TMSFNCSwatchSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCSegmentedControl, FMX.TMSFNCBrandLogo,
+  FMX.TMSFNCSwatchSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCSegmentedControl, FMX.TMSFNCThemeLogo,
   FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -36,10 +38,10 @@ uses
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCProgressBar,
   WEBLib.TMSFNCSwitch, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCSwatchSelector,
-  WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCBrandLogo, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCThemeLogo, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
-  UDemoLayout;
+  UDemoLayout, UThemeSamples;
 
 type
   TForm1 = class(TDemoForm)
@@ -57,7 +59,7 @@ type
     FAccent: TTMSFNCAccentSelector;
     FSwatches: TTMSFNCSwatchSelector;
     FDensity: TTMSFNCSegmentedControl;
-    FLogo: TTMSFNCBrandLogo;
+    FLogo: TTMSFNCThemeLogo;
     FStatus: TTMSFNCHTMLText;
     FSwitch: TTMSFNCSwitch;
     procedure CreateSettings;
@@ -88,6 +90,8 @@ implementation
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   FLayout := TDemoLayout.Create(Self);
+  { a Light and Dark theme generated from brand material, for the theme list: their logo shows at the top }
+  RegisterThemeSample(0);
   CreateSettings;
   CreateContent;
   UpdateStatus;
@@ -116,14 +120,14 @@ begin
   FAccent.ThemeManager := ThemeManager;
   FAccent.OnAfterApplyAccent := {$IFDEF WEBLIB}@{$ENDIF}AccentApplied;
 
-  { a brand palette as a swatch selector; the chosen swatch becomes the accent }
-  FLayout.AddCaption(FSettings, 'Brand palette');
+  { a palette of your own as a swatch selector; the chosen swatch becomes the accent of the theme }
+  FLayout.AddCaption(FSettings, 'Accent palette');
   FSwatches := TTMSFNCSwatchSelector.Create(Self);
   FSwatches.Parent := FSettings;
   FLayout.Place(FSwatches, daTop, 64, 16, 0, 16, 0);
   FSwatches.Shape := sssRounded;
   FSwatches.TextPosition := sstpBottom;
-  { demo-colors: the swatches are the colours of a brand }
+  { demo-colors: the swatches are a palette of your own }
   FSwatches.Items.AddSwatch(MakeGraphicsColor($0F, $6C, $BD), 'Ocean');
   FSwatches.Items.AddSwatch(MakeGraphicsColor($13, $A1, $0E), 'Leaf');
   FSwatches.Items.AddSwatch(MakeGraphicsColor($CA, $50, $10), 'Clay');
@@ -159,12 +163,10 @@ var
 begin
   FContent := FLayout.AddContentPanel(Self);
 
-  { the brand logo: the application name in the theme''s colours }
-  FLogo := TTMSFNCBrandLogo.Create(Self);
+  { the logo of the theme in effect (the dark logo in dark mode); the built-in themes have none }
+  FLogo := TTMSFNCThemeLogo.Create(Self);
   FLogo.Parent := FContent;
   FLayout.Place(FLogo, daTop, 64, 0, 0, 0, 16);
-  FLogo.Kind := blkMarkAndAppName;
-  FLogo.Mode := blmTheme;
 
   { a card of controls that show the accent and the density }
   card := TTMSFNCCardPanel.Create(Self);
@@ -212,7 +214,7 @@ end;
 procedure TForm1.SwatchChange(Sender: TObject);
 begin
   if FSwatches.ItemIndex >= 0 then
-    ThemeManager.Accent := FSwatches.SelectedColor;
+    TTMSFNCTheme.SetThemeAccent(ThemeManager.ActiveTheme, FSwatches.SelectedColor);
   UpdateStatus;
 end;
 
@@ -226,12 +228,17 @@ end;
 procedure TForm1.UpdateStatus;
 var
   s: string;
+  accent: TTMSFNCGraphicsColor;
+  follows: Boolean;
 begin
   s := 'Theme <b>' + ThemeManager.Theme + '</b>';
   if ThemeManager.FollowSystem then
     s := s + ' (follows the system)';
-  if ThemeManager.Accent <> gcNull then
-    s := s + '<br>Accent ' + TTMSFNCGraphics.ColorToHTML(ThemeManager.Accent)
+  accent := TTMSFNCTheme.ThemeAccent(ThemeManager.ActiveTheme, follows);
+  if follows then
+    s := s + '<br>Accent of the system'
+  else if accent <> gcNull then
+    s := s + '<br>Accent ' + TTMSFNCGraphics.ColorToHTML(accent)
   else
     s := s + '<br>Accent of the theme';
   FStatus.Text := s;

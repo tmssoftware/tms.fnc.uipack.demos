@@ -12,7 +12,7 @@
   Ctrl+PgDn / Ctrl+PgUp change the section), offered as tabs, as captions under each other or as a list at the left
   (SectionBar.Mode); a new detail opens on the section chosen last. The badge of the tickets counts the open ones in
   the warning colour (OnGetSectionBadge); the grid has a chip per section on every customer (SectionChips) and a
-  button in its tool bar that opens the detail in place of the list (ToolBar.PlacementSwitch). Cards show the roles of
+  button in its tool bar that opens the detail in place of the list (ToolBar.ShowPlacementSwitch). Cards show the roles of
   the fields (title, status, note); Enter opens the form of a card in place (Cards.EditMode), the grid shows them in
   one row that scrolls sideways (Cards.Flow), and Arrange fields in the tool bar orders and groups the fields. Pick how the records show (grid, form, cards, tabs), where (beside,
   below or in place of the list, with Back to return), the tool bar (search, the record count and Add through
@@ -344,7 +344,7 @@ begin
   FBoard := TTMSFNCKanbanBoard.Create(Self);
   FBoard.Parent := FContent;
   FBoard.DataOptions.KeyField := 'TicketID';
-  FBoard.DataOptions.StatusField := 'Status';
+  FBoard.DataOptions.ColumnField := 'Status';
   FBoard.DataOptions.TitleField := 'Title';
   FBoard.DataOptions.TextField := 'Agent';
   FBoard.DataSource := FTicketsSource;
@@ -533,15 +533,15 @@ begin
       md.Template := Templates[t];
       md.ToolBar.Visible := FToolBarCheck.Checked;
       // Add adds a ticket or a comment (OnAddRecord); the tickets of an agent are a list to read
-      md.ToolBar.AddButton := m <> dmAgents;
+      md.ToolBar.ShowAddButton := m <> dmAgents;
       md.Cards.TitleField := 'Title';
-      md.Editing := FEditingCheck.Checked;
+      md.AllowEdit := FEditingCheck.Checked;
       md.SectionBar.Mode := Modes[Max(0, FBarMode.ItemIndex)];
       md.OnGetSectionBadge := GetSectionBadge;
       // the grid: a chip per section on every customer, and a button in the tool bar that opens the detail in place
       // of the list and back
       md.SectionChips := m = dmGrid;
-      md.ToolBar.PlacementSwitch := m = dmGrid;
+      md.ToolBar.ShowPlacementSwitch := m = dmGrid;
       // cards: the roles of the fields (title, status badge, note), Enter opens the form of a card in place, Esc folds
       // it; in the rows of the grid one row of cards that scrolls sideways; Arrange fields in the tool bar
       md.Cards.EditMode := mdceInPlace;
@@ -549,7 +549,7 @@ begin
         md.Cards.Flow := mdcfStrip
       else
         md.Cards.Flow := mdcfGrid;
-      md.ToolBar.Arrange := True;
+      md.ToolBar.ShowArrangeButton := True;
       if m = dmGrid then
         md.Placement := mdpInline
       else if FWhere = dwInPlace then
@@ -575,7 +575,7 @@ begin
     md.Template := FTree.MasterDetail.Template;
     md.ToolBar.Visible := FToolBarCheck.Checked;
     md.Cards.TitleField := 'Author';
-    md.Editing := FEditingCheck.Checked;
+    md.AllowEdit := FEditingCheck.Checked;
     md.Placement := FTree.MasterDetail.Placement;
     md.SectionBar.Mode := FTree.MasterDetail.SectionBar.Mode;
     ShowUnderNodes(FTree.DataOptions.Levels[0].MasterDetail);

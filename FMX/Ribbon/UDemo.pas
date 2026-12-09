@@ -201,10 +201,10 @@ begin
 
   rb := TMSFNCRibbon1;
   rb.Parent := Self;
-  { 8.0: the Modern look takes the light or dark layout and the accent of the application theme; the brand mark of the
-    theme in the caption }
+  { 8.0: the Modern look takes the light or dark layout and the accent of the application theme; the File
+    button shows the logo of the theme when it has one }
   rb.Look := lkModern;
-  rb.BrandMark := True;
+  rb.ShowLogo := True;
   rb.Rebuild;
   rb.PageControl.Collapsable := True;
   rb.PageControl.Pages.Clear;

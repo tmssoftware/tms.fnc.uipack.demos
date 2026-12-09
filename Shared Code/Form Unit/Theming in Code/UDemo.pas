@@ -4,8 +4,8 @@
 
   Two themes registered in code, Acme Light and Acme Dark (each other's counterpart), extend the Modern themes with
   the Acme red accent, a 6 px control radius and a class override for the data grid. Everything else is set up in
-  the designer: the theme manager (Scope tsApplication, FollowSystem, SyncPlatformStyle with PlatformStyleMatch
-  psmAllThemes), the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
+  the designer: the theme manager (Scope tsApplication, FollowSystem; it recolors the platform style with every
+  theme), the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
   TEdit and TListBox, which follow the theme through the recolored platform style. The button in the header
   switches between Acme and Modern; FollowSystem picks the light or dark one with Windows. }
 

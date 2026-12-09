@@ -1723,7 +1723,7 @@ object Main: TMain
       TabOrder = 2
       DataSource = AppData.dsDsTask
       DataOptions.KeyField = 'Id'
-      DataOptions.StatusField = 'Status'
+      DataOptions.ColumnField = 'Status'
       DataOptions.OrderField = 'Order'
       DataOptions.TitleField = 'Title'
       Stroke.Color = xFFE8EAED

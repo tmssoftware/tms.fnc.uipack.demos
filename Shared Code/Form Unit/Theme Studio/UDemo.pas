@@ -2,13 +2,13 @@
 
 { TMS FNC UI Pack - Theme Studio
 
-  Everything the theme manager decides for an application, on one page. Pick any built-in theme, the accent (or
-  the accent of Windows), the density, light or dark from the system, the title bar and the focus ring; the sample
-  form follows at once. The middle column shows what a single control can do under a theme: keep the classic look
-  (TTMSFNCTheme.KeepValues), use another theme than the application (ThemeName) or stay out of theming
-  (ThemingEnabled False). The right column holds standard FireMonkey / VCL controls that follow the theme when the
-  platform style is synchronised (SyncPlatformStyle, PlatformStyleMatch). Edit the theme opens the theme editor at
-  run time; the result is the CustomTheme of the manager and can be saved as JSON. WEB: the themes, light or dark
+  Everything the theme manager decides for an application, on one page. Pick any built-in theme, the accent (the
+  last swatch follows the accent of Windows), the density, light or dark from the system, the title bar and the
+  focus ring; the sample form follows at once. The middle column shows what a single control can do under a theme:
+  keep the classic look (TTMSFNCTheme.KeepValues), use another theme than the application (ThemeName) or stay out
+  of theming (ThemingEnabled False). The right column holds standard FireMonkey / VCL controls: the theme manager
+  recolors their platform style with every theme. Edit the theme opens the theme editor at run time; the result is
+  the CustomTheme of the manager and can be saved as JSON. WEB: the themes, light or dark
   as the browser asks, accent, density, focus ring and the per control column; the title bar, the standard controls
   and the theme editor are desktop features. }
 
@@ -23,7 +23,7 @@ uses
   VCL.TMSFNCComboBox, VCL.TMSFNCSwitch, VCL.TMSFNCProgressBar, VCL.TMSFNCTrackBar, VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView,
   VCL.TMSFNCSegmentedControl, VCL.TMSFNCAccentSelector, VCL.TMSFNCThemeEditor, VCL.TMSFNCTheme,
   VCL.TMSFNCThemeSelector,
-  { links the recoloring of the VCL Style for 'Standard controls follow ... under every theme' (psmAllThemes) }
+  { links the recoloring of the VCL Style: the standard controls follow every theme }
   VCL.TMSFNCThemeStyles,
   {$ENDIF}
 
@@ -63,13 +63,10 @@ type
     FContent: TTMSFNCPanel;
     FThemes: TTMSFNCListBox;
     FAccent: TTMSFNCAccentSelector;
-    FSystemAccentCheck: TTMSFNCCheckBox;
     FFollowCheck: TTMSFNCCheckBox;
     FDensity: TTMSFNCSegmentedControl;
     FTitleBar: TTMSFNCSegmentedControl;
     FFocusCheck: TTMSFNCCheckBox;
-    FPlatformCheck: TTMSFNCCheckBox;
-    FAllThemesCheck: TTMSFNCCheckBox;
     FStatus: TTMSFNCHTMLText;
     {$IFNDEF WEBLIB}
     FEditor: TTMSFNCThemeEditor;
@@ -160,7 +157,7 @@ begin
   FLayout.Place(FAccent, daTop, 36, 16, 0, 16, 0);
   FAccent.ThemeManager := ThemeManager;
   {$IFNDEF WEBLIB}
-  FSystemAccentCheck := FLayout.AddCheck(FSettings, 'The accent of Windows', False, SettingChanged);
+  FAccent.ShowSystemAccentItem := True;
   FLayout.AddCaption(FSettings, 'Density and title bar', 8);
   {$ELSE}
   FLayout.AddCaption(FSettings, 'Density', 8);
@@ -184,8 +181,6 @@ begin
   FTitleBar.ItemIndex := 0;
   FTitleBar.OnChange := SettingChanged;
   FFocusCheck := FLayout.AddCheck(FSettings, 'Focus ring of the theme', True, SettingChanged);
-  FPlatformCheck := FLayout.AddCheck(FSettings, 'Standard controls follow', True, SettingChanged);
-  FAllThemesCheck := FLayout.AddCheck(FSettings, '... under every theme', False, SettingChanged);
 
   b := FLayout.AddButton(FSettings, 'Edit the theme...', EditClick);
   b.Default := True;
@@ -408,10 +403,6 @@ begin
   if FUpdating then
     Exit;
   ThemeManager.FollowSystem := FFollowCheck.Checked;
-  {$IFNDEF WEBLIB}
-  ThemeManager.FollowSystemAccent := FSystemAccentCheck.Checked;
-  FAccent.Enabled := not FSystemAccentCheck.Checked;
-  {$ENDIF}
   case FDensity.ItemIndex of
     0: ThemeManager.Density := tdCompact;
     2: ThemeManager.Density := tdComfortable;
@@ -424,12 +415,6 @@ begin
     ThemeManager.TitleBar := tbTheme
   else
     ThemeManager.TitleBar := tbSystem;
-  ThemeManager.SyncPlatformStyle := FPlatformCheck.Checked;
-  if FAllThemesCheck.Checked then
-    ThemeManager.PlatformStyleMatch := psmAllThemes
-  else
-    ThemeManager.PlatformStyleMatch := psmModernOnly;
-  FAllThemesCheck.Enabled := FPlatformCheck.Checked;
   {$ENDIF}
   UpdateStatus;
 end;

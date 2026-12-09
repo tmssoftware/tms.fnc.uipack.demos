@@ -221,16 +221,16 @@ begin
   c := FBoard.Columns.Add;
   c.HeaderText := 'To do';
   it := c.AddItem('<b>Theme the demos</b><br><font color="var(--text-secondary)">22 of 57 done</font>');
-  it.Kind := tskInfo;
+  it.StatusKind := tskInfo;
   c.AddItem('<b>Write the release notes</b><br><span style="color:var(--text-secondary)">docs, 2 days</span>');
   c := FBoard.Columns.Add;
   c.HeaderText := 'Doing';
   it := c.AddItem('<b>HTML engine in the grid</b><br><span style="color:theme:accent">in review</span>');
-  it.Kind := tskWarning;
+  it.StatusKind := tskWarning;
   c := FBoard.Columns.Add;
   c.HeaderText := 'Done';
   it := c.AddItem('<b>Kanban DataSource</b><br><span style="color:var(--success)">merged</span>');
-  it.Kind := tskSuccess;
+  it.StatusKind := tskSuccess;
   FBoard.EndUpdate;
 end;
 

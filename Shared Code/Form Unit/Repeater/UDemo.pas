@@ -67,7 +67,7 @@ type
     procedure ApplySettings;
     procedure SettingChanged(Sender: TObject);
     procedure MoreClick(Sender: TObject);
-    procedure ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; AIndex: Integer; ARect: TRectF; var AAllow: Boolean; var ADefaultDraw: Boolean);
+    procedure ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer; var AAllow: Boolean; var ADefaultDraw: Boolean);
     procedure ItemClick(Sender: TObject; AIndex: Integer; AControl: TControl);
     procedure ItemIndexChanged(Sender: TObject);
     function PersonName(AIndex: Integer): string;
@@ -182,7 +182,7 @@ begin
   end
   else
     FList.Layout := rlSingleColumn;
-  FList.HoverEnabled := FHoverCheck.Checked;
+  FList.ShowHover := FHoverCheck.Checked;
   FList.SmoothScrolling := FSmoothCheck.Checked;
   if FBorderCheck.Checked then
   begin
@@ -216,7 +216,7 @@ begin
   FStatus.Text := IntToStr(FList.ItemCount) + ' items';
 end;
 
-procedure TForm1.ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; AIndex: Integer; ARect: TRectF; var AAllow: Boolean; var ADefaultDraw: Boolean);
+procedure TForm1.ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer; var AAllow: Boolean; var ADefaultDraw: Boolean);
 var
   n: string;
 begin

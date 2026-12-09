@@ -1934,7 +1934,7 @@ object Main: TMain
       TabOrder = 1
       DataSource = AppData.dsDsTask
       DataOptions.KeyField = 'Id'
-      DataOptions.StatusField = 'Status'
+      DataOptions.ColumnField = 'Status'
       DataOptions.OrderField = 'Order'
       DataOptions.TitleField = 'Title'
       Stroke.Color = 15592168

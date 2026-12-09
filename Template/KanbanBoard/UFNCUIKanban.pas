@@ -13,10 +13,12 @@ unit UFNCUIKanban;
     ThemeManager.Theme = '' gives the classic FNC look of earlier versions.
 
   Brand it
-    - ThemeManager.Accent: your accent color on top of the theme.
-    - ThemeManager.Brand (stored in the form) or ThemeManager.BrandFile := 'mybrand.fncbrand' (a
-      .fncbrand file loaded at run time; a relative name is next to the executable): your own Light
-      and Dark themes, used following ThemeManager.BrandMode (default: follow the system).
+    - TTMSFNCTheme.SetThemeAccent(ThemeManager.ActiveTheme, <color>): your accent color in the theme
+      (its Light and Dark mode).
+    - Your own Light and Dark themes from brand material (a web site, a logo, design tokens, one
+      color): the theme manager's Quick setup > Generate theme from brand... in the designer (the
+      themes are stored in ThemeManager.CustomTheme), or TTMSFNCThemeGenerator in code
+      (TTMSFNCTheme.LoadFromText(Generator.SaveThemesToText)); then ThemeManager.Theme := '<Name> Light'.
     - ThemeManager.TitleBar := tbTheme (or tbAccent): the window title bar in the theme's colors.
     - DemoTitle / DemoDescription: your application's name and a one-line description.
     Do not set colors or font names on the controls in the Object Inspector: such a value is yours

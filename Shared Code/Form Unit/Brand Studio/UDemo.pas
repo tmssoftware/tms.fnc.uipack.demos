@@ -2,13 +2,14 @@
 
 { TMS FNC UI Pack - Brand Studio
 
-  A brand turns the colours, fonts and logo of a company into a light and a dark theme for every FNC control. Pick
-  one of the sample brands (TTMSFNCBrand.PresetNames, LoadPreset) or open a .fncbrand file (LoadFromFile), let the
-  brand follow light and dark of Windows or keep one mode (ThemeManager.BrandMode), colour the title bar with the
-  brand (TitleBar tbAccent), import design tokens from CSS custom properties (ImportTokens) or edit the brand in the
-  brand editor at run time (TTMSFNCBrandEditor; FMX and VCL, as the .fncbrand files). The brand board shows the logo and mark (TTMSFNCBrandLogo), the
-  brand colours and a small app in the brand; Save writes the brand as a .fncbrand file. The sample brands get a
-  logo, a dark logo and a mark here: SVG drawn from the brand colours and the application name, as data URIs. }
+  A theme generated from brand material: TTMSFNCThemeGenerator turns the colours, fonts, corners and logo of a company
+  (a recipe) into an ordinary Light and Dark theme for every FNC control, readable in both modes. Pick one of the
+  sample recipes (UThemeSamples: name, primary and secondary colour, neutral greys, corners, body font and an SVG
+  logo as a data URI), import design tokens from CSS custom properties into the recipe (ImportTokens), save the
+  themes as a theme file (SaveThemesToText) or open one (TTMSFNCTheme.LoadFromText). The selector in the header picks
+  light, dark or the mode of Windows (Kind tskModes); the title bar can take the theme's accent (TitleBar tbAccent).
+  The board shows the theme in effect: its logo (TTMSFNCThemeLogo, the Dark theme holds the logo for dark
+  backgrounds), its colours and font, next to a small app in the theme. WEB: no files are opened or saved. }
 
 interface
 
@@ -18,8 +19,8 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCEdit, VCL.TMSFNCProgressBar,
-  VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView, VCL.TMSFNCSegmentedControl, VCL.TMSFNCBrand, VCL.TMSFNCBrandLogo,
-  VCL.TMSFNCBrandEditor, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView, VCL.TMSFNCThemeLogo, VCL.TMSFNCThemeGenerator, VCL.TMSFNCTheme,
+  VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -27,8 +28,8 @@ uses
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCEdit, FMX.TMSFNCProgressBar,
-  FMX.TMSFNCListBox, FMX.TMSFNCCustomTreeView, FMX.TMSFNCSegmentedControl, FMX.TMSFNCBrand, FMX.TMSFNCBrandLogo,
-  FMX.TMSFNCBrandEditor, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  FMX.TMSFNCListBox, FMX.TMSFNCCustomTreeView, FMX.TMSFNCThemeLogo, FMX.TMSFNCThemeGenerator, FMX.TMSFNCTheme,
+  FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -36,10 +37,10 @@ uses
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCEdit, WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCListBox,
-  WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCBrand, WEBLib.TMSFNCBrandLogo,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCThemeLogo, WEBLib.TMSFNCThemeGenerator, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
-  UDemoLayout;
+  UDemoLayout, UThemeSamples;
 
 type
   TForm1 = class(TDemoForm)
@@ -49,40 +50,38 @@ type
     DemoDescription: TTMSFNCHTMLText;
     DemoThemeSelector: TTMSFNCThemeSelector;
     procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     FLayout: TDemoLayout;
+    FGenerator: TTMSFNCThemeGenerator;
+    FBaseTheme: string;
+    FThemeText: string;
     FSettings: TTMSFNCPanel;
     FContent: TTMSFNCPanel;
-    FBrands: TTMSFNCListBox;
-    FMode: TTMSFNCSegmentedControl;
+    FSamples: TTMSFNCListBox;
     FTitleCheck: TTMSFNCCheckBox;
-    {$IFNDEF WEBLIB}
-    FEditor: TTMSFNCBrandEditor;
-    {$ENDIF}
-    FLogo: TTMSFNCBrandLogo;
-    FMark: TTMSFNCBrandLogo;
-    FAppMark: TTMSFNCBrandLogo;
+    FLogo: TTMSFNCThemeLogo;
+    FAppLogo: TTMSFNCThemeLogo;
     FSwatches: array[0..4] of TTMSFNCHTMLText;
-    FBrandView: TTMSFNCPanel;
-    FNoBrandView: TTMSFNCPanel;
     FAppTitle: TTMSFNCHTMLText;
     FInfo: TTMSFNCHTMLText;
-    FNoBrandInfo: TTMSFNCHTMLText;
     FStatus: TTMSFNCHTMLText;
     FUpdating: Boolean;
-    FGeneratedLogo: string;
     procedure CreateSettings;
     procedure CreateContent;
     procedure CreateApp(AParent: TTMSFNCPanel);
-    procedure SetBrand(ABrand: TTMSFNCBrand);
-    function CurrentBrand: TTMSFNCBrand;
-    procedure ShowBrand;
-    procedure BrandSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
+    procedure UseThemes(const AText: string);
+    procedure ApplyTheme(const AName: string);
+    procedure GenerateThemes;
+    procedure ShowTheme;
+    procedure SampleSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
+    procedure ThemeApplied(Sender: TObject; const AThemeName: string);
     procedure SettingChanged(Sender: TObject);
+    procedure TokensClick(Sender: TObject);
+    {$IFNDEF WEBLIB}
     procedure OpenClick(Sender: TObject);
     procedure SaveClick(Sender: TObject);
-    procedure TokensClick(Sender: TObject);
-    procedure EditClick(Sender: TObject);
+    {$ENDIF}
   public
   end;
 
@@ -113,173 +112,78 @@ const
     '  --font-body: "Segoe UI", sans-serif;'#13#10 +
     '  --radius-control: 8px;'#13#10 +
     '}'#13#10;
-  SwatchNames: array[0..4] of string = ('Primary', 'Secondary', 'Success', 'Warning', 'Error');
-
-function HexOf(AColor: TTMSFNCGraphicsColor): string;
-begin
-  Result := UpperCase(TTMSFNCGraphics.ColorToHTML(AColor));
-end;
-
-{ a logo as an SVG data URI: the mark (a rounded square in the primary colour with the initial) and, for the logo, the
-  application name next to it }
-function SvgURI(const ASvg: string): string;
-{$IFNDEF WEBLIB}
-var
-  s: TStringStream;
-{$ENDIF}
-begin
-  {$IFDEF WEBLIB}
-  asm
-    Result = 'data:image/svg+xml;base64,' + window.btoa(unescape(encodeURIComponent(ASvg)));
-  end;
-  {$ELSE}
-  s := TStringStream.Create(ASvg, TEncoding.UTF8);
-  try
-    Result := 'data:image/svg+xml;base64,' + TTMSFNCUtils.SaveStreamToBase64(s);
-  finally
-    s.Free;
-  end;
+  { the colours of the theme the board shows: the primary colour of a recipe is the Accent, the secondary the Info }
+  SwatchTokens: array[0..4] of string = ('Accent', 'Info', 'Success', 'Warning', 'Error');
+  {$IFNDEF WEBLIB}
+  ThemeFileFilter = 'Theme files (*.fnctheme)|*.fnctheme';
   {$ENDIF}
-end;
-
-function MarkSvg(const AInitial, APrimary, ASecondary: string; AX: Integer): string;
-begin
-  Result := Format('<rect x="%d" y="0" width="64" height="64" rx="14" fill="%s"/>' +
-    '<circle cx="%d" cy="14" r="7" fill="%s"/>' +
-    '<text x="%d" y="44" font-family="Segoe UI" font-size="34" font-weight="bold" fill="#FFFFFF" ' +
-    'text-anchor="middle">%s</text>', [AX, APrimary, AX + 50, ASecondary, AX + 30, AInitial]);
-end;
-
-function XmlText(const AText: string): string;
-begin
-  Result := StringReplace(AText, '&', '&amp;', [rfReplaceAll]);
-  Result := StringReplace(Result, '<', '&lt;', [rfReplaceAll]);
-  Result := StringReplace(Result, '>', '&gt;', [rfReplaceAll]);
-end;
-
-procedure GiveLogos(ABrand: TTMSFNCBrand);
-var
-  app, ini, pri, sec: string;
-begin
-  app := ABrand.AppName;
-  if app = '' then
-    app := ABrand.Name;
-  app := XmlText(app);
-  ini := XmlText(UpperCase(Copy(Trim(ABrand.AppName + ABrand.Name), 1, 1)));
-  pri := HexOf(ABrand.PrimaryColor);
-  sec := HexOf(ABrand.SecondaryColor);
-  ABrand.Mark := SvgURI('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
-    MarkSvg(ini, pri, sec, 0) + '</svg>');
-  ABrand.Logo := SvgURI('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64">' +
-    MarkSvg(ini, pri, sec, 0) + '<text x="80" y="44" font-family="Segoe UI" font-size="34" font-weight="bold" ' +
-    'fill="' + pri + '">' + app + '</text></svg>');
-  ABrand.LogoDark := SvgURI('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64">' +
-    MarkSvg(ini, pri, sec, 0) + '<text x="80" y="44" font-family="Segoe UI" font-size="34" font-weight="bold" ' +
-    'fill="#FFFFFF">' + app + '</text></svg>');
-end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   FLayout := TDemoLayout.Create(Self);
-  {$IFDEF WEBLIB}
-  DemoDescription.Text := 'Pick a sample brand, follow light and dark, import design tokens: the logo, the colours ' +
-    'and a small app follow the brand';
-  {$ENDIF}
-  {$IFNDEF WEBLIB}
-  FEditor := TTMSFNCBrandEditor.Create(Self);
-  FEditor.ThemeManager := ThemeManager;
-  {$ENDIF}
+  FGenerator := TTMSFNCThemeGenerator.Create;
+  FBaseTheme := ThemeManager.Theme;
+  DemoThemeSelector.OnAfterApplyTheme := {$IFDEF WEBLIB}@{$ENDIF}ThemeApplied;
   CreateSettings;
   CreateContent;
-  { the manager starts as the settings say (SettingChanged shows the brand) }
   SettingChanged(nil);
+end;
+
+procedure TForm1.FormDestroy(Sender: TObject);
+begin
+  FGenerator.Free;
 end;
 
 procedure TForm1.CreateSettings;
 var
-  names: TStringList;
   I: Integer;
 begin
   FSettings := FLayout.AddSettingsPanel(Self, 280);
 
-  FLayout.AddCaption(FSettings, 'Brand', 8);
-  FBrands := TTMSFNCListBox.Create(Self);
-  FBrands.Parent := FSettings;
-  FLayout.Place(FBrands, daTop, 170, 16, 0, 16, 0);
-  FBrands.Header.Visible := False;
-  FBrands.Look := lkModern;
-  FBrands.ItemsAppearance.HeightMode := lihmFixed;
-  FBrands.ItemsAppearance.FixedHeight := FLayout.Size(28);
-  FBrands.Items.Add.Text := 'No brand';
-  names := TTMSFNCBrand.PresetNames;
-  try
-    for I := 0 to names.Count - 1 do
-      FBrands.Items.Add.Text := names[I];
-  finally
-    names.Free;
-  end;
-  FBrands.ItemIndex := 0;
-  FBrands.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}BrandSelected;
-
-  FLayout.AddCaption(FSettings, 'Light and dark', 8);
-  FMode := TTMSFNCSegmentedControl.Create(Self);
-  FMode.Parent := FSettings;
-  FLayout.Place(FMode, daTop, 32, 16, 0, 16, 4);
-  FMode.Items.AddItem('As Windows');
-  FMode.Items.AddItem('Light');
-  FMode.Items.AddItem('Dark');
-  FMode.ItemIndex := 0;
-  FMode.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SettingChanged;
+  FLayout.AddCaption(FSettings, 'Theme from brand', 8);
+  FSamples := TTMSFNCListBox.Create(Self);
+  FSamples.Parent := FSettings;
+  FLayout.Place(FSamples, daTop, 200, 16, 0, 16, 0);
+  FSamples.Header.Visible := False;
+  FSamples.Look := lkModern;
+  FSamples.ItemsAppearance.HeightMode := lihmFixed;
+  FSamples.ItemsAppearance.FixedHeight := FLayout.Size(28);
+  FSamples.Items.Add.Text := 'Modern (no brand)';
+  for I := 0 to ThemeSampleCount - 1 do
+    FSamples.Items.Add.Text := ThemeSampleName(I);
+  FSamples.ItemIndex := 0;
+  FSamples.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}SampleSelected;
   { a browser draws its own title bar }
   {$IFNDEF WEBLIB}
-  FTitleCheck := FLayout.AddCheck(FSettings, 'Title bar in the brand colour', True, SettingChanged);
+  FTitleCheck := FLayout.AddCheck(FSettings, 'Title bar in the accent colour', True, SettingChanged);
   {$ENDIF}
 
   FLayout.AddCaption(FSettings, 'Make it yours', 8);
   {$IFDEF WEBLIB}
   FLayout.AddButton(FSettings, 'Import CSS design tokens', @TokensClick).Default := True;
   {$ELSE}
-  FLayout.AddButton(FSettings, 'Edit the brand...', EditClick).Default := True;
-  FLayout.AddButton(FSettings, 'Import CSS design tokens', TokensClick);
-  FLayout.AddButton(FSettings, 'Open a .fncbrand file...', OpenClick);
-  FLayout.AddButton(FSettings, 'Save the brand as...', SaveClick);
+  FLayout.AddButton(FSettings, 'Import CSS design tokens', TokensClick).Default := True;
+  FLayout.AddButton(FSettings, 'Open a theme file...', OpenClick);
+  FLayout.AddButton(FSettings, 'Save the themes as...', SaveClick);
   {$ENDIF}
 end;
 
 procedure TForm1.CreateContent;
 var
-  board, row, card: TTMSFNCPanel;
+  board, card: TTMSFNCPanel;
   I: Integer;
 begin
   FContent := FLayout.AddContentPanel(Self);
 
-  { the brand board: logo and mark, colours, facts; without a brand a short explanation in its place (one of two
-    client panels is shown, so nothing changes order) }
+  { the board: the logo, the colours and the font of the theme in effect }
   board := FLayout.AddPanel(FContent, daLeft, 330, 0, 0, 16, 0);
-  FNoBrandView := FLayout.AddPanel(board, daClient, 0, 0, 0, 0, 0);
-  FNoBrandView.Fill.Kind := gfkNone;
-  FNoBrandView.Stroke.Kind := gskNone;
-  FLayout.AddCaption(FNoBrandView, 'No brand', 12);
-  FNoBrandInfo := FLayout.AddText(FNoBrandView, 'The application theme is in charge. Pick a brand on the left, open ' +
-    'a .fncbrand file or import design tokens: the logo, the mark and the brand colours show here.', 100);
-  FBrandView := FLayout.AddPanel(board, daClient, 0, 0, 0, 0, 0);
-  FBrandView.Fill.Kind := gfkNone;
-  FBrandView.Stroke.Kind := gskNone;
-  board := FBrandView;
+  board.Fill.Kind := gfkNone;
+  board.Stroke.Kind := gskNone;
   FLayout.AddCaption(board, 'Logo', 12);
-  FLogo := TTMSFNCBrandLogo.Create(Self);
+  FLogo := TTMSFNCThemeLogo.Create(Self);
   FLogo.Parent := board;
   FLayout.Place(FLogo, daTop, 56, 16, 4, 16, 4);
-  FLogo.Kind := blkLogo;
-  row := FLayout.AddPanel(board, daTop, 56, 16, 4, 16, 4);
-  row.Fill.Kind := gfkNone;
-  row.Stroke.Kind := gskNone;
-  FMark := TTMSFNCBrandLogo.Create(Self);
-  FMark.Parent := row;
-  FLayout.Place(FMark, daLeft, 56, 0, 0, 12, 0);
-  FMark.Kind := blkMark;
-  FLayout.Place(FLayout.AddText(row, 'The mark, for small places: a tab, a tool bar, the icon of the app.', 0),
-    daClient, 0, 0, 4, 0, 0);
+  FLogo.HorizontalAlign := gtaLeading;
 
   FLayout.AddCaption(board, 'Colours', 12);
   for I := 0 to High(FSwatches) do
@@ -287,14 +191,15 @@ begin
     FSwatches[I] := TTMSFNCHTMLText.Create(Self);
     FSwatches[I].Parent := board;
     FLayout.Place(FSwatches[I], daTop, 30, 16, 2, 16, 2);
-    { a swatch shows the brand colour itself, not a theme colour }
+    { a swatch shows the colour itself, not the colours a theme gives a text }
     FSwatches[I].ThemingEnabled := False;
     FSwatches[I].Fill.Kind := gfkSolid;
+    FSwatches[I].Stroke.Kind := gskSolid;
     FSwatches[I].VerticalTextAlign := gtaCenter;
   end;
-  FInfo := FLayout.AddText(board, '', 80);
+  FInfo := FLayout.AddText(board, '', 100);
 
-  { the app in the brand }
+  { the app in the theme }
   card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
   CreateApp(card);
 
@@ -310,12 +215,10 @@ var
   pb: TTMSFNCProgressBar;
 begin
   bar := FLayout.AddPanel(AParent, daTop, 52, 0, 0, 0, 8);
-  FAppMark := TTMSFNCBrandLogo.Create(Self);
-  FAppMark.Parent := bar;
-  { the whole bar, from the left: 220 px in the middle of the control cut the name ('Shopfro...') }
-  FLayout.Place(FAppMark, daClient, 0, 12, 8, 12, 8);
-  FAppMark.Kind := blkMarkAndAppName;
-  FAppMark.HorizontalAlign := gtaLeading;
+  FAppLogo := TTMSFNCThemeLogo.Create(Self);
+  FAppLogo.Parent := bar;
+  FLayout.Place(FAppLogo, daClient, 0, 12, 8, 12, 8);
+  FAppLogo.HorizontalAlign := gtaLeading;
   FAppTitle := FLayout.AddText(bar, '<b>Table booking</b>', 0);
   FLayout.Place(FAppTitle, daClient, 0, 16, 8, 0, 8);
   FAppTitle.VerticalTextAlign := gtaCenter;
@@ -349,214 +252,177 @@ begin
   FLayout.Place(b, daRight, 100, 8, 0, 0, 0);
 end;
 
-{ the brand of the theme manager as a TTMSFNCBrand the caller frees; nil without a brand }
-function TForm1.CurrentBrand: TTMSFNCBrand;
+{ registers the themes of a theme file (a Light theme with its Dark theme) and applies them }
+procedure TForm1.UseThemes(const AText: string);
 begin
-  Result := nil;
-  if Assigned(ThemeManager.Brand) and not ThemeManager.Brand.IsEmpty then
-  begin
-    Result := TTMSFNCBrand.Create;
-    Result.LoadFromJSON(ThemeManager.Brand.SaveToJSON);
-  end;
+  ApplyTheme(TTMSFNCTheme.LoadFromText(AText));
+  FThemeText := AText;
 end;
 
-procedure TForm1.SetBrand(ABrand: TTMSFNCBrand);
-begin
-  ThemeManager.Brand := ABrand;
-  ShowBrand;
-end;
-
-procedure TForm1.ShowBrand;
+{ applies a theme in the mode in effect; the manager takes the other mode when it follows the system }
+procedure TForm1.ApplyTheme(const AName: string);
 var
-  b: TTMSFNCBrand;
-  colors: array[0..4] of TTMSFNCGraphicsColor;
+  t: TTMSFNCResolvedTheme;
+  n: string;
+begin
+  t := TTMSFNCTheme.Resolve(ThemeManager.ActiveTheme);
+  n := TTMSFNCTheme.ThemeForMode(AName, Assigned(t) and (t.Mode = tmDark));
+  { a theme registered again under the same name: applied again }
+  if SameText(ThemeManager.Theme, n) then
+    ThemeManager.Refresh
+  else
+    ThemeManager.Theme := n;
+  ShowTheme;
+end;
+
+{ the recipe of the generator as a Light and a Dark theme }
+procedure TForm1.GenerateThemes;
+begin
+  GiveThemeLogos(FGenerator);
+  UseThemes(FGenerator.SaveThemesToText);
+end;
+
+procedure TForm1.ShowTheme;
+var
+  n, font: string;
+  t: TTMSFNCResolvedTheme;
+  d: TTMSFNCThemeDefinition;
+  c: TTMSFNCGraphicsColor;
+  hasLogo: Boolean;
   I: Integer;
-  has: Boolean;
-  font: string;
 begin
-  b := CurrentBrand;
-  try
-    has := Assigned(b);
-    FBrandView.Visible := has;
-    FNoBrandView.Visible := not has;
-    FAppMark.Visible := has;
-    FAppTitle.Visible := not has;
-    if not has then
-    begin
-      FStatus.Text := 'Theme <b>' + ThemeManager.Theme + '</b>, no brand.';
-      Exit;
-    end;
-    colors[0] := b.PrimaryColor;
-    colors[1] := b.SecondaryColor;
-    colors[2] := b.SuccessColor;
-    colors[3] := b.WarningColor;
-    colors[4] := b.ErrorColor;
-    for I := 0 to High(FSwatches) do
-    begin
-      FSwatches[I].Stroke.Kind := gskSolid;
-      if colors[I] = gcNull then
-      begin
-        { a colour the brand leaves to the theme: an outline, no '#000000' on an empty swatch;
-          demo-colors: a gray that reads on the light and on the dark card }
-        FSwatches[I].Fill.Kind := gfkNone;
-        FSwatches[I].Stroke.Color := gcGray;
-        FSwatches[I].Font.Color := gcGray;
-        FSwatches[I].Text := '&nbsp;&nbsp;<b>' + SwatchNames[I] + '</b>&nbsp;&nbsp;of the theme';
-        Continue;
-      end;
-      FSwatches[I].Fill.Kind := gfkSolid;
-      FSwatches[I].Fill.Color := colors[I];
-      FSwatches[I].Stroke.Color := colors[I];
-      { demo-colors: the text on a swatch is black or white, whichever reads on the brand colour }
-      if TTMSFNCBrand.ContrastRatio(gcWhite, colors[I]) >= 4.5 then
-        FSwatches[I].Font.Color := gcWhite
-      else
-        FSwatches[I].Font.Color := gcBlack;
-      FSwatches[I].Text := '&nbsp;&nbsp;<b>' + SwatchNames[I] + '</b>&nbsp;&nbsp;' + HexOf(colors[I]);
-    end;
-    font := b.ResolveFont(False);
-    if font = '' then
-      font := 'of the theme';
-    FInfo.Text := '<b>' + b.Name + '</b><br>Body font: ' + font + '<br>Themes: ' +
-      b.ThemeName(tmLight) + ', ' + b.ThemeName(tmDark);
-    FStatus.Text := 'The brand <b>' + b.Name + '</b> makes the themes ' + b.ThemeName(tmLight) + ' and ' +
-      b.ThemeName(tmDark) + '; the header switch and the light / dark choice pick one of the two.';
-  finally
-    b.Free;
+  n := ThemeManager.ActiveTheme;
+  for I := 0 to High(FSwatches) do
+  begin
+    c := TTMSFNCTheme.EvaluateColor('@' + SwatchTokens[I], n);
+    FSwatches[I].Fill.Color := c;
+    FSwatches[I].Stroke.Color := c;
+    { demo-colors: the text on a swatch is black or white, whichever reads on the colour }
+    if TTMSFNCTheme.ContrastRatio(gcWhite, c) >= 4.5 then
+      FSwatches[I].Font.Color := gcWhite
+    else
+      FSwatches[I].Font.Color := gcBlack;
+    FSwatches[I].Text := '&nbsp;&nbsp;<b>' + SwatchTokens[I] + '</b>&nbsp;&nbsp;' +
+      UpperCase(TTMSFNCGraphics.ColorToHTML(c));
   end;
+
+  d := TTMSFNCTheme.FindTheme(n);
+  hasLogo := Assigned(d) and (d.Logo <> '');
+  FAppLogo.Visible := hasLogo;
+  FAppTitle.Visible := not hasLogo;
+
+  font := '';
+  t := TTMSFNCTheme.Resolve(n);
+  if Assigned(t) then
+    font := t.FontFamily;
+  if font = '' then
+    font := 'the default font';
+  FInfo.Text := '<b>' + n + '</b><br>Font: ' + font + '<br>A theme from brand has its primary colour as the ' +
+    'Accent, its secondary colour as Info.';
+  if not hasLogo then
+    FInfo.Text := FInfo.Text + '<br>No logo: pick a theme from brand.';
+  FStatus.Text := 'Theme <b>' + n + '</b>: Light, Dark or Auto in the header picks the mode of ' +
+    TTMSFNCTheme.ThemeFamily(n) + '.';
 end;
 
-procedure TForm1.BrandSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
-var
-  b: TTMSFNCBrand;
+procedure TForm1.SampleSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
 begin
   if FUpdating or not Assigned(AItem) then
     Exit;
-  if FBrands.ItemIndex <= 0 then
+  if FSamples.ItemIndex <= 0 then
   begin
-    SetBrand(nil);
+    FThemeText := '';
+    ApplyTheme(FBaseTheme);
     Exit;
   end;
-  b := TTMSFNCBrand.Create;
-  try
-    if b.LoadPreset(AItem.Text) then
-    begin
-      GiveLogos(b);
-      FGeneratedLogo := b.Logo;
-      SetBrand(b);
-    end;
-  finally
-    b.Free;
-  end;
+  LoadThemeSample(FGenerator, FSamples.ItemIndex - 1);
+  GenerateThemes;
+end;
+
+procedure TForm1.ThemeApplied(Sender: TObject; const AThemeName: string);
+begin
+  ShowTheme;
 end;
 
 procedure TForm1.SettingChanged(Sender: TObject);
 begin
-  case FMode.ItemIndex of
-    1: ThemeManager.BrandMode := bmLight;
-    2: ThemeManager.BrandMode := bmDark;
-  else
-    ThemeManager.BrandMode := bmFollowSystem;
-  end;
   {$IFNDEF WEBLIB}
   if FTitleCheck.Checked then
     ThemeManager.TitleBar := tbAccent
   else
     ThemeManager.TitleBar := tbSystem;
   {$ENDIF}
-  ShowBrand;
+  ShowTheme;
 end;
-
-procedure TForm1.OpenClick(Sender: TObject);
-{$IFNDEF WEBLIB}
-var
-  f: string;
-  b: TTMSFNCBrand;
-begin
-  f := '';
-  if not TTMSFNCUtils.SelectFile(f, '', 'Brand files (*.fncbrand)|*.fncbrand') or (f = '') then
-    Exit;
-  b := TTMSFNCBrand.Create;
-  try
-    b.LoadFromFile(f);
-    SetBrand(b);
-    FUpdating := True;
-    FBrands.ItemIndex := -1;
-    FUpdating := False;
-  finally
-    b.Free;
-  end;
-end;
-
-procedure TForm1.SaveClick(Sender: TObject);
-var
-  f: string;
-  b: TTMSFNCBrand;
-begin
-  b := CurrentBrand;
-  if not Assigned(b) then
-  begin
-    FStatus.Text := 'There is no brand to save: pick one first.';
-    Exit;
-  end;
-  try
-    f := b.Name + '.fncbrand';
-    if TTMSFNCUtils.SaveFile(f, 'Brand files (*.fncbrand)|*.fncbrand') and (f <> '') then
-    begin
-      b.SaveToFile(f);
-      FStatus.Text := 'Saved as <b>' + f + '</b>: ThemeManager.BrandFile or LoadBrand loads it in your application.';
-    end;
-  finally
-    b.Free;
-  end;
-end;
-
-{$ELSE}
-begin
-end;
-
-procedure TForm1.SaveClick(Sender: TObject);
-begin
-end;
-{$ENDIF}
 
 procedure TForm1.TokensClick(Sender: TObject);
 var
-  b: TTMSFNCBrand;
-  report: TStringList;
   n: Integer;
 begin
-  b := CurrentBrand;
-  if not Assigned(b) then
+  { the tokens go into the recipe of the sample picked, else into a new one }
+  if FSamples.ItemIndex <= 0 then
   begin
-    b := TTMSFNCBrand.Create;
-    b.Name := 'Tokens';
-    b.AppName := 'Tokens';
+    FGenerator.Clear;
+    FGenerator.Name := 'Tokens';
   end;
-  report := TStringList.Create;
+  n := FGenerator.ImportTokens(SampleTokens);
+  GenerateThemes;
+  FStatus.Text := IntToStr(n) + ' tokens taken from the CSS sample (--color-primary, --color-secondary, ...) into ' +
+    'the recipe <b>' + FGenerator.Name + '</b>: its themes follow them.';
+end;
+
+{$IFNDEF WEBLIB}
+procedure TForm1.OpenClick(Sender: TObject);
+var
+  f: string;
+  s: TStringList;
+begin
+  f := '';
+  if not TTMSFNCUtils.SelectFile(f, '', ThemeFileFilter) or (f = '') then
+    Exit;
+  s := TStringList.Create;
   try
-    n := b.ImportTokens(SampleTokens, report);
-    { generated logos follow the imported colours; a logo from a brand file or the brand editor stays }
-    if (b.Logo = '') or (b.Logo = FGeneratedLogo) then
-    begin
-      GiveLogos(b);
-      FGeneratedLogo := b.Logo;
+    s.LoadFromFile(f, TEncoding.UTF8);
+    try
+      UseThemes(s.Text);
+    except
+      on E: Exception do
+      begin
+        FStatus.Text := 'Not a theme file: ' + E.Message;
+        Exit;
+      end;
     end;
-    SetBrand(b);
-    FStatus.Text := IntToStr(n) + ' tokens taken from the CSS sample (--color-primary, --color-secondary, ...): ' +
-      'the brand colours and font follow them.';
+    FUpdating := True;
+    FSamples.ItemIndex := -1;
+    FUpdating := False;
   finally
-    report.Free;
-    b.Free;
+    s.Free;
   end;
 end;
 
-procedure TForm1.EditClick(Sender: TObject);
+procedure TForm1.SaveClick(Sender: TObject);
+var
+  f: string;
+  s: TStringList;
 begin
-  {$IFNDEF WEBLIB}
-  FEditor.Execute;
-  {$ENDIF}
-  ShowBrand;
+  if FThemeText = '' then
+  begin
+    FStatus.Text := 'There are no themes to save: pick a theme from brand first.';
+    Exit;
+  end;
+  f := TTMSFNCTheme.ThemeFamily(ThemeManager.ActiveTheme) + '.fnctheme';
+  if not TTMSFNCUtils.SaveFile(f, ThemeFileFilter) or (f = '') then
+    Exit;
+  s := TStringList.Create;
+  try
+    s.Text := FThemeText;
+    s.SaveToFile(f, TEncoding.UTF8);
+  finally
+    s.Free;
+  end;
+  FStatus.Text := 'Saved as <b>' + f + '</b>: TTMSFNCTheme.LoadFromFile, the theme editor or the CustomTheme of a ' +
+    'theme manager take it.';
 end;
+{$ENDIF}
 
 end.

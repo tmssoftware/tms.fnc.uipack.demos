@@ -643,7 +643,7 @@ begin
     g.MasterDetail.MultipleExpand := FMultipleCheck.Checked;
     g.MasterDetail.Animate := FAnimateCheck.Checked;
     g.MasterDetail.Nested := FNestedCheck.Checked;
-    g.MasterDetail.Editing := FEditingCheck.Checked;
+    g.MasterDetail.AllowEdit := FEditingCheck.Checked;
   finally
     g.EndUpdate;
   end;

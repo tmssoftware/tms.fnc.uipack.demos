@@ -188,7 +188,7 @@ begin
     card.Parent := flow;
     card.Width := FLayout.Size(160);
     card.Height := FLayout.Size(140);
-    card.Clickable := True;
+    card.AllowClick := True;
     card.Header.Text := People[I].Name;
     card.Header.Description := People[I].Title;
     card.Header.Height := FLayout.Size(52);
