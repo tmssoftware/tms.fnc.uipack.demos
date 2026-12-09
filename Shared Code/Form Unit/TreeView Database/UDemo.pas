@@ -12,7 +12,7 @@
   drops down the vendor names and writes the VendorID of the record (the adapter's UseLookupEditor, on by default).
 
   Page "Customers and orders": two linked tables as node levels (DataOptions.Levels), each with its own columns,
-  the status drawn as pills (Columns[].StatusValues) and the company as an avatar (Columns[].Avatar)
+  the status drawn as pills (Columns[].StatusValues) and the company as an avatar (Columns[].ShowAvatar)
   and a caption row (LevelHeaders); the lines of the selected order appear in a data grid through the level's
   MasterDetail. }
 
@@ -398,7 +398,7 @@ begin
   { the bound columns: the status as pills coloured by the theme, the company as an avatar }
   if FOrdersTree.Columns.Count > 3 then
   begin
-    FOrdersTree.Columns[0].Avatar := True;
+    FOrdersTree.Columns[0].ShowAvatar := True;
     FOrdersTree.Columns[3].StatusValues.Text := 'Shipped=Success'#13#10'Open=Info'#13#10'Packing=Warning'#13#10'Late=Error';
   end;
 end;
