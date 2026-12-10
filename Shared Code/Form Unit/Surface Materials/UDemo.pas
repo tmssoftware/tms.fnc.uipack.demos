@@ -170,7 +170,7 @@ begin
   { a pane: side navigation and split view panes }
   pane := TDemoPane.Create(Self);
   pane.Parent := FContent;
-  FLayout.Place(pane, daLeft, 220, 0, 0, 8, 0);
+  FLayout.Place(pane, daLeft, 220, 0, 0, 8, 8);
   pane.Header.Visible := False;
   FLayout.AddCaption(pane, 'Pane');
   FLayout.AddText(pane, 'Navigation and split view panes. Glass themes draw them as glass over what is behind.', 80);
@@ -179,7 +179,8 @@ begin
   card := FLayout.AddPanel(FContent, daTop, 150, 0, 0, 0, 8);
   FLayout.AddCaption(card, 'Card');
   FLayout.AddText(card, 'Panels, lists, grids and trees hold content: every theme draws them solid.', 60);
-  card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
+  { a margin like the other samples: a panel docked without one is drawn square, as a part of the window }
+  card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 8);
   FLayout.AddCaption(card, 'Window');
   {$IFDEF WEBLIB}
   FLayout.AddText(card, 'The page takes the color of the window backdrop around the surfaces. Bars, panes, pop-ups '
