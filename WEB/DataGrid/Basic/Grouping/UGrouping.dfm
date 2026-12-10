@@ -78,8 +78,8 @@ object Form130: TForm130
       TabOrder = 3
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
   end
   object TMSFNCDataGrid1: TTMSFNCDataGrid
@@ -386,7 +386,7 @@ object Form130: TForm130
     Options.Mouse.ClickMargin = 0
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 760
     Top = 160
   end

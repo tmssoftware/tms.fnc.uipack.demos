@@ -76,7 +76,7 @@ implementation
 const
   AcmeLight = 'Acme Light';
   AcmeDark = 'Acme Dark';
-  ModernLight = 'Modern Light';
+  ModernLight = 'Fluent Light';
 
 { the Acme themes: Modern with the Acme red, a 6 px control radius and the grid's column headers in the accent }
 procedure RegisterAcmeThemes;
@@ -93,7 +93,7 @@ begin
   TTMSFNCTheme.RegisterTheme(d);
 
   d := TTMSFNCThemeDefinition.Create(AcmeDark);
-  d.Extends := 'Modern Dark';
+  d.Extends := 'Fluent Dark';
   d.Mode := tmDark;
   d.Counterpart := AcmeLight;
   d.WithToken(ttAccent, '#FF5A6E').WithMetric(tmxRadiusControl, 6)

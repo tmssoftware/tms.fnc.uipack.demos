@@ -4054,10 +4054,10 @@ object Form1: TForm1
       ChipAppearance.SelectedFont.Name = 'Segoe UI'
       ChipAppearance.SelectedFont.Style = []
       Themes.Strings = (
-        'Modern Light'
-        'Modern Dark'
-        'Workspace Light'
-        'Workspace Dark'
+        'Fluent Light'
+        'Fluent Dark'
+        'Microsoft 365 Light'
+        'Microsoft 365 Dark'
         'High Contrast=High contrast')
       ShowFollowSystem = True
       FollowSystemAppearance.Font.Charset = DEFAULT_CHARSET
@@ -4111,7 +4111,7 @@ object Form1: TForm1
     ShowDateTimeFields = False
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 1336
     Top = 960
   end

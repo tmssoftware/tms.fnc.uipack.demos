@@ -1904,10 +1904,10 @@ object Form1: TForm1
       ChipAppearance.Font.Color = 2630431
       ChipAppearance.SelectedFont.Color = 11428622
       Themes.Strings = (
-        'Modern Light'
-        'Modern Dark'
-        'Workspace Light'
-        'Workspace Dark'
+        'Fluent Light'
+        'Fluent Dark'
+        'Microsoft 365 Light'
+        'Microsoft 365 Dark'
         'High Contrast=High contrast'
         'Bootstrap')
       ShowFollowSystem = True
@@ -1956,7 +1956,7 @@ object Form1: TForm1
     ShowDateTimeFields = False
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 1336
     Top = 960
   end

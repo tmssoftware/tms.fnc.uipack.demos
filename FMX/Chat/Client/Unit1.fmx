@@ -31,8 +31,8 @@ object Form3: TForm3
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Anchors = [akLeft, akTop, akRight]
@@ -294,7 +294,7 @@ object Form3: TForm3
     Top = 384
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

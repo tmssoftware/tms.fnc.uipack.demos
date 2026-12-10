@@ -96,8 +96,8 @@ object FormRendererSource: TFormRendererSource
       TabOrder = 20
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
   end
   object lblStatus: TTMSFNCHTMLText
@@ -133,7 +133,7 @@ object FormRendererSource: TFormRendererSource
     Options.Mouse.ClickMargin = 0
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 760
     Top = 160
   end

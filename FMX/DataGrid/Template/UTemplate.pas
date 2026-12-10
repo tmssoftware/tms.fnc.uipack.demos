@@ -89,7 +89,7 @@ begin
   if n <> '' then
     Result := TTMSFNCTheme.Resolve(n);
   if not Assigned(Result) then
-    Result := TTMSFNCTheme.Resolve('Modern Light');
+    Result := TTMSFNCTheme.Resolve('Fluent Light');
 end;
 
 function StatusKind(const AStatus: string): TTMSFNCStatusKind;

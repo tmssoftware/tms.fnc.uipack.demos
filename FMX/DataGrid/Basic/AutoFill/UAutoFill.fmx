@@ -30,8 +30,8 @@ object FormAutoFill: TFormAutoFill
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Anchors = [akLeft, akTop, akRight]
@@ -720,7 +720,7 @@ object FormAutoFill: TFormAutoFill
       3E3C672F3E3C672F3E3C672F3E3C2F7376673E0D0A}
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

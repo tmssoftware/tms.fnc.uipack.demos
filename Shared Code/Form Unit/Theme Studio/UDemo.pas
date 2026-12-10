@@ -300,8 +300,8 @@ begin
   FClassicButton.Look := lkClassic;
   {$ENDIF}
 
-  FOwnThemePanel := AddCard(AParent, 'Always Modern Dark', '', 132);
-  FOwnThemePanel.ThemeName := 'Modern Dark';
+  FOwnThemePanel := AddCard(AParent, 'Always Fluent Dark', '', 132);
+  FOwnThemePanel.ThemeName := 'Fluent Dark';
   e := TTMSFNCEdit.Create(Self);
   e.Parent := FOwnThemePanel;
   FLayout.Place(e, daTop, 32, 16, 4, 16, 4);

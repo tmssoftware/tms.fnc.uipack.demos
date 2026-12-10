@@ -6,7 +6,7 @@
   TTMSFNCPlanner. Copy the project, rename the form and replace the sample items with your own.
 
   Theme
-    ThemeManager (Theme = 'Modern Light', Scope = tsApplication) themes every FNC control of the
+    ThemeManager (Theme = 'Fluent Light', Scope = tsApplication) themes every FNC control of the
     application: planner grid, time line, resources, header. DemoThemeSelector switches between
     Light and Dark; its "Follow system" switch makes the application follow the light/dark setting
     of the operating system (TTMSFNCTheme.SetFollowSystem(True) does the same in code).
@@ -119,7 +119,7 @@ begin
   if n <> '' then
     Result := TTMSFNCTheme.Resolve(n);
   if not Assigned(Result) then
-    Result := TTMSFNCTheme.Resolve('Modern Light');
+    Result := TTMSFNCTheme.Resolve('Fluent Light');
 end;
 
 function TForm1.IsSelected(AItem: TTMSFNCPlannerItem): Boolean;

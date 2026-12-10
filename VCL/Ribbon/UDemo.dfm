@@ -2526,7 +2526,7 @@ object Form130: TForm130
     ExplicitWidth = 932
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end
