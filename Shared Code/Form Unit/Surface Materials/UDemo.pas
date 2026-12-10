@@ -300,18 +300,24 @@ end;
 procedure TForm1.UpdateStatus;
 var
   t: TTMSFNCResolvedTheme;
-  b: TTMSFNCWindowBackdrop;
+  asked, b: TTMSFNCWindowBackdrop;
   l: TTMSFNCWindowBackdropLimit;
   limits: TTMSFNCWindowBackdropLimits;
   s: string;
 begin
-  t := TTMSFNCTheme.Resolve(ThemeManager.ActiveTheme);
-  b := TTMSFNCWindowBackdropProvider.Requested(ThemeManager.WindowBackdrop, t);
-  if b = wbdNone then
+  { the theme and the backdrop in effect on the form, also when another theme manager set them }
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.EffectiveThemeName(Self));
+  asked := TTMSFNCTheme.WindowBackdropOf(Self);
+  limits := TTMSFNCWindowBackdropProvider.Limits(Self, asked, t);
+  b := TTMSFNCWindowBackdropProvider.Effective(asked, t);
+  if wblGlassAcrylic in limits then
+    b := wbdAcrylic;
+  if b <> wbdNone then
+    s := BackdropCaptions[b] + {$IFDEF WEBLIB}'.'{$ELSE}' in the title bar and the window.'{$ENDIF}
+  else if TTMSFNCWindowBackdropProvider.Requested(asked, t) = wbdNone then
     s := 'No window backdrop: the form shows the window color of the theme.'
   else
-    s := BackdropCaptions[b] + {$IFDEF WEBLIB}'.'{$ELSE}' in the title bar and the window.'{$ENDIF};
-  limits := TTMSFNCWindowBackdropProvider.Limits(Self, ThemeManager.WindowBackdrop, t);
+    s := 'No window backdrop.';
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then
       s := s + ' ' + TTMSFNCWindowBackdropProvider.LimitText(l);
