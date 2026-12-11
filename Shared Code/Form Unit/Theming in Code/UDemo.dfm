@@ -117,7 +117,7 @@ object Form1: TForm1
       WordWrapping = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Delphi''s own controls: the theme manager recolors their platform style (SyncPlatformStyle, psmAllThemes).'
+      Text = 'Delphi''s own controls: the theme manager recolors their platform style with every theme.'
     end
     object SaveButton: TButton
       AlignWithMargins = True
@@ -367,10 +367,8 @@ object Form1: TForm1
     TimeLine.DisplayEnd = 35
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     FollowSystem = True
-    SyncPlatformStyle = True
-    PlatformStyleMatch = psmAllThemes
     Left = 96
     Top = 640
   end

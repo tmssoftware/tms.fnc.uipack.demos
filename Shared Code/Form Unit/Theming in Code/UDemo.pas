@@ -4,8 +4,8 @@
 
   Two themes registered in code, Acme Light and Acme Dark (each other's counterpart), extend the Modern themes with
   the Acme red accent, a 6 px control radius and a class override for the data grid. Everything else is set up in
-  the designer: the theme manager (Scope tsApplication, FollowSystem, SyncPlatformStyle with PlatformStyleMatch
-  psmAllThemes), the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
+  the designer: the theme manager (Scope tsApplication, FollowSystem; it recolors the platform style with every
+  theme), the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
   TEdit and TListBox, which follow the theme through the recolored platform style. The button in the header
   switches between Acme and Modern; FollowSystem picks the light or dark one with Windows. }
 
@@ -19,7 +19,7 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCTreeView, VCL.TMSFNCPlanner,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemeStyleRecolor;
+  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemeStyles;
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -76,7 +76,7 @@ implementation
 const
   AcmeLight = 'Acme Light';
   AcmeDark = 'Acme Dark';
-  ModernLight = 'Modern Light';
+  ModernLight = 'Fluent Light';
 
 { the Acme themes: Modern with the Acme red, a 6 px control radius and the grid's column headers in the accent }
 procedure RegisterAcmeThemes;
@@ -93,7 +93,7 @@ begin
   TTMSFNCTheme.RegisterTheme(d);
 
   d := TTMSFNCThemeDefinition.Create(AcmeDark);
-  d.Extends := 'Modern Dark';
+  d.Extends := 'Fluent Dark';
   d.Mode := tmDark;
   d.Counterpart := AcmeLight;
   d.WithToken(ttAccent, '#FF5A6E').WithMetric(tmxRadiusControl, 6)

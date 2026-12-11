@@ -10,6 +10,7 @@ object Form1: TForm1
   Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
+  OnDestroy = FormDestroy
   PixelsPerInch = 96
   TextHeight = 13
   object DemoHeader: TTMSFNCPanel
@@ -34,10 +35,8 @@ object Form1: TForm1
       Margins.Bottom = 18
       Align = alRight
       TabOrder = 0
+      Kind = tskModes
       ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Left = 24
@@ -66,11 +65,11 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Pick a sample brand or open a .fncbrand file, follow light and dark, import design tokens, edit the brand'
+      Text = 'Generate a light and a dark theme from brand material: sample recipes and design tokens'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

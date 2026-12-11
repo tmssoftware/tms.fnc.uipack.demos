@@ -12,7 +12,7 @@ uses
   FMX.TMSFNCDataGrid, System.Rtti, FMX.TMSFNCDataGridBase,
   FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.Controls.Presentation,
   FMX.StdCtrls, TMS.TMSFNCFilterBuilder,
-  FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCSampleData;
+  FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCDataTools;
 
 type
   TForm1 = class(TForm)
@@ -89,7 +89,7 @@ begin
   if n <> '' then
     Result := TTMSFNCTheme.Resolve(n);
   if not Assigned(Result) then
-    Result := TTMSFNCTheme.Resolve('Modern Light');
+    Result := TTMSFNCTheme.Resolve('Fluent Light');
 end;
 
 function StatusKind(const AStatus: string): TTMSFNCStatusKind;

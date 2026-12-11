@@ -30,8 +30,8 @@ object Form1: TForm1
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
   end
   object lblTitle: TWebLabel
@@ -200,7 +200,7 @@ object Form1: TForm1
     Rules = <>
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

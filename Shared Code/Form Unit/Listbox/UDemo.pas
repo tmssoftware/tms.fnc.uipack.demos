@@ -15,7 +15,7 @@ uses
   {$IFDEF VCL}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, System.Math,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCCustomTreeView, VCL.TMSFNCListBox, VCL.TMSFNCCheckedListBox, VCL.TMSFNCEdit,
   VCL.TMSFNCSegmentedControl, VCL.TMSFNCThemeIcons, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
@@ -24,7 +24,7 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.Math,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCCustomTreeView, FMX.TMSFNCListBox, FMX.TMSFNCCheckedListBox, FMX.TMSFNCEdit,
   FMX.TMSFNCSegmentedControl, FMX.TMSFNCThemeIcons, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
@@ -33,7 +33,7 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCControlLook, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCListBox,
   WEBLib.TMSFNCCheckedListBox, WEBLib.TMSFNCEdit, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCThemeIcons,
   WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,

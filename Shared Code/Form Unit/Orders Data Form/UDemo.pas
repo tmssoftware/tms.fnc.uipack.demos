@@ -21,7 +21,7 @@ uses
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCEdit, VCL.TMSFNCComboBox, VCL.TMSFNCDatePicker, VCL.TMSFNCTrackBar, VCL.TMSFNCSwitch,
   VCL.TMSFNCStackPanel, VCL.TMSFNCScrollBox, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataNavigator,
-  VCL.TMSFNCDataBinding, VCL.TMSFNCSampleData, VCL.TMSFNCTheme,
+  VCL.TMSFNCDataBinding, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
   VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -34,7 +34,7 @@ uses
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCEdit, FMX.TMSFNCComboBox, FMX.TMSFNCDatePicker, FMX.TMSFNCTrackBar, FMX.TMSFNCSwitch,
   FMX.TMSFNCStackPanel, FMX.TMSFNCScrollBox, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataNavigator,
-  FMX.TMSFNCDataBinding, FMX.TMSFNCSampleData, FMX.TMSFNCTheme,
+  FMX.TMSFNCDataBinding, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
   FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -45,7 +45,7 @@ uses
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox,
   WEBLib.TMSFNCDatePicker, WEBLib.TMSFNCTrackBar, WEBLib.TMSFNCSwitch, WEBLib.TMSFNCStackPanel,
   WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataNavigator, WEBLib.TMSFNCDataBinding,
-  WEBLib.TMSFNCSampleData, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;

@@ -36,8 +36,8 @@ object Main: TMain
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
     object DemoTitle: TTMSFNCHTMLText
       Left = 24
@@ -1916,7 +1916,7 @@ object Main: TMain
       Options.Sorting.Enabled = True
       RowCount = 122
       Stroke.Color = 15592168
-      ThemeDropLook = 'Modern Light'
+      ThemeDropLook = 'Fluent Light'
     end
     object TMSFNCKanbanBoard1: TTMSFNCKanbanBoard
       AlignWithMargins = True
@@ -1934,7 +1934,7 @@ object Main: TMain
       TabOrder = 1
       DataSource = AppData.dsDsTask
       DataOptions.KeyField = 'Id'
-      DataOptions.StatusField = 'Status'
+      DataOptions.ColumnField = 'Status'
       DataOptions.OrderField = 'Order'
       DataOptions.TitleField = 'Title'
       Stroke.Color = 15592168
@@ -2035,11 +2035,11 @@ object Main: TMain
       ItemsAppearance.DisabledFill.Color = 16381942
       ItemsAppearance.DisabledStroke.Color = 15592168
       ItemsAppearance.FixedHeight = 25.000000000000000000
-      ThemeDropLook = 'Modern Light'
+      ThemeDropLook = 'Fluent Light'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

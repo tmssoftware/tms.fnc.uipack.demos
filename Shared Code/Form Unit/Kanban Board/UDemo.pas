@@ -440,7 +440,7 @@ begin
     Exit;
   AItem.Title := FCards[I].Title;
   AItem.Text := CardText(I);
-  AItem.Kind := Kinds[FCards[I].Priority];
+  AItem.StatusKind := Kinds[FCards[I].Priority];
   if FLanesCheck.Checked then
     AItem.Lane := FCards[I].Lane
   else

@@ -199,7 +199,7 @@ begin
     end;
     FCards[I].Header.ShowDivider := FDividerCheck.Checked;
     FCards[I].Footer.Visible := FFooterCheck.Checked;
-    FCards[I].Clickable := FClickableCheck.Checked;
+    FCards[I].AllowClick := FClickableCheck.Checked;
     FCards[I].EndUpdate;
   end;
 end;

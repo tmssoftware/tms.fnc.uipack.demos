@@ -16,9 +16,9 @@
 
   Theming: the TTMSFNCThemeManager on the form (Scope tsApplication) themes every FNC control; the
   TTMSFNCThemeSelector and the TTMSFNCAccentSelector in the header switch the theme and its accent
-  by themselves (the accent selector hides in high contrast: HideInHighContrast). The brand picker next to
-  them loads one of the sample brands into the theme manager (TTMSFNCBrand.LoadPreset): the brand's Light
-  and Dark themes replace the theme, and a TTMSFNCBrandLogo in the top bar shows the brand's mark.
+  by themselves (the accent selector hides in high contrast: HideInHighContrast). The picker next to them
+  applies a theme generated from brand material (TTMSFNCThemeGenerator, the samples of UThemeSamples): its
+  Light or Dark theme, and a TTMSFNCThemeLogo in the top bar shows its logo in place of the app mark.
 
   This unit only reacts to the buttons, the filters and the lists. }
 
@@ -35,7 +35,7 @@ uses
   VCL.TMSFNCDataGridCell, VCL.TMSFNCDataGridData, VCL.TMSFNCDataGridBase, VCL.TMSFNCDataGridCore,
   VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridDatabaseAdapter, VCL.TMSFNCTreeViewBase,
   VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView, VCL.TMSFNCCheckedTreeView,
-  VCL.TMSFNCDataBinding, VCL.TMSFNCBrand, VCL.TMSFNCBrandLogo;
+  VCL.TMSFNCDataBinding, VCL.TMSFNCThemeLogo, UThemeSamples;
   {$ENDIF}
   {$IFDEF FMX}
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics,
@@ -46,7 +46,7 @@ uses
   FMX.TMSFNCDataGridCell, FMX.TMSFNCDataGridData, FMX.TMSFNCDataGridBase, FMX.TMSFNCDataGridCore,
   FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridDatabaseAdapter, FMX.TMSFNCTreeViewBase,
   FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView, FMX.TMSFNCCheckedTreeView,
-  FMX.TMSFNCDataBinding, FMX.TMSFNCBrand, FMX.TMSFNCBrandLogo;
+  FMX.TMSFNCDataBinding, FMX.TMSFNCThemeLogo, UThemeSamples;
   {$ENDIF}
 
 type
@@ -146,11 +146,14 @@ type
     procedure ProjectTreeNodeChecked(Sender: TObject; ANode: TTMSFNCTreeViewVirtualNode; AColumn: Integer);
   private
     FLoading: Boolean;
-    FBrandCombo: TTMSFNCComboBox;
-    FBrandLogo: TTMSFNCBrandLogo;
+    FThemeCombo: TTMSFNCComboBox;
+    FThemeLogo: TTMSFNCThemeLogo;
+    FBaseTheme: string;
     procedure FillProjects;
-    procedure CreateBrandPicker;
-    procedure BrandSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure CreateThemePicker;
+    procedure ShowThemeLogo(AVisible: Boolean);
+    procedure ThemeSampleSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure SelectorThemeApplied(Sender: TObject; const AThemeName: string);
   end;
 
 var
@@ -173,74 +176,87 @@ uses
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   FillProjects;
-  CreateBrandPicker;
+  CreateThemePicker;
   { designed for 1440 x 1277: on a smaller screen the window fits the work area }
   if Height > Screen.WorkAreaHeight then
     SetBounds(Left, Round(Screen.WorkAreaTop), Width, Round(Screen.WorkAreaHeight));
 end;
 
-{ the brand picker left of the theme selector and the brand's mark in place of the app mark }
-procedure TForm1.CreateBrandPicker;
+{ the picker of themes generated from brand material left of the theme selector, and their logo in place of the app
+  mark }
+procedure TForm1.CreateThemePicker;
 var
-  names: TStringList;
+  I: Integer;
 begin
-  FBrandCombo := TTMSFNCComboBox.Create(Self);
-  FBrandCombo.Parent := TopBar;
-  FBrandCombo.Style := csDropDownList;
+  FThemeCombo := TTMSFNCComboBox.Create(Self);
+  FThemeCombo.Parent := TopBar;
+  FThemeCombo.Style := csDropDownList;
   {$IFDEF FMX}
-  FBrandCombo.SetBounds(ThemeSelector.Position.X - 176, ThemeSelector.Position.Y, 164, ThemeSelector.Height);
-  FBrandCombo.Anchors := [TAnchorKind.akTop, TAnchorKind.akRight];
+  FThemeCombo.SetBounds(ThemeSelector.Position.X - 176, ThemeSelector.Position.Y, 164, ThemeSelector.Height);
+  FThemeCombo.Anchors := [TAnchorKind.akTop, TAnchorKind.akRight];
   {$ELSE}
   { aligned right like the theme selector, left of it: the top bar has not aligned its controls yet, so their
     positions are not known here }
-  FBrandCombo.AlignWithMargins := True;
-  FBrandCombo.Margins.Assign(ThemeSelector.Margins);
-  FBrandCombo.SetBounds(ThemeSelector.Left - 1, ThemeSelector.Top, Round(164 * CurrentPPI / 96), ThemeSelector.Height);
-  FBrandCombo.Align := alRight;
+  FThemeCombo.AlignWithMargins := True;
+  FThemeCombo.Margins.Assign(ThemeSelector.Margins);
+  FThemeCombo.SetBounds(ThemeSelector.Left - 1, ThemeSelector.Top, Round(164 * CurrentPPI / 96), ThemeSelector.Height);
+  FThemeCombo.Align := alRight;
   {$ENDIF}
-  FBrandCombo.Items.Add('No brand');
-  names := TTMSFNCBrand.PresetNames;
-  try
-    FBrandCombo.Items.AddStrings(names);
-  finally
-    names.Free;
-  end;
-  FBrandCombo.ItemIndex := 0;
-  FBrandCombo.OnItemSelected := BrandSelected;
+  FThemeCombo.Items.Add('No brand');
+  for I := 0 to ThemeSampleCount - 1 do
+    FThemeCombo.Items.Add(ThemeSampleName(I));
+  FThemeCombo.ItemIndex := 0;
+  FThemeCombo.OnItemSelected := ThemeSampleSelected;
+  FBaseTheme := ThemeManager.Theme;
+  ThemeSelector.OnAfterApplyTheme := SelectorThemeApplied;
 
-  FBrandLogo := TTMSFNCBrandLogo.Create(Self);
-  FBrandLogo.Parent := TopBar;
-  FBrandLogo.Kind := blkMark;
-  FBrandLogo.Align := AppMark.Align;
-  FBrandLogo.Margins.Assign(AppMark.Margins);
+  FThemeLogo := TTMSFNCThemeLogo.Create(Self);
+  FThemeLogo.Parent := TopBar;
+  FThemeLogo.Align := AppMark.Align;
+  FThemeLogo.Margins.Assign(AppMark.Margins);
   {$IFDEF FMX}
-  FBrandLogo.Position.X := AppMark.Position.X - 1;
+  FThemeLogo.Position.X := AppMark.Position.X - 1;
   {$ELSE}
-  FBrandLogo.AlignWithMargins := AppMark.AlignWithMargins;
-  FBrandLogo.Left := AppMark.Left - 1;
+  FThemeLogo.AlignWithMargins := AppMark.AlignWithMargins;
+  FThemeLogo.Left := AppMark.Left - 1;
   {$ENDIF}
-  FBrandLogo.Width := AppMark.Width;
-  FBrandLogo.Visible := False;
+  FThemeLogo.Height := AppMark.Height;
+  FThemeLogo.HorizontalAlign := gtaLeading;
+  FThemeLogo.Visible := False;
 end;
 
-procedure TForm1.BrandSelected(Sender: TObject; AText: string; AItemIndex: Integer);
-var
-  b: TTMSFNCBrand;
+{ the logo of the theme in effect, as wide as it is drawn at the height of the app mark, or the app mark }
+procedure TForm1.ShowThemeLogo(AVisible: Boolean);
 begin
-  if AItemIndex <= 0 then
-    ThemeManager.Brand := nil
+  if AVisible then
+    FThemeLogo.Width := Ceil(FThemeLogo.LogoImage.ContentWidth(FThemeLogo.Height));
+  FThemeLogo.Visible := AVisible;
+  AppMark.Visible := not AVisible;
+end;
+
+procedure TForm1.ThemeSampleSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+var
+  t: TTMSFNCResolvedTheme;
+  n: string;
+begin
+  if AItemIndex > 0 then
+    n := RegisterThemeSample(AItemIndex - 1)
   else
-  begin
-    b := TTMSFNCBrand.Create;
-    try
-      if b.LoadPreset(AText) then
-        ThemeManager.Brand := b;
-    finally
-      b.Free;
-    end;
-  end;
-  FBrandLogo.Visible := AItemIndex > 0;
-  AppMark.Visible := AItemIndex <= 0;
+    n := FBaseTheme;
+  { the theme in the mode in effect; the manager takes the other mode when it follows the system }
+  t := TTMSFNCTheme.Resolve(ThemeManager.ActiveTheme);
+  ThemeManager.Theme := TTMSFNCTheme.ThemeForMode(n, Assigned(t) and (t.Mode = tmDark));
+  ShowThemeLogo(AItemIndex > 0);
+end;
+
+{ a theme picked in the selector replaces the generated one; following the system keeps it }
+procedure TForm1.SelectorThemeApplied(Sender: TObject; const AThemeName: string);
+begin
+  if (FThemeCombo.ItemIndex <= 0) or
+    SameText(TTMSFNCTheme.ThemeFamily(ThemeManager.ActiveTheme), FThemeCombo.Items[FThemeCombo.ItemIndex]) then
+    Exit;
+  FThemeCombo.ItemIndex := 0;
+  ShowThemeLogo(False);
 end;
 
 { the detail card into the record (the binder shows the record again afterwards) }

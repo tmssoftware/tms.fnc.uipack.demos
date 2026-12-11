@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCCustomScrollControl, FMX.TMSFNCDataGridData, FMX.TMSFNCCustomGrid,
   FMX.TMSFNCDataGrid, FMX.TMSFNCImage, FMX.TMSFNCTreeViewBase,
   FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
-  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, FMX.TMSFNCControlLook,
+  FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
   FMX.TMSFNCNavigationPanel, FMX.TMSFNCPanel, FMX.ListBox, FMX.TMSFNCColorPicker,
   FMX.TMSFNCCalendar, FMX.TMSFNCButton, FMX.TMSFNCTrackBar, FMX.TMSFNCColorSelector, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
   FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, System.Rtti,
@@ -63,9 +63,10 @@ const
   pnls: array[0..2] of string = ('Grid', 'Treeview', 'Image');
 begin
   TMSFNCDataGrid1.LoadFromCSVData('CARS.csv');
-  { 8.0: pill shaped items of the Modern look and the brand logo of the theme in the header }
+  { 8.0: pill shaped items of the Modern look and the logo of the theme in the header (a theme generated from
+    brand material carries one) }
   TMSFNCNavigationPanel1.Look := lkModern;
-  TMSFNCNavigationPanel1.ShowBrandLogo := True;
+  TMSFNCNavigationPanel1.ShowLogo := True;
   for I := 0 to Length(pnls) -  1 do
   begin
     with TMSFNCNavigationPanel1.Panels.Add do

@@ -9,7 +9,7 @@ uses
   FMX.TMSFNCGraphicsTypes, System.Rtti, FMX.TMSFNCDataGridCell,
   FMX.TMSFNCDataGridData, FMX.TMSFNCDataGridBase, FMX.TMSFNCDataGridCore,
   FMX.TMSFNCDataGridRenderer, Data.Bind.Components, Data.Bind.DBScope, Data.DB,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCDataGridDatabaseAdapter,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCDataGridDatabaseAdapter, FMX.TMSFNCDataTools,
   FMX.TMSFNCCustomControl, FMX.TMSFNCDataGrid, FMX.Layouts, Fmx.Bind.Navigator,
   FMX.Controls.Presentation, FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Error, FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def,
@@ -51,7 +51,7 @@ type
     procedure OptionsChanged(Sender: TObject);
     procedure ValidateCell(Sender: TObject; ACell: TTMSFNCDataGridCellCoord; AField: TField;
       var AValue: TTMSFNCDataGridCellValue; var AError: string);
-    procedure PostError(Sender: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
+    procedure PostError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
   public
     { Public declarations }
     procedure SetText;
@@ -109,7 +109,7 @@ begin
   TMSFNCDataGrid1.Options.Filtering.Enabled := True;
   TMSFNCDataGridDatabaseAdapter1.KeyFields := 'CustomerID';
   TMSFNCDataGridDatabaseAdapter1.OnValidateCell := ValidateCell;
-  TMSFNCDataGridDatabaseAdapter1.OnPostError := PostError;
+  TMSFNCDataGridDatabaseAdapter1.OnDataPostError := PostError;
   FDConnection1.Connected := True;
 end;
 
@@ -176,7 +176,7 @@ begin
     FStatus.Text := 'Saved ' + AField.FieldName + ' of ' + TMSFNCDataGridDatabaseAdapter1.DataSource.DataSet.FieldByName('CompanyName').AsString + '.';
 end;
 
-procedure TForm130.PostError(Sender: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataGridDatabaseAdapterPostErrorAction);
+procedure TForm130.PostError(Sender: TObject; AItem: TObject; AError: Exception; var AMessage: string; var AAction: TTMSFNCDataPostErrorAction);
 begin
   FStatus.Text := '<font color="var(--error)">The record was not saved: ' + AError.Message + '</font>';
   AAction := dpeKeepEditing;

@@ -50,8 +50,8 @@ object Form2: TForm2
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
     object QuizCaption: TTMSFNCHTMLText
       AlignWithMargins = True
@@ -5040,7 +5040,7 @@ object Form2: TForm2
     Margins.Bottom = 16
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 760
     Top = 160
   end

@@ -12,7 +12,7 @@
   drops down the vendor names and writes the VendorID of the record (the adapter's UseLookupEditor, on by default).
 
   Page "Customers and orders": two linked tables as node levels (DataOptions.Levels), each with its own columns,
-  the status drawn as pills (Columns[].StatusValues) and the company as an avatar (Columns[].Avatar)
+  the status drawn as pills (Columns[].StatusValues) and the company as an avatar (Columns[].ShowAvatar)
   and a caption row (LevelHeaders); the lines of the selected order appear in a data grid through the level's
   MasterDetail. }
 
@@ -28,7 +28,7 @@ uses
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCTabSet, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
   VCL.TMSFNCTreeViewDatabaseAdapter,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCDataNavigator, VCL.TMSFNCSampleData, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  VCL.TMSFNCDataGrid, VCL.TMSFNCDataNavigator, VCL.TMSFNCDataTools, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -40,7 +40,7 @@ uses
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCTabSet, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
   FMX.TMSFNCTreeViewDatabaseAdapter,
-  FMX.TMSFNCDataGrid, FMX.TMSFNCDataNavigator, FMX.TMSFNCSampleData, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  FMX.TMSFNCDataGrid, FMX.TMSFNCDataNavigator, FMX.TMSFNCDataTools, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -49,7 +49,7 @@ uses
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTabSet, WEBLib.TMSFNCTreeViewData,
   WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCTreeView, WEBLib.TMSFNCTreeViewDatabaseAdapter, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataNavigator,
-  WEBLib.TMSFNCSampleData, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;
 
@@ -398,7 +398,7 @@ begin
   { the bound columns: the status as pills coloured by the theme, the company as an avatar }
   if FOrdersTree.Columns.Count > 3 then
   begin
-    FOrdersTree.Columns[0].Avatar := True;
+    FOrdersTree.Columns[0].ShowAvatar := True;
     FOrdersTree.Columns[3].StatusValues.Text := 'Shipped=Success'#13#10'Open=Info'#13#10'Packing=Warning'#13#10'Late=Error';
   end;
 end;

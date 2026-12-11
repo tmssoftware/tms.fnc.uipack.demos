@@ -50,8 +50,8 @@ object Form1: TForm1
       TabOrder = 20
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Modern Light=Light'
-        'Modern Dark=Dark')
+        'Fluent Light=Light'
+        'Fluent Dark=Dark')
     end
     object ChannelCaption: TTMSFNCHTMLText
       Left = 16
@@ -401,7 +401,7 @@ object Form1: TForm1
     Margins.Bottom = 16
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 760
     Top = 160
   end

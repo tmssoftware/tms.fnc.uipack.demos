@@ -8,7 +8,7 @@ uses
   VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
   VCL.TMSFNCImage, VCL.TMSFNCCustomScrollControl, VCL.TMSFNCDataGridData,
   VCL.TMSFNCCustomGrid, VCL.TMSFNCDataGrid, Vcl.ExtCtrls, VCL.TMSFNCCustomComponent,
-  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCControlLook, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
+  VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks, VCL.TMSFNCNavigationPanel, VCL.TMSFNCPanel,
   Vcl.StdCtrls, Vcl.ComCtrls, Vcl.TMSFNCColorPicker, VCL.TMSFNCColorSelector,
   VCL.TMSFNCCalendar, VCL.TMSFNCButton, VCL.TMSFNCTrackBar, VCL.TMSFNCTypes, VCL.TMSFNCUtils,
   VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridCell,
@@ -62,9 +62,10 @@ const
   pnls: array[0..2] of string = ('Grid', 'Treeview', 'Image');
 begin
   TMSFNCDataGrid1.LoadFromCSVData('CARS.csv');
-  { 8.0: pill shaped items of the Modern look and the brand logo of the theme in the header }
+  { 8.0: pill shaped items of the Modern look and the logo of the theme in the header (a theme generated from
+    brand material carries one) }
   TMSFNCNavigationPanel1.Look := lkModern;
-  TMSFNCNavigationPanel1.ShowBrandLogo := True;
+  TMSFNCNavigationPanel1.ShowLogo := True;
   for I := 0 to Length(pnls) -  1 do
   begin
     with TMSFNCNavigationPanel1.Panels.Add do

@@ -6,18 +6,20 @@
   TTMSFNCPlanner. Copy the project, rename the form and replace the sample items with your own.
 
   Theme
-    ThemeManager (Theme = 'Modern Light', Scope = tsApplication) themes every FNC control of the
+    ThemeManager (Theme = 'Fluent Light', Scope = tsApplication) themes every FNC control of the
     application: planner grid, time line, resources, header. DemoThemeSelector switches between
     Light and Dark; its "Follow system" switch makes the application follow the light/dark setting
     of the operating system (TTMSFNCTheme.SetFollowSystem(True) does the same in code).
     ThemeManager.Theme = '' gives the classic FNC look of earlier versions.
 
   Brand it
-    - ThemeManager.Accent: your accent color on top of the theme.
-    - ThemeManager.Brand (stored in the form) or ThemeManager.BrandFile := 'mybrand.fncbrand' (a
-      .fncbrand file loaded at run time; a relative name is next to the executable): your own Light
-      and Dark themes, used following ThemeManager.BrandMode (default: follow the system).
-    - ThemeManager.TitleBar := tbTheme (or tbBrand): the window title bar in the theme's colors.
+    - TTMSFNCTheme.SetThemeAccent(ThemeManager.ActiveTheme, <color>): your accent color in the theme
+      (its Light and Dark mode).
+    - Your own Light and Dark themes from brand material (a web site, a logo, design tokens, one
+      color): the theme manager's Quick setup > Generate theme from brand... in the designer (the
+      themes are stored in ThemeManager.CustomTheme), or TTMSFNCThemeGenerator in code
+      (TTMSFNCTheme.LoadFromText(Generator.SaveThemesToText)); then ThemeManager.Theme := '<Name> Light'.
+    - ThemeManager.TitleBar := tbTheme (or tbAccent): the window title bar in the theme's colors.
     - DemoTitle / DemoDescription: your application's name and a one-line description.
     Do not set colors or font names on the controls in the Object Inspector: such a value is yours
     and survives every theme switch. The one exception here is Items[].Color: the category of a
@@ -117,7 +119,7 @@ begin
   if n <> '' then
     Result := TTMSFNCTheme.Resolve(n);
   if not Assigned(Result) then
-    Result := TTMSFNCTheme.Resolve('Modern Light');
+    Result := TTMSFNCTheme.Resolve('Fluent Light');
 end;
 
 function TForm1.IsSelected(AItem: TTMSFNCPlannerItem): Boolean;

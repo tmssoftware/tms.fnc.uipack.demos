@@ -2,7 +2,7 @@
 
 { TMS FNC UI Pack - App Shell
 
-  The new controls of 8.0 together, the way an application uses them: a menu bar and the brand logo on top, a
+  The new controls of 8.0 together, the way an application uses them: a menu bar and the theme logo on top, a
   split view rail that switches the pages, a breadcrumb that follows the navigation, a dashboard of cards and a
   team list that shows a skeleton while it loads, a project list with a header control, an accordion of
   expanders, an onboarding stepper and toasts for every action. Switch the theme in the header: the whole shell
@@ -18,8 +18,8 @@ uses
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCMenuBar,
   VCL.TMSFNCSplitView, VCL.TMSFNCBreadcrumb, VCL.TMSFNCScrollBox, VCL.TMSFNCStackPanel, VCL.TMSFNCCardPanel,
   VCL.TMSFNCRepeater, VCL.TMSFNCListView, VCL.TMSFNCHeaderControl, VCL.TMSFNCGroupBox, VCL.TMSFNCStepper,
-  VCL.TMSFNCSkeleton, VCL.TMSFNCToast, VCL.TMSFNCAvatar, VCL.TMSFNCBadge, VCL.TMSFNCDivider, VCL.TMSFNCBrandLogo,
-  VCL.TMSFNCThemeSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCSampleData, VCL.TMSFNCTheme,
+  VCL.TMSFNCSkeleton, VCL.TMSFNCToast, VCL.TMSFNCAvatar, VCL.TMSFNCBadge, VCL.TMSFNCDivider, VCL.TMSFNCThemeLogo,
+  VCL.TMSFNCThemeSelector, VCL.TMSFNCAccentSelector, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -29,8 +29,8 @@ uses
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCMenuBar,
   FMX.TMSFNCSplitView, FMX.TMSFNCBreadcrumb, FMX.TMSFNCScrollBox, FMX.TMSFNCStackPanel, FMX.TMSFNCCardPanel,
   FMX.TMSFNCRepeater, FMX.TMSFNCListView, FMX.TMSFNCHeaderControl, FMX.TMSFNCGroupBox, FMX.TMSFNCStepper,
-  FMX.TMSFNCSkeleton, FMX.TMSFNCToast, FMX.TMSFNCAvatar, FMX.TMSFNCBadge, FMX.TMSFNCDivider, FMX.TMSFNCBrandLogo,
-  FMX.TMSFNCThemeSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCSampleData, FMX.TMSFNCTheme,
+  FMX.TMSFNCSkeleton, FMX.TMSFNCToast, FMX.TMSFNCAvatar, FMX.TMSFNCBadge, FMX.TMSFNCDivider, FMX.TMSFNCThemeLogo,
+  FMX.TMSFNCThemeSelector, FMX.TMSFNCAccentSelector, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -41,7 +41,7 @@ uses
   WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCRepeater,
   WEBLib.TMSFNCListView, WEBLib.TMSFNCHeaderControl, WEBLib.TMSFNCGroupBox, WEBLib.TMSFNCStepper,
   WEBLib.TMSFNCSkeleton, WEBLib.TMSFNCToast, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCBadge, WEBLib.TMSFNCDivider,
-  WEBLib.TMSFNCBrandLogo, WEBLib.TMSFNCThemeSelector, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCSampleData,
+  WEBLib.TMSFNCThemeLogo, WEBLib.TMSFNCThemeSelector, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCDataTools,
   WEBLib.TMSFNCTheme,
   {$ENDIF}
   UDemoLayout;
@@ -58,7 +58,7 @@ type
     FLayout: TDemoLayout;
     FContent: TTMSFNCPanel;
     FMenuBar: TTMSFNCMenuBar;
-    FLogo: TTMSFNCBrandLogo;
+    FLogo: TTMSFNCThemeLogo;
     FSplit: TTMSFNCSplitView;
     FBreadcrumb: TTMSFNCBreadcrumb;
     FPages: array[0..3] of TTMSFNCPanel;
@@ -107,7 +107,7 @@ type
     procedure MenuItemClick(Sender: TObject);
     procedure RailChanged(Sender: TObject);
     procedure BreadcrumbClick(Sender: TObject; AIndex: Integer);
-    procedure TeamDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; AIndex: Integer; ARect: TRectF;
+    procedure TeamDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer;
       var AAllow: Boolean; var ADefaultDraw: Boolean);
     procedure TeamClick(Sender: TObject; AIndex: Integer; AControl: TControl);
     procedure CardClick(Sender: TObject; APart: TTMSFNCCardPanelPart);
@@ -194,14 +194,13 @@ begin
   FContent.Fill.Kind := gfkSolid;
   FContent.Stroke.Kind := gskSolid;
 
-  { the top bar: brand logo and the menu bar }
+  { the top bar: the logo of the theme (when it has one) and the menu bar }
   bar := FLayout.AddPanel(FContent, daTop, 36, 1, 1, 1, 0);
   bar.Fill.Kind := gfkNone;
   bar.Stroke.Kind := gskNone;
-  FLogo := TTMSFNCBrandLogo.Create(Self);
+  FLogo := TTMSFNCThemeLogo.Create(Self);
   FLogo.Parent := bar;
   FLayout.Place(FLogo, daLeft, 180, 8, 2, 8, 2);
-  FLogo.Kind := blkMarkAndAppName;
   FMenuBar := TTMSFNCMenuBar.Create(Self);
   FMenuBar.Parent := bar;
   FLayout.Place(FMenuBar, daClient, 0, 0, 2, 0, 2);
@@ -626,7 +625,7 @@ begin
     ShowPage(0);
 end;
 
-procedure TForm1.TeamDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; AIndex: Integer; ARect: TRectF;
+procedure TForm1.TeamDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer;
   var AAllow: Boolean; var ADefaultDraw: Boolean);
 begin
   { the template takes the values of the task about to be drawn }

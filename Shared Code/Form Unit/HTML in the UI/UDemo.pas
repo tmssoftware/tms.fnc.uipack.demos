@@ -17,7 +17,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
   VCL.TMSFNCListBox, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCore,
-  VCL.TMSFNCKanbanBoard, VCL.TMSFNCHTMLEditor, VCL.TMSFNCSampleData,
+  VCL.TMSFNCKanbanBoard, VCL.TMSFNCHTMLEditor, VCL.TMSFNCDataTools,
   VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -27,7 +27,7 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
   FMX.TMSFNCListBox, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCore,
-  FMX.TMSFNCKanbanBoard, FMX.TMSFNCHTMLEditor, FMX.TMSFNCSampleData,
+  FMX.TMSFNCKanbanBoard, FMX.TMSFNCHTMLEditor, FMX.TMSFNCDataTools,
   FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
   {$ENDIF}
 
@@ -36,7 +36,7 @@ uses
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCListBox, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCore,
-  WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCHTMLEditor, WEBLib.TMSFNCSampleData, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCHTMLEditor, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
   UDemoLayout;
@@ -221,16 +221,16 @@ begin
   c := FBoard.Columns.Add;
   c.HeaderText := 'To do';
   it := c.AddItem('<b>Theme the demos</b><br><font color="var(--text-secondary)">22 of 57 done</font>');
-  it.Kind := tskInfo;
+  it.StatusKind := tskInfo;
   c.AddItem('<b>Write the release notes</b><br><span style="color:var(--text-secondary)">docs, 2 days</span>');
   c := FBoard.Columns.Add;
   c.HeaderText := 'Doing';
   it := c.AddItem('<b>HTML engine in the grid</b><br><span style="color:theme:accent">in review</span>');
-  it.Kind := tskWarning;
+  it.StatusKind := tskWarning;
   c := FBoard.Columns.Add;
   c.HeaderText := 'Done';
   it := c.AddItem('<b>Kanban DataSource</b><br><span style="color:var(--success)">merged</span>');
-  it.Kind := tskSuccess;
+  it.StatusKind := tskSuccess;
   FBoard.EndUpdate;
 end;
 

@@ -17,26 +17,21 @@ uses
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup, VCL.TMSFNCSurfaceMaterial,
-  VCL.TMSFNCSurfaceMaterialPainter, VCL.TMSFNCWindowBackdrop, VCL.TMSFNCSystemPreferences,
+  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup, VCL.TMSFNCLooks,
   {$ENDIF}
-
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCSurfaceMaterial,
-  FMX.TMSFNCSurfaceMaterialPainter, FMX.TMSFNCWindowBackdrop, FMX.TMSFNCSystemPreferences,
+  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCLooks,
   {$ENDIF}
-
   {$IFDEF WEBLIB}
   SysUtils, Classes, JS, Web, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
-  WEBLib.TMSFNCPopup, WEBLib.TMSFNCSurfaceMaterial, WEBLib.TMSFNCSurfaceMaterialPainter,
-  WEBLib.TMSFNCWindowBackdrop, WEBLib.TMSFNCSystemPreferences,
+  WEBLib.TMSFNCPopup, WEBLib.TMSFNCLooks,
   {$ENDIF}
   UDemoLayout;
 
@@ -175,7 +170,7 @@ begin
   { a pane: side navigation and split view panes }
   pane := TDemoPane.Create(Self);
   pane.Parent := FContent;
-  FLayout.Place(pane, daLeft, 220, 0, 0, 8, 0);
+  FLayout.Place(pane, daLeft, 220, 0, 0, 8, 8);
   pane.Header.Visible := False;
   FLayout.AddCaption(pane, 'Pane');
   FLayout.AddText(pane, 'Navigation and split view panes. Glass themes draw them as glass over what is behind.', 80);
@@ -184,7 +179,8 @@ begin
   card := FLayout.AddPanel(FContent, daTop, 150, 0, 0, 0, 8);
   FLayout.AddCaption(card, 'Card');
   FLayout.AddText(card, 'Panels, lists, grids and trees hold content: every theme draws them solid.', 60);
-  card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
+  { a margin like the other samples: a panel docked without one is drawn square, as a part of the window }
+  card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 8);
   FLayout.AddCaption(card, 'Window');
   {$IFDEF WEBLIB}
   FLayout.AddText(card, 'The page takes the color of the window backdrop around the surfaces. Bars, panes, pop-ups '
@@ -305,18 +301,24 @@ end;
 procedure TForm1.UpdateStatus;
 var
   t: TTMSFNCResolvedTheme;
-  b: TTMSFNCWindowBackdrop;
+  asked, b: TTMSFNCWindowBackdrop;
   l: TTMSFNCWindowBackdropLimit;
   limits: TTMSFNCWindowBackdropLimits;
   s: string;
 begin
-  t := TTMSFNCTheme.Resolve(ThemeManager.ActiveTheme);
-  b := TTMSFNCWindowBackdropProvider.Requested(ThemeManager.WindowBackdrop, t);
-  if b = wbdNone then
+  { the theme and the backdrop in effect on the form, also when another theme manager set them }
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.EffectiveThemeName(Self));
+  asked := TTMSFNCTheme.WindowBackdropOf(Self);
+  limits := TTMSFNCWindowBackdropProvider.Limits(Self, asked, t);
+  b := TTMSFNCWindowBackdropProvider.Effective(asked, t);
+  if wblGlassAcrylic in limits then
+    b := wbdAcrylic;
+  if b <> wbdNone then
+    s := BackdropCaptions[b] + {$IFDEF WEBLIB}'.'{$ELSE}' in the title bar and the window.'{$ENDIF}
+  else if TTMSFNCWindowBackdropProvider.Requested(asked, t) = wbdNone then
     s := 'No window backdrop: the form shows the window color of the theme.'
   else
-    s := BackdropCaptions[b] + {$IFDEF WEBLIB}'.'{$ELSE}' in the title bar and the window.'{$ENDIF};
-  limits := TTMSFNCWindowBackdropProvider.Limits(Self, ThemeManager.WindowBackdrop, t);
+    s := 'No window backdrop.';
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then
       s := s + ' ' + TTMSFNCWindowBackdropProvider.LimitText(l);
