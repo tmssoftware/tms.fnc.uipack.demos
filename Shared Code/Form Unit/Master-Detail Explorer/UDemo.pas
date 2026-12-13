@@ -64,10 +64,9 @@ type
     FPageRadios: array[TDemoPage] of TTMSFNCRadioButton;
     FBar: TTMSFNCPanel;
     FTreeBar: TTMSFNCPanel;
+    FExpandBar: TTMSFNCPanel;
     FTemplate: TTMSFNCSegmentedControl;
     FPlacement: TTMSFNCSegmentedControl;
-    FExpandButton: TTMSFNCButton;
-    FCollapseButton: TTMSFNCButton;
     FToolBarCheck: TTMSFNCCheckBox;
     FPeekCheck: TTMSFNCCheckBox;
     FLineCardsCheck: TTMSFNCCheckBox;
@@ -133,6 +132,9 @@ const
   Prices: array[0..5] of Double = (39.5, 89, 64.9, 129, 199, 59);
   Contacts: array[0..3] of string = ('Purchasing', 'Accounting', 'Warehouse', 'Management');
   MiddleDot = #$00B7;
+  { one format for the dates and amounts of both pages }
+  DateFormat = 'd mmm yyyy';
+  AmountFormat = '#,##0.00';
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -159,6 +161,7 @@ begin
   { customers, the master table }
   names := TTMSFNCSampleData.Customers;
   FCustomers := FLayout.NewDataSet;
+  FCustomers.Name := 'Customers';
   { the visible fields first: the expander of a master row is drawn in the first column }
   FCustomers.FieldDefs.Add('Company', ftString, 40);
   FCustomers.FieldDefs.Add('City', ftString, 30);
@@ -178,6 +181,8 @@ begin
 
   { orders, linked to the customers: the grid finds this detail table through MasterSource }
   FOrders := FLayout.NewDataSet;
+  { the name is the caption of the detail (its tab) }
+  FOrders.Name := 'Orders';
   FOrders.FieldDefs.Add('Number', ftString, 10);
   FOrders.FieldDefs.Add('OrderDate', ftDate);
   FOrders.FieldDefs.Add('Status', ftString, 20);
@@ -222,7 +227,8 @@ begin
   FOrders.FieldByName('OrderID').Visible := False;
   FOrders.FieldByName('Number').DisplayLabel := 'Order';
   FOrders.FieldByName('OrderDate').DisplayLabel := 'Date';
-  TFloatField(FOrders.FieldByName('Total')).DisplayFormat := '#,##0.00';
+  TDateField(FOrders.FieldByName('OrderDate')).DisplayFormat := DateFormat;
+  TFloatField(FOrders.FieldByName('Total')).DisplayFormat := AmountFormat;
   FOrders.IndexFieldNames := 'CustomerID';
   FOrders.MasterSource := FCustomersSource;
   FOrders.MasterFields := 'CustomerID';
@@ -230,6 +236,7 @@ begin
 
   { order lines, the nested level under an order }
   FLines := FLayout.NewDataSet;
+  FLines.Name := 'Lines';
   FLines.FieldDefs.Add('Product', ftString, 30);
   FLines.FieldDefs.Add('Quantity', ftInteger);
   FLines.FieldDefs.Add('Price', ftFloat);
@@ -251,7 +258,7 @@ begin
       FLines.Post;
     end;
   FLines.FieldByName('LineID').Visible := False;
-  TFloatField(FLines.FieldByName('Price')).DisplayFormat := '#,##0.00';
+  TFloatField(FLines.FieldByName('Price')).DisplayFormat := AmountFormat;
   FLines.IndexFieldNames := 'OrderID';
   FLines.MasterSource := FOrdersSource;
   FLines.MasterFields := 'OrderID';
@@ -294,6 +301,10 @@ begin
   Result.Parent := AParent;
   FLayout.Place(Result, daClient, 0, 0, 0, 0, 0);
   Result.FixedColumnCount := 0;
+  { a row is a record: a click selects the whole row }
+  Result.Options.Selection.Mode := gsmSingleRow;
+  { a detail is as high as its records up to this height; the grid scrolls past it }
+  Result.MasterDetail.DetailHeight := FLayout.Size(360);
 end;
 
 procedure TForm1.CreateContent;
@@ -314,6 +325,7 @@ begin
   FTemplate.Items.AddItem('Tabs');
   FTemplate.Items.AddItem('Cards');
   FTemplate.ItemIndex := 0;
+  FTemplate.AutoSize := True;
   FTemplate.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SettingChanged;
   FPlacement := TTMSFNCSegmentedControl.Create(Self);
   FPlacement.Parent := FBar;
@@ -322,11 +334,16 @@ begin
   FPlacement.Items.AddItem('Detail view');
   FPlacement.Items.AddItem('Drill-down');
   FPlacement.ItemIndex := 0;
+  FPlacement.AutoSize := True;
   FPlacement.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SettingChanged;
-  FCollapseButton := FLayout.AddButton(FBar, 'Collapse all', {$IFDEF WEBLIB}@{$ENDIF}CollapseAllClick);
-  FLayout.Place(FCollapseButton, daRight, 100, 6, 4, 0, 4);
-  FExpandButton := FLayout.AddButton(FBar, 'Expand all', {$IFDEF WEBLIB}@{$ENDIF}ExpandAllClick);
-  FLayout.Place(FExpandButton, daRight, 100, 6, 4, 0, 4);
+  { the buttons in a panel of their own: it is hidden as a whole where they do not apply }
+  FExpandBar := FLayout.AddPanel(FBar, daRight, 212, 0, 0, 0, 0);
+  FExpandBar.Fill.Kind := gfkNone;
+  FExpandBar.Stroke.Kind := gskNone;
+  b := FLayout.AddButton(FExpandBar, 'Collapse all', {$IFDEF WEBLIB}@{$ENDIF}CollapseAllClick);
+  FLayout.Place(b, daRight, 100, 6, 4, 0, 4);
+  b := FLayout.AddButton(FExpandBar, 'Expand all', {$IFDEF WEBLIB}@{$ENDIF}ExpandAllClick);
+  FLayout.Place(b, daRight, 100, 6, 4, 0, 4);
 
   { the options of the tree grid page }
   FTreeBar := FLayout.AddPanel(FContent, daTop, 40, 0, 0, 0, 12);
@@ -414,9 +431,9 @@ begin
     for I := 1 to n do
     begin
       ADetail.Cells[0, I] := TTMSFNCSampleData.FormatID(AMasterRow * 10 + I, 4);
-      ADetail.Cells[1, I] := FormatDateTime('yyyy-mm-dd', EncodeDate(2026, 1 + (AMasterRow + I) mod 12, 1 + (I * 9) mod 28));
+      ADetail.Cells[1, I] := FormatDateTime(DateFormat, EncodeDate(2026, 1 + (AMasterRow + I) mod 12, 1 + (I * 9) mod 28));
       ADetail.Cells[2, I] := Products[(AMasterRow + I) mod Length(Products)];
-      ADetail.Cells[3, I] := TTMSFNCSampleData.FormatMoney(Prices[(AMasterRow + I) mod Length(Prices)] * (1 + I mod 4));
+      ADetail.Cells[3, I] := FormatFloat(AmountFormat, Prices[(AMasterRow + I) mod Length(Prices)] * (1 + I mod 4));
     end;
     ADetail.ColumnWidths[0] := FLayout.Size(90);
     ADetail.ColumnWidths[1] := FLayout.Size(110);
@@ -649,8 +666,7 @@ begin
   end;
 
   { expanding every row only makes sense for details under the rows }
-  FExpandButton.Enabled := p = mdpInline;
-  FCollapseButton.Enabled := p = mdpInline;
+  FExpandBar.Visible := p = mdpInline;
   FNestedCheck.Enabled := FPage = dpDatabase;
   FLineCardsCheck.Enabled := (FPage = dpDatabase) and FNestedCheck.Checked;
   FEditingCheck.Enabled := FPage = dpDatabase;
