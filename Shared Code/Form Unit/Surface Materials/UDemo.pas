@@ -39,6 +39,7 @@ type
   { the surfaces of the demo, each with its role: the theme gives every role its material }
   TDemoBar = class(TTMSFNCPanel);
   TDemoPane = class(TTMSFNCPanel);
+  TDemoCard = class(TTMSFNCPanel);
   TDemoPopupContent = class(TTMSFNCPanel);
   TDemoDialogContent = class(TTMSFNCPanel);
 
@@ -145,7 +146,8 @@ procedure TForm1.CreateContent;
 var
   bar: TDemoBar;
   pane: TDemoPane;
-  card: TTMSFNCPanel;
+  card: TDemoCard;
+  window: TTMSFNCPanel;
   {$IFDEF WEBLIB}
   scene: TJSHTMLElement;
   {$ENDIF}
@@ -176,17 +178,20 @@ begin
   FLayout.AddText(pane, 'Navigation and split view panes. Glass themes draw them as glass over what is behind.', 80);
 
   { cards: content stays solid, so it always reads }
-  card := FLayout.AddPanel(FContent, daTop, 150, 0, 0, 0, 8);
+  card := TDemoCard.Create(Self);
+  card.Parent := FContent;
+  FLayout.Place(card, daTop, 150, 0, 0, 0, 8);
+  card.Header.Visible := False;
   FLayout.AddCaption(card, 'Card');
   FLayout.AddText(card, 'Panels, lists, grids and trees hold content: every theme draws them solid.', 60);
   { a margin like the other samples: a panel docked without one is drawn square, as a part of the window }
-  card := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 8);
-  FLayout.AddCaption(card, 'Window');
+  window := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 8);
+  FLayout.AddCaption(window, 'Window');
   {$IFDEF WEBLIB}
-  FLayout.AddText(card, 'The page takes the color of the window backdrop around the surfaces. Bars, panes, pop-ups '
+  FLayout.AddText(window, 'The page takes the color of the window backdrop around the surfaces. Bars, panes, pop-ups '
     + 'and dialogs of the Glass themes blur the page behind them.', 80);
   {$ELSE}
-  FLayout.AddText(card, 'The form shows the window backdrop around the surfaces: Mica (Modern), glass (Glass) or '
+  FLayout.AddText(window, 'The form shows the window backdrop around the surfaces: Mica (Modern), glass (Glass) or '
     + 'the color of the theme. Move the window: Mica follows the wallpaper behind it.', 80);
   {$ENDIF}
 end;
@@ -328,6 +333,7 @@ end;
 initialization
   TTMSFNCSurfaceMaterials.RegisterRole(TDemoBar, sfrBar);
   TTMSFNCSurfaceMaterials.RegisterRole(TDemoPane, sfrPane);
+  TTMSFNCSurfaceMaterials.RegisterRole(TDemoCard, sfrCard);
   TTMSFNCSurfaceMaterials.RegisterRole(TDemoPopupContent, sfrPopup);
   TTMSFNCSurfaceMaterials.RegisterRole(TDemoDialogContent, sfrDialog);
 
