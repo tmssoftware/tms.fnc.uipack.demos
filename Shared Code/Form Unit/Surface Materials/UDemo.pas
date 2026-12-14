@@ -6,10 +6,10 @@ unit UDemo;
   and a frosted card, beside a glass pane whose selected day is a lens of clear glass; the three glass presets (Clear,
   Tinted, Frosted) lie over a swell chart that a native paint box draws: the paint box tells the glass that it changed
   (TTMSFNCSurfaceScene.Changed). Around them the window shows its backdrop. Pick a theme in the header (Glass Light
-  and Dark: glass on the window, bars, panes, pop-ups and dialogs, frosted cards and clear controls; Fluent: a Mica
-  window and solid surfaces), a window backdrop and the system preferences on the left: 'What shows' names the
-  backdrop asked for and the one shown, and for every surface the material it draws, the canvas it draws it on and
-  why it falls back. On the web the page is the window and the browser blurs what is behind the glass live. }
+  and Dark: glass on the window, bars, panes, pop-ups and dialogs, frosted cards and clear controls; Fluent Light and
+  Dark: a Mica window and solid surfaces), a window backdrop and the system preferences on the left: 'What shows'
+  names the backdrop asked for and the one shown, and for every surface the material it draws, the canvas it draws it
+  on and why it falls back. On the web the page is the window and the browser blurs what is behind the glass live. }
 
 interface
 
