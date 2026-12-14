@@ -40,7 +40,11 @@ uses
 
 type
   { the surfaces of the demo, each with its role: the theme gives every role its material }
-  TDemoBar = class(TTMSFNCPanel);
+  TDemoBar = class(TTMSFNCPanel)
+  public
+    { where its body starts: below the room its shadow takes at the top (in pixels at its paint scale) }
+    function BodyTop: Single;
+  end;
   TDemoCard = class(TTMSFNCPanel);
   TDemoLens = class(TTMSFNCPanel);
   TDemoPopupContent = class(TTMSFNCPanel);
@@ -71,15 +75,18 @@ type
     FOffset: Single;
     FPeriod: Single;
     FFontName: string;
+    FBar: TDemoBar;
     FOnScroll: TNotifyEvent;
     FOnUserScroll: TNotifyEvent;
     procedure SetOffset(const Value: Single);
+    procedure SetBar(const Value: TDemoBar);
     function LogicalWidth: Single;
     function PhotoHeight: Single;
     function RowHeight: Single;
     procedure DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; ADay: Integer; AX, AY, AScale: Single);
   protected
     procedure Draw(AGraphics: TTMSFNCGraphics; ARect: TRectF); override;
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
     procedure HandleMouseWheel(Shift: TShiftState; WheelDelta: Integer; var Handled: Boolean); override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -92,6 +99,8 @@ type
     function NextStop: Single;
     property Offset: Single read FOffset write SetOffset;
     property FontName: string read FFontName write FFontName;
+    { the bar pinned to its top edge: the viewport starts at the bar's body }
+    property Bar: TDemoBar read FBar write SetBar;
     property OnScroll: TNotifyEvent read FOnScroll write FOnScroll;
     { the user scrolls with the wheel }
     property OnUserScroll: TNotifyEvent read FOnUserScroll write FOnUserScroll;
@@ -448,6 +457,13 @@ begin
   AGraphics.Fill.Opacity := 1;
 end;
 
+{ TDemoBar }
+
+function TDemoBar.BodyTop: Single;
+begin
+  Result := ThemeShadowMargins.Top;
+end;
+
 { TDemoStage }
 
 procedure TDemoStage.Resize;
@@ -551,6 +567,25 @@ begin
   Result := (d mod Length(Days)) * PhotosPerDay + row * 2;
 end;
 
+procedure TDemoJournal.SetBar(const Value: TDemoBar);
+begin
+  if FBar = Value then
+    Exit;
+  if Assigned(FBar) then
+    FBar.RemoveFreeNotification(Self);
+  FBar := Value;
+  if Assigned(FBar) then
+    FBar.FreeNotification(Self);
+  Invalidate;
+end;
+
+procedure TDemoJournal.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  inherited;
+  if (Operation = opRemove) and (AComponent = FBar) then
+    FBar := nil;
+end;
+
 procedure TDemoJournal.HandleMouseWheel(Shift: TShiftState; WheelDelta: Integer; var Handled: Boolean);
 begin
   inherited;
@@ -599,6 +634,7 @@ var
   s, y, h, dayH: Single;
   d: Integer;
   st: TTMSFNCGraphicsSaveState;
+  v: TRectF;
 begin
   inherited;
   { the theme of the stage it lies on: the journal itself takes no theme }
@@ -611,9 +647,13 @@ begin
   s := PaintScaleFactor;
   st := AGraphics.SaveState;
   try
-    { the viewport, with the card radius; the content is clipped to it }
-    FillPlainSurface(AGraphics, t, ARect, s);
-    AGraphics.ClipRect(ARect);
+    { the viewport, with the card radius; it starts at the bar's body, so nothing shows in the room of the bar's
+      shadow above it, and the content is clipped to it }
+    v := ARect;
+    if Assigned(FBar) and FBar.Visible then
+      v.Top := v.Top + FBar.BodyTop;
+    FillPlainSurface(AGraphics, t, v, s);
+    AGraphics.ClipRect(v);
 
     { the days that show: from the one that ends under the bar down to the first below the viewport }
     h := (ARect.Bottom - ARect.Top) / s;
@@ -769,6 +809,7 @@ begin
   FBar := TDemoBar.Create(Self);
   FBar.Parent := FJournalStage;
   FBar.Header.Visible := False;
+  FJournal.Bar := FBar;
   FLayout.Place(NewText(FBar, '<b>Coastline journal</b>', gtrPrimary), daLeft, 180, 16, 0, 0, 0);
   FDialogButton := FLayout.AddButton(FBar, 'Share the day', {$IFDEF WEBLIB}@{$ENDIF}ShowDialog);
   FLayout.Place(FDialogButton, daRight, 124, 0, 10, Gutter, 10);
@@ -1199,7 +1240,8 @@ begin
     Exit;
 
   ThemeManager.WindowBackdrop := TTMSFNCWindowBackdrop((Sender as TTMSFNCRadioButton).Tag);
-  UpdateStatus;
+  { the backdrop decides the fill of the plain surfaces and the bar's shadow: the content draws again }
+  ThemeChanged(Self);
 end;
 
 procedure TForm1.GlassClick(Sender: TObject);
@@ -1217,7 +1259,8 @@ const
 begin
   TTMSFNCSystemPreferences.SetOverride(TTMSFNCSystemPreference((Sender as TTMSFNCCheckBox).Tag),
     Overrides[(Sender as TTMSFNCCheckBox).Checked]);
-  UpdateStatus;
+  { the preferences decide the fill of the plain surfaces and the bar's shadow: the content draws again }
+  ThemeChanged(Self);
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
