@@ -133,6 +133,7 @@ type
     FPhase: Single;
     FGlideFrom, FGlideTo, FPhaseFrom: Single;
     FPresets: array of TDemoPreset;
+    FPresetUses: array of TTMSFNCHTMLText;
     FWindowChip: TDemoCard;
     FWindowText: TTMSFNCHTMLText;
     FPopup: TTMSFNCPopup;
@@ -287,7 +288,7 @@ const
 
   { the journal, in pixels at 96 DPI: the room the bar takes at its top, the padding and gap of the two columns, the
     header of a day, the caption under a photo and the photo's height for its width }
-  JournalTop = 76;
+  JournalTop = 64;
   JournalPad = 16;
   JournalGap = 16;
   DayHeaderHeight = 40;
@@ -304,10 +305,13 @@ const
   PaneRowTop = 52;
   PaneRowHeight = 40;
   PaneRowStep = 44;
-  BottomHeight = 188;
+  BottomHeight = 200;
   WindowWidth = 300;
+  { the swell chart: its title, the hours under it and the row under that with what each preset is for }
   ChartHeader = 40;
-  ChartAxis = 30;
+  ChartAxis = 24;
+  PresetUseHeight = 40;
+  PresetInset = 8;
 
   { the motion: a tick every 500 ms updates the status; every 6th tick the journal glides on to its next row and the
     swell chart moves with it, then both rest, as content does when someone reads it }
@@ -797,7 +801,10 @@ begin
   FLayout.Place(FWaves, daClient, 0, 0, 0, 0, 0);
   FWaves.OnPaint := {$IFDEF WEBLIB}@{$ENDIF}WavesPaint;
 
+  { the presets name their material; what each is for stands under it, on the chart's surface: clear glass has no
+    tint to back body text }
   SetLength(FPresets, Length(PresetMaterials));
+  SetLength(FPresetUses, Length(PresetMaterials));
   for I := 0 to High(PresetMaterials) do
   begin
     chip := TDemoPreset.Create(Self);
@@ -805,8 +812,10 @@ begin
     chip.Header.Visible := False;
     chip.SurfaceMaterial := PresetMaterials[I];
     FLayout.AddCaption(chip, MaterialNames[PresetMaterials[I]], 12);
-    FLayout.AddText(chip, PresetUses[I], 40);
     FPresets[I] := chip;
+    FPresetUses[I] := NewText(FPresetStage, PresetUses[I], gtrSecondary);
+    FPresetUses[I].VerticalTextAlign := gtaLeading;
+    FPresetUses[I].WordWrapping := True;
   end;
   FPresetStage.OnLayout := {$IFDEF WEBLIB}@{$ENDIF}PresetLayout;
 end;
@@ -861,7 +870,8 @@ var
 begin
   w := Logical(FJournalStage.Width);
   h := Logical(FJournalStage.Height);
-  PlaceAt(FBar, Gutter, Gutter, w - 2 * Gutter, BarHeight);
+  { the bar is pinned to the top edge: the journal scrolls only under it }
+  PlaceAt(FBar, 0, 0, w, BarHeight);
   PlaceAt(FCard, w - Gutter - CardWidth, h - Gutter - CardHeight, CardWidth, CardHeight);
 end;
 
@@ -880,13 +890,18 @@ end;
 procedure TForm1.PresetLayout(Sender: TObject);
 var
   I: Integer;
-  w, h, cw: Single;
+  w, h, cw, x, band: Single;
 begin
   w := Logical(FPresetStage.Width);
   h := Logical(FPresetStage.Height);
   cw := (w - 2 * Gutter - (Length(FPresets) - 1) * 8) / Length(FPresets);
+  band := h - ChartHeader - ChartAxis - PresetUseHeight;
   for I := 0 to High(FPresets) do
-    PlaceAt(FPresets[I], Gutter + I * (cw + 8), ChartHeader, cw, h - ChartHeader - ChartAxis);
+  begin
+    x := Gutter + I * (cw + 8);
+    PlaceAt(FPresets[I], x, ChartHeader + PresetInset, cw, band - 2 * PresetInset);
+    PlaceAt(FPresetUses[I], x + 4, h - PresetUseHeight, cw - 8, PresetUseHeight);
+  end;
 end;
 
 procedure TForm1.JournalScrolled(Sender: TObject);
@@ -993,7 +1008,7 @@ begin
     g.DrawText(RectF(16 * s, 0, r.Right - 16 * s, ChartHeader * s), 'Native paint box', False, gtaTrailing, gtaCenter);
 
     { three swells in the data colors of the theme, each moving at its own pace }
-    band := RectF(r.Left, ChartHeader * s, r.Right, r.Bottom - ChartAxis * s);
+    band := RectF(r.Left, ChartHeader * s, r.Right, r.Bottom - (ChartAxis + PresetUseHeight) * s);
     SetLength(p, Steps + 3);
     for K := 0 to 2 do
     begin
@@ -1017,7 +1032,7 @@ begin
     for I := 0 to High(Hours) do
     begin
       x := 16 * s + I * ((r.Right - r.Left) - 32 * s) / High(Hours);
-      g.DrawText(RectF(x - 24 * s, r.Bottom - ChartAxis * s, x + 24 * s, r.Bottom), Hours[I], False, gtaCenter, gtaCenter);
+      g.DrawText(RectF(x - 24 * s, band.Bottom, x + 24 * s, band.Bottom + ChartAxis * s), Hours[I], False, gtaCenter, gtaCenter);
     end;
   finally
     g.Free;
