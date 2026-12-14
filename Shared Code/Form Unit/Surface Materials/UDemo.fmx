@@ -2,8 +2,8 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Caption = 'TMS FNC UI Pack - Surface Materials'
-  ClientHeight = 700
-  ClientWidth = 1100
+  ClientHeight = 840
+  ClientWidth = 1180
   Position = ScreenCenter
   FormFactor.Width = 320
   FormFactor.Height = 480
@@ -13,7 +13,7 @@ object Form1: TForm1
   DesignerMasterStyle = 0
   object DemoHeader: TTMSFNCPanel
     Align = Top
-    Size.Width = 1100.000000000000000000
+    Size.Width = 1180.000000000000000000
     Size.Height = 72.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
@@ -25,7 +25,7 @@ object Form1: TForm1
       Margins.Top = 18.000000000000000000
       Margins.Right = 24.000000000000000000
       Margins.Bottom = 18.000000000000000000
-      Position.X = 836.000000000000000000
+      Position.X = 916.000000000000000000
       Position.Y = 18.000000000000000000
       Size.Width = 240.000000000000000000
       Size.Height = 36.000000000000000000
@@ -33,10 +33,10 @@ object Form1: TForm1
       TabOrder = 0
       ThemeManager = ThemeManager
       Themes.Strings = (
-        'Fluent Light=Fluent Light'
-        'Fluent Dark=Fluent Dark'
         'Glass Light=Glass Light'
         'Glass Dark=Glass Dark'
+        'Fluent Light=Fluent Light'
+        'Fluent Dark=Fluent Dark'
         'Material 3 Expressive Light=Material 3 Expressive Light'
         'Material 3 Expressive Dark=Material 3 Expressive Dark')
     end
@@ -44,7 +44,7 @@ object Form1: TForm1
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 796.000000000000000000
+      Size.Width = 876.000000000000000000
       Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
@@ -61,7 +61,7 @@ object Form1: TForm1
       Anchors = [akLeft, akTop, akRight]
       Position.X = 24.000000000000000000
       Position.Y = 42.000000000000000000
-      Size.Width = 796.000000000000000000
+      Size.Width = 876.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
@@ -70,11 +70,11 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Window backdrops and surface materials of the built-in themes, and the system preferences that switch them off.'
+      Text = 'Glass, frosted cards and window backdrops over real content, live, with what each surface draws and why.'
     end
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Glass Light'
     Left = 24
     Top = 24
   end
