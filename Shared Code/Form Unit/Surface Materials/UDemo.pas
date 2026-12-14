@@ -356,6 +356,20 @@ begin
   AGraphics.Font.Color := AColor;
 end;
 
+{ the plain background of the journal and the swell chart: the theme's surface at the fill opacity of a surface
+  without material (TDemoJournal is registered sfrNone), a veil on a glass window with Standard or Clear window
+  glass; what is drawn on it stays opaque }
+procedure FillPlainSurface(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const ARect: TRectF;
+  AScale: Single);
+begin
+  AGraphics.Stroke.Kind := gskNone;
+  AGraphics.Fill.Kind := gfkSolid;
+  AGraphics.Fill.Color := ATheme[ttSurface];
+  AGraphics.Fill.Opacity := TTMSFNCSurfaceMaterials.Resolve(TDemoJournal, ATheme, sfmAuto).FillOpacity;
+  AGraphics.DrawRoundRectangle(ARect, ATheme.Metrics[tmxRadiusCard] * AScale);
+  AGraphics.Fill.Opacity := 1;
+end;
+
 { a ridge of hills across ARect from ABase (its mean height) down to ABottom, its shape from ASeed }
 procedure DrawRidge(AGraphics: TTMSFNCGraphics; const ARect: TRectF; ABase, AAmplitude, ABottom, ASeed: Single;
   AColor: TTMSFNCGraphicsColor);
@@ -597,11 +611,8 @@ begin
   s := PaintScaleFactor;
   st := AGraphics.SaveState;
   try
-    { the viewport: the surface of the theme with the card radius; the content is clipped to it }
-    AGraphics.Stroke.Kind := gskNone;
-    AGraphics.Fill.Kind := gfkSolid;
-    AGraphics.Fill.Color := t[ttSurface];
-    AGraphics.DrawRoundRectangle(ARect, t.Metrics[tmxRadiusCard] * s);
+    { the viewport, with the card radius; the content is clipped to it }
+    FillPlainSurface(AGraphics, t, ARect, s);
     AGraphics.ClipRect(ARect);
 
     { the days that show: from the one that ends under the bar down to the first below the viewport }
@@ -1016,10 +1027,7 @@ begin
   g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}FWaves.Canvas{$ENDIF});
   try
     r := RectF(0, 0, FWaves.Width, FWaves.Height);
-    g.Stroke.Kind := gskNone;
-    g.Fill.Kind := gfkSolid;
-    g.Fill.Color := t[ttSurface];
-    g.DrawRoundRectangle(r, t.Metrics[tmxRadiusCard] * s);
+    FillPlainSurface(g, t, r, s);
 
     UseFont(g, font, 14, True, t[ttText], s);
     g.DrawText(RectF(16 * s, 0, r.Right - 16 * s, ChartHeader * s), 'Swell, next 24 hours', False, gtaLeading, gtaCenter);
