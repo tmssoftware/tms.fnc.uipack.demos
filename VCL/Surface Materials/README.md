@@ -8,6 +8,8 @@ the call for content the glass cannot see change by itself. Around them the wind
 
 Pick Glass Light or Glass Dark (glass on the window, bars, panes, pop-ups and dialogs, frosted cards, clear controls),
 Fluent Light or Dark (a Mica window, solid surfaces) or the Material 3 Expressive themes in the header, a window
-backdrop and the system preferences on the left. *What shows* names the backdrop asked for and the one shown, and for every surface the
+backdrop, the window glass (Subtle, Standard or Clear: how much of what is behind the glass shows) and the system
+preferences on the left. *What shows* names the backdrop asked for and the one shown, and for every surface the
 material it draws, the canvas it draws it on (Direct2D, GPU, GDI+ or GDI) and why it falls back to solid (a system
-preference, a high contrast theme, or a paint slower than a frame). Pause stops the motion; under Reduce motion the journal jumps instead of gliding.
+preference, a high contrast theme, or a paint slower than a frame). Pause stops the motion; under Reduce motion the
+journal jumps instead of gliding.

@@ -179,6 +179,7 @@ type
     procedure RepaintWaves;
     procedure Tick(Sender: TObject);
     procedure BackdropClick(Sender: TObject);
+    procedure GlassClick(Sender: TObject);
     procedure PreferenceClick(Sender: TObject);
     procedure ThemeChanged(Sender: TObject);
     procedure UpdatePlayButton;
@@ -227,6 +228,10 @@ const
   BackdropCaptions: array[TTMSFNCWindowBackdrop] of string = ('None', 'Auto: the backdrop of the theme', 'Mica',
     'Mica Alt', 'Acrylic', 'Glass');
   BackdropNames: array[TTMSFNCWindowBackdrop] of string = ('None', 'Auto', 'Mica', 'Mica Alt', 'Acrylic', 'Glass');
+  { the window glass: its caption, the width of its radio button in pixels at 96 DPI and its status text }
+  GlassCaptions: array[TTMSFNCWindowGlass] of string = ('Subtle', 'Standard', 'Clear');
+  GlassWidths: array[TTMSFNCWindowGlass] of Integer = (84, 100, 84);
+  GlassTexts: array[TTMSFNCWindowGlass] of string = ('Subtle, the most tint', 'Standard', 'Clear, the least tint');
   PreferenceCaptions: array[TTMSFNCSystemPreference] of string = ('Reduce motion', 'Reduce transparency',
     'Increase contrast', 'Power saving', 'Remote session');
   MaterialNames: array[TTMSFNCSurfaceMaterial] of string = ('Theme', 'Solid', 'Layer', 'Acrylic', 'Tinted glass',
@@ -679,6 +684,9 @@ end;
 procedure TForm1.CreateSettings;
 var
   b: TTMSFNCWindowBackdrop;
+  g: TTMSFNCWindowGlass;
+  row: TTMSFNCPanel;
+  glass: TTMSFNCRadioButton;
 begin
   FSettings := FLayout.AddSettingsPanel(Self, 300);
   FLayout.AddCaption(FSettings, 'Window backdrop');
@@ -687,8 +695,19 @@ begin
     FBackdrops[b] := FLayout.AddRadio(FSettings, BackdropCaptions[b], 'Backdrop', b = wbdAuto, {$IFDEF WEBLIB}@{$ENDIF}BackdropClick);
     FBackdrops[b].Tag := Ord(b);
   end;
+  { how much of what is behind the glass shows, in one row }
+  FLayout.AddCaption(FSettings, 'Window glass');
+  row := FLayout.AddPanel(FSettings, daTop, 32, 16, 0, 0, 0);
+  row.Fill.Kind := gfkNone;
+  row.Stroke.Kind := gskNone;
+  for g := Low(TTMSFNCWindowGlass) to High(TTMSFNCWindowGlass) do
+  begin
+    glass := FLayout.AddRadio(row, GlassCaptions[g], 'Glass', g = ThemeManager.WindowGlass, {$IFDEF WEBLIB}@{$ENDIF}GlassClick);
+    FLayout.Place(glass, daLeft, GlassWidths[g], 0, 0, 0, 0);
+    glass.Tag := Ord(g);
+  end;
   FLayout.AddCaption(FSettings, 'System preferences');
-  FLayout.AddText(FSettings, 'As if the system had them on: materials become solid, motion instant.', 40);
+  FLayout.AddText(FSettings, 'As if the system had them on.', 20);
   FPreferences[sprReduceTransparency] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceTransparency], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
   FPreferences[sprIncreaseContrast] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprIncreaseContrast], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
   FPreferences[sprReduceMotion] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceMotion], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
@@ -1175,6 +1194,15 @@ begin
   UpdateStatus;
 end;
 
+procedure TForm1.GlassClick(Sender: TObject);
+begin
+  if not (Sender as TTMSFNCRadioButton).Checked then
+    Exit;
+
+  ThemeManager.WindowGlass := TTMSFNCWindowGlass((Sender as TTMSFNCRadioButton).Tag);
+  UpdateStatus;
+end;
+
 procedure TForm1.PreferenceClick(Sender: TObject);
 const
   Overrides: array[Boolean] of TTMSFNCSystemPreferenceOverride = (spoSystem, spoOn);
@@ -1224,7 +1252,7 @@ begin
     s := Format('<b>Window</b>: %s asked for; the window color of the theme shows.', [BackdropNames[requested]])
   else
     s := Format('<b>Window</b>: %s asked for, %s shows.', [BackdropNames[requested], BackdropNames[shown]]);
-  FWindowStatus.Text := s + why;
+  FWindowStatus.Text := s + why + '<br><b>Window glass</b>: ' + GlassTexts[TTMSFNCTheme.WindowGlass] + '.';
 
   if shown = wbdNone then
     FWindowText.Text := 'The window color of the theme, around every surface.'

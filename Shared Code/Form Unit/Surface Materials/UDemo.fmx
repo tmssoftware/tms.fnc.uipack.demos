@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Caption = 'TMS FNC UI Pack - Surface Materials'
-  ClientHeight = 780
+  ClientHeight = 840
   ClientWidth = 1180
   Position = ScreenCenter
   FormFactor.Width = 320

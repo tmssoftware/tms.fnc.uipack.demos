@@ -8,9 +8,10 @@ the call for content the glass cannot see change by itself. Around them the wind
 
 Pick Glass Light or Glass Dark (glass on the window, bars, panes, pop-ups and dialogs, frosted cards, clear controls),
 Fluent Light or Dark (a Mica window, solid surfaces) or the Material 3 Expressive themes in the header, a window
-backdrop and the system preferences on the left. *What shows* names the backdrop asked for and the one shown, and for every surface the
-material it draws, how it is drawn and why it falls back to solid (a system
-preference, a high contrast theme, or a paint slower than a frame). Pause stops the motion; under Reduce motion the journal jumps instead of gliding.
+backdrop, the window glass (Subtle, Standard or Clear: how much of what is behind the glass shows) and the system
+preferences on the left. *What shows* names the backdrop asked for and the one shown, and for every surface the
+material it draws, how it is drawn and why it falls back to solid (a system preference, a high contrast theme, or a
+paint slower than a frame). Pause stops the motion; under Reduce motion the journal jumps instead of gliding.
 
 On the web the page is the window: the form takes the color of the window backdrop, and glass and acrylic surfaces
 blur what is behind them live (CSS backdrop-filter, in every current browser); the dialog opens on the page.
