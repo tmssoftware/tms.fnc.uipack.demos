@@ -1,0 +1,25 @@
+# TMS FNC UI Pack - FNC Showcase
+
+The first demo to open: the highlights of FNC together in one application, for the orders and the sprint of a
+fictional company.
+
+* Tour: six stops, each a page of this application; Ctrl+K asks, searches or jumps to a stop.
+* Themes and glass: a gallery of themed controls and the theme panel: Glass, Fluent, Microsoft 365 or Material 3,
+  light, dark or the system's mode, the window backdrop, the blur, tint and rim of glass and the accent, applied to
+  the running application.
+* Master-detail: the customers with their orders in one data grid, the customers with late orders first; the order
+  you select shows as a card next to the grid.
+* Kanban: a sprint board with swimlanes and work-in-progress limits; a card dropped on a full column is refused with
+  a message; a thousand archived cards are added in one go and the time it took is shown.
+* Ask the grid: the AI companion turns a sentence into a filter, a sort or totals that you accept or undo, answers a
+  question from the rows and shows saved views.
+* Ask AI in the IDE: what a developer does in the form designer, with a plan as Ask AI shows it.
+* 100,000 rows: an unbound data grid filled in code, with the time it took.
+* Settings: density, reduced transparency and motion, the AI companion and its model.
+
+The data is bundled with the demo (showcase.json, linked in as a resource) and loaded into in-memory datasets: no
+database server is needed.
+
+The AI companion uses the model chosen with AI settings. The key of a cloud provider is read at run time from the
+credential store or the environment variable named after the provider key of TTMSFNCAISettings in capitals followed
+by _API_KEY. Without a model, short requests such as "sort amount desc" still work.
