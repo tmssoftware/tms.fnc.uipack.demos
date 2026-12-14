@@ -231,7 +231,7 @@
   {"title": "Card reader drops the connection", "notes": "Seen on the counter terminals after the firmware update.", "tag": "devices", "owner": 4, "points": 3, "due": 1, "priority": 2, "column": 1, "lane": 0},
   {"title": "Receipt e-mail in Dutch", "notes": "Use the shop language of the order, fall back to English.", "tag": "i18n", "owner": 0, "points": 2, "due": 6, "priority": 1, "column": 0, "lane": 1},
   {"title": "Monthly statement as PDF", "notes": "One page per month, totals per payment method, the shop logo on top.", "tag": "reports", "owner": 1, "points": 8, "due": 12, "priority": 1, "column": 0, "lane": 1},
-  {"title": "Dark mode for the checkout page", "notes": "Follow the system setting; keep the brand colour for the pay button.", "tag": "ui", "owner": 3, "points": 3, "due": 0, "priority": 0, "column": 0, "lane": 1},
+  {"title": "Dark mode for the checkout page", "notes": "Follow the system setting; keep the brand colour for the pay button.", "tag": "ui", "owner": 3, "points": 3, "priority": 0, "column": 0, "lane": 1},
   {"title": "Rate limit the public API", "notes": "100 requests per minute per key, a clear error when it is reached.", "tag": "api", "owner": 2, "points": 5, "due": 9, "priority": 1, "column": 1, "lane": 1},
   {"title": "Export orders to CSV", "notes": "The columns of the order list, in the order the user sorted them.", "tag": "reports", "owner": 1, "points": 2, "due": 4, "priority": 0, "column": 1, "lane": 1},
   {"title": "Saved cards for returning customers", "notes": "Tokenised by the provider; nothing stored on our side.", "tag": "payments", "owner": 0, "points": 8, "due": 15, "priority": 2, "column": 1, "lane": 1},

@@ -4,9 +4,9 @@ The first demo to open: the highlights of FNC together in one application, for t
 fictional company.
 
 * Tour: six stops, each a page of this application; Ctrl+K asks, searches or jumps to a stop.
-* Themes and glass: a gallery of themed controls and the theme panel: Glass, Fluent, Microsoft 365 or Material 3,
-  light, dark or the system's mode, the window backdrop, the blur, tint and rim of glass and the accent, applied to
-  the running application.
+* Themes and glass: a gallery of themed controls and the theme panel, which switches between
+  the Glass, Fluent, Microsoft 365 and Material 3 themes, light, dark or the system's mode, the window backdrop,
+  the blur, tint and rim of glass and the accent of the running application.
 * Master-detail: the customers with their orders in one data grid, the customers with late orders first; the order
   you select shows as a card next to the grid.
 * Kanban: a sprint board with swimlanes and work-in-progress limits; a card dropped on a full column is refused with

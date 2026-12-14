@@ -4,8 +4,9 @@
 
   One application with the highlights of FNC together, the first demo to open:
   * Tour: six stops, each a real page of this form;
-  * Themes and glass: a gallery of themed controls and the theme panel (Glass, Fluent, Microsoft 365 or Material 3,
-    light or dark, the window backdrop, the glass blur, tint and rim, the accent), applied to the running app;
+  * Themes and glass: a gallery of themed controls and the theme panel, which switches between
+    the Glass, Fluent, Microsoft 365 and Material 3 themes, light or dark, the window backdrop, the glass blur,
+    tint and rim and the accent of the running app;
   * Master-detail: customers with their orders in one data grid, the customers with late orders first; the selected
     order shows as a card next to the grid;
   * Kanban: a sprint board with swimlanes and work-in-progress limits; a refused drop says why; a thousand archived
@@ -341,6 +342,8 @@ type
     FSyncing: Boolean;
     FCards: TArray<TShowcaseCard>;
     FBaseCards: Integer;
+    FArchiveStart: Integer;
+    FLastStop: Integer;
     FOrderId: Integer;
     FPlan: TTMSFNCAIPlan;
     FRowsFilled: Boolean;
@@ -419,7 +422,7 @@ begin
   Result := ASwitch.State = ssOn;
 end;
 
-{ the key of a cloud provider by name: the session value, the credential store or the environment variable }
+// the key of a cloud provider by name: the session value, the credential store or the environment variable
 function ProviderKey(AProvider: TTMSFNCAIProvider): string;
 begin
   Result := '';
@@ -427,15 +430,16 @@ begin
     Result := TTMSFNCDataSettings.Shared.Secret(UpperCase(TTMSFNCAISettings.ProviderKey(AProvider)) + KeySuffix, False);
 end;
 
-{ TShowcaseForm }
+// TShowcaseForm
 
 procedure TShowcaseForm.FormCreate(Sender: TObject);
 var
   I: Integer;
 begin
   FPages := [TourPage, ThemesPage, MasterDetailPage, KanbanPage, AskPage, IdePage, RowsPage, SettingsPage];
-  FCards := ShowcaseData.Cards;
+  FCards := Copy(ShowcaseData.Cards);
   FBaseCards := Length(FCards);
+  FArchiveStart := -1;
   for I := 0 to High(ShowcaseData.Owners) do
     CardOwnerCombo.Items.Add(ShowcaseData.Owners[I]);
   FillBoard;
@@ -458,7 +462,7 @@ procedure TShowcaseForm.FormShow(Sender: TObject);
 begin
   SyncThemePanel;
   {$IFDEF VCL}
-  { the ask box shows its hint while it does not have the focus }
+  // the ask box shows its hint while it does not have the focus
   if Navigation.CanFocus then
     ActiveControl := Navigation;
   {$ENDIF}
@@ -470,7 +474,7 @@ procedure TShowcaseForm.FormKeyDown(Sender: TObject; var Key: Word; var KeyChar:
 procedure TShowcaseForm.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 {$ENDIF}
 begin
-  { Ctrl+K on the orders grid opens the companion's own command box }
+  // Ctrl+K focuses the ask box; on the Ask page the companion handles it
   if (Key = Ord('K')) and (ssCtrl in Shift) and (FPage <> PageAsk) then
   begin
     AskEdit.SetFocus;
@@ -490,7 +494,7 @@ end;
 {$ENDIF}
 
 {$IFDEF VCL}
-{ Enter in the ask box runs the request; Windows would give it to the default button of the page first }
+// Enter in the ask box runs the request; Windows would give it to the default button of the page first
 procedure TShowcaseForm.CMDialogKey(var Message: TCMDialogKey);
 begin
   if (Message.CharCode = VK_RETURN) and (ActiveControl = AskEdit) then
@@ -503,7 +507,7 @@ begin
 end;
 {$ENDIF}
 
-{ a stop's name jumps to it; anything else is a request for the AI companion }
+// a stop's name jumps to it; anything else is a request for the AI companion
 procedure TShowcaseForm.RunAsk(const AText: string);
 var
   s: string;
@@ -541,7 +545,10 @@ begin
       (Navigation.ItemIndex <> I) then
       Navigation.ItemIndex := I;
   if (AIndex > PageTour) and (AIndex < PageSettings) then
+  begin
+    FLastStop := AIndex;
     TourStepper.ActiveStep := AIndex - 1;
+  end;
   if (AIndex = PageRows) and not FRowsFilled then
     FillRows;
 end;
@@ -559,7 +566,8 @@ end;
 
 procedure TShowcaseForm.NextStopButtonClick(Sender: TObject);
 begin
-  ShowPage(TourStepper.ActiveStep + 1);
+  // the stop after the last one visited; after the last stop the tour starts again
+  ShowPage(FLastStop mod PageRows + 1);
 end;
 
 procedure TShowcaseForm.TourStepperStepClick(Sender: TObject; AIndex: Integer; var AAllow: Boolean);
@@ -567,9 +575,9 @@ begin
   ShowPage(AIndex + 1);
 end;
 
-{ themes and glass }
+// themes and glass
 
-{ the panel opens under the button, aligned to its right edge when it would not fit on the right of the form }
+// the panel opens under the button, aligned to its right edge when it would not fit on the right of the form
 procedure TShowcaseForm.ThemesButtonClick(Sender: TObject);
 var
   c: TControl;
@@ -651,7 +659,7 @@ begin
     ThemeManager.WindowBackdrop := Backdrops[BackdropSegmented.ItemIndex];
 end;
 
-{ a glass token of both glass themes, so that light and dark stay alike }
+// a glass token of both glass themes, so that light and dark stay alike
 procedure TShowcaseForm.SetGlassToken(AToken: TTMSFNCSurfaceToken; const AValue: string);
 var
   m: Boolean;
@@ -694,7 +702,7 @@ begin
   GalleryProgress.Value := AValue;
 end;
 
-{ master-detail }
+// master-detail
 
 procedure TShowcaseForm.CustomerFilterChange(Sender: TObject);
 begin
@@ -708,7 +716,7 @@ begin
   ADetail.OnSelectCell := DetailSelectCell;
 end;
 
-{ the first column of a detail is the order number }
+// the first column of a detail is the order number
 procedure TShowcaseForm.DetailSelectCell(Sender: TObject; AStartCell, AEndCell, AFocusedCell: TTMSFNCDataGridCellCoord);
 begin
   ShowOrder(StrToIntDef((Sender as TTMSFNCDataGridRenderer).Strings[0, AFocusedCell.Row], 0));
@@ -719,30 +727,26 @@ const
   Kinds: array[0..3] of TTMSFNCStatusKind = (tskInfo, tskWarning, tskSuccess, tskError);
   Statuses: array[0..3] of string = ('Open', 'Packing', 'Shipped', 'Late');
 var
-  d: TShowcaseData;
-  status: string;
+  o: TShowcaseOrder;
 begin
-  d := ShowcaseData;
-  if (AOrderId = 0) or not d.OrderList.Locate(d.OrderListId.FieldName, AOrderId, []) then
+  if not ShowcaseData.FindOrder(AOrderId, o) then
     Exit;
   FOrderId := AOrderId;
-  status := d.OrderListStatus.AsString;
-  RecordCard.Header.Text := 'Order ' + d.OrderListId.AsString;
-  RecordCard.Header.Description := Plain(d.OrderListCustomer.AsString);
-  RecordStatus.Text := status;
-  RecordStatus.BadgeKind := Kinds[Max(0, IndexText(status, Statuses))];
-  RecordCustomer.Text := Plain(d.OrderListCustomer.AsString);
-  RecordContact.Text := Plain(VarToStr(d.Customers.Lookup(d.CustomersName.FieldName, d.OrderListCustomer.AsString,
-    d.CustomersContact.FieldName)));
-  RecordDate.Text := d.OrderListOrderDate.DisplayText;
-  RecordAmount.Text := d.OrderListAmount.DisplayText;
-  RecordFulfilment.Text := d.OrderListFulfilment.DisplayText;
-  RecordProgress.Value := d.OrderListFulfilment.AsInteger;
-  if d.OrderListExpress.AsBoolean then
+  RecordCard.Header.Text := 'Order ' + IntToStr(o.Id);
+  RecordCard.Header.Description := Plain(o.Customer);
+  RecordStatus.Text := o.Status;
+  RecordStatus.BadgeKind := Kinds[Max(0, IndexText(o.Status, Statuses))];
+  RecordCustomer.Text := Plain(o.Customer);
+  RecordContact.Text := Plain(o.Contact);
+  RecordDate.Text := o.DateText;
+  RecordAmount.Text := o.AmountText;
+  RecordFulfilment.Text := o.FulfilmentText;
+  RecordProgress.Value := o.Fulfilment;
+  if o.Express then
     RecordExpress.Text := 'Express delivery'
   else
     RecordExpress.Text := 'Standard delivery';
-  ShipButton.Enabled := not SameText(status, StatusShipped);
+  ShipButton.Enabled := not SameText(o.Status, StatusShipped);
   RecordEmpty.Visible := False;
   RecordBody.Visible := True;
 end;
@@ -753,7 +757,7 @@ begin
   ShowOrder(FOrderId);
 end;
 
-{ kanban: a card's index in FCards is kept in Tag, which a drop carries over to the new item }
+// kanban: a card's index in FCards is kept in Tag, which a drop carries over to the new item
 
 procedure TShowcaseForm.FillBoard;
 var
@@ -796,7 +800,7 @@ begin
   c := FCards[AIndex];
   Result := '<font color="var(--accent)">#' + c.Tag + '</font>&nbsp;&nbsp;<font color="var(--text-secondary)">' +
     Plain(ShowcaseData.Owners[c.Owner]) + ' &middot; ' + IntToStr(c.Points) + '&nbsp;pts</font>';
-  if c.Due = 0 then
+  if not c.HasDue then
     Exit;
   s := StringReplace(FormatDateTime('mmm d', IncDay(Date, c.Due)), ' ', '&nbsp;', []);
   if (c.Due < 0) and (c.Column <> ColumnDone) then
@@ -845,7 +849,7 @@ begin
       end;
     end;
     col.FooterText := IntToStr(pts) + ' points';
-    { a column with a limit shows count/limit by itself }
+    // a column with a limit shows count/limit by itself
     if col.WIPLimit > 0 then
       col.HeaderText := ColumnNames[I]
     else
@@ -911,7 +915,7 @@ begin
   ShowCard(AItem);
 end;
 
-{ the board refuses a card for a full column by itself; the toast says why }
+// the board refuses a card for a full column by itself; the toast says why
 procedure TShowcaseForm.BoardBeforeDropItem(Sender: TObject; AFromColumn, AToColumn: TTMSFNCKanbanBoardColumn;
   AFromItem, AToItem: TTMSFNCKanbanBoardItem; var ACanDrop: Boolean);
 begin
@@ -931,7 +935,7 @@ begin
   begin
     if LanesCheck.Checked then
       FCards[k].Lane := Max(0, AToItem.Lane);
-    { a done card is never overdue }
+    // a done card is never overdue
     AToItem.Text := CardText(k);
   end;
   ShowCard(AToItem);
@@ -973,21 +977,25 @@ begin
   UpdateTotals;
 end;
 
-{ the cards of earlier sprints, closed: the work of the sprint cards, again and again }
+// the cards of earlier sprints, closed: the work of the sprint cards, again and again
 procedure TShowcaseForm.AddArchive;
 var
   I: Integer;
   c: TShowcaseCard;
 begin
-  SetLength(FCards, FBaseCards + ArchiveSize);
+  if FArchiveStart >= 0 then
+    Exit;
+  FArchiveStart := Length(FCards);
+  SetLength(FCards, FArchiveStart + ArchiveSize);
   for I := 0 to ArchiveSize - 1 do
   begin
     c := FCards[I mod FBaseCards];
     c.Notes := Format('Closed in sprint %d. %s', [13 - (I div FBaseCards) mod 13, c.Notes]);
+    c.HasDue := True;
     c.Due := -14 - I div 8;
     c.Column := ColumnDone;
     c.Lane := 1;
-    FCards[FBaseCards + I] := c;
+    FCards[FArchiveStart + I] := c;
   end;
 end;
 
@@ -999,8 +1007,12 @@ begin
   ShowCard(nil);
   if ArchiveCheck.Checked then
     AddArchive
-  else
-    SetLength(FCards, FBaseCards);
+  else if FArchiveStart >= 0 then
+  begin
+    // the cards added after the archive stay
+    Delete(FCards, FArchiveStart, ArchiveSize);
+    FArchiveStart := -1;
+  end;
   Board.Columns[ColumnDone].Expanded := ArchiveCheck.Checked;
   FillBoard;
   sw.Stop;
@@ -1017,6 +1029,7 @@ begin
   c.Tag := 'triage';
   c.Owner := 0;
   c.Points := 1;
+  c.HasDue := True;
   c.Due := 7;
   c.Priority := 1;
   c.Column := 0;
@@ -1065,6 +1078,7 @@ begin
   k := CardOf(Board.SelectedItem);
   if FSyncing or (k < 0) then
     Exit;
+  FCards[k].HasDue := True;
   FCards[k].Due := Trunc(ADate) - Trunc(Date);
   UpdateCardItem(Board.SelectedItem);
 end;
@@ -1093,7 +1107,7 @@ begin
   ShowCard(nw);
 end;
 
-{ ask the grid }
+// ask the grid
 
 procedure TShowcaseForm.SaveViews;
 var
@@ -1169,7 +1183,7 @@ begin
   ViewChips.Items.AddItem(ViewMine);
 end;
 
-{ the first cloud provider with a key, unless a model was chosen }
+// the first cloud provider with a key, unless a model was chosen
 procedure TShowcaseForm.FindModel;
 var
   p: TTMSFNCAIProvider;
@@ -1213,7 +1227,7 @@ begin
     AKey := ProviderKey(AProfile.Provider);
 end;
 
-{ ask AI in the IDE: the plan as Ask AI showed it for the sentence on the page }
+// ask AI in the IDE: the plan as Ask AI showed it for the sentence on the page
 procedure TShowcaseForm.BuildPlan;
 begin
   FPlan := TTMSFNCAIPlan.Create;
@@ -1231,7 +1245,7 @@ begin
   IdePlan.Plan := FPlan;
 end;
 
-{ 100,000 rows }
+// 100,000 rows
 
 procedure TShowcaseForm.FillRows;
 const
@@ -1243,19 +1257,7 @@ var
   names, regions: TArray<string>;
 begin
   d := ShowcaseData;
-  d.Customers.DisableControls;
-  try
-    d.Customers.First;
-    while not d.Customers.Eof do
-    begin
-      names := names + [d.CustomersName.AsString];
-      regions := regions + [d.CustomersRegion.AsString];
-      d.Customers.Next;
-    end;
-    d.Customers.First;
-  finally
-    d.Customers.EnableControls;
-  end;
+  d.GetCustomers(names, regions);
   RandSeed := 2026;
   n := Length(names);
   sw := TStopwatch.StartNew;
@@ -1285,7 +1287,7 @@ begin
   FillRows;
 end;
 
-{ settings }
+// settings
 
 procedure TShowcaseForm.DensitySegmentedChange(Sender: TObject);
 begin

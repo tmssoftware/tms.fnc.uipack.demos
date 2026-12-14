@@ -369,7 +369,7 @@ object ShowcaseForm: TShowcaseForm
             WordWrapping = True
             Fill.Kind = gfkNone
             Stroke.Kind = gskNone
-            Text = 'Switch Glass, Fluent, Microsoft 365 or Material 3 while the app runs, in light or dark.'
+            Text = 'Switch between the Glass, Fluent, Microsoft 365 and Material 3 themes while the app runs.'
           end
         end
         object MasterDetailTile: TTMSFNCCardPanel
@@ -661,7 +661,7 @@ object ShowcaseForm: TShowcaseForm
             Trimming = gttCharacter
             Fill.Kind = gfkNone
             Stroke.Kind = gskNone
-            Text = 'Every control on this page follows the theme. Change it in the theme panel: Glass or Fluent, light or dark, the window backdrop, the glass itself.'
+            Text = 'Every control here follows the theme. The theme panel switches the Glass and Fluent themes, light and dark, the backdrop and the glass.'
           end
         end
       end

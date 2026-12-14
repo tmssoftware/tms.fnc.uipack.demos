@@ -8,14 +8,16 @@ unit UShowcaseData;
   * Orders: the orders of the current customer (MasterSource), the detail of the master-detail page;
   * OrderList: every order with the region of its customer, the rows the AI companion answers from;
   * the sprint cards of the Kanban board and their owners.
-  Changes (an order marked as shipped) stay in memory. }
+  Changes (an order marked as shipped) stay in memory. Lookups and changes go through cursors of their own, so they
+  move no grid and see the rows a filter of the user or of the AI companion hides. }
 
 interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.Generics.Collections, System.JSON, System.DateUtils, Data.DB,
   FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  {$IFDEF FMX}FireDAC.FMXUI.Wait{$ELSE}FireDAC.VCLUI.Wait{$ENDIF};
 
 type
   TShowcaseCard = record
@@ -24,10 +26,24 @@ type
     Tag: string;
     Owner: Integer;
     Points: Integer;
+    HasDue: Boolean;
+    // days from today
     Due: Integer;
     Priority: Integer;
     Column: Integer;
     Lane: Integer;
+  end;
+
+  TShowcaseOrder = record
+    Id: Integer;
+    Customer: string;
+    Contact: string;
+    DateText: string;
+    AmountText: string;
+    Status: string;
+    Fulfilment: Integer;
+    FulfilmentText: string;
+    Express: Boolean;
   end;
 
   TShowcaseData = class(TDataModule)
@@ -65,15 +81,21 @@ type
     FAsOf: TDate;
     FOwners: TArray<string>;
     FCards: TArray<TShowcaseCard>;
+    FCustomerCursor: TFDMemTable;
+    FOrderCursor: TFDMemTable;
+    FDetailCursor: TFDMemTable;
+    function Cursor(ASource: TFDMemTable): TFDMemTable;
     procedure LoadOwners(AItems: TJSONArray);
     procedure LoadCustomers(AItems: TJSONArray);
     procedure LoadOrders(AItems: TJSONArray);
     procedure LoadCards(AItems: TJSONArray);
     procedure SummarizeCustomers;
   public
-    { Marks an order as shipped in both order tables; a late order no longer counts as late for its customer. }
+    function FindOrder(AOrderId: Integer; out AOrder: TShowcaseOrder): Boolean;
+    // a late order no longer counts as late for its customer
     procedure MarkShipped(AOrderId: Integer);
-    { The day the order data was taken: "today" for the questions about the orders. }
+    procedure GetCustomers(out ANames, ARegions: TArray<string>);
+    // the day the order data was taken: "today" for the questions about the orders
     property AsOf: TDate read FAsOf;
     property Owners: TArray<string> read FOwners;
     property Cards: TArray<TShowcaseCard> read FCards;
@@ -114,8 +136,10 @@ begin
   finally
     s.Free;
   end;
+  if not Assigned(root) then
+    raise EReadError.CreateFmt('The resource %s is not valid JSON', [DataResource]);
 
-  { the orders are loaded unlinked: a detail would fill in the current customer and show only its orders }
+  // the orders are loaded unlinked: a detail would fill in the current customer and show only its orders
   Orders.MasterSource := nil;
   try
     FAsOf := ISODate(root.GetValue<string>('asOf'));
@@ -128,6 +152,9 @@ begin
     root.Free;
     Orders.MasterSource := CustomersSource;
   end;
+  FCustomerCursor := Cursor(Customers);
+  FOrderCursor := Cursor(OrderList);
+  FDetailCursor := Cursor(Orders);
 end;
 
 procedure TShowcaseData.LoadOwners(AItems: TJSONArray);
@@ -215,7 +242,7 @@ begin
     FCards[I].Tag := v.GetValue<string>('tag');
     FCards[I].Owner := v.GetValue<Integer>('owner');
     FCards[I].Points := v.GetValue<Integer>('points');
-    FCards[I].Due := v.GetValue<Integer>('due');
+    FCards[I].HasDue := v.TryGetValue<Integer>('due', FCards[I].Due);
     FCards[I].Priority := v.GetValue<Integer>('priority');
     FCards[I].Column := v.GetValue<Integer>('column');
     FCards[I].Lane := v.GetValue<Integer>('lane');
@@ -278,36 +305,91 @@ begin
   Customers.First;
 end;
 
+// a cursor of its own on the rows of ASource: no filter, range or master
+function TShowcaseData.Cursor(ASource: TFDMemTable): TFDMemTable;
+begin
+  Result := TFDMemTable.Create(Self);
+  Result.CloneCursor(ASource, True);
+end;
+
+function TShowcaseData.FindOrder(AOrderId: Integer; out AOrder: TShowcaseOrder): Boolean;
+var
+  o: TFDMemTable;
+begin
+  o := FOrderCursor;
+  Result := o.Locate(OrderListId.FieldName, AOrderId, []);
+  if not Result then
+    Exit;
+  AOrder.Id := AOrderId;
+  AOrder.Customer := o.FieldByName(OrderListCustomer.FieldName).AsString;
+  AOrder.Contact := '';
+  if FCustomerCursor.Locate(CustomersName.FieldName, AOrder.Customer, []) then
+    AOrder.Contact := FCustomerCursor.FieldByName(CustomersContact.FieldName).AsString;
+  AOrder.DateText := FormatDateTime(OrderListOrderDate.DisplayFormat,
+    o.FieldByName(OrderListOrderDate.FieldName).AsDateTime);
+  AOrder.AmountText := FormatFloat(OrderListAmount.DisplayFormat, o.FieldByName(OrderListAmount.FieldName).AsFloat);
+  AOrder.Status := o.FieldByName(OrderListStatus.FieldName).AsString;
+  AOrder.Fulfilment := o.FieldByName(OrderListFulfilment.FieldName).AsInteger;
+  AOrder.FulfilmentText := FormatFloat(OrderListFulfilment.DisplayFormat, AOrder.Fulfilment);
+  AOrder.Express := o.FieldByName(OrderListExpress.FieldName).AsBoolean;
+end;
+
 procedure TShowcaseData.MarkShipped(AOrderId: Integer);
 
-  procedure Ship(ADataSet: TDataSet; AStatus, AFulfilment: TField);
+  procedure Ship(ACursor: TFDMemTable);
   begin
-    if not ADataSet.Locate(OrdersId.FieldName, AOrderId, []) then
+    if not ACursor.Locate(OrdersId.FieldName, AOrderId, []) then
       Exit;
-    ADataSet.Edit;
-    AStatus.AsString := StatusShipped;
-    AFulfilment.AsInteger := 100;
-    ADataSet.Post;
+    ACursor.Edit;
+    ACursor.FieldByName(OrdersStatus.FieldName).AsString := StatusShipped;
+    ACursor.FieldByName(OrdersFulfilment.FieldName).AsInteger := 100;
+    ACursor.Post;
+  end;
+
+  procedure Show(ADataSet: TDataSet);
+  begin
+    if ADataSet.Active and not ADataSet.IsEmpty then
+      ADataSet.Resync([]);
   end;
 
 var
-  late: Boolean;
+  o: TShowcaseOrder;
   amount: Double;
+  c: TFDMemTable;
 begin
-  if not OrderList.Locate(OrderListId.FieldName, AOrderId, []) or
-    not Customers.Locate(CustomersName.FieldName, OrderListCustomer.AsString, []) then
+  if not FindOrder(AOrderId, o) or SameText(o.Status, StatusShipped) then
     Exit;
-  late := SameText(OrderListStatus.AsString, StatusLate);
-  amount := OrderListAmount.AsFloat;
-  Ship(OrderList, OrderListStatus, OrderListFulfilment);
-  { Orders holds the orders of the current customer }
-  Ship(Orders, OrdersStatus, OrdersFulfilment);
-  if not late then
-    Exit;
-  Customers.Edit;
-  CustomersLate.AsInteger := CustomersLate.AsInteger - 1;
-  CustomersLateAmount.AsFloat := CustomersLateAmount.AsFloat - amount;
-  Customers.Post;
+  amount := FOrderCursor.FieldByName(OrderListAmount.FieldName).AsFloat;
+  Ship(FOrderCursor);
+  Ship(FDetailCursor);
+  c := FCustomerCursor;
+  if SameText(o.Status, StatusLate) and c.Locate(CustomersName.FieldName, o.Customer, []) then
+  begin
+    c.Edit;
+    c.FieldByName(CustomersLate.FieldName).AsInteger := c.FieldByName(CustomersLate.FieldName).AsInteger - 1;
+    c.FieldByName(CustomersLateAmount.FieldName).AsFloat := c.FieldByName(CustomersLateAmount.FieldName).AsFloat -
+      amount;
+    c.Post;
+  end;
+  Show(Customers);
+  Show(Orders);
+  Show(OrderList);
+end;
+
+procedure TShowcaseData.GetCustomers(out ANames, ARegions: TArray<string>);
+var
+  c: TFDMemTable;
+begin
+  c := FCustomerCursor;
+  ANames := [];
+  ARegions := [];
+  c.First;
+  while not c.Eof do
+  begin
+    ANames := ANames + [c.FieldByName(CustomersName.FieldName).AsString];
+    ARegions := ARegions + [c.FieldByName(CustomersRegion.FieldName).AsString];
+    c.Next;
+  end;
 end;
 
 end.
