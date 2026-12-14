@@ -7,7 +7,8 @@ unit UShowcaseData;
   * Customers: the customers with their order count, revenue and late orders; the master of Orders;
   * Orders: the orders of the current customer (MasterSource), the detail of the master-detail page;
   * OrderList: every order with the region of its customer, the rows the AI companion answers from;
-  * the sprint cards of the Kanban board and their owners.
+  * the sprint cards of the Kanban board and their owners;
+  * the answers of the demo model to the example requests of the Ask the grid page.
   Changes (an order marked as shipped) stay in memory. Lookups and changes go through cursors of their own, so they
   move no grid and see the rows a filter of the user or of the AI companion hides. }
 
@@ -46,6 +47,12 @@ type
     Express: Boolean;
   end;
 
+  TShowcaseAnswer = record
+    Name: string;
+    // the JSON a model writes: the steps for the AI companion and a sentence
+    Text: string;
+  end;
+
   TShowcaseData = class(TDataModule)
     Customers: TFDMemTable;
     CustomersName: TStringField;
@@ -81,6 +88,7 @@ type
     FAsOf: TDate;
     FOwners: TArray<string>;
     FCards: TArray<TShowcaseCard>;
+    FAnswers: TArray<TShowcaseAnswer>;
     FCustomerCursor: TFDMemTable;
     FOrderCursor: TFDMemTable;
     FDetailCursor: TFDMemTable;
@@ -89,12 +97,15 @@ type
     procedure LoadCustomers(AItems: TJSONArray);
     procedure LoadOrders(AItems: TJSONArray);
     procedure LoadCards(AItems: TJSONArray);
+    procedure LoadAnswers(AItems: TJSONArray);
     procedure SummarizeCustomers;
   public
     function FindOrder(AOrderId: Integer; out AOrder: TShowcaseOrder): Boolean;
     // a late order no longer counts as late for its customer
     procedure MarkShipped(AOrderId: Integer);
     procedure GetCustomers(out ANames, ARegions: TArray<string>);
+    // the answer of the demo model with that name; '' when there is none
+    function ModelAnswer(const AName: string): string;
     // the day the order data was taken: "today" for the questions about the orders
     property AsOf: TDate read FAsOf;
     property Owners: TArray<string> read FOwners;
@@ -147,6 +158,7 @@ begin
     LoadCustomers(root.GetValue<TJSONArray>('customers'));
     LoadOrders(root.GetValue<TJSONArray>('orders'));
     LoadCards(root.GetValue<TJSONArray>('cards'));
+    LoadAnswers(root.GetValue<TJSONArray>('answers'));
     SummarizeCustomers;
   finally
     root.Free;
@@ -246,6 +258,41 @@ begin
     FCards[I].Priority := v.GetValue<Integer>('priority');
     FCards[I].Column := v.GetValue<Integer>('column');
     FCards[I].Lane := v.GetValue<Integer>('lane');
+  end;
+end;
+
+// a model writes the arguments of a step as text
+function ModelStep(AStep: TJSONValue): TJSONObject;
+begin
+  Result := TJSONObject.Create;
+  Result.AddPair('kind', AStep.GetValue<string>('kind'));
+  Result.AddPair('args', AStep.GetValue<TJSONObject>('args').ToJSON);
+  Result.AddPair('why', AStep.GetValue<string>('why'));
+end;
+
+procedure TShowcaseData.LoadAnswers(AItems: TJSONArray);
+var
+  I: Integer;
+  v, step: TJSONValue;
+  answer: TJSONObject;
+  steps: TJSONArray;
+begin
+  SetLength(FAnswers, AItems.Count);
+  for I := 0 to AItems.Count - 1 do
+  begin
+    v := AItems.Items[I];
+    answer := TJSONObject.Create;
+    try
+      steps := TJSONArray.Create;
+      answer.AddPair('steps', steps);
+      for step in v.GetValue<TJSONArray>('steps') do
+        steps.Add(ModelStep(step));
+      answer.AddPair('answer', v.GetValue<string>('answer'));
+      FAnswers[I].Name := v.GetValue<string>('name');
+      FAnswers[I].Text := answer.ToJSON;
+    finally
+      answer.Free;
+    end;
   end;
 end;
 
@@ -390,6 +437,16 @@ begin
     ARegions := ARegions + [c.FieldByName(CustomersRegion.FieldName).AsString];
     c.Next;
   end;
+end;
+
+function TShowcaseData.ModelAnswer(const AName: string): string;
+var
+  a: TShowcaseAnswer;
+begin
+  Result := '';
+  for a in FAnswers do
+    if SameText(a.Name, AName) then
+      Exit(a.Text);
 end;
 
 end.

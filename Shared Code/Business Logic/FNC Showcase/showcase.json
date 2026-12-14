@@ -225,6 +225,21 @@
   [10438, "Quillstone", "2026-10-29", 3899.0, "Late", 47, false],
   [10439, "Larkhaven Traders", "2026-10-30", 180.0, "Open", 10, false]
  ],
+ "answers": [
+  {"name": "filter", "answer": "The late orders in Europe above 2,000, the biggest first.", "steps": [
+   {"kind": "data.filter", "why": "late, in Europe, above 2,000", "args": {"conditions": [
+    {"column": "Status", "op": "=", "value": "Late", "value2": ""},
+    {"column": "Region", "op": "=", "value": "Europe", "value2": ""},
+    {"column": "Amount", "op": ">", "value": "2000", "value2": ""}]}},
+   {"kind": "data.sort", "why": "the biggest first", "args": {"sort": [{"column": "Amount", "descending": true}]}}]},
+  {"name": "question", "answer": "", "steps": [
+   {"kind": "data.answer", "why": "the late orders counted per customer", "args": {"question": {"function": "count", "column": "", "per": "Customer", "top": 1, "lowest": false, "conditions": [
+    {"column": "Status", "op": "=", "value": "Late", "value2": ""}]}}}]},
+  {"name": "group", "answer": "The orders per status, with the amount per status and in total.", "steps": [
+   {"kind": "data.group", "why": "one group per status with its amount", "args": {"group": {"columns": ["Status"], "calculations": [{"column": "Amount", "function": "sum"}]}}},
+   {"kind": "data.totals", "why": "the amount in total", "args": {"totals": [{"column": "Amount", "function": "sum"}]}}]},
+  {"name": "other", "answer": "The demo model knows the three examples next to Try. Choose a model in AI settings to ask anything.", "steps": []}
+ ],
  "owners": ["Ana Ruiz", "Ben Okafor", "Chen Wei", "Dana Kim", "Erik Lund"],
  "cards": [
   {"title": "Refunds fail for split payments", "notes": "Customers who paid with two cards get the refund on the first card only.", "tag": "payments", "owner": 2, "points": 5, "due": -1, "priority": 3, "column": 2, "lane": 0},

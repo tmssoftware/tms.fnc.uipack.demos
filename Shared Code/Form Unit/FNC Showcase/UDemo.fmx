@@ -1739,9 +1739,9 @@ object ShowcaseForm: TShowcaseForm
         object CardDetails: TTMSFNCCardPanel
           Align = Right
           Margins.Left = 16.000000000000000000
-          Position.X = 768.000000000000000000
+          Position.X = 708.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 244.000000000000000000
+          Size.Width = 304.000000000000000000
           Size.Height = 572.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
@@ -1754,7 +1754,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Right = 8.000000000000000000
             Position.X = 8.000000000000000000
             Position.Y = 8.000000000000000000
-            Size.Width = 228.000000000000000000
+            Size.Width = 288.000000000000000000
             Size.Height = 80.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
@@ -1770,7 +1770,7 @@ object ShowcaseForm: TShowcaseForm
             Align = Client
             Position.X = 0.000000000000000000
             Position.Y = 88.000000000000000000
-            Size.Width = 244.000000000000000000
+            Size.Width = 304.000000000000000000
             Size.Height = 484.000000000000000000
             Size.PlatformDefault = False
             Visible = False
@@ -1779,7 +1779,7 @@ object ShowcaseForm: TShowcaseForm
             Fill.Kind = gfkNone
             Stroke.Kind = gskNone
             object CardTitleCaption: TTMSFNCHTMLText
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 8.000000000000000000
               Size.Width = 212.000000000000000000
               Size.Height = 24.000000000000000000
@@ -1794,9 +1794,9 @@ object ShowcaseForm: TShowcaseForm
             end
             object CardTitleEdit: TTMSFNCEdit
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 32.000000000000000000
-              Size.Width = 212.000000000000000000
+              Size.Width = 304.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 1
@@ -1804,7 +1804,7 @@ object ShowcaseForm: TShowcaseForm
               OnChange = CardFieldChange
             end
             object CardOwnerCaption: TTMSFNCHTMLText
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 72.000000000000000000
               Size.Width = 212.000000000000000000
               Size.Height = 24.000000000000000000
@@ -1819,9 +1819,9 @@ object ShowcaseForm: TShowcaseForm
             end
             object CardOwnerCombo: TTMSFNCComboBox
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 96.000000000000000000
-              Size.Width = 212.000000000000000000
+              Size.Width = 304.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 3
@@ -1829,7 +1829,7 @@ object ShowcaseForm: TShowcaseForm
               OnItemSelected = CardOwnerComboItemSelected
             end
             object CardPriorityCaption: TTMSFNCHTMLText
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 136.000000000000000000
               Size.Width = 212.000000000000000000
               Size.Height = 24.000000000000000000
@@ -1844,9 +1844,9 @@ object ShowcaseForm: TShowcaseForm
             end
             object CardPriority: TTMSFNCSegmentedControl
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 160.000000000000000000
-              Size.Width = 212.000000000000000000
+              Size.Width = 304.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 5
@@ -1866,7 +1866,7 @@ object ShowcaseForm: TShowcaseForm
               OnChange = CardFieldChange
             end
             object CardPointsCaption: TTMSFNCHTMLText
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 200.000000000000000000
               Size.Width = 212.000000000000000000
               Size.Height = 24.000000000000000000
@@ -1880,9 +1880,9 @@ object ShowcaseForm: TShowcaseForm
               Text = 'Story points and due date'
             end
             object CardPoints: TTMSFNCNumberBox
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 224.000000000000000000
-              Size.Width = 80.000000000000000000
+              Size.Width = 104.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 7
@@ -1892,16 +1892,16 @@ object ShowcaseForm: TShowcaseForm
             end
             object CardDue: TTMSFNCDatePicker
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 104.000000000000000000
+              Position.X = 112.000000000000000000
               Position.Y = 224.000000000000000000
-              Size.Width = 124.000000000000000000
+              Size.Width = 192.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 8
               OnDateSelected = CardDueDateSelected
             end
             object CardNotesCaption: TTMSFNCHTMLText
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 264.000000000000000000
               Size.Width = 212.000000000000000000
               Size.Height = 24.000000000000000000
@@ -1916,9 +1916,9 @@ object ShowcaseForm: TShowcaseForm
             end
             object CardNotes: TTMSFNCHTMLText
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 288.000000000000000000
-              Size.Width = 212.000000000000000000
+              Size.Width = 304.000000000000000000
               Size.Height = 64.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 10
@@ -1931,9 +1931,9 @@ object ShowcaseForm: TShowcaseForm
             end
             object MoveCardButton: TTMSFNCButton
               Anchors = [akLeft, akTop, akRight]
-              Position.X = 16.000000000000000000
+              Position.X = 0.000000000000000000
               Position.Y = 360.000000000000000000
-              Size.Width = 212.000000000000000000
+              Size.Width = 304.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 11
@@ -1946,7 +1946,7 @@ object ShowcaseForm: TShowcaseForm
           Align = Client
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 752.000000000000000000
+          Size.Width = 692.000000000000000000
           Size.Height = 572.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
@@ -2026,9 +2026,9 @@ object ShowcaseForm: TShowcaseForm
         Stroke.Kind = gskNone
         object AskActions: TTMSFNCPanel
           Align = Right
-          Position.X = 662.000000000000000000
+          Position.X = 592.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 350.000000000000000000
+          Size.Width = 420.000000000000000000
           Size.Height = 64.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
@@ -2046,6 +2046,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            AutoSize = True
             Items = <
               item
                 Text = 'All orders'
@@ -2065,7 +2066,7 @@ object ShowcaseForm: TShowcaseForm
           Align = Client
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 662.000000000000000000
+          Size.Width = 592.000000000000000000
           Size.Height = 64.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
@@ -2250,7 +2251,7 @@ object ShowcaseForm: TShowcaseForm
             WordWrapping = True
             Fill.Kind = gfkNone
             Stroke.Kind = gskNone
-            Text = 'Ask in words: type in the filter row of a column, press Ctrl+K on the grid or use the sparkle button at its top right.'
+            Text = 'Pick an example next to Try, or ask in your own words: press Ctrl+K on the grid or use the sparkle button at its top right.'
           end
           object ProposalButtons: TTMSFNCPanel
             Align = Top
@@ -2359,6 +2360,7 @@ object ShowcaseForm: TShowcaseForm
           DataOptions.AllowDelete = False
           DataOptions.AllowInsert = False
           DataOptions.NewRowLine = False
+          DataOptions.LoadMode = gdslmAllRecords
           Options.Selection.Mode = gsmSingleRow
           Options.Sorting.Enabled = True
           Options.Filtering.Enabled = True
@@ -2868,7 +2870,7 @@ object ShowcaseForm: TShowcaseForm
         Position.X = 24.000000000000000000
         Position.Y = 96.000000000000000000
         Size.Width = 1012.000000000000000000
-        Size.Height = 340.000000000000000000
+        Size.Height = 420.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         Header.Visible = False
@@ -2881,7 +2883,7 @@ object ShowcaseForm: TShowcaseForm
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 320.000000000000000000
-          Size.Height = 340.000000000000000000
+          Size.Height = 420.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           Header.Text = 'Appearance'
@@ -2891,7 +2893,7 @@ object ShowcaseForm: TShowcaseForm
             Position.X = 0.000000000000000000
             Position.Y = 0.000000000000000000
             Size.Width = 320.000000000000000000
-            Size.Height = 340.000000000000000000
+            Size.Height = 420.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
             Header.Visible = False
@@ -2950,7 +2952,7 @@ object ShowcaseForm: TShowcaseForm
           Position.X = 336.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 320.000000000000000000
-          Size.Height = 340.000000000000000000
+          Size.Height = 420.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
           Header.Text = 'Window and motion'
@@ -2960,7 +2962,7 @@ object ShowcaseForm: TShowcaseForm
             Position.X = 0.000000000000000000
             Position.Y = 0.000000000000000000
             Size.Width = 320.000000000000000000
-            Size.Height = 340.000000000000000000
+            Size.Height = 420.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
             Header.Visible = False
@@ -3032,7 +3034,7 @@ object ShowcaseForm: TShowcaseForm
           Position.X = 672.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 340.000000000000000000
-          Size.Height = 340.000000000000000000
+          Size.Height = 420.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 2
           Header.Text = 'AI companion'
@@ -3042,7 +3044,7 @@ object ShowcaseForm: TShowcaseForm
             Position.X = 0.000000000000000000
             Position.Y = 0.000000000000000000
             Size.Width = 340.000000000000000000
-            Size.Height = 340.000000000000000000
+            Size.Height = 420.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
             Header.Visible = False
@@ -3113,7 +3115,7 @@ object ShowcaseForm: TShowcaseForm
               Position.X = 0.000000000000000000
               Position.Y = 176.000000000000000000
               Size.Width = 270.000000000000000000
-              Size.Height = 44.000000000000000000
+              Size.Height = 84.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 5
               HorizontalTextAlign = gtaLeading
@@ -3125,7 +3127,7 @@ object ShowcaseForm: TShowcaseForm
             end
             object SettingsAIButton: TTMSFNCButton
               Position.X = 0.000000000000000000
-              Position.Y = 224.000000000000000000
+              Position.Y = 268.000000000000000000
               Size.Width = 130.000000000000000000
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
@@ -3142,7 +3144,7 @@ object ShowcaseForm: TShowcaseForm
     Position.X = 600.000000000000000000
     Position.Y = 60.000000000000000000
     Size.Width = 412.000000000000000000
-    Size.Height = 520.000000000000000000
+    Size.Height = 592.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 4
     Header.Text = 'Theme'
@@ -3152,7 +3154,7 @@ object ShowcaseForm: TShowcaseForm
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
       Size.Width = 412.000000000000000000
-      Size.Height = 520.000000000000000000
+      Size.Height = 592.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
       Header.Visible = False
@@ -3243,7 +3245,7 @@ object ShowcaseForm: TShowcaseForm
           end>
         OnChange = BackdropSegmentedChange
       end
-      object GlassCaption: TTMSFNCHTMLText
+      object WindowGlassCaption: TTMSFNCHTMLText
         Position.X = 0.000000000000000000
         Position.Y = 196.000000000000000000
         Size.Width = 348.000000000000000000
@@ -3254,15 +3256,48 @@ object ShowcaseForm: TShowcaseForm
         Trimming = gttCharacter
         Fill.Kind = gfkNone
         Stroke.Kind = gskNone
-        Text = '<b>Glass</b> (Glass themes only)'
+        Text = '<b>Window glass</b>'
       end
-      object BlurCaption: TTMSFNCHTMLText
+      object GlassSegmented: TTMSFNCSegmentedControl
         Position.X = 0.000000000000000000
         Position.Y = 224.000000000000000000
-        Size.Width = 60.000000000000000000
+        Size.Width = 348.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 6
+        Items = <
+          item
+            Text = 'Subtle'
+          end
+          item
+            Text = 'Standard'
+            Selected = True
+          end
+          item
+            Text = 'Clear'
+          end>
+        OnChange = GlassSegmentedChange
+      end
+      object GlassCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 268.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Glass material</b> (Glass themes only)'
+      end
+      object BlurCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 296.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3272,21 +3307,21 @@ object ShowcaseForm: TShowcaseForm
       end
       object BlurTrack: TTMSFNCTrackBar
         Position.X = 64.000000000000000000
-        Position.Y = 224.000000000000000000
+        Position.Y = 296.000000000000000000
         Size.Width = 220.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 7
+        TabOrder = 9
         Max = 40.000000000000000000
         OnValueChanged = GlassTrackValueChanged
       end
       object BlurValue: TTMSFNCHTMLText
         Position.X = 288.000000000000000000
-        Position.Y = 224.000000000000000000
+        Position.Y = 296.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 8
+        TabOrder = 10
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3295,11 +3330,11 @@ object ShowcaseForm: TShowcaseForm
       end
       object TintCaption: TTMSFNCHTMLText
         Position.X = 0.000000000000000000
-        Position.Y = 260.000000000000000000
+        Position.Y = 332.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 9
+        TabOrder = 11
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3309,21 +3344,21 @@ object ShowcaseForm: TShowcaseForm
       end
       object TintTrack: TTMSFNCTrackBar
         Position.X = 64.000000000000000000
-        Position.Y = 260.000000000000000000
+        Position.Y = 332.000000000000000000
         Size.Width = 220.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 10
+        TabOrder = 12
         Max = 100.000000000000000000
         OnValueChanged = GlassTrackValueChanged
       end
       object TintValue: TTMSFNCHTMLText
         Position.X = 288.000000000000000000
-        Position.Y = 260.000000000000000000
+        Position.Y = 332.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 11
+        TabOrder = 13
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3332,11 +3367,11 @@ object ShowcaseForm: TShowcaseForm
       end
       object RimCaption: TTMSFNCHTMLText
         Position.X = 0.000000000000000000
-        Position.Y = 296.000000000000000000
+        Position.Y = 368.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 12
+        TabOrder = 14
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3346,21 +3381,21 @@ object ShowcaseForm: TShowcaseForm
       end
       object RimTrack: TTMSFNCTrackBar
         Position.X = 64.000000000000000000
-        Position.Y = 296.000000000000000000
+        Position.Y = 368.000000000000000000
         Size.Width = 220.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 13
+        TabOrder = 15
         Max = 30.000000000000000000
         OnValueChanged = GlassTrackValueChanged
       end
       object RimValue: TTMSFNCHTMLText
         Position.X = 288.000000000000000000
-        Position.Y = 296.000000000000000000
+        Position.Y = 368.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 14
+        TabOrder = 16
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3369,11 +3404,11 @@ object ShowcaseForm: TShowcaseForm
       end
       object AccentCaption: TTMSFNCHTMLText
         Position.X = 0.000000000000000000
-        Position.Y = 340.000000000000000000
+        Position.Y = 412.000000000000000000
         Size.Width = 348.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 15
+        TabOrder = 17
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3382,11 +3417,11 @@ object ShowcaseForm: TShowcaseForm
       end
       object AccentSelector: TTMSFNCAccentSelector
         Position.X = 0.000000000000000000
-        Position.Y = 368.000000000000000000
+        Position.Y = 440.000000000000000000
         Size.Width = 348.000000000000000000
         Size.Height = 40.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 16
+        TabOrder = 18
         ThemeManager = ThemeManager
       end
     end
@@ -3399,7 +3434,6 @@ object ShowcaseForm: TShowcaseForm
     Top = 740
   end
   object ThemePopup: TTMSFNCPopup
-    ContentControl = ThemePanel
     PlacementControl = ThemesButton
     Placement = ppBottom
     OnPopup = ThemePopupPopup
@@ -3424,7 +3458,6 @@ object ShowcaseForm: TShowcaseForm
     Service = AIService
     Enabled = True
     DataLevel = aspSchemaAndSamples
-    AllowData = [dspFilter, dspSort, dspGroup, dspTotals, dspHighlights, dspFormats]
     Surfaces = [asfCommandBox, asfControlText, asfPromptButton]
     ApplyMode = acamPropose
     OnStatusChanged = AICompanionStatusChanged

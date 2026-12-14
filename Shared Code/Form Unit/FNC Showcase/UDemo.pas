@@ -5,8 +5,8 @@
   One application with the highlights of FNC together, the first demo to open:
   * Tour: six stops, each a real page of this form;
   * Themes and glass: a gallery of themed controls and the theme panel, which switches between
-    the Glass, Fluent, Microsoft 365 and Material 3 themes, light or dark, the window backdrop, the glass blur,
-    tint and rim and the accent of the running app;
+    the Glass, Fluent, Microsoft 365 and Material 3 themes, light or dark, the window backdrop, the window glass
+    (Subtle, Standard or Clear), the blur, tint and rim of the glass material and the accent of the running app;
   * Master-detail: customers with their orders in one data grid, the customers with late orders first; the selected
     order shows as a card next to the grid;
   * Kanban: a sprint board with swimlanes and work-in-progress limits; a refused drop says why; a thousand archived
@@ -15,9 +15,10 @@
     answers a question from the rows; saved views are one click away;
   * Ask AI in the IDE: what a developer does in the form designer, with a plan as Ask AI shows it;
   * 100,000 rows: an unbound data grid filled in code, with the time it took.
-  The data is bundled with the demo (UShowcaseData). The AI companion uses the model chosen in AI settings; the key
-  is read at run time from the environment variable or the credential store entry <PROVIDER>_API_KEY (the provider
-  key of TTMSFNCAISettings in capitals). Without a model, short requests such as "sort amount desc" still work. }
+  The data is bundled with the demo (UShowcaseData). Until a model is chosen in AI settings the AI companion asks
+  the demo model (UShowcaseModel): it answers the examples of the page from a script and sends nothing. The key of a
+  chosen model is read at run time from the environment variable or the credential store entry <PROVIDER>_API_KEY
+  (the provider key of TTMSFNCAISettings in capitals). }
 
 interface
 
@@ -46,7 +47,7 @@ uses
   FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridData, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid,
   FMX.TMSFNCAIProviders, FMX.TMSFNCAIService, FMX.TMSFNCAICompanion, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIParts,
   {$ENDIF}
-  TMS.TMSFNCAIBase, TMS.TMSFNCCapabilityTypes, TMS.TMSFNCDataSettings, Data.DB, UShowcaseData;
+  TMS.TMSFNCAIBase, TMS.TMSFNCCapabilityTypes, TMS.TMSFNCDataSettings, Data.DB, UShowcaseData, UShowcaseModel;
 
 type
   TShowcaseForm = class(TForm)
@@ -269,6 +270,8 @@ type
     ModeSelector: TTMSFNCThemeSelector;
     BackdropCaption: TTMSFNCHTMLText;
     BackdropSegmented: TTMSFNCSegmentedControl;
+    WindowGlassCaption: TTMSFNCHTMLText;
+    GlassSegmented: TTMSFNCSegmentedControl;
     GlassCaption: TTMSFNCHTMLText;
     BlurCaption: TTMSFNCHTMLText;
     BlurTrack: TTMSFNCTrackBar;
@@ -303,6 +306,7 @@ type
     procedure ThemePopupPopup(Sender: TObject);
     procedure FamilySegmentedChange(Sender: TObject);
     procedure BackdropSegmentedChange(Sender: TObject);
+    procedure GlassSegmentedChange(Sender: TObject);
     procedure GlassTrackValueChanged(Sender: TObject; AValue: Single);
     procedure FulfilmentTrackValueChange(Sender: TObject; AValue: Single);
     procedure CustomerFilterChange(Sender: TObject);
@@ -349,6 +353,7 @@ type
     FRowsFilled: Boolean;
     FAsked: string;
     FBoardInfo: string;
+    FDemoModel: ITMSFNCAITransport;
     procedure ShowPage(AIndex: Integer);
     procedure RunAsk(const AText: string);
     procedure Ask(const AText: string);
@@ -367,7 +372,9 @@ type
     procedure ShowCard(AItem: TTMSFNCKanbanBoardItem);
     procedure AddArchive;
     procedure SaveViews;
-    procedure FindModel;
+    function NewDemoModel: ITMSFNCAITransport;
+    procedure UseDemoModel;
+    function AsksDemoModel: Boolean;
     procedure UpdateModelText;
     procedure BuildPlan;
     procedure FillRows;
@@ -408,6 +415,12 @@ const
   ViewMine = 'My view';
   BigRowCount = 100000;
   KeySuffix = '_API_KEY';
+  DemoModelURL = 'http://localhost';
+  DemoModelName = 'demo';
+  AnswerFilter = 'filter';
+  AnswerQuestion = 'question';
+  AnswerGroup = 'group';
+  AnswerOther = 'other';
   Dot = ' '#$00B7' ';
 
 function Plain(const AText: string): string;
@@ -415,6 +428,12 @@ begin
   Result := StringReplace(AText, '&', '&amp;', [rfReplaceAll]);
   Result := StringReplace(Result, '<', '&lt;', [rfReplaceAll]);
   Result := StringReplace(Result, '>', '&gt;', [rfReplaceAll]);
+end;
+
+// HTML text that stays on one line
+function OnOneLine(const AText: string): string;
+begin
+  Result := StringReplace(AText, ' ', '&nbsp;', [rfReplaceAll]);
 end;
 
 function IsOn(ASwitch: TTMSFNCSwitch): Boolean;
@@ -437,6 +456,8 @@ var
   I: Integer;
 begin
   FPages := [TourPage, ThemesPage, MasterDetailPage, KanbanPage, AskPage, IdePage, RowsPage, SettingsPage];
+  // the pop-up takes the size of its content as it is now, scaled for the screen
+  ThemePopup.ContentControl := ThemePanel;
   FCards := Copy(ShowcaseData.Cards);
   FBaseCards := Length(FCards);
   FArchiveStart := -1;
@@ -446,7 +467,8 @@ begin
   ShowCard(nil);
   AICompanion.Today := ShowcaseData.AsOf;
   SaveViews;
-  FindModel;
+  FDemoModel := NewDemoModel;
+  UseDemoModel;
   UpdateModelText;
   BuildPlan;
   ShowPage(PageTour);
@@ -516,11 +538,11 @@ begin
   s := Trim(AText);
   if s = '' then
     Exit;
+  AskEdit.Text := '';
   for I := 0 to Navigation.Items.Count - 1 do
     if (Navigation.Items[I].Kind = svikItem) and StartsText(s, Navigation.Items[I].Text) then
     begin
       ShowPage(Navigation.Items[I].DataInteger);
-      AskEdit.Text := '';
       Exit;
     end;
   ShowPage(PageAsk);
@@ -615,6 +637,8 @@ begin
       FamilySegmented.Items[I].Selected := SameText(family, ThemeFamilies[I]);
     for I := 0 to High(Backdrops) do
       BackdropSegmented.Items[I].Selected := ThemeManager.WindowBackdrop = Backdrops[I];
+    for I := 0 to GlassSegmented.Items.Count - 1 do
+      GlassSegmented.Items[I].Selected := Ord(ThemeManager.WindowGlass) = I;
     glass := SameText(family, ThemeFamilies[0]);
     BlurTrack.Enabled := glass;
     TintTrack.Enabled := glass;
@@ -657,6 +681,13 @@ procedure TShowcaseForm.BackdropSegmentedChange(Sender: TObject);
 begin
   if not FSyncing and (BackdropSegmented.ItemIndex >= 0) then
     ThemeManager.WindowBackdrop := Backdrops[BackdropSegmented.ItemIndex];
+end;
+
+// the segments are in the order of the window glass levels
+procedure TShowcaseForm.GlassSegmentedChange(Sender: TObject);
+begin
+  if not FSyncing and (GlassSegmented.ItemIndex >= 0) then
+    ThemeManager.WindowGlass := TTMSFNCWindowGlass(GlassSegmented.ItemIndex);
 end;
 
 // a glass token of both glass themes, so that light and dark stay alike
@@ -792,21 +823,23 @@ begin
     Result := -1;
 end;
 
+// the owner, the points and the date each stay in one piece; the line breaks between them
 function TShowcaseForm.CardText(AIndex: Integer): string;
 var
   c: TShowcaseCard;
   s: string;
 begin
   c := FCards[AIndex];
-  Result := '<font color="var(--accent)">#' + c.Tag + '</font>&nbsp;&nbsp;<font color="var(--text-secondary)">' +
-    Plain(ShowcaseData.Owners[c.Owner]) + ' &middot; ' + IntToStr(c.Points) + '&nbsp;pts</font>';
+  Result := '<font color="var(--accent)">#' + c.Tag + '</font> <font color="var(--text-secondary)">' +
+    OnOneLine(Plain(ShowcaseData.Owners[c.Owner]) + ' &middot;') + ' ' + OnOneLine(IntToStr(c.Points) + ' pts') +
+    '</font>';
   if not c.HasDue then
     Exit;
-  s := StringReplace(FormatDateTime('mmm d', IncDay(Date, c.Due)), ' ', '&nbsp;', []);
+  s := OnOneLine(FormatDateTime('mmm d', IncDay(Date, c.Due)));
   if (c.Due < 0) and (c.Column <> ColumnDone) then
-    Result := Result + '&nbsp;&nbsp;<font color="var(--error)">overdue&nbsp;' + s + '</font>'
+    Result := Result + ' <font color="var(--error)">overdue ' + s + '</font>'
   else
-    Result := Result + '&nbsp;&nbsp;<font color="var(--text-secondary)">due&nbsp;' + s + '</font>';
+    Result := Result + ' <font color="var(--text-secondary)">due ' + s + '</font>';
 end;
 
 procedure TShowcaseForm.UpdateCardItem(AItem: TTMSFNCKanbanBoardItem);
@@ -1183,42 +1216,76 @@ begin
   ViewChips.Items.AddItem(ViewMine);
 end;
 
-// the first cloud provider with a key, unless a model was chosen
-procedure TShowcaseForm.FindModel;
+// the demo model answers the examples of the page
+function TShowcaseForm.NewDemoModel: ITMSFNCAITransport;
 var
-  p: TTMSFNCAIProvider;
+  m: TShowcaseModel;
+  d: TShowcaseData;
+begin
+  d := ShowcaseData;
+  m := TShowcaseModel.Create(d.ModelAnswer(AnswerOther),
+    function: string
+    begin
+      Result := AICompanion.LastRequest;
+    end);
+  Result := m;
+  m.Add(SuggestFilterButton.Text, d.ModelAnswer(AnswerFilter));
+  m.Add(SuggestQuestionButton.Text, d.ModelAnswer(AnswerQuestion));
+  m.Add(SuggestGroupButton.Text, d.ModelAnswer(AnswerGroup));
+end;
+
+// the service takes the demo model for a model on this computer, which needs no key; its requests end in the demo
+procedure TShowcaseForm.UseDemoModel;
+var
   s: TTMSFNCAISettings;
 begin
   s := AIService.Profiles[0].Settings;
-  if s.Provider <> aipNone then
-    Exit;
-  for p := aipOpenAI to aipMistral do
-    if ProviderKey(p) <> '' then
-    begin
-      s.Provider := p;
-      s.Model := TTMSFNCAISettings.DefaultModel(p);
-      Exit;
-    end;
+  s.Provider := aipCustom;
+  s.BaseURL := DemoModelURL;
+  s.Model := DemoModelName;
+  AIService.Transport := FDemoModel;
+end;
+
+function TShowcaseForm.AsksDemoModel: Boolean;
+begin
+  Result := AIService.Transport = FDemoModel;
 end;
 
 procedure TShowcaseForm.UpdateModelText;
 var
-  s: TTMSFNCAISettings;
   t: string;
 begin
-  s := AIService.Profiles[0].Settings;
-  if s.Provider = aipNone then
-    t := 'No model is set up. Short requests such as "sort amount desc" work without one; AI settings adds a model.'
+  if AsksDemoModel then
+    t := 'Demo model: scripted answers to the three examples, nothing leaves this computer. AI settings chooses ' +
+      'your own model.'
   else
-    t := 'Model: ' + Plain(s.DisplayName);
+    t := 'Model: ' + Plain(AIService.Profiles[0].Settings.DisplayName);
   ModelText.Text := t;
   SettingsModelText.Text := t;
 end;
 
+// the dialog starts without a model while the demo model answers, and the demo model stays until one is chosen
 procedure TShowcaseForm.AISettingsButtonClick(Sender: TObject);
+var
+  s: TTMSFNCAISettings;
 begin
-  if TTMSFNCAISettingsDialog.Edit(AIService.Profiles[0].Settings) then
+  s := AIService.Profiles[0].Settings;
+  if AsksDemoModel then
+  begin
+    s.Provider := aipNone;
+    s.BaseURL := '';
+    s.Model := '';
+  end;
+
+  try
+    TTMSFNCAISettingsDialog.Edit(s);
+  finally
+    if s.Provider = aipNone then
+      UseDemoModel
+    else
+      AIService.Transport := nil;
     UpdateModelText;
+  end;
 end;
 
 procedure TShowcaseForm.AIServiceGetAPIKey(Sender: TObject; AProfile: TTMSFNCAIProfile; var AKey: string);
