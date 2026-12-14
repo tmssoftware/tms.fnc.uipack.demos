@@ -69,8 +69,10 @@ type
   TDemoJournal = class(TTMSFNCCustomControl)
   private
     FOffset: Single;
+    FPeriod: Single;
     FFontName: string;
     FOnScroll: TNotifyEvent;
+    FOnUserScroll: TNotifyEvent;
     procedure SetOffset(const Value: Single);
     function LogicalWidth: Single;
     function PhotoHeight: Single;
@@ -81,6 +83,7 @@ type
     procedure HandleMouseWheel(Shift: TShiftState; WheelDelta: Integer; var Handled: Boolean); override;
   public
     constructor Create(AOwner: TComponent); override;
+    procedure Resize; override;
     function DayHeight: Single;
     function Period: Single;
     function CurrentDay: Integer;
@@ -90,6 +93,8 @@ type
     property Offset: Single read FOffset write SetOffset;
     property FontName: string read FFontName write FFontName;
     property OnScroll: TNotifyEvent read FOnScroll write FOnScroll;
+    { the user scrolls with the wheel }
+    property OnUserScroll: TNotifyEvent read FOnUserScroll write FOnUserScroll;
   end;
 
   TForm1 = class(TDemoForm)
@@ -156,6 +161,7 @@ type
     procedure PaneLayout(Sender: TObject);
     procedure PresetLayout(Sender: TObject);
     procedure JournalScrolled(Sender: TObject);
+    procedure UserScrolled(Sender: TObject);
     procedure JournalStep(Sender: TObject; AID: Integer; AValue: Single);
     procedure GlideStep(Sender: TObject; AID: Integer; AValue: Single);
     procedure Glide(ATarget: Single; AStep: TTMSFNCMotionStepEvent);
@@ -491,14 +497,23 @@ begin
 
   { the content repeats: keep the offset within one round }
   FOffset := Value - Floor(Value / p) * p;
+  FPeriod := p;
   Invalidate;
   if Assigned(FOnScroll) then
     FOnScroll(Self);
 end;
 
+procedure TDemoJournal.Resize;
+begin
+  inherited;
+  { the days get taller or shorter with the width: keep the same place in the round }
+  if FPeriod > 0 then
+    Offset := FOffset * Period / FPeriod;
+end;
+
 function TDemoJournal.CurrentDay: Integer;
 begin
-  Result := EnsureRange(Floor((FOffset + DayHeaderHeight) / DayHeight), 0, Length(Days)) mod Length(Days);
+  Result := CurrentPhoto div PhotosPerDay;
 end;
 
 function TDemoJournal.CurrentPhoto: Integer;
@@ -516,6 +531,8 @@ end;
 procedure TDemoJournal.HandleMouseWheel(Shift: TShiftState; WheelDelta: Integer; var Handled: Boolean);
 begin
   inherited;
+  if Assigned(FOnUserScroll) then
+    FOnUserScroll(Self);
   Offset := FOffset - Sign(WheelDelta) * WheelStep;
   Handled := True;
 end;
@@ -712,6 +729,7 @@ begin
   FJournal.Parent := FJournalStage;
   FLayout.Place(FJournal, daClient, 0, 0, 0, 0, 0);
   FJournal.OnScroll := {$IFDEF WEBLIB}@{$ENDIF}JournalScrolled;
+  FJournal.OnUserScroll := {$IFDEF WEBLIB}@{$ENDIF}UserScrolled;
 
   { a bar: tool bars, menu bars, tab strips and status bars have this role; its buttons are controls }
   FBar := TDemoBar.Create(Self);
@@ -810,6 +828,9 @@ begin
 end;
 
 procedure TForm1.CreatePopup;
+const
+  { the last item keeps the padding of the menu below it }
+  BottomPad: array[Boolean] of Integer = (0, 8);
 var
   I: Integer;
   item: TTMSFNCHTMLText;
@@ -824,7 +845,7 @@ begin
   for I := High(MenuItems) downto 0 do
   begin
     item := NewText(FPopupContent, MenuItems[I], gtrPrimary);
-    FLayout.Place(item, daBottom, 36, 16, 0, 16, 0);
+    FLayout.Place(item, daBottom, 36, 16, 0, 16, BottomPad[I = High(MenuItems)]);
     item.Cursor := crHandPoint;
     item.OnClick := {$IFDEF WEBLIB}@{$ENDIF}MenuClick;
   end;
@@ -875,6 +896,13 @@ begin
     MoveLens(FJournal.CurrentDay);
 end;
 
+procedure TForm1.UserScrolled(Sender: TObject);
+begin
+  { the user takes over: the glide stops and the next timed glide waits a full round of ticks }
+  TTMSFNCMotion.Cancel(Self, AnimJournal);
+  FTicks := 0;
+end;
+
 procedure TForm1.MoveLens(ADay: Integer);
 var
   th: TTMSFNCResolvedTheme;
@@ -896,11 +924,12 @@ procedure TForm1.DayClick(Sender: TObject);
 var
   target, p: Single;
 begin
-  { the journal glides to the day: forward, to the next time it comes round }
+  { the journal glides to the day: back to its start when it shows, else forward to the next time it comes round }
   p := FJournal.Period;
   target := Floor(FJournal.Offset / p) * p + FJournal.DayOffset((Sender as TComponent).Tag);
-  if target < FJournal.Offset then
+  if target <= FJournal.Offset - FJournal.DayHeight then
     target := target + p;
+  FTicks := 0;
   Glide(target, {$IFDEF WEBLIB}@{$ENDIF}JournalStep);
 end;
 
@@ -950,7 +979,7 @@ begin
 
   s := FLayout.Size(96) / 96;
   font := FJournal.FontName;
-  g := TTMSFNCGraphics.Create(FWaves.Canvas);
+  g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}FWaves.Canvas{$ENDIF});
   try
     r := RectF(0, 0, FWaves.Width, FWaves.Height);
     g.Stroke.Kind := gskNone;
