@@ -2,8 +2,8 @@ program TMSWeb_FNCListView;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\ListView\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\ListView\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

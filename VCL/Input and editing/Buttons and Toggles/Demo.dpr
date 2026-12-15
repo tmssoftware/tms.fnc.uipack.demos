@@ -2,8 +2,8 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\Buttons and Toggles\UDemo.pas';
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\Buttons and Toggles\UDemo.pas';
 
 {$R *.res}
 

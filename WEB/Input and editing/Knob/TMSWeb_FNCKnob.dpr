@@ -2,8 +2,8 @@ program TMSWeb_FNCKnob;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\Knob\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\Knob\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

@@ -104,9 +104,9 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\Theme Pickers\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Theming and styles\Theme Pickers\UDemo.pas">
             <Form>Form1</Form>
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>

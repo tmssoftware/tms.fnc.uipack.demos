@@ -2,8 +2,8 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UBL in '..\..\Shared Code\Business Logic\SVG\UBL.pas',
-  UDemo in '..\..\Shared Code\Form Unit\SVG\UDemo.pas';
+  UBL in '..\..\..\Shared Code\Business Logic\SVG\UBL.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\SVG Images\UDemo.pas';
 
 {$R *.res}
 

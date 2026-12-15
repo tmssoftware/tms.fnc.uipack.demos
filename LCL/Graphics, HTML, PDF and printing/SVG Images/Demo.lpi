@@ -39,14 +39,14 @@
         <IsPartOfProject Value="True"/>
       </Unit0>
       <Unit1>
-        <Filename Value="..\..\Shared Code\Form Unit\SVG\UDemo.pas"/>
+        <Filename Value="..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\SVG Images\UDemo.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit1>
       <Unit2>
-        <Filename Value="..\..\Shared Code\Business Logic\SVG\UBL.pas"/>
+        <Filename Value="..\..\..\Shared Code\Business Logic\SVG\UBL.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit2>
     </Units>
@@ -59,7 +59,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="..\..\Shared Code\Form Unit\SVG;..\..\Shared Code\Business Logic\SVG"/>
+      <OtherUnitFiles Value="..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\SVG Images;..\..\..\Shared Code\Business Logic\SVG"/>
       <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

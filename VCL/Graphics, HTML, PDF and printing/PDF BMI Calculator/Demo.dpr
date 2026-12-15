@@ -2,8 +2,8 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UBL in '..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas',
-  UDemo in '..\..\Shared Code\Form Unit\PDFLib BMI\UDemo.pas';
+  UBL in '..\..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\PDF BMI Calculator\UDemo.pas';
 
 {$R *.res}
 

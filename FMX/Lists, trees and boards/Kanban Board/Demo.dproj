@@ -296,12 +296,12 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Form Unit\Kanban Board\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Lists, trees and boards\Kanban Board\UDemo.pas">
             <Form>Form1</Form>
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>
             <CfgParent>Base</CfgParent>

@@ -2,8 +2,8 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\DataGrid Import\UDemo.pas';
+  UDemoLayout in '..\..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Editing and import\Import\UDemo.pas';
 
 {$R *.res}
 

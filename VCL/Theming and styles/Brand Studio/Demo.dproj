@@ -98,9 +98,9 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\Brand Studio\UDemo.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Theming and styles\Brand Studio\UDemo.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

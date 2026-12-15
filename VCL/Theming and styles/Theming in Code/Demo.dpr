@@ -2,7 +2,7 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UDemo in '..\..\Shared Code\Form Unit\Theming in Code\UDemo.pas';
+  UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Theming in Code\UDemo.pas';
 
 {$R *.res}
 

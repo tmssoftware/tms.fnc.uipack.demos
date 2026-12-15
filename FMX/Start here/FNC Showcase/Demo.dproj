@@ -296,17 +296,17 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\FNC Showcase\UShowcaseData.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\FNC Showcase\UShowcaseData.pas">
             <Form>ShowcaseData</Form>
             <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Shared Code\Business Logic\FNC Showcase\UShowcaseModel.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\FNC Showcase\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\FNC Showcase\UShowcaseModel.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Start here\FNC Showcase\UDemo.pas">
             <Form>ShowcaseForm</Form>
             <FormType>fmx</FormType>
         </DCCReference>
-        <RcItem Include="..\..\Shared Code\Business Logic\FNC Showcase\showcase.json">
+        <RcItem Include="..\..\..\Shared Code\Business Logic\FNC Showcase\showcase.json">
             <ContainerId>ResourceItem</ContainerId>
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>SHOWCASEDATA</ResourceId>

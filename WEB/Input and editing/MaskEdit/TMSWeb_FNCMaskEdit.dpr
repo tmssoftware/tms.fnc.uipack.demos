@@ -2,8 +2,8 @@ program TMSWeb_FNCMaskEdit;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\MaskEdit\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\MaskEdit\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

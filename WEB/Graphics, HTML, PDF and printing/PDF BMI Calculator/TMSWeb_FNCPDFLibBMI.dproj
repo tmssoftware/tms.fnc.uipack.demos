@@ -104,14 +104,14 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\PDFLib BMI\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\PDF BMI Calculator\UDemo.pas">
             <Form>Form1</Form>
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
         <None Include="index.html"/>
-        <RcItem Include="..\..\Shared Code\Resources\TMS_LOGO_rgb_high.jpg">
+        <RcItem Include="..\..\..\Shared Code\Resources\TMS_LOGO_rgb_high.jpg">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>JpgImage_1</ResourceId>
         </RcItem>
@@ -143,7 +143,7 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\TMS_LOGO_rgb_high.jpg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\TMS_LOGO_rgb_high.jpg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>

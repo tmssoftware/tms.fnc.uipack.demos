@@ -296,7 +296,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Form Unit\Theming in Code\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Theming and styles\Theming in Code\UDemo.pas">
             <Form>Form1</Form>
             <FormType>fmx</FormType>
         </DCCReference>

@@ -4,8 +4,8 @@ program TMSWeb_FNCPDFLibBMI;
 
 uses
   WEBLib.Forms,
-  UBL in '..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas',
-  UDemo in '..\..\Shared Code\Form Unit\PDFLib BMI\UDemo.pas' {Form1: TWebForm} {*.html};
+  UBL in '..\..\..\Shared Code\Business Logic\PDFLib BMI\UBL.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\PDF BMI Calculator\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

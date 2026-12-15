@@ -2,8 +2,8 @@ program TMSWeb_FNCStackPanelandFlowPanel;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\StackPanel and FlowPanel\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Navigation and layout\StackPanel and FlowPanel\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

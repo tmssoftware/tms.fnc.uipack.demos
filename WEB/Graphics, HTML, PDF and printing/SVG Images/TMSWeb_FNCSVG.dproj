@@ -104,64 +104,64 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\SVG\UBL.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\SVG\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\SVG\UBL.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\SVG Images\UDemo.pas">
             <Form>Form1</Form>
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
         <None Include="index.html"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.png">
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_1</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_2</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_3</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_4</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_5</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_6</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_7</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_8</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_9</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.svg"/>
-        <RcItem Include="..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.png">
+        <None Include="..\..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.svg"/>
+        <RcItem Include="..\..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.png">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>PngImage_10</ResourceId>
         </RcItem>
-        <None Include="..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.svg"/>
-        <None Include="..\..\Shared Code\Resources\SVG\SVG.html"/>
+        <None Include="..\..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.svg"/>
+        <None Include="..\..\..\Shared Code\Resources\SVG\SVG.html"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>
             <CfgParent>Base</CfgParent>
@@ -184,13 +184,13 @@
                 </Source>
             </Delphi.Personality>
             <Deployment Version="3">
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\SVG.html" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\SVG.html" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
@@ -202,49 +202,49 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Battery-50-Charging_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
@@ -256,67 +256,67 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Server-Previous_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Network-Computer-Error_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Traffic-Light-Green_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\NAS_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Toolbox-Warning_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Workgroup-Next_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Memory-Card-Save_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Monitor-Delete_24x24.scale-100.svg" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
+                <DeployFile LocalName="..\..\..\Shared Code\Resources\SVG\Signal-Details_24x24.scale-100.png" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>

@@ -2,8 +2,8 @@ program TMSWeb_FNCMobileFieldService;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\Mobile Field Service\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Data binding and forms\Mobile Field Service\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

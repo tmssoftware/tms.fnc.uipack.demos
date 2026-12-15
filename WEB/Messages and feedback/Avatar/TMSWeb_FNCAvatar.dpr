@@ -2,8 +2,8 @@ program TMSWeb_FNCAvatar;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\Avatar\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Messages and feedback\Avatar\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

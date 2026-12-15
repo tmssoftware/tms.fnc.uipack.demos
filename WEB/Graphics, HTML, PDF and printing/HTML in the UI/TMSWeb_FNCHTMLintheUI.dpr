@@ -2,8 +2,8 @@ program TMSWeb_FNCHTMLintheUI;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\HTML in the UI\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\HTML in the UI\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

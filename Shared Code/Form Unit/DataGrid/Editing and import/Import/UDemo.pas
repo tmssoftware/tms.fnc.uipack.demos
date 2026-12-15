@@ -74,10 +74,10 @@ begin
   FLayout := TDemoLayout.Create(Self);
   { the sample files of the demo, next to the shared code }
   FSampleFolder := TPath.GetFullPath(TPath.Combine(ExtractFilePath(ParamStr(0)),
-    '..\..\..\..\Shared Code\Business Logic\DataGrid Import'));
+    '..\..\..\..\..\..\Shared Code\Business Logic\DataGrid Import'));
   if not TDirectory.Exists(FSampleFolder) then
     FSampleFolder := TPath.GetFullPath(TPath.Combine(ExtractFilePath(ParamStr(0)),
-      '..\..\Shared Code\Business Logic\DataGrid Import'));
+      '..\..\..\..\Shared Code\Business Logic\DataGrid Import'));
   CreateSettings;
   CreateContent;
   FillSample;

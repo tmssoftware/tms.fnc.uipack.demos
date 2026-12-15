@@ -1,0 +1,216 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{40734243-8540-4B3A-961B-F34D074F8C28}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Basics\AutoFill\AutoFill.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Cell Controls\CellControls.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Conditional Formatting\ConditionalFormatting.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Grouping\Grouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Merging\Merging.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Renderer Source\RendererSource.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Sorting\Sorting.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Visual Grouping\VisualGrouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Editing and import\Database Editing\TMSWeb_FNCDataGridDatabaseEditing.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Editing and import\Editing\Editing.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Export and print\Export without a Grid\NonVisualDataExport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Export and print\PDF Export\PDFExport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter Row\FilterRow.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filtering\Filtering.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Master-detail\Grid in Grid\GridInGrid.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="BasicsAutoFill">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj"/>
+    </Target>
+    <Target Name="BasicsAutoFill:Clean">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsAutoFill:Make">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsCellControls">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj"/>
+    </Target>
+    <Target Name="BasicsCellControls:Clean">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsCellControls:Make">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting:Clean">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting:Make">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsGrouping">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj"/>
+    </Target>
+    <Target Name="BasicsGrouping:Clean">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsGrouping:Make">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsMerging">
+        <MSBuild Projects="Basics\Merging\Merging.dproj"/>
+    </Target>
+    <Target Name="BasicsMerging:Clean">
+        <MSBuild Projects="Basics\Merging\Merging.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsMerging:Make">
+        <MSBuild Projects="Basics\Merging\Merging.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping:Clean">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping:Make">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsRendererSource">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj"/>
+    </Target>
+    <Target Name="BasicsRendererSource:Clean">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsRendererSource:Make">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsSorting">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj"/>
+    </Target>
+    <Target Name="BasicsSorting:Clean">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsSorting:Make">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping:Clean">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping:Make">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing">
+        <MSBuild Projects="Editing and import\Database Editing\TMSWeb_FNCDataGridDatabaseEditing.dproj"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing:Clean">
+        <MSBuild Projects="Editing and import\Database Editing\TMSWeb_FNCDataGridDatabaseEditing.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing:Make">
+        <MSBuild Projects="Editing and import\Database Editing\TMSWeb_FNCDataGridDatabaseEditing.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EditingandimportEditing">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj"/>
+    </Target>
+    <Target Name="EditingandimportEditing:Clean">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EditingandimportEditing:Make">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid:Clean">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid:Make">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport:Clean">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport:Make">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterRow">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterRow:Clean">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterRow:Make">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFiltering">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj"/>
+    </Target>
+    <Target Name="FilteringFiltering:Clean">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFiltering:Make">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid:Clean">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid:Make">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="BasicsAutoFill;BasicsCellControls;BasicsConditionalFormatting;BasicsGrouping;BasicsMerging;BasicsMultiColumnGrouping;BasicsRendererSource;BasicsSorting;BasicsVisualGrouping;EditingandimportDatabaseEditing;EditingandimportEditing;ExportandprintExportwithoutaGrid;ExportandprintPDFExport;FilteringFilterRow;FilteringFiltering;MasterdetailGridinGrid"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="BasicsAutoFill:Clean;BasicsCellControls:Clean;BasicsConditionalFormatting:Clean;BasicsGrouping:Clean;BasicsMerging:Clean;BasicsMultiColumnGrouping:Clean;BasicsRendererSource:Clean;BasicsSorting:Clean;BasicsVisualGrouping:Clean;EditingandimportDatabaseEditing:Clean;EditingandimportEditing:Clean;ExportandprintExportwithoutaGrid:Clean;ExportandprintPDFExport:Clean;FilteringFilterRow:Clean;FilteringFiltering:Clean;MasterdetailGridinGrid:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="BasicsAutoFill:Make;BasicsCellControls:Make;BasicsConditionalFormatting:Make;BasicsGrouping:Make;BasicsMerging:Make;BasicsMultiColumnGrouping:Make;BasicsRendererSource:Make;BasicsSorting:Make;BasicsVisualGrouping:Make;EditingandimportDatabaseEditing:Make;EditingandimportEditing:Make;ExportandprintExportwithoutaGrid:Make;ExportandprintPDFExport:Make;FilteringFilterRow:Make;FilteringFiltering:Make;MasterdetailGridinGrid:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -3,8 +3,8 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\HTML in the UI\UDemo.pas' {Form1};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\HTML in the UI\UDemo.pas' {Form1};
 
 {$R *.res}
 

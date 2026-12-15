@@ -3,7 +3,7 @@ program Demo;
 uses
   System.SysUtils, System.IOUtils,
   Vcl.Forms,
-  UDemo in '..\..\Shared Code\Form Unit\Styles\UDemo.pas';
+  UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Styles\UDemo.pas';
 
 {$R *.res}
 

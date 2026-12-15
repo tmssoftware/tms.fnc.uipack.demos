@@ -2,8 +2,8 @@ program TMSWeb_FNCStepper;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\Stepper\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Navigation and layout\Stepper\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

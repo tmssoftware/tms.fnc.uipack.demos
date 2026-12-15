@@ -2,8 +2,8 @@ program TMSWeb_FNCDataGridDatabaseEditing;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\DataGrid Database Editing\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Editing and import\Database Editing\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

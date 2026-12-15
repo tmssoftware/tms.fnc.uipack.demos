@@ -1,0 +1,336 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{40734243-8540-4B3A-961B-F34D074F8C28}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Basics\AutoFill\AutoFill.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Cell Controls\CellControls.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Conditional Formatting\ConditionalFormatting.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Grouping\Grouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Merging\Merging.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Renderer Source\RendererSource.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Sorting\Sorting.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Basics\Visual Grouping\VisualGrouping.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Databases\ClientDataSet\BiolifeClientDataSet.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Databases\ClientDataSet Filtering and Sorting\BiolifeClientDataSetFilteringSorting.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Databases\FireDAC SQLite\CustomersFireDacSQLite.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Databases\StellarDS\StellarDS.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Editing and import\Database Editing\Demo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Editing and import\Editing\Editing.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Editing and import\Import\Demo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Export and print\Export without a Grid\NonVisualDataExport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Export and print\PDF Export\PDFExport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Export and print\XLS Export\XLSExport.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter Dialog (ClientDataSet)\BiolifeClientDataSet.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter Dialog (FireDAC)\CustomersFireDacSQLite.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter Row\FilterRow.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter View\FilterViewDataBaseDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filter View (data grid)\DataGridFilter.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Filtering\Filtering\Filtering.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Master-detail\Grid in Grid\GridInGrid.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="BasicsAutoFill">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj"/>
+    </Target>
+    <Target Name="BasicsAutoFill:Clean">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsAutoFill:Make">
+        <MSBuild Projects="Basics\AutoFill\AutoFill.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsCellControls">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj"/>
+    </Target>
+    <Target Name="BasicsCellControls:Clean">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsCellControls:Make">
+        <MSBuild Projects="Basics\Cell Controls\CellControls.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting:Clean">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsConditionalFormatting:Make">
+        <MSBuild Projects="Basics\Conditional Formatting\ConditionalFormatting.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsGrouping">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj"/>
+    </Target>
+    <Target Name="BasicsGrouping:Clean">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsGrouping:Make">
+        <MSBuild Projects="Basics\Grouping\Grouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsMerging">
+        <MSBuild Projects="Basics\Merging\Merging.dproj"/>
+    </Target>
+    <Target Name="BasicsMerging:Clean">
+        <MSBuild Projects="Basics\Merging\Merging.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsMerging:Make">
+        <MSBuild Projects="Basics\Merging\Merging.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping:Clean">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsMultiColumnGrouping:Make">
+        <MSBuild Projects="Basics\Multi-Column Grouping\MultiColumnGrouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsRendererSource">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj"/>
+    </Target>
+    <Target Name="BasicsRendererSource:Clean">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsRendererSource:Make">
+        <MSBuild Projects="Basics\Renderer Source\RendererSource.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsSorting">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj"/>
+    </Target>
+    <Target Name="BasicsSorting:Clean">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsSorting:Make">
+        <MSBuild Projects="Basics\Sorting\Sorting.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping:Clean">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicsVisualGrouping:Make">
+        <MSBuild Projects="Basics\Visual Grouping\VisualGrouping.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DatabasesClientDataSet">
+        <MSBuild Projects="Databases\ClientDataSet\BiolifeClientDataSet.dproj"/>
+    </Target>
+    <Target Name="DatabasesClientDataSet:Clean">
+        <MSBuild Projects="Databases\ClientDataSet\BiolifeClientDataSet.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DatabasesClientDataSet:Make">
+        <MSBuild Projects="Databases\ClientDataSet\BiolifeClientDataSet.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DatabasesClientDataSetFilteringandSorting">
+        <MSBuild Projects="Databases\ClientDataSet Filtering and Sorting\BiolifeClientDataSetFilteringSorting.dproj"/>
+    </Target>
+    <Target Name="DatabasesClientDataSetFilteringandSorting:Clean">
+        <MSBuild Projects="Databases\ClientDataSet Filtering and Sorting\BiolifeClientDataSetFilteringSorting.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DatabasesClientDataSetFilteringandSorting:Make">
+        <MSBuild Projects="Databases\ClientDataSet Filtering and Sorting\BiolifeClientDataSetFilteringSorting.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DatabasesFireDACSQLite">
+        <MSBuild Projects="Databases\FireDAC SQLite\CustomersFireDacSQLite.dproj"/>
+    </Target>
+    <Target Name="DatabasesFireDACSQLite:Clean">
+        <MSBuild Projects="Databases\FireDAC SQLite\CustomersFireDacSQLite.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DatabasesFireDACSQLite:Make">
+        <MSBuild Projects="Databases\FireDAC SQLite\CustomersFireDacSQLite.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DatabasesStellarDS">
+        <MSBuild Projects="Databases\StellarDS\StellarDS.dproj"/>
+    </Target>
+    <Target Name="DatabasesStellarDS:Clean">
+        <MSBuild Projects="Databases\StellarDS\StellarDS.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DatabasesStellarDS:Make">
+        <MSBuild Projects="Databases\StellarDS\StellarDS.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing">
+        <MSBuild Projects="Editing and import\Database Editing\Demo.dproj"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing:Clean">
+        <MSBuild Projects="Editing and import\Database Editing\Demo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EditingandimportDatabaseEditing:Make">
+        <MSBuild Projects="Editing and import\Database Editing\Demo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EditingandimportEditing">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj"/>
+    </Target>
+    <Target Name="EditingandimportEditing:Clean">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EditingandimportEditing:Make">
+        <MSBuild Projects="Editing and import\Editing\Editing.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EditingandimportImport">
+        <MSBuild Projects="Editing and import\Import\Demo.dproj"/>
+    </Target>
+    <Target Name="EditingandimportImport:Clean">
+        <MSBuild Projects="Editing and import\Import\Demo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EditingandimportImport:Make">
+        <MSBuild Projects="Editing and import\Import\Demo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid:Clean">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExportandprintExportwithoutaGrid:Make">
+        <MSBuild Projects="Export and print\Export without a Grid\NonVisualDataExport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport:Clean">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExportandprintPDFExport:Make">
+        <MSBuild Projects="Export and print\PDF Export\PDFExport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ExportandprintXLSExport">
+        <MSBuild Projects="Export and print\XLS Export\XLSExport.dproj"/>
+    </Target>
+    <Target Name="ExportandprintXLSExport:Clean">
+        <MSBuild Projects="Export and print\XLS Export\XLSExport.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExportandprintXLSExport:Make">
+        <MSBuild Projects="Export and print\XLS Export\XLSExport.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterDialogClientDataSet">
+        <MSBuild Projects="Filtering\Filter Dialog (ClientDataSet)\BiolifeClientDataSet.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterDialogClientDataSet:Clean">
+        <MSBuild Projects="Filtering\Filter Dialog (ClientDataSet)\BiolifeClientDataSet.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterDialogClientDataSet:Make">
+        <MSBuild Projects="Filtering\Filter Dialog (ClientDataSet)\BiolifeClientDataSet.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterDialogFireDAC">
+        <MSBuild Projects="Filtering\Filter Dialog (FireDAC)\CustomersFireDacSQLite.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterDialogFireDAC:Clean">
+        <MSBuild Projects="Filtering\Filter Dialog (FireDAC)\CustomersFireDacSQLite.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterDialogFireDAC:Make">
+        <MSBuild Projects="Filtering\Filter Dialog (FireDAC)\CustomersFireDacSQLite.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterRow">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterRow:Clean">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterRow:Make">
+        <MSBuild Projects="Filtering\Filter Row\FilterRow.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterView">
+        <MSBuild Projects="Filtering\Filter View\FilterViewDataBaseDemo.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterView:Clean">
+        <MSBuild Projects="Filtering\Filter View\FilterViewDataBaseDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterView:Make">
+        <MSBuild Projects="Filtering\Filter View\FilterViewDataBaseDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFilterViewdatagrid">
+        <MSBuild Projects="Filtering\Filter View (data grid)\DataGridFilter.dproj"/>
+    </Target>
+    <Target Name="FilteringFilterViewdatagrid:Clean">
+        <MSBuild Projects="Filtering\Filter View (data grid)\DataGridFilter.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFilterViewdatagrid:Make">
+        <MSBuild Projects="Filtering\Filter View (data grid)\DataGridFilter.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FilteringFiltering">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj"/>
+    </Target>
+    <Target Name="FilteringFiltering:Clean">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FilteringFiltering:Make">
+        <MSBuild Projects="Filtering\Filtering\Filtering.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid:Clean">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MasterdetailGridinGrid:Make">
+        <MSBuild Projects="Master-detail\Grid in Grid\GridInGrid.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="BasicsAutoFill;BasicsCellControls;BasicsConditionalFormatting;BasicsGrouping;BasicsMerging;BasicsMultiColumnGrouping;BasicsRendererSource;BasicsSorting;BasicsVisualGrouping;DatabasesClientDataSet;DatabasesClientDataSetFilteringandSorting;DatabasesFireDACSQLite;DatabasesStellarDS;EditingandimportDatabaseEditing;EditingandimportEditing;EditingandimportImport;ExportandprintExportwithoutaGrid;ExportandprintPDFExport;ExportandprintXLSExport;FilteringFilterDialogClientDataSet;FilteringFilterDialogFireDAC;FilteringFilterRow;FilteringFilterView;FilteringFilterViewdatagrid;FilteringFiltering;MasterdetailGridinGrid"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="BasicsAutoFill:Clean;BasicsCellControls:Clean;BasicsConditionalFormatting:Clean;BasicsGrouping:Clean;BasicsMerging:Clean;BasicsMultiColumnGrouping:Clean;BasicsRendererSource:Clean;BasicsSorting:Clean;BasicsVisualGrouping:Clean;DatabasesClientDataSet:Clean;DatabasesClientDataSetFilteringandSorting:Clean;DatabasesFireDACSQLite:Clean;DatabasesStellarDS:Clean;EditingandimportDatabaseEditing:Clean;EditingandimportEditing:Clean;EditingandimportImport:Clean;ExportandprintExportwithoutaGrid:Clean;ExportandprintPDFExport:Clean;ExportandprintXLSExport:Clean;FilteringFilterDialogClientDataSet:Clean;FilteringFilterDialogFireDAC:Clean;FilteringFilterRow:Clean;FilteringFilterView:Clean;FilteringFilterViewdatagrid:Clean;FilteringFiltering:Clean;MasterdetailGridinGrid:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="BasicsAutoFill:Make;BasicsCellControls:Make;BasicsConditionalFormatting:Make;BasicsGrouping:Make;BasicsMerging:Make;BasicsMultiColumnGrouping:Make;BasicsRendererSource:Make;BasicsSorting:Make;BasicsVisualGrouping:Make;DatabasesClientDataSet:Make;DatabasesClientDataSetFilteringandSorting:Make;DatabasesFireDACSQLite:Make;DatabasesStellarDS:Make;EditingandimportDatabaseEditing:Make;EditingandimportEditing:Make;EditingandimportImport:Make;ExportandprintExportwithoutaGrid:Make;ExportandprintPDFExport:Make;ExportandprintXLSExport:Make;FilteringFilterDialogClientDataSet:Make;FilteringFilterDialogFireDAC:Make;FilteringFilterRow:Make;FilteringFilterView:Make;FilteringFilterViewdatagrid:Make;FilteringFiltering:Make;MasterdetailGridinGrid:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

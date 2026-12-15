@@ -2,8 +2,8 @@ program TMSWeb_FNCTreeViewDatabase;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\Shared Code\Form Unit\TreeView Database\UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\TreeView Database\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

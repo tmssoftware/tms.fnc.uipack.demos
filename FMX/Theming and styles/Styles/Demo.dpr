@@ -7,7 +7,7 @@ uses
   {$IFDEF MSWINDOWS}
   FMX.Platform.Win,
   {$ENDIF}
-  UDemo in '..\..\Shared Code\Form Unit\Styles\UDemo.pas' {Form1};
+  UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Styles\UDemo.pas' {Form1};
 
 {$R *.res}
 {$R *.dres}

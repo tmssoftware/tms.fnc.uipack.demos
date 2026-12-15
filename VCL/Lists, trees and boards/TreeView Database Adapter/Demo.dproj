@@ -98,7 +98,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Form Unit\TreeView Database Adapter\UDemo.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Lists, trees and boards\TreeView Database Adapter\UDemo.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

@@ -3,7 +3,7 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UDemo in '..\..\Shared Code\Form Unit\Theming in Code\UDemo.pas' {Form1};
+  UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Theming in Code\UDemo.pas' {Form1};
 
 {$R *.res}
 
