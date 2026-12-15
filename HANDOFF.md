@@ -18,16 +18,21 @@ Worktrees (branch `work/ds` each): `E:/Delphi/tms.fnc.uipack.demos-theming-ds`,
   (Core keeps it). Filter View: FMX DatabaseFilter is the twin of VCL Filter View (same form, same data): both are now
   `DataGrid/Filtering/Filter View`; FMX DataGridFilter is a different demo (filter view on an in-memory grid) and
   stays as `Filter View (data grid)`. Timeline Timetable stays FMX only.
-- O-Demos-10 brands: invented makers everywhere (CARS.CSV with invented models, SearchList / ResponsiveList car
-  lists with drawn PNG pictures instead of the car photos, TableView and Planner logos redrawn as badges with the
-  initial, list / tree / planner / editor texts); Core LCL Data Binding employers invented.
+- O-Demos-10 brands: car brands stay (user, via the coordinator): the invented makers of 6504376 (UI Pack) and the
+  invented employers of c189547 (Core) are reverted with git (d1f8eb8, 59560d3); the sample data, pictures, jpgs and
+  xlsx are as before the lane, at their family paths. No brand map entry for car makers, no image brand review.
 - O-Demos-10 Planner TV Guide: reads `tvguide.json` (8 invented channels, one day, times in minutes after midnight)
   next to the demo on FMX, VCL, LCL; WEB loads it from the app folder (dproj deploys it). No online service.
 - READMEs: one per demo folder (framework folders, form unit twin, starter) and a root README per repository, written
   by the harness `demos/demo_readmes.py` from `demos/demo_families.json` (`--check` resolves every link).
+- Fixes asked by the coordinator: the WEB Chat Server (the VCL server of the WEB Chat Client) has a gate key of its
+  own (`vcl/web-messages-and-feedback-chat-server-demoserver`); the LCL Control Picker requires the Core and UI Pack
+  packages instead of stale source paths (built with lazbuild); FMX TileList and WEB Conditional Formatting lost a
+  reference that pointed nowhere (before the move too).
 - Harness: `democheck.py` takes folders (projects at any depth) and `--only` on compile / shoot / smoke / click;
   `demonew.py --family`; `wizard/build_templates.py` finds the dashboard form in its family; DemoGuidelines and the
-  demos README updated. The gate's demos step already used `rglob`.
+  demos README updated. The gate's demos step passes the framework folders. `demonew.py` keeps `<RemoteDir>` as it
+  is; `demos/demopaths.py` (run by the gate's demos step) lists paths that point nowhere and rewritten deploy targets.
 
 ## Results
 - Project counts (gate demos step: FMX, VCL, WEB, Template .dpr): before 359 (UI Pack 301, Core 58), after 356
@@ -36,9 +41,9 @@ Worktrees (branch `work/ds` each): `E:/Delphi/tms.fnc.uipack.demos-theming-ds`,
   every step green except naming and demos, both caused here and fixed in harness 6680c88f: the demos step passed
   all project paths on one command line (WinError 206 with the longer family paths; it now passes the framework
   folders), and the brand check misread a JSON-escaped line of demo_families.json (texts now stored as lines).
-- Demos step rerun (results/gate-20261215-202258): ok, 355 projects / 355 Win32 FMX+VCL+WEB targets, 0 failed.
-  Before: 359 .dpr (356 gate keys); after: 356 .dpr (355 keys: WEB Chat Server is a VCL program and shares the key
-  of VCL Chat Server). Brand check: 0 left in harness and both demo repositories.
+- After the coordinator's fixes and the brand revert: gate demos + naming (results/gate-20261215-205536): ok,
+  356 projects / 356 Win32 FMX+VCL+WEB targets, 0 failed (each .dpr its own key now); demopaths 0 in both
+  repositories; brand check 0 left everywhere; README `--check` 6698 links, 0 broken.
 
 ## Decisions taken (recommended option)
 - Shared Code keeps the `Form Unit` level (board S1: "the same tree under Shared Code/Form Unit"); Business Logic and
@@ -46,15 +51,12 @@ Worktrees (branch `work/ds` each): `E:/Delphi/tms.fnc.uipack.demos-theming-ds`,
 - Filter View: kept both FMX projects (different subjects), see above.
 
 ## Findings for others
-- Gate demos step keys results by `<fw>/<slug>`: `WEB/Messages and feedback/Chat Server` is a VCL program and gets
-  the same key as the VCL Chat Server, so one result hides the other (before the move 3 such pairs, now 1).
-- `tools/brand_rename.py` (COMPANIES) does not know car makers; adding the real makers to its check would keep them out.
-- Images of other older demos (NavigationPanel, TreeView, ...) were not looked at for brand pictures.
+- Start pages and search links of some Core demos open real sites (google.com in Edge Browser Cookies / DevTools and
+  Popup Menu Built in Code, the TMS video channel); left as they are.
 
 ## Lessons
-- A path fixer for moved projects must skip deploy targets: `<RemoteDir>` values in .dproj are not file-system paths;
-  rewriting them broke 517 entries until they were restored from HEAD. Check moved paths with a resolver that
-  reports missing targets before committing.
+- Rule: a tool that rewrites project paths leaves `<RemoteDir>` deploy targets alone in the tool itself (demonew.py),
+  and `demos/demopaths.py` in the gate checks it (here a scratch fixer rewrote 517 of them before they were restored).
 - Keep history readable: commit the moves as pure renames first (stage the old blobs at the new paths with
   `git update-index --index-info`, bytes input, `mode blob sha<TAB>path`; text-mode stdin on Windows adds CR and
   git ignores the lines), then the path fixes in a second commit.
