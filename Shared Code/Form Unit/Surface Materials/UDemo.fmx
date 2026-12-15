@@ -73,6 +73,157 @@ object Form1: TForm1
       Text = 'Glass, frosted cards and window backdrops over real content, live, with what each surface draws and why.'
     end
   end
+  object DemoContent: TTMSFNCPanel
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Position.X = 16.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 1148.000000000000000000
+    Size.Height = 752.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Fill.Kind = gfkNone
+    Stroke.Kind = gskNone
+    Header.Visible = False
+    object DemoParts: TTMSFNCPanel
+      Align = Top
+      Margins.Bottom = 12.000000000000000000
+      Size.Width = 1148.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ApplyCaption: TTMSFNCHTMLText
+        Size.Width = 156.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Apply'
+      end
+      object ApplyCombo: TTMSFNCComboBox
+        Position.Y = 24.000000000000000000
+        Size.Width = 156.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Style = csDropDownList
+        OnItemSelected = ApplyComboItemSelected
+      end
+      object CornersCaption: TTMSFNCHTMLText
+        Position.X = 168.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Corners'
+      end
+      object CornersCombo: TTMSFNCComboBox
+        Position.X = 168.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Items.Strings = (
+          'Theme'
+          'Square'
+          'Small'
+          'Large')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = CornersComboItemSelected
+      end
+      object ShadowsCaption: TTMSFNCHTMLText
+        Position.X = 292.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Shadows'
+      end
+      object ShadowsCombo: TTMSFNCComboBox
+        Position.X = 292.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Items.Strings = (
+          'Theme'
+          'None'
+          'Subtle'
+          'Strong')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = ShadowsComboItemSelected
+      end
+      object EdgesCaption: TTMSFNCHTMLText
+        Position.X = 416.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Edges'
+      end
+      object EdgesCombo: TTMSFNCComboBox
+        Position.X = 416.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Items.Strings = (
+          'Theme'
+          'None'
+          'Soft')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = EdgesComboItemSelected
+      end
+      object PhotoSearch: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 552.000000000000000000
+        Margins.Top = 24.000000000000000000
+        Position.X = 552.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 596.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        ShowClearButton = True
+        TextPrompt = 'Find a photo'
+        OnChangeTracking = PhotoSearchChange
+      end
+    end
+  end
   object ThemeManager: TTMSFNCThemeManager
     Theme = 'Glass Light'
     Left = 24
