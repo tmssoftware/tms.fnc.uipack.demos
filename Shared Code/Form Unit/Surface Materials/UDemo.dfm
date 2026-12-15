@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Caption = 'TMS FNC UI Pack - Surface Materials'
-  ClientHeight = 840
+  ClientHeight = 888
   ClientWidth = 1180
   Font.Charset = DEFAULT_CHARSET
   Font.Height = -11
@@ -79,7 +79,7 @@ object Form1: TForm1
     Left = 16
     Top = 72
     Width = 1148
-    Height = 752
+    Height = 800
     Margins.Left = 16
     Margins.Top = 0
     Margins.Right = 16
