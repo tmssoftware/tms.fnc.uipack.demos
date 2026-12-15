@@ -1,5 +1,7 @@
 # TMS FNC UI Pack - Surface Materials
 
+[UI Pack demos](../../../README.md) / [Theming and styles](../../../README.md#theming-and-styles) / Surface Materials
+
 Glass, frosted cards and window backdrops of the built-in themes, live over real content. A travel journal scrolls
 under a glass bar and a frosted card, next to a glass pane whose selected day is a lens of clear glass. The three glass
 presets (Clear, Tinted, Frosted: `SurfaceMaterial` `sfmGlassClear`, `sfmGlass`, `sfmGlassFrosted`) lie over a swell
@@ -10,8 +12,9 @@ Pick Glass Light or Glass Dark (glass on the window, bars, panes, pop-ups and di
 Fluent Light or Dark (a Mica window, solid surfaces) or the Material 3 Expressive themes in the header, a window
 backdrop, the window glass (Subtle, Standard or Clear: how much of what is behind the glass shows) and the system
 preferences on the left. *What shows* names the backdrop asked for and the one shown, and for every surface the
-material it draws, how it is drawn and why it falls back to solid (a system preference, a high contrast theme, or a
-paint slower than a frame). Pause stops the motion; under Reduce motion the journal jumps instead of gliding.
+material it draws, the canvas it draws it on (Direct2D, GPU, GDI+ or GDI) and why it falls back to solid (a system
+preference, a high contrast theme, or a paint slower than a frame). Pause stops the motion; under Reduce motion the
+journal jumps instead of gliding.
 
 Above the journal are the parts of the theme. *Apply* lists the ready-made sets of `TTMSFNCTheme.AspectsPresets`
 (Full theme, Colors only, Colors + glass, Glass only) and sets the one picked on `TTMSFNCThemeManager.Aspects`;
@@ -22,5 +25,18 @@ themselves and follow too: they take the corner radii from the resolved theme (`
 colors when `taColors` is not in its `Aspects`. *Find a photo* glides the journal to the first photo with the text in
 its title and keeps it there until the search is cleared.
 
-On the web the page is the window: the form takes the color of the window backdrop, and glass and acrylic surfaces
-blur what is behind them live (CSS backdrop-filter, in every current browser); the dialog opens on the page.
+## Controls
+
+`TTMSFNCComboBox`, `TTMSFNCEdit`, `TTMSFNCGraphics`, `TTMSFNCPopup`
+
+## Same family: Theming and styles
+
+- [Brand Studio](../Brand%20Studio/README.md)
+- [Styles](../../../FMX/Theming%20and%20styles/Styles/README.md)
+- Styles Manager (Core demos)
+- [Theme Pickers](../Theme%20Pickers/README.md)
+- [Theme Studio](../Theme%20Studio/README.md)
+- Theme Your Own Control (Core demos)
+- [Theming in Code](../../../FMX/Theming%20and%20styles/Theming%20in%20Code/README.md)
+
+Frameworks: FMX, VCL, WEB

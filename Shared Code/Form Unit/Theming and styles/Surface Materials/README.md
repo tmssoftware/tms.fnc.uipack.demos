@@ -1,5 +1,7 @@
 # TMS FNC UI Pack - Surface Materials
 
+[UI Pack demos](../../../../README.md) / [Theming and styles](../../../../README.md#theming-and-styles) / Surface Materials
+
 Glass, frosted cards and window backdrops of the built-in themes, live over real content. A travel journal scrolls
 under a glass bar and a frosted card, next to a glass pane whose selected day is a lens of clear glass. The three glass
 presets (Clear, Tinted, Frosted: `SurfaceMaterial` `sfmGlassClear`, `sfmGlass`, `sfmGlassFrosted`) lie over a swell
@@ -22,3 +24,19 @@ follow at once, and a part that is not applied leaves each control its own value
 themselves and follow too: they take the corner radii from the resolved theme (`Metrics`) and draw in their own
 colors when `taColors` is not in its `Aspects`. *Find a photo* glides the journal to the first photo with the text in
 its title and keeps it there until the search is cleared.
+
+## Controls
+
+`TTMSFNCComboBox`, `TTMSFNCEdit`, `TTMSFNCGraphics`, `TTMSFNCPopup`
+
+## Same family: Theming and styles
+
+- [Brand Studio](../Brand%20Studio/README.md)
+- [Styles](../Styles/README.md)
+- Styles Manager (Core demos)
+- [Theme Pickers](../Theme%20Pickers/README.md)
+- [Theme Studio](../Theme%20Studio/README.md)
+- Theme Your Own Control (Core demos)
+- [Theming in Code](../Theming%20in%20Code/README.md)
+
+Frameworks: FMX, VCL, WEB

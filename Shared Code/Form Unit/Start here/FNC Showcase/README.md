@@ -1,5 +1,7 @@
 # TMS FNC UI Pack - FNC Showcase
 
+[UI Pack demos](../../../../README.md) / [Start here](../../../../README.md#start-here) / FNC Showcase
+
 The first demo to open: the highlights of FNC together in one application, for the orders and the sprint of a
 fictional company.
 
@@ -26,3 +28,14 @@ transport of the AI service) answers the three examples of the page from a scrip
 leaves the computer. With a model of your own, the key of a cloud provider is read at run time from the credential
 store or the environment variable named after the provider key of TTMSFNCAISettings in capitals followed by
 _API_KEY.
+
+## Controls
+
+`TTMSFNCButton`, `TTMSFNCCardPanel`, `TTMSFNCSegmentedControl`, `TTMSFNCBadge`, `TTMSFNCEdit`, `TTMSFNCSwitch`, `TTMSFNCCheckBox`, `TTMSFNCTrackBar`
+
+## Same family: Start here
+
+- [App Shell](../App%20Shell/README.md)
+- [Theming Dashboard](../Theming%20Dashboard/README.md)
+
+Frameworks: FMX, VCL

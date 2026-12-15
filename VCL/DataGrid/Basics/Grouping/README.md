@@ -1,0 +1,27 @@
+# TMS FNC UI Pack - DataGrid Grouping
+
+[UI Pack demos](../../../../README.md) / [DataGrid](../../../../README.md#datagrid) / Grouping
+
+Group the rows on a column, then expand or collapse the groups.
+
+## Controls
+
+`TTMSFNCDataGrid`, `TTMSFNCButton`
+
+## Same family: DataGrid
+
+- Basics: [AutoFill](../AutoFill/README.md) &middot; [Cell Controls](../Cell%20Controls/README.md) &middot; [Conditional Formatting](../Conditional%20Formatting/README.md) &middot; [Merging](../Merging/README.md) &middot; [Multi-Column Grouping](../Multi-Column%20Grouping/README.md) &middot; [Renderer Source](../Renderer%20Source/README.md) &middot; [Sorting](../Sorting/README.md) &middot; [Visual Grouping](../Visual%20Grouping/README.md)
+- Filtering: [Filter Dialog (ClientDataSet)](../../Filtering/Filter%20Dialog%20%28ClientDataSet%29/README.md) &middot; [Filter Dialog (FireDAC)](../../Filtering/Filter%20Dialog%20%28FireDAC%29/README.md) &middot; [Filter Row](../../Filtering/Filter%20Row/README.md) &middot; [Filter View](../../Filtering/Filter%20View/README.md) &middot; [Filter View (data grid)](../../../../FMX/DataGrid/Filtering/Filter%20View%20%28data%20grid%29/README.md) &middot; [Filtering](../../Filtering/Filtering/README.md)
+- Editing and import: [Database Editing](../../Editing%20and%20import/Database%20Editing/README.md) &middot; [Editing](../../Editing%20and%20import/Editing/README.md) &middot; [Import](../../Editing%20and%20import/Import/README.md)
+- Databases: [ClientDataSet](../../Databases/ClientDataSet/README.md) &middot; [ClientDataSet Filtering and Sorting](../../Databases/ClientDataSet%20Filtering%20and%20Sorting/README.md) &middot; [FireDAC SQLite](../../Databases/FireDAC%20SQLite/README.md) &middot; [StellarDS](../../Databases/StellarDS/README.md)
+- Export and print: [Export without a Grid](../../Export%20and%20print/Export%20without%20a%20Grid/README.md) &middot; [PDF Export](../../Export%20and%20print/PDF%20Export/README.md) &middot; [XLS Export](../../Export%20and%20print/XLS%20Export/README.md)
+- Master-detail: [Grid in Grid](../../Master-detail/Grid%20in%20Grid/README.md)
+- Templates: [DataGrid Starter](../../../../Template/DataGrid/README.md)
+
+## Also see
+
+- [Database Adapter Detail](../../../Master-detail/Database%20Adapter%20Detail/README.md) (Master-detail)
+- [DataNavigator](../../../Data%20binding%20and%20forms/DataNavigator/README.md) (Data binding and forms)
+- [Master-Detail Explorer](../../../Master-detail/Master-Detail%20Explorer/README.md) (Master-detail)
+
+Frameworks: FMX, VCL, WEB

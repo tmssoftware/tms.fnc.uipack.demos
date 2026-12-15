@@ -1,0 +1,31 @@
+# TMS FNC UI Pack - Buttons and Toggles
+
+[UI Pack demos](../../../README.md) / [Input and editing](../../../README.md#input-and-editing) / Buttons and Toggles
+
+Buttons in every look with a primary default, switches, check boxes and radio buttons under the theme, enabled and disabled.
+
+## Controls
+
+`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCStackPanel`, `TTMSFNCSwitch`
+
+## Same family: Input and editing
+
+- [Control Picker](../Control%20Picker/README.md)
+- [Input Forms](../Input%20Forms/README.md)
+- [Knob](../Knob/README.md)
+- [Label Maker](../Label%20Maker/README.md)
+- [MaskEdit](../MaskEdit/README.md)
+- [Memo](../Memo/README.md)
+- [Memo Language and Theme](../Memo%20Language%20and%20Theme/README.md)
+- [Memo Sources](../Memo%20Sources/README.md)
+- [NumberBox](../NumberBox/README.md)
+- [Object Inspector](../Object%20Inspector/README.md)
+- [PassLock](../PassLock/README.md)
+- [Pickers](../Pickers/README.md)
+- [RichEditor](../RichEditor/README.md)
+- [SignatureCapture](../SignatureCapture/README.md)
+- [TagEdit](../TagEdit/README.md)
+- [Touch Keyboard](../Touch%20Keyboard/README.md)
+- [TrackBar](../TrackBar/README.md)
+
+Frameworks: FMX, VCL, WEB

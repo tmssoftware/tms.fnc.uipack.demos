@@ -1,3 +1,31 @@
 # TMS FNC UI Pack - Label Maker
 
+[UI Pack demos](../../../README.md) / [Input and editing](../../../README.md#input-and-editing) / Label Maker
+
 Design a shipping label with group, picker, font, colour, icon and spinner controls; the preview follows
+
+## Controls
+
+`TTMSFNCBitmapSelector`, `TTMSFNCCheckGroup`, `TTMSFNCCheckGroupPicker`, `TTMSFNCColorPicker`, `TTMSFNCColorSelector`, `TTMSFNCFontNamePicker`, `TTMSFNCImage`, `TTMSFNCRadioGroup`
+
+## Same family: Input and editing
+
+- [Buttons and Toggles](../Buttons%20and%20Toggles/README.md)
+- [Control Picker](../Control%20Picker/README.md)
+- [Input Forms](../Input%20Forms/README.md)
+- [Knob](../Knob/README.md)
+- [MaskEdit](../MaskEdit/README.md)
+- [Memo](../Memo/README.md)
+- [Memo Language and Theme](../Memo%20Language%20and%20Theme/README.md)
+- [Memo Sources](../Memo%20Sources/README.md)
+- [NumberBox](../NumberBox/README.md)
+- [Object Inspector](../../../FMX/Input%20and%20editing/Object%20Inspector/README.md)
+- [PassLock](../PassLock/README.md)
+- [Pickers](../../../FMX/Input%20and%20editing/Pickers/README.md)
+- [RichEditor](../../../FMX/Input%20and%20editing/RichEditor/README.md)
+- [SignatureCapture](../../../FMX/Input%20and%20editing/SignatureCapture/README.md)
+- [TagEdit](../TagEdit/README.md)
+- [Touch Keyboard](../Touch%20Keyboard/README.md)
+- [TrackBar](../../../FMX/Input%20and%20editing/TrackBar/README.md)
+
+Frameworks: FMX, VCL, WEB

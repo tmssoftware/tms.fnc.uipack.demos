@@ -1,15 +1,28 @@
 # TMS FNC UI Pack - Theming in Code
 
-Shared form for the [VCL](../../../VCL/Theming%20in%20Code) and [FMX](../../../FMX/Theming%20in%20Code)
-demos. Two themes are registered in code (`RegisterAcmeThemes` in `UDemo.pas`, called from the
-unit's `initialization`): Acme Light and Acme Dark extend Fluent Light and Fluent Dark with the
-Acme red accent, a 6 px control radius and the data grid's column headers in the accent.
+[UI Pack demos](../../../../README.md) / [Theming and styles](../../../../README.md#theming-and-styles) / Theming in Code
 
-Everything else is set in the designer:
+Themes registered in code (Acme Light and Dark) for the FNC controls and Delphi's own
+controls. Click *Switch to Acme* / *Switch to Modern* in the header; switch Windows between
+light and dark mode: `FollowSystem` picks the light or dark theme, the standard controls follow.
 
-- `ThemeManager`: `Scope` tsApplication, `Theme` 'Fluent Light', `FollowSystem` True;
-  it recolors the platform style of the standard controls with every theme.
-- The FNC tree view, planner and data grid with their data; the grid shows the `Projects`
-  memory table, stored in the form (`ResourceOptions.Persistent`), through `ProjectsSource`.
-- Delphi's own `TButton`, `TCheckBox`, `TEdit` and `TListBox`: they follow the theme through the
-  platform style the manager recolors.
+FMX: nothing to link. Without the Windows11ModernLight / Windows11ModernDark style resources the
+theme manager recolors the Windows platform style of FireMonkey.
+
+The form is shared with the VCL demo: `Shared Code/Form Unit/Theming and styles/Theming in Code`.
+
+## Controls
+
+`TTMSFNCButton`, `TTMSFNCDataGrid`, `TTMSFNCPlanner`, `TTMSFNCThemeDefinition`, `TTMSFNCTreeView`
+
+## Same family: Theming and styles
+
+- [Brand Studio](../Brand%20Studio/README.md)
+- [Styles](../Styles/README.md)
+- Styles Manager (Core demos)
+- [Surface Materials](../Surface%20Materials/README.md)
+- [Theme Pickers](../Theme%20Pickers/README.md)
+- [Theme Studio](../Theme%20Studio/README.md)
+- Theme Your Own Control (Core demos)
+
+Frameworks: FMX, VCL
