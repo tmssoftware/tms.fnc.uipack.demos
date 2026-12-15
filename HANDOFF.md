@@ -32,7 +32,13 @@ Worktrees (branch `work/ds` each): `E:/Delphi/tms.fnc.uipack.demos-theming-ds`,
 ## Results
 - Project counts (gate demos step: FMX, VCL, WEB, Template .dpr): before 359 (UI Pack 301, Core 58), after 356
   (removed: FMX DataGrid/Template, FMX PDFLib, VCL PDFLib; LCL PDFLib is not compiled by the gate).
-- (gate result below when done)
+- Gate push + engine + demos, Delphi 13 (results/gate-20261215-174559 of the harness worktree tms.environment-ds):
+  every step green except naming and demos, both caused here and fixed in harness 6680c88f: the demos step passed
+  all project paths on one command line (WinError 206 with the longer family paths; it now passes the framework
+  folders), and the brand check misread a JSON-escaped line of demo_families.json (texts now stored as lines).
+- Demos step rerun (results/gate-20261215-202258): ok, 355 projects / 355 Win32 FMX+VCL+WEB targets, 0 failed.
+  Before: 359 .dpr (356 gate keys); after: 356 .dpr (355 keys: WEB Chat Server is a VCL program and shares the key
+  of VCL Chat Server). Brand check: 0 left in harness and both demo repositories.
 
 ## Decisions taken (recommended option)
 - Shared Code keeps the `Form Unit` level (board S1: "the same tree under Shared Code/Form Unit"); Business Logic and
@@ -46,4 +52,12 @@ Worktrees (branch `work/ds` each): `E:/Delphi/tms.fnc.uipack.demos-theming-ds`,
 - Images of other older demos (NavigationPanel, TreeView, ...) were not looked at for brand pictures.
 
 ## Lessons
-- (at the end)
+- A path fixer for moved projects must skip deploy targets: `<RemoteDir>` values in .dproj are not file-system paths;
+  rewriting them broke 517 entries until they were restored from HEAD. Check moved paths with a resolver that
+  reports missing targets before committing.
+- Keep history readable: commit the moves as pure renames first (stage the old blobs at the new paths with
+  `git update-index --index-info`, bytes input, `mode blob sha<TAB>path`; text-mode stdin on Windows adds CR and
+  git ignores the lines), then the path fixes in a second commit.
+- Demos found by folder break on the first restructure; harness scripts should search projects at any depth
+  (`rglob("*.dpr")`, skipping Win32/Win64 output folders) and filter by slug or path.
+- A full gate with engine + demos can queue over an hour for the engine lock when other lanes run; start it early.
