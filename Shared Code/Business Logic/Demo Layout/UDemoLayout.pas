@@ -211,15 +211,12 @@ end;
 {$IFNDEF FMX}
 { a position past the controls of the same alignment placed before it in the same parent }
 procedure TDemoLayout.PlaceBeyond(AControl: TControl; AAlign: TDemoAlign);
-{$IFDEF VCL}
 const
   Aligns: array[TDemoAlign] of TAlign = (alTop, alLeft, alRight, alBottom, alClient);
 var
   I, edge: Integer;
   c: TControl;
-{$ENDIF}
 begin
-  {$IFDEF VCL}
   { next to its siblings: Windows keeps a child window within 32767 pixels of its parent, so a control in a panel
     whose windows are made later (one shown later) would lose its place in the order at a larger position. VCL
     orders each alignment on its own and on one axis (top and bottom by Top, left and right by Left): only those
@@ -243,6 +240,7 @@ begin
           edge := c.Left;
     end;
   end;
+  {$IFDEF VCL}
   case AAlign of
     daTop, daBottom: AControl.Top := edge + 100;
     daLeft: AControl.Left := edge + 100;
@@ -250,7 +248,13 @@ begin
     daRight: AControl.Left := edge - 1000;
   end;
   {$ELSE}
-  AControl.Top := 100000 + FPlaceOrder * 1000;
+  { WEB orders by the position a control was given last, not by where it is aligned, and an auto sized text gives
+    its aligned top again at every text change (SetBounds): a top aligned control starts at the bottom of those above
+    it, never below its aligned place, so a text that takes its aligned top keeps its row }
+  if AAlign = daTop then
+    AControl.Top := edge
+  else
+    AControl.Top := 100000 + FPlaceOrder * 1000;
   if AAlign = daRight then
     AControl.Left := 100000 - FPlaceOrder * 1000
   else
