@@ -75,6 +75,13 @@ type
   { the navigation pane: a stage, so its rows and the lens of the selected row follow its size }
   TDemoPane = class(TDemoStage);
 
+  { the colors the journal and the swell chart draw with }
+  TDemoInk = record
+    Surface, Text, TextSecondary: TTMSFNCGraphicsColor;
+    SurfaceOpacity: Single;
+    Swell: array[0..2] of TTMSFNCGraphicsColor;
+  end;
+
   { the content of the journal: the photos of five days on the coast, drawn in two columns that scroll under the
     bar and the card; the content repeats, so it scrolls on without an end }
   TDemoJournal = class(TTMSFNCCustomControl)
@@ -90,7 +97,8 @@ type
     function LogicalWidth: Single;
     function PhotoHeight: Single;
     function RowHeight: Single;
-    procedure DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; ADay: Integer; AX, AY, AScale: Single);
+    procedure DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk; ADay: Integer;
+      AX, AY, AScale: Single);
   protected
     procedure Draw(AGraphics: TTMSFNCGraphics; ARect: TRectF); override;
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
@@ -174,11 +182,12 @@ type
     FTicks: Integer;
     FPaused: Boolean;
     FPhoto: Integer;
+    FFound: Integer;
     {$IFDEF WEBLIB}
     FDialog: TDemoDialogContent;
     procedure CloseDialog(Sender: TObject);
     {$ENDIF}
-    procedure FillApplyCombo;
+    procedure ShowParts;
     procedure CreateSettings;
     procedure CreateContent;
     procedure CreateJournal(AParent: TDemoParent);
@@ -257,12 +266,6 @@ type
 
   TDemoDay = record
     Name, Distance: string;
-  end;
-
-  { the colors the journal and the swell chart draw with }
-  TDemoInk = record
-    Surface, Text, TextSecondary: TTMSFNCGraphicsColor;
-    Swell: array[0..2] of TTMSFNCGraphicsColor;
   end;
 
 const
@@ -379,7 +382,9 @@ begin
 end;
 
 { the colors of the theme where they are applied (TTMSFNCThemeManager.Aspects), else the journal's own: what a
-  control draws itself follows the parts of the theme, as the controls around it do }
+  control draws itself follows the parts of the theme, as the controls around it do. The theme's surface has the
+  fill opacity of a surface without material (TDemoJournal is registered sfrNone), a veil on a glass window with
+  Standard or Clear window glass; their own surface is opaque, its colors are not chosen for what shows behind it }
 function DemoInk(ATheme: TTMSFNCResolvedTheme): TDemoInk;
 var
   K: Integer;
@@ -387,6 +392,7 @@ begin
   if taColors in ATheme.Aspects then
   begin
     Result.Surface := ATheme[ttSurface];
+    Result.SurfaceOpacity := TTMSFNCSurfaceMaterials.Resolve(TDemoJournal, ATheme, sfmAuto).FillOpacity;
     Result.Text := ATheme[ttText];
     Result.TextSecondary := ATheme[ttTextSecondary];
     for K := 0 to High(Result.Swell) do
@@ -395,10 +401,30 @@ begin
   end;
 
   Result.Surface := gcWhite;
+  Result.SurfaceOpacity := 1;
   Result.Text := gcBlack;
   Result.TextSecondary := gcDimgray;
   for K := 0 to High(Result.Swell) do
     Result.Swell[K] := RGBColor(OwnSwell[K]);
+end;
+
+{ the first photo with the text in its title; -1 without text or without such a photo }
+function FindPhoto(const AText: string): Integer;
+var
+  I: Integer;
+  s: string;
+begin
+  Result := -1;
+  s := LowerCase(Trim(AText));
+  if s = '' then
+    Exit;
+
+  for I := 0 to High(Photos) do
+    if Pos(s, LowerCase(Photos[I].Title)) > 0 then
+    begin
+      Result := I;
+      Exit;
+    end;
 end;
 
 { a font of APixels pixels at 96 DPI in the paint units of a graphics that draws at AScale }
@@ -423,16 +449,15 @@ begin
   AGraphics.Font.Color := AColor;
 end;
 
-{ the plain background of the journal and the swell chart: their surface at the fill opacity of a surface
-  without material (TDemoJournal is registered sfrNone), a veil on a glass window with Standard or Clear window
-  glass; what is drawn on it stays opaque }
-procedure FillPlainSurface(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const ARect: TRectF;
-  AScale: Single);
+{ the plain background of the journal and the swell chart, with the card radius of the theme; what is drawn on it
+  stays opaque }
+procedure FillPlainSurface(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk;
+  const ARect: TRectF; AScale: Single);
 begin
   AGraphics.Stroke.Kind := gskNone;
   AGraphics.Fill.Kind := gfkSolid;
-  AGraphics.Fill.Color := DemoInk(ATheme).Surface;
-  AGraphics.Fill.Opacity := TTMSFNCSurfaceMaterials.Resolve(TDemoJournal, ATheme, sfmAuto).FillOpacity;
+  AGraphics.Fill.Color := AInk.Surface;
+  AGraphics.Fill.Opacity := AInk.SurfaceOpacity;
   AGraphics.DrawRoundRectangle(ARect, ATheme.Metrics[tmxRadiusCard] * AScale);
   AGraphics.Fill.Opacity := 1;
 end;
@@ -664,24 +689,23 @@ begin
   Handled := True;
 end;
 
-procedure TDemoJournal.DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; ADay: Integer; AX, AY, AScale: Single);
+procedure TDemoJournal.DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk;
+  ADay: Integer; AX, AY, AScale: Single);
 var
   I: Integer;
   colW, photoH, x, y, radius: Single;
   p: TDemoPhoto;
   r: TRectF;
-  ink: TDemoInk;
 begin
-  ink := DemoInk(ATheme);
   colW := (LogicalWidth - 2 * JournalPad - JournalGap) / 2;
   photoH := PhotoHeight;
   radius := ATheme.Metrics[tmxRadiusControl] * AScale;
 
   { the header of the day: its number and place, the distance walked at the right }
   r := RectF(AX * AScale, AY * AScale, (AX + 2 * colW + JournalGap) * AScale, (AY + DayHeaderHeight) * AScale);
-  UseFont(AGraphics, FFontName, 16, True, ink.Text, AScale);
+  UseFont(AGraphics, FFontName, 16, True, AInk.Text, AScale);
   AGraphics.DrawText(r, Format('Day %d  %s', [ADay + 1, Days[ADay].Name]), False, gtaLeading, gtaCenter);
-  UseFont(AGraphics, FFontName, 13, False, ink.TextSecondary, AScale);
+  UseFont(AGraphics, FFontName, 13, False, AInk.TextSecondary, AScale);
   AGraphics.DrawText(r, Days[ADay].Distance + ' walked', False, gtaTrailing, gtaCenter);
 
   for I := 0 to PhotosPerDay - 1 do
@@ -691,10 +715,10 @@ begin
     y := AY + DayHeaderHeight + (I div 2) * RowHeight;
     DrawPhoto(AGraphics, RectF(x * AScale, y * AScale, (x + colW) * AScale, (y + photoH) * AScale), p, radius);
     r := RectF(x * AScale, (y + photoH + 6) * AScale, (x + colW) * AScale, (y + photoH + 26) * AScale);
-    UseFont(AGraphics, FFontName, 14, True, ink.Text, AScale);
+    UseFont(AGraphics, FFontName, 14, True, AInk.Text, AScale);
     AGraphics.DrawText(r, p.Title, False, gtaLeading, gtaCenter, gttCharacter);
     r := RectF(x * AScale, (y + photoH + 25) * AScale, (x + colW) * AScale, (y + photoH + 44) * AScale);
-    UseFont(AGraphics, FFontName, 12, False, ink.TextSecondary, AScale);
+    UseFont(AGraphics, FFontName, 12, False, AInk.TextSecondary, AScale);
     AGraphics.DrawText(r, p.Time + '  ' + Days[ADay].Name, False, gtaLeading, gtaCenter, gttCharacter);
   end;
 end;
@@ -706,6 +730,7 @@ var
   d: Integer;
   st: TTMSFNCGraphicsSaveState;
   v: TRectF;
+  ink: TDemoInk;
 begin
   inherited;
   { the theme of the stage it lies on: the journal itself takes no theme }
@@ -723,7 +748,8 @@ begin
     v := ARect;
     if Assigned(FBar) and FBar.Visible then
       v.Top := v.Top + FBar.BodyTop;
-    FillPlainSurface(AGraphics, t, v, s);
+    ink := DemoInk(t);
+    FillPlainSurface(AGraphics, t, ink, v, s);
     AGraphics.ClipRect(v);
 
     { the days that show: from the one that ends under the bar down to the first below the viewport }
@@ -734,7 +760,7 @@ begin
     while y < h do
     begin
       if y + dayH > 0 then
-        DrawDay(AGraphics, t, ((d mod Length(Days)) + Length(Days)) mod Length(Days), JournalPad, y, s);
+        DrawDay(AGraphics, t, ink, ((d mod Length(Days)) + Length(Days)) mod Length(Days), JournalPad, y, s);
       y := y + dayH;
       Inc(d);
     end;
@@ -751,7 +777,8 @@ begin
   FDay := 0;
   FLensY := PaneRowTop;
   FPhoto := -1;
-  FillApplyCombo;
+  FFound := -1;
+  ShowParts;
   CreateSettings;
   CreateContent;
   CreatePopup;
@@ -804,7 +831,7 @@ begin
   Result := TTMSFNCTheme.Resolve(TTMSFNCTheme.EffectiveThemeName(Self));
 end;
 
-procedure TForm1.FillApplyCombo;
+procedure TForm1.ShowParts;
 var
   presets: TStringList;
 begin
@@ -815,7 +842,12 @@ begin
   finally
     presets.Free;
   end;
+  { the lists show what the theme manager has; those of Corners, Shadows and Edges hold the values of the type, in
+    its order }
   ApplyCombo.ItemIndex := TTMSFNCTheme.AspectsPresetIndex(ThemeManager.Aspects);
+  CornersCombo.ItemIndex := Ord(ThemeManager.Corners);
+  ShadowsCombo.ItemIndex := Ord(ThemeManager.Shadows);
+  EdgesCombo.ItemIndex := Ord(ThemeManager.Edges);
 end;
 
 procedure TForm1.CreateSettings;
@@ -1099,20 +1131,17 @@ end;
 
 procedure TForm1.PhotoSearchChange(Sender: TObject);
 var
-  I: Integer;
-  s: string;
+  found: Integer;
 begin
-  { the journal glides to the first photo with the text in its title }
-  s := LowerCase(Trim(PhotoSearch.Text));
-  if s = '' then
+  found := FindPhoto(PhotoSearch.Text);
+  if found = FFound then
     Exit;
 
-  for I := 0 to High(Photos) do
-    if Pos(s, LowerCase(Photos[I].Title)) > 0 then
-    begin
-      GlideTo(FJournal.PhotoOffset(I));
-      Exit;
-    end;
+  { the journal glides to the photo found and waits there; without one it glides on by itself }
+  FFound := found;
+  if FFound >= 0 then
+    GlideTo(FJournal.PhotoOffset(FFound));
+  UpdateCard;
 end;
 
 procedure TForm1.JournalStep(Sender: TObject; AID: Integer; AValue: Single);
@@ -1166,7 +1195,7 @@ begin
   g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}FWaves.Canvas{$ENDIF});
   try
     r := RectF(0, 0, FWaves.Width, FWaves.Height);
-    FillPlainSurface(g, t, r, s);
+    FillPlainSurface(g, t, ink, r, s);
 
     UseFont(g, font, 14, True, ink.Text, s);
     g.DrawText(RectF(16 * s, 0, r.Right - 16 * s, ChartHeader * s), 'Swell, next 24 hours', False, gtaLeading, gtaCenter);
@@ -1210,7 +1239,7 @@ begin
   Inc(FTicks);
   UpdateSurfaceStatus;
   { a photo that was searched for stays until the search is cleared }
-  if FPaused or (PhotoSearch.Text <> '') or (FTicks mod GlideTicks <> 0) then
+  if FPaused or (FFound >= 0) or (FTicks mod GlideTicks <> 0) then
     Exit;
 
   { the journal glides on to its next row; the swell chart moves along }
@@ -1268,6 +1297,9 @@ var
   n: Integer;
 begin
   n := FJournal.CurrentPhoto;
+  { the photo that was searched for while its row is at the top: it can be the right one of the row }
+  if (FFound >= 0) and (FFound div 2 = n div 2) then
+    n := FFound;
   if n = FPhoto then
     Exit;
 
