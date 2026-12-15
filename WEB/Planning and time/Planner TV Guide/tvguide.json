@@ -1,0 +1,532 @@
+{
+ "data": [
+  {
+   "ch_id": "1",
+   "ch_name": "Channel One",
+   "prog": [
+    {
+     "db_id": "101",
+     "title": "Morning news",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "360",
+     "e": "450"
+    },
+    {
+     "db_id": "102",
+     "title": "Breakfast talk",
+     "subgenre": "Talk show",
+     "g_id": "7",
+     "s": "450",
+     "e": "555"
+    },
+    {
+     "db_id": "103",
+     "title": "Old harbours of the north",
+     "subgenre": "History",
+     "g_id": "4",
+     "s": "555",
+     "e": "675"
+    },
+    {
+     "db_id": "104",
+     "title": "Hillside farm",
+     "subgenre": "Drama",
+     "g_id": "16",
+     "s": "675",
+     "e": "765"
+    },
+    {
+     "db_id": "105",
+     "title": "Midday news",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "765",
+     "e": "870"
+    },
+    {
+     "db_id": "106",
+     "title": "The long harbour",
+     "subgenre": "Drama",
+     "g_id": "6",
+     "s": "870",
+     "e": "990"
+    },
+    {
+     "db_id": "107",
+     "title": "Quiz at four",
+     "subgenre": "Quiz",
+     "g_id": "1",
+     "s": "990",
+     "e": "1080"
+    },
+    {
+     "db_id": "108",
+     "title": "Evening news",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "1080",
+     "e": "1185"
+    },
+    {
+     "db_id": "109",
+     "title": "Quiet streets",
+     "subgenre": "Crime series",
+     "g_id": "31",
+     "s": "1185",
+     "e": "1305"
+    },
+    {
+     "db_id": "110",
+     "title": "Late news",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "1305",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "2",
+   "ch_name": "Harbor TV",
+   "prog": [
+    {
+     "db_id": "201",
+     "title": "Harbor morning",
+     "subgenre": "Magazine",
+     "g_id": "7",
+     "s": "360",
+     "e": "480"
+    },
+    {
+     "db_id": "202",
+     "title": "Tides and storms",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "480",
+     "e": "615"
+    },
+    {
+     "db_id": "203",
+     "title": "Second helpings",
+     "subgenre": "Sitcom",
+     "g_id": "3",
+     "s": "615",
+     "e": "720"
+    },
+    {
+     "db_id": "204",
+     "title": "The paper lantern",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "720",
+     "e": "840"
+    },
+    {
+     "db_id": "205",
+     "title": "Top forty",
+     "subgenre": "Charts",
+     "g_id": "21",
+     "s": "840",
+     "e": "975"
+    },
+    {
+     "db_id": "206",
+     "title": "Night watch",
+     "subgenre": "Crime",
+     "g_id": "10",
+     "s": "975",
+     "e": "1080"
+    },
+    {
+     "db_id": "207",
+     "title": "Cup final, live",
+     "subgenre": "Football",
+     "g_id": "6",
+     "s": "1080",
+     "e": "1200"
+    },
+    {
+     "db_id": "208",
+     "title": "Harbor lights",
+     "subgenre": "Soap",
+     "g_id": "16",
+     "s": "1200",
+     "e": "1335"
+    },
+    {
+     "db_id": "209",
+     "title": "Late jazz",
+     "subgenre": "Concert",
+     "g_id": "11",
+     "s": "1335",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "3",
+   "ch_name": "Nature 24",
+   "prog": [
+    {
+     "db_id": "301",
+     "title": "Birds of the marsh",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "360",
+     "e": "510"
+    },
+    {
+     "db_id": "302",
+     "title": "Coastline, part 1",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "510",
+     "e": "630"
+    },
+    {
+     "db_id": "303",
+     "title": "Coastline, part 2",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "630",
+     "e": "765"
+    },
+    {
+     "db_id": "304",
+     "title": "How rivers move",
+     "subgenre": "Science",
+     "g_id": "19",
+     "s": "765",
+     "e": "915"
+    },
+    {
+     "db_id": "305",
+     "title": "Coastline, part 3",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "915",
+     "e": "1035"
+    },
+    {
+     "db_id": "306",
+     "title": "Night birds",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "1035",
+     "e": "1170"
+    },
+    {
+     "db_id": "307",
+     "title": "The forest year",
+     "subgenre": "Documentary",
+     "g_id": "4",
+     "s": "1170",
+     "e": "1320"
+    },
+    {
+     "db_id": "308",
+     "title": "Under the ice",
+     "subgenre": "Nature",
+     "g_id": "12",
+     "s": "1320",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "4",
+   "ch_name": "Kids Corner",
+   "prog": [
+    {
+     "db_id": "401",
+     "title": "Paper boats",
+     "subgenre": "Animation",
+     "g_id": "2",
+     "s": "360",
+     "e": "480"
+    },
+    {
+     "db_id": "402",
+     "title": "Drawing club",
+     "subgenre": "Craft",
+     "g_id": "8",
+     "s": "480",
+     "e": "615"
+    },
+    {
+     "db_id": "403",
+     "title": "Little lighthouse",
+     "subgenre": "Animation",
+     "g_id": "2",
+     "s": "615",
+     "e": "765"
+    },
+    {
+     "db_id": "404",
+     "title": "Science for kids",
+     "subgenre": "Kids",
+     "g_id": "8",
+     "s": "765",
+     "e": "885"
+    },
+    {
+     "db_id": "405",
+     "title": "The fox and the kite",
+     "subgenre": "Animation",
+     "g_id": "2",
+     "s": "885",
+     "e": "1020"
+    },
+    {
+     "db_id": "406",
+     "title": "Story time",
+     "subgenre": "Kids",
+     "g_id": "8",
+     "s": "1020",
+     "e": "1170"
+    },
+    {
+     "db_id": "407",
+     "title": "Moon garden",
+     "subgenre": "Animation",
+     "g_id": "2",
+     "s": "1170",
+     "e": "1290"
+    },
+    {
+     "db_id": "408",
+     "title": "Good night songs",
+     "subgenre": "Kids",
+     "g_id": "8",
+     "s": "1290",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "5",
+   "ch_name": "Sports Desk",
+   "prog": [
+    {
+     "db_id": "501",
+     "title": "Morning run",
+     "subgenre": "Athletics",
+     "g_id": "17",
+     "s": "360",
+     "e": "540"
+    },
+    {
+     "db_id": "502",
+     "title": "Cycling, stage 4",
+     "subgenre": "Cycling",
+     "g_id": "17",
+     "s": "540",
+     "e": "735"
+    },
+    {
+     "db_id": "503",
+     "title": "Tennis, quarter finals",
+     "subgenre": "Tennis",
+     "g_id": "17",
+     "s": "735",
+     "e": "900"
+    },
+    {
+     "db_id": "504",
+     "title": "Sports desk",
+     "subgenre": "Magazine",
+     "g_id": "17",
+     "s": "900",
+     "e": "1080"
+    },
+    {
+     "db_id": "505",
+     "title": "Cup final, live",
+     "subgenre": "Football",
+     "g_id": "17",
+     "s": "1080",
+     "e": "1275"
+    },
+    {
+     "db_id": "506",
+     "title": "Highlights",
+     "subgenre": "Magazine",
+     "g_id": "17",
+     "s": "1275",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "6",
+   "ch_name": "Cinema Plus",
+   "prog": [
+    {
+     "db_id": "601",
+     "title": "The quiet valley",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "360",
+     "e": "590"
+    },
+    {
+     "db_id": "602",
+     "title": "Summer at the lake",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "590",
+     "e": "790"
+    },
+    {
+     "db_id": "603",
+     "title": "The last train",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "790",
+     "e": "1005"
+    },
+    {
+     "db_id": "604",
+     "title": "Northern lights",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "1005",
+     "e": "1235"
+    },
+    {
+     "db_id": "605",
+     "title": "The clockmaker",
+     "subgenre": "Movie",
+     "g_id": "6",
+     "s": "1235",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "7",
+   "ch_name": "Culture Line",
+   "prog": [
+    {
+     "db_id": "701",
+     "title": "Gallery walk",
+     "subgenre": "Art",
+     "g_id": "9",
+     "s": "360",
+     "e": "525"
+    },
+    {
+     "db_id": "702",
+     "title": "The open stage",
+     "subgenre": "Theatre",
+     "g_id": "18",
+     "s": "525",
+     "e": "705"
+    },
+    {
+     "db_id": "703",
+     "title": "Strings at noon",
+     "subgenre": "Classical",
+     "g_id": "11",
+     "s": "705",
+     "e": "900"
+    },
+    {
+     "db_id": "704",
+     "title": "Writers at home",
+     "subgenre": "Books",
+     "g_id": "9",
+     "s": "900",
+     "e": "1065"
+    },
+    {
+     "db_id": "705",
+     "title": "Choir night",
+     "subgenre": "Classical",
+     "g_id": "11",
+     "s": "1065",
+     "e": "1245"
+    },
+    {
+     "db_id": "706",
+     "title": "Late play",
+     "subgenre": "Theatre",
+     "g_id": "18",
+     "s": "1245",
+     "e": "1440"
+    }
+   ]
+  },
+  {
+   "ch_id": "8",
+   "ch_name": "City News",
+   "prog": [
+    {
+     "db_id": "801",
+     "title": "News at six",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "360",
+     "e": "495"
+    },
+    {
+     "db_id": "802",
+     "title": "City council today",
+     "subgenre": "Politics",
+     "g_id": "7",
+     "s": "495",
+     "e": "645"
+    },
+    {
+     "db_id": "803",
+     "title": "News hour",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "645",
+     "e": "765"
+    },
+    {
+     "db_id": "804",
+     "title": "Traffic and weather",
+     "subgenre": "Service",
+     "g_id": "7",
+     "s": "765",
+     "e": "900"
+    },
+    {
+     "db_id": "805",
+     "title": "Afternoon news",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "900",
+     "e": "1050"
+    },
+    {
+     "db_id": "806",
+     "title": "On the road",
+     "subgenre": "Cars",
+     "g_id": "23",
+     "s": "1050",
+     "e": "1170"
+    },
+    {
+     "db_id": "807",
+     "title": "News tonight",
+     "subgenre": "News",
+     "g_id": "13",
+     "s": "1170",
+     "e": "1305"
+    },
+    {
+     "db_id": "808",
+     "title": "The week in review",
+     "subgenre": "Politics",
+     "g_id": "7",
+     "s": "1305",
+     "e": "1440"
+    }
+   ]
+  }
+ ]
+}

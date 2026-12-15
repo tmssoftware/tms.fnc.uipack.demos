@@ -6,11 +6,11 @@ unit UTVGuideDemoFMX;
 interface
 
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.DateUtils,
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.IOUtils, System.Variants, System.DateUtils,
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs, Generics.Collections,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.TMSFNCCustomControl, JSON,
-  FMX.TMSFNCPlannerBase, FMX.TMSFNCPlannerData, FMX.TMSFNCPlanner, FMX.TMSFNCCloudBase,
+  FMX.TMSFNCPlannerBase, FMX.TMSFNCPlannerData, FMX.TMSFNCPlanner,
   FMX.TMSFNCCustomPicker, FMX.TMSFNCComboBox,
   FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector;
 
@@ -69,12 +69,10 @@ type
       AItemIndex: Integer);
   private
     { Private declarations }
-    FCloudBase: TTMSFNCCloudBase;
     FChannels: TTVChannels;
   public
     { Public declarations }
-    procedure DoGetChannels(const ARequestResult: TTMSFNCCloudBaseRequestResult);
-    procedure DoGetShows(const ARequestResult: TTMSFNCCloudBaseRequestResult);
+    procedure LoadGuide(const AJSON: string);
     procedure UpdatePlanner;
   end;
 
@@ -85,18 +83,12 @@ implementation
 
 {$R *.fmx}
 
-function UNIXTimeToDateTime(UnixTime: String): TDateTime;
+// the sample guide sits in the project folder; a build in a platform subfolder (Win32\Debug) finds it two levels up
+function DataFile(const AName: string): string;
 begin
-  UnixTime := StringReplace(UnixTime, '.', FormatSettings.DecimalSeparator, [rfReplaceAll]);
-  Result := (StrToFloat(UnixTime) / 86400) + 25569;
-end;
-
-function DateTimeToUNIXTime(DelphiTime : TDateTime): String;
-var
-  s: string;
-begin
-  s := FloatToStrF((DelphiTime - 25569) * 86400, ffFixed, 16, 6);
-  Result :=   StringReplace(s,FormatSettings.DecimalSeparator, '.', [rfReplaceAll]);
+  Result := TPath.Combine(ExtractFilePath(ParamStr(0)), AName);
+  if not FileExists(Result) then
+    Result := TPath.Combine(ExtractFilePath(ParamStr(0)), '..\..\' + AName);
 end;
 
 function GenreIdToSTring(AId: Integer): string;
@@ -126,133 +118,51 @@ begin
   end;
 end;
 
-procedure TForm1.DoGetChannels(const ARequestResult: TTMSFNCCloudBaseRequestResult);
-var
-  o, fo: TJSONValue;
-  jv: TJSONValue;
-  ja: TJSONArray;
-  I: Integer;
-  c: TTVChannel;
-begin
-  if ARequestResult.ResultString = '' then
-    StatusText.Text := 'The TV guide service (json.tvgids.nl) could not be reached.';
-
-  if ARequestResult.ResultString <> '' then
-  begin
-    o := TTMSFNCUtils.ParseJSON(ARequestResult.ResultString);
-
-    if Assigned(o) then
-    begin
-      try
-        ja := TTMSFNCUtils.GetJSONValue(o, 'data') as TJSONArray;
-        for i := 0 to TTMSFNCUtils.GetJSONArraySize(ja) - 1 do
-        begin
-          fo := TTMSFNCUtils.GetJSONArrayItem(ja, i);
-          c := TTVChannel.Create;
-
-          jv := TTMSFNCUtils.GetJSONValue(fo, 'ch_id');
-          if Assigned(jv) then
-            c.FID := TTMSFNCUtils.GetJSONProp(fo, 'ch_id');
-
-          jv := TTMSFNCUtils.GetJSONValue(fo, 'ch_name');
-          if Assigned(jv) then
-            c.FName := StringReplace(TTMSFNCUtils.GetJSONProp(fo, 'ch_name'), '&eacute;', 'é', [rfReplaceAll]);
-
-          FChannels.Add(c);
-        end;
-
-        TMSFNCComboBox1.Items.Clear;
-        for i := 0 to FChannels.Count - 1 do
-        begin
-          TMSFNCComboBox1.Items.AddObject(FChannels[I].FName, FChannels[I]);
-        end;
-
-        FCloudBase.Request.Path := '/v4/programs';
-        FCloudBase.ExecuteRequest(DoGetShows);
-      finally
-        o.Free;
-      end;
-    end;
-  end;
-end;
-
-procedure TForm1.DoGetShows(const ARequestResult: TTMSFNCCloudBaseRequestResult);
+procedure TForm1.LoadGuide(const AJSON: string);
 var
   o, fo, ffo: TJSONValue;
-  jv, jvv: TJSONValue;
   ja, jaa: TJSONArray;
-  I, J, K: Integer;
+  I, K: Integer;
   c: TTVChannel;
   s: TTVShow;
-  id: string;
+  day: TDateTime;
 begin
-  if ARequestResult.ResultString <> '' then
-  begin
-    o := TTMSFNCUtils.ParseJSON(ARequestResult.ResultString);
+  o := TTMSFNCUtils.ParseJSON(AJSON);
+  if not Assigned(o) then
+    Exit;
 
-    if Assigned(o) then
+  day := Int(Now);
+  try
+    ja := TTMSFNCUtils.GetJSONValue(o, 'data') as TJSONArray;
+    for I := 0 to TTMSFNCUtils.GetJSONArraySize(ja) - 1 do
     begin
-      try
-        ja := TTMSFNCUtils.GetJSONValue(o, 'data') as TJSONArray;
-        for i := 0 to TTMSFNCUtils.GetJSONArraySize(ja) - 1 do
-        begin
-          fo := TTMSFNCUtils.GetJSONArrayItem(ja, I);
+      fo := TTMSFNCUtils.GetJSONArrayItem(ja, I);
+      c := TTVChannel.Create;
+      c.ID := TTMSFNCUtils.GetJSONProp(fo, 'ch_id');
+      c.Name := TTMSFNCUtils.GetJSONProp(fo, 'ch_name');
+      FChannels.Add(c);
+      TMSFNCComboBox1.Items.AddObject(c.Name, c);
 
-          jv := TTMSFNCUtils.GetJSONValue(fo, 'ch_id');
-          if Assigned(jv) then
-            id := TTMSFNCUtils.GetJSONProp(fo, 'ch_id');
-
-          for J := 0 to FChannels.Count - 1 do
-          begin
-            if FChannels[J].ID = id then
-            begin
-              c := FChannels[J];
-
-              jaa := TTMSFNCUtils.GetJSONValue(fo, 'prog') as TJSONArray;
-
-              for K := 0 to TTMSFNCUtils.GetJSONArraySize(jaa) - 1 do
-              begin
-                ffo := TTMSFNCUtils.GetJSONArrayItem(jaa, K);
-                s := TTVShow.Create;
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 'db_id');
-                if Assigned(jvv) then
-                  s.FID := TTMSFNCUtils.GetJSONProp(ffo, 'db_id');
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 'title');
-                if Assigned(jvv) then
-                  s.Title := StringReplace(TTMSFNCUtils.GetJSONProp(ffo, 'title'), '&eacute;', 'é', [rfReplaceAll]);
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 'subgenre');
-                if Assigned(jvv) then
-                  s.Kind := StringReplace(TTMSFNCUtils.GetJSONProp(ffo, 'subgenre'), '&eacute;', 'é', [rfReplaceAll]);
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 'g_id');
-                if Assigned(jvv) then
-                  s.Genre := GenreIdToSTring(StrToInt(TTMSFNCUtils.GetJSONProp(ffo, 'g_id')));
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 's');
-                if Assigned(jvv) then
-                  s.StartTime :=  UNIXTimeToDateTime(TTMSFNCUtils.GetJSONProp(ffo, 's'));
-
-                jvv := TTMSFNCUtils.GetJSONValue(ffo, 'e');
-                if Assigned(jvv) then
-                  s.EndTime :=  UNIXTimeToDateTime(TTMSFNCUtils.GetJSONProp(ffo, 'e'));
-
-                c.Shows.Add(s);
-              end;
-
-              Break;
-            end;
-          end;
-        end;
-      finally
-        o.Free;
+      jaa := TTMSFNCUtils.GetJSONValue(fo, 'prog') as TJSONArray;
+      for K := 0 to TTMSFNCUtils.GetJSONArraySize(jaa) - 1 do
+      begin
+        ffo := TTMSFNCUtils.GetJSONArrayItem(jaa, K);
+        s := TTVShow.Create;
+        s.ID := TTMSFNCUtils.GetJSONProp(ffo, 'db_id');
+        s.Title := TTMSFNCUtils.GetJSONProp(ffo, 'title');
+        s.Kind := TTMSFNCUtils.GetJSONProp(ffo, 'subgenre');
+        s.Genre := GenreIdToString(StrToInt(TTMSFNCUtils.GetJSONProp(ffo, 'g_id')));
+        // s and e: minutes after midnight of the day the demo runs
+        s.StartTime := day + StrToInt(TTMSFNCUtils.GetJSONProp(ffo, 's')) / MinsPerDay;
+        s.EndTime := day + StrToInt(TTMSFNCUtils.GetJSONProp(ffo, 'e')) / MinsPerDay;
+        c.Shows.Add(s);
       end;
     end;
-
-    UpdatePlanner;
+  finally
+    o.Free;
   end;
+
+  UpdatePlanner;
 end;
 
 procedure TForm1.FormCreate(Sender: TObject);
@@ -308,16 +218,15 @@ begin
 
   FChannels := TTVChannels.Create;
 
-  FCloudBase := TTMSFNCCloudBase.Create;
-  FCloudBase.Request.Host := 'http://json.tvgids.nl';
-  FCloudBase.Request.Path := '/v4/channels';
-  FCloudBase.ExecuteRequest(DoGetChannels);
+  if FileExists(DataFile('tvguide.json')) then
+    LoadGuide(TFile.ReadAllText(DataFile('tvguide.json'), TEncoding.UTF8))
+  else
+    StatusText.Text := 'The sample guide tvguide.json is not in the folder of the demo.';
 end;
 
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
   FChannels.Free;
-  FCloudBase.Free;
 end;
 
 procedure TForm1.TMSFNCComboBox1ItemSelected(Sender: TObject; AText: string;

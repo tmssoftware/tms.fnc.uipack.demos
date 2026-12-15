@@ -64,7 +64,7 @@ object Form1: TForm1
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Today''s programme of Dutch TV channels from a web service: pick a channel to scroll to it, shows on air now are green'
+      Text = 'Today''s programme of invented TV channels from the sample file of the demo: pick a channel to scroll to it, shows on air now are green'
     end
   end
   object SettingsPanel: TTMSFNCPanel
