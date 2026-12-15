@@ -9,7 +9,11 @@ unit UDemo;
   and Dark: glass on the window, bars, panes, pop-ups and dialogs, frosted cards and clear controls; Fluent Light and
   Dark: a Mica window and solid surfaces), a window backdrop and the system preferences on the left: 'What shows'
   names the backdrop asked for and the one shown, and for every surface the material it draws, the canvas it draws it
-  on and why it falls back. On the web the page is the window and the browser blurs what is behind the glass live. }
+  on and why it falls back. Above the journal are the parts of the theme: the ready-made sets of
+  TTMSFNCTheme.AspectsPresets (TTMSFNCThemeManager.Aspects: the full theme, only its colors, its colors and glass, only
+  its glass) and Corners, Shadows and Edges; the surfaces, buttons, lists and the edit follow at once, and so do the
+  journal and the chart, which draw themselves. On the web the page is the window and the browser blurs what is
+  behind the glass live. }
 
 interface
 
@@ -19,6 +23,7 @@ uses
   Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
+  VCL.TMSFNCComboBox, VCL.TMSFNCEdit,
   VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup, VCL.TMSFNCLooks, VCL.TMSFNCSurfaceRendering,
   {$ENDIF}
   {$IFDEF FMX}
@@ -26,6 +31,7 @@ uses
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.Objects,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
+  FMX.TMSFNCComboBox, FMX.TMSFNCEdit,
   FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup, FMX.TMSFNCLooks, FMX.TMSFNCSurfaceRendering,
   {$ENDIF}
   {$IFDEF WEBLIB}
@@ -33,7 +39,8 @@ uses
   WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCEdit,
+  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   WEBLib.TMSFNCPopup, WEBLib.TMSFNCLooks, WEBLib.TMSFNCSurfaceRendering,
   {$ENDIF}
   UDemoLayout;
@@ -68,6 +75,13 @@ type
   { the navigation pane: a stage, so its rows and the lens of the selected row follow its size }
   TDemoPane = class(TDemoStage);
 
+  { the colors the journal and the swell chart draw with }
+  TDemoInk = record
+    Surface, Text, TextSecondary: TTMSFNCGraphicsColor;
+    SurfaceOpacity: Single;
+    Swell: array[0..2] of TTMSFNCGraphicsColor;
+  end;
+
   { the content of the journal: the photos of five days on the coast, drawn in two columns that scroll under the
     bar and the card; the content repeats, so it scrolls on without an end }
   TDemoJournal = class(TTMSFNCCustomControl)
@@ -83,7 +97,8 @@ type
     function LogicalWidth: Single;
     function PhotoHeight: Single;
     function RowHeight: Single;
-    procedure DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; ADay: Integer; AX, AY, AScale: Single);
+    procedure DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk; ADay: Integer;
+      AX, AY, AScale: Single);
   protected
     procedure Draw(AGraphics: TTMSFNCGraphics; ARect: TRectF); override;
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
@@ -96,6 +111,7 @@ type
     function CurrentDay: Integer;
     function CurrentPhoto: Integer;
     function DayOffset(ADay: Integer): Single;
+    function PhotoOffset(APhoto: Integer): Single;
     function NextStop: Single;
     property Offset: Single read FOffset write SetOffset;
     property FontName: string read FFontName write FFontName;
@@ -112,12 +128,27 @@ type
     DemoTitle: TTMSFNCHTMLText;
     DemoDescription: TTMSFNCHTMLText;
     DemoThemeSelector: TTMSFNCThemeSelector;
+    DemoContent: TTMSFNCPanel;
+    DemoParts: TTMSFNCPanel;
+    ApplyCaption: TTMSFNCHTMLText;
+    ApplyCombo: TTMSFNCComboBox;
+    CornersCaption: TTMSFNCHTMLText;
+    CornersCombo: TTMSFNCComboBox;
+    ShadowsCaption: TTMSFNCHTMLText;
+    ShadowsCombo: TTMSFNCComboBox;
+    EdgesCaption: TTMSFNCHTMLText;
+    EdgesCombo: TTMSFNCComboBox;
+    PhotoSearch: TTMSFNCEdit;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure ApplyComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure CornersComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure ShadowsComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure EdgesComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure PhotoSearchChange(Sender: TObject);
   private
     FLayout: TDemoLayout;
     FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
     FBackdrops: array[TTMSFNCWindowBackdrop] of TTMSFNCRadioButton;
     FPreferences: array[TTMSFNCSystemPreference] of TTMSFNCCheckBox;
     FWindowStatus: TTMSFNCHTMLText;
@@ -151,10 +182,12 @@ type
     FTicks: Integer;
     FPaused: Boolean;
     FPhoto: Integer;
+    FFound: Integer;
     {$IFDEF WEBLIB}
     FDialog: TDemoDialogContent;
     procedure CloseDialog(Sender: TObject);
     {$ENDIF}
+    procedure ShowParts;
     procedure CreateSettings;
     procedure CreateContent;
     procedure CreateJournal(AParent: TDemoParent);
@@ -175,6 +208,7 @@ type
     procedure JournalStep(Sender: TObject; AID: Integer; AValue: Single);
     procedure GlideStep(Sender: TObject; AID: Integer; AValue: Single);
     procedure Glide(ATarget: Single; AStep: TTMSFNCMotionStepEvent);
+    procedure GlideTo(AOffset: Single);
     procedure LensStep(Sender: TObject; AID: Integer; AValue: Single);
     procedure MoveLens(ADay: Integer);
     procedure DayClick(Sender: TObject);
@@ -193,6 +227,7 @@ type
     procedure ThemeChanged(Sender: TObject);
     procedure UpdatePlayButton;
     procedure UpdateCard;
+    function LimitReason(ALimit: TTMSFNCWindowBackdropLimit; ATheme: TTMSFNCResolvedTheme): string;
     procedure UpdateStatus;
     procedure UpdateSurfaceStatus;
     function SurfaceText(AControl: TControl; ATheme: TTMSFNCResolvedTheme): string;
@@ -335,12 +370,61 @@ const
   AnimJournal = 1;
   AnimLens = 2;
 
+  { the swells of the chart where the colors of the theme are not applied, as $RRGGBB }
+  OwnSwell: array[0..2] of Cardinal = ($2E86DE, $C0504D, $3E7F6B);
+
   { the classic timing of the lens and of a jump to a day, for themes that animate each control its own way }
   ClassicMove: TTMSFNCMotionSpec = (Duration: 250; Curve: mocDecelerate; Damping: 0; Stiffness: 0);
 
 function RGBColor(AValue: Cardinal): TTMSFNCGraphicsColor;
 begin
   Result := MakeGraphicsColor((AValue shr 16) and $FF, (AValue shr 8) and $FF, AValue and $FF);
+end;
+
+{ the colors of the theme where they are applied (TTMSFNCThemeManager.Aspects), else the journal's own: what a
+  control draws itself follows the parts of the theme, as the controls around it do. The theme's surface has the
+  fill opacity of a surface without material (TDemoJournal is registered sfrNone), a veil on a glass window with
+  Standard or Clear window glass; their own surface is opaque, its colors are not chosen for what shows behind it }
+function DemoInk(ATheme: TTMSFNCResolvedTheme): TDemoInk;
+var
+  K: Integer;
+begin
+  if taColors in ATheme.Aspects then
+  begin
+    Result.Surface := ATheme[ttSurface];
+    Result.SurfaceOpacity := TTMSFNCSurfaceMaterials.Resolve(TDemoJournal, ATheme, sfmAuto).FillOpacity;
+    Result.Text := ATheme[ttText];
+    Result.TextSecondary := ATheme[ttTextSecondary];
+    for K := 0 to High(Result.Swell) do
+      Result.Swell[K] := ATheme.DataColor(K);
+    Exit;
+  end;
+
+  Result.Surface := gcWhite;
+  Result.SurfaceOpacity := 1;
+  Result.Text := gcBlack;
+  Result.TextSecondary := gcDimgray;
+  for K := 0 to High(Result.Swell) do
+    Result.Swell[K] := RGBColor(OwnSwell[K]);
+end;
+
+{ the first photo with the text in its title; -1 without text or without such a photo }
+function FindPhoto(const AText: string): Integer;
+var
+  I: Integer;
+  s: string;
+begin
+  Result := -1;
+  s := LowerCase(Trim(AText));
+  if s = '' then
+    Exit;
+
+  for I := 0 to High(Photos) do
+    if Pos(s, LowerCase(Photos[I].Title)) > 0 then
+    begin
+      Result := I;
+      Exit;
+    end;
 end;
 
 { a font of APixels pixels at 96 DPI in the paint units of a graphics that draws at AScale }
@@ -365,16 +449,15 @@ begin
   AGraphics.Font.Color := AColor;
 end;
 
-{ the plain background of the journal and the swell chart: the theme's surface at the fill opacity of a surface
-  without material (TDemoJournal is registered sfrNone), a veil on a glass window with Standard or Clear window
-  glass; what is drawn on it stays opaque }
-procedure FillPlainSurface(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const ARect: TRectF;
-  AScale: Single);
+{ the plain background of the journal and the swell chart, with the card radius of the theme; what is drawn on it
+  stays opaque }
+procedure FillPlainSurface(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk;
+  const ARect: TRectF; AScale: Single);
 begin
   AGraphics.Stroke.Kind := gskNone;
   AGraphics.Fill.Kind := gfkSolid;
-  AGraphics.Fill.Color := ATheme[ttSurface];
-  AGraphics.Fill.Opacity := TTMSFNCSurfaceMaterials.Resolve(TDemoJournal, ATheme, sfmAuto).FillOpacity;
+  AGraphics.Fill.Color := AInk.Surface;
+  AGraphics.Fill.Opacity := AInk.SurfaceOpacity;
   AGraphics.DrawRoundRectangle(ARect, ATheme.Metrics[tmxRadiusCard] * AScale);
   AGraphics.Fill.Opacity := 1;
 end;
@@ -514,6 +597,17 @@ begin
   Result := ADay * DayHeight;
 end;
 
+function TDemoJournal.PhotoOffset(APhoto: Integer): Single;
+var
+  row: Integer;
+begin
+  { where the row of a photo starts at the top: the first row of a day with the header of the day }
+  Result := DayOffset(APhoto div PhotosPerDay);
+  row := (APhoto mod PhotosPerDay) div 2;
+  if row > 0 then
+    Result := Result + DayHeaderHeight + row * RowHeight;
+end;
+
 function TDemoJournal.NextStop: Single;
 var
   d: Single;
@@ -595,7 +689,8 @@ begin
   Handled := True;
 end;
 
-procedure TDemoJournal.DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; ADay: Integer; AX, AY, AScale: Single);
+procedure TDemoJournal.DrawDay(AGraphics: TTMSFNCGraphics; ATheme: TTMSFNCResolvedTheme; const AInk: TDemoInk;
+  ADay: Integer; AX, AY, AScale: Single);
 var
   I: Integer;
   colW, photoH, x, y, radius: Single;
@@ -608,9 +703,9 @@ begin
 
   { the header of the day: its number and place, the distance walked at the right }
   r := RectF(AX * AScale, AY * AScale, (AX + 2 * colW + JournalGap) * AScale, (AY + DayHeaderHeight) * AScale);
-  UseFont(AGraphics, FFontName, 16, True, ATheme[ttText], AScale);
+  UseFont(AGraphics, FFontName, 16, True, AInk.Text, AScale);
   AGraphics.DrawText(r, Format('Day %d  %s', [ADay + 1, Days[ADay].Name]), False, gtaLeading, gtaCenter);
-  UseFont(AGraphics, FFontName, 13, False, ATheme[ttTextSecondary], AScale);
+  UseFont(AGraphics, FFontName, 13, False, AInk.TextSecondary, AScale);
   AGraphics.DrawText(r, Days[ADay].Distance + ' walked', False, gtaTrailing, gtaCenter);
 
   for I := 0 to PhotosPerDay - 1 do
@@ -620,10 +715,10 @@ begin
     y := AY + DayHeaderHeight + (I div 2) * RowHeight;
     DrawPhoto(AGraphics, RectF(x * AScale, y * AScale, (x + colW) * AScale, (y + photoH) * AScale), p, radius);
     r := RectF(x * AScale, (y + photoH + 6) * AScale, (x + colW) * AScale, (y + photoH + 26) * AScale);
-    UseFont(AGraphics, FFontName, 14, True, ATheme[ttText], AScale);
+    UseFont(AGraphics, FFontName, 14, True, AInk.Text, AScale);
     AGraphics.DrawText(r, p.Title, False, gtaLeading, gtaCenter, gttCharacter);
     r := RectF(x * AScale, (y + photoH + 25) * AScale, (x + colW) * AScale, (y + photoH + 44) * AScale);
-    UseFont(AGraphics, FFontName, 12, False, ATheme[ttTextSecondary], AScale);
+    UseFont(AGraphics, FFontName, 12, False, AInk.TextSecondary, AScale);
     AGraphics.DrawText(r, p.Time + '  ' + Days[ADay].Name, False, gtaLeading, gtaCenter, gttCharacter);
   end;
 end;
@@ -635,6 +730,7 @@ var
   d: Integer;
   st: TTMSFNCGraphicsSaveState;
   v: TRectF;
+  ink: TDemoInk;
 begin
   inherited;
   { the theme of the stage it lies on: the journal itself takes no theme }
@@ -652,7 +748,8 @@ begin
     v := ARect;
     if Assigned(FBar) and FBar.Visible then
       v.Top := v.Top + FBar.BodyTop;
-    FillPlainSurface(AGraphics, t, v, s);
+    ink := DemoInk(t);
+    FillPlainSurface(AGraphics, t, ink, v, s);
     AGraphics.ClipRect(v);
 
     { the days that show: from the one that ends under the bar down to the first below the viewport }
@@ -663,7 +760,7 @@ begin
     while y < h do
     begin
       if y + dayH > 0 then
-        DrawDay(AGraphics, t, ((d mod Length(Days)) + Length(Days)) mod Length(Days), JournalPad, y, s);
+        DrawDay(AGraphics, t, ink, ((d mod Length(Days)) + Length(Days)) mod Length(Days), JournalPad, y, s);
       y := y + dayH;
       Inc(d);
     end;
@@ -680,6 +777,8 @@ begin
   FDay := 0;
   FLensY := PaneRowTop;
   FPhoto := -1;
+  FFound := -1;
+  ShowParts;
   CreateSettings;
   CreateContent;
   CreatePopup;
@@ -732,6 +831,25 @@ begin
   Result := TTMSFNCTheme.Resolve(TTMSFNCTheme.EffectiveThemeName(Self));
 end;
 
+procedure TForm1.ShowParts;
+var
+  presets: TStringList;
+begin
+  { the ready-made sets of theme parts, in the words of the theme manager's Quick setup }
+  presets := TTMSFNCTheme.AspectsPresets;
+  try
+    ApplyCombo.Items.Assign(presets);
+  finally
+    presets.Free;
+  end;
+  { the lists show what the theme manager has; those of Corners, Shadows and Edges hold the values of the type, in
+    its order }
+  ApplyCombo.ItemIndex := TTMSFNCTheme.AspectsPresetIndex(ThemeManager.Aspects);
+  CornersCombo.ItemIndex := Ord(ThemeManager.Corners);
+  ShadowsCombo.ItemIndex := Ord(ThemeManager.Shadows);
+  EdgesCombo.ItemIndex := Ord(ThemeManager.Edges);
+end;
+
 procedure TForm1.CreateSettings;
 var
   b: TTMSFNCWindowBackdrop;
@@ -774,15 +892,15 @@ procedure TForm1.CreateContent;
 var
   bottom: TTMSFNCPanel;
 begin
-  FContent := FLayout.AddContentPanel(Self);
-  { below: the presets over the swell chart and the window; above: the pane beside the journal }
-  bottom := FLayout.AddPanel(FContent, daBottom, BottomHeight, 0, Gutter, 0, 0);
+  { under the parts of the theme: at the bottom the presets over the swell chart and the window, above them the
+    pane beside the journal }
+  bottom := FLayout.AddPanel(DemoContent, daBottom, BottomHeight, 0, Gutter, 0, 0);
   bottom.Fill.Kind := gfkNone;
   bottom.Stroke.Kind := gskNone;
   CreateWindowSample(bottom);
   CreatePresets(bottom);
-  CreatePane(FContent);
-  CreateJournal(FContent);
+  CreatePane(DemoContent);
+  CreateJournal(DemoContent);
   { the stages place their floating parts when their size changes; here for the size they have now }
   JournalLayout(Self);
   PaneLayout(Self);
@@ -1007,16 +1125,23 @@ begin
 end;
 
 procedure TForm1.DayClick(Sender: TObject);
-var
-  target, p: Single;
 begin
-  { the journal glides to the day: back to its start when it shows, else forward to the next time it comes round }
-  p := FJournal.Period;
-  target := Floor(FJournal.Offset / p) * p + FJournal.DayOffset((Sender as TComponent).Tag);
-  if target <= FJournal.Offset - FJournal.DayHeight then
-    target := target + p;
-  FTicks := 0;
-  Glide(target, {$IFDEF WEBLIB}@{$ENDIF}JournalStep);
+  GlideTo(FJournal.DayOffset((Sender as TComponent).Tag));
+end;
+
+procedure TForm1.PhotoSearchChange(Sender: TObject);
+var
+  found: Integer;
+begin
+  found := FindPhoto(PhotoSearch.Text);
+  if found = FFound then
+    Exit;
+
+  { the journal glides to the photo found and waits there; without one it glides on by itself }
+  FFound := found;
+  if FFound >= 0 then
+    GlideTo(FJournal.PhotoOffset(FFound));
+  UpdateCard;
 end;
 
 procedure TForm1.JournalStep(Sender: TObject; AID: Integer; AValue: Single);
@@ -1058,24 +1183,26 @@ var
   font: string;
   I, K: Integer;
   p: TTMSFNCGraphicsPathPolygon;
+  ink: TDemoInk;
 begin
   t := ThemeNow;
   if not Assigned(t) then
     Exit;
 
+  ink := DemoInk(t);
   s := FLayout.Size(96) / 96;
   font := FJournal.FontName;
   g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}FWaves.Canvas{$ENDIF});
   try
     r := RectF(0, 0, FWaves.Width, FWaves.Height);
-    FillPlainSurface(g, t, r, s);
+    FillPlainSurface(g, t, ink, r, s);
 
-    UseFont(g, font, 14, True, t[ttText], s);
+    UseFont(g, font, 14, True, ink.Text, s);
     g.DrawText(RectF(16 * s, 0, r.Right - 16 * s, ChartHeader * s), 'Swell, next 24 hours', False, gtaLeading, gtaCenter);
-    UseFont(g, font, 12, False, t[ttTextSecondary], s);
+    UseFont(g, font, 12, False, ink.TextSecondary, s);
     g.DrawText(RectF(16 * s, 0, r.Right - 16 * s, ChartHeader * s), 'Native paint box', False, gtaTrailing, gtaCenter);
 
-    { three swells in the data colors of the theme, each moving at its own pace }
+    { three swells, in the data colors of the theme where its colors are applied, each moving at its own pace }
     band := RectF(r.Left, ChartHeader * s, r.Right, r.Bottom - (ChartAxis + PresetUseHeight) * s);
     SetLength(p, Steps + 3);
     for K := 0 to 2 do
@@ -1089,14 +1216,14 @@ begin
       end;
       p[Steps + 1] := PointF(band.Right, band.Bottom);
       p[Steps + 2] := PointF(band.Left, band.Bottom);
-      g.Fill.Color := t.DataColor(K);
+      g.Fill.Color := ink.Swell[K];
       g.Fill.Opacity := 0.85 - K * 0.15;
       g.DrawPolygon(p);
     end;
     g.Fill.Opacity := 1;
 
     { the hours under the chart }
-    UseFont(g, font, 11, False, t[ttTextSecondary], s);
+    UseFont(g, font, 11, False, ink.TextSecondary, s);
     for I := 0 to High(Hours) do
     begin
       x := 16 * s + I * ((r.Right - r.Left) - 32 * s) / High(Hours);
@@ -1111,7 +1238,8 @@ procedure TForm1.Tick(Sender: TObject);
 begin
   Inc(FTicks);
   UpdateSurfaceStatus;
-  if FPaused or (FTicks mod GlideTicks <> 0) then
+  { a photo that was searched for stays until the search is cleared }
+  if FPaused or (FFound >= 0) or (FTicks mod GlideTicks <> 0) then
     Exit;
 
   { the journal glides on to its next row; the swell chart moves along }
@@ -1130,6 +1258,20 @@ begin
   FGlideFrom := FJournal.Offset;
   FGlideTo := ATarget;
   TTMSFNCMotion.Animate(Self, AnimJournal, spec, 0, 1, AStep);
+end;
+
+procedure TForm1.GlideTo(AOffset: Single);
+var
+  target, p: Single;
+begin
+  { the journal glides to a place in its round: back to it when it shows, else forward to the next time it comes
+    round }
+  p := FJournal.Period;
+  target := Floor(FJournal.Offset / p) * p + AOffset;
+  if target <= FJournal.Offset - FJournal.DayHeight then
+    target := target + p;
+  FTicks := 0;
+  Glide(target, {$IFDEF WEBLIB}@{$ENDIF}JournalStep);
 end;
 
 procedure TForm1.GlideStep(Sender: TObject; AID: Integer; AValue: Single);
@@ -1155,6 +1297,9 @@ var
   n: Integer;
 begin
   n := FJournal.CurrentPhoto;
+  { the photo that was searched for while its row is at the top: it can be the right one of the row }
+  if (FFound >= 0) and (FFound div 2 = n div 2) then
+    n := FFound;
   if n = FPhoto then
     Exit;
 
@@ -1187,13 +1332,13 @@ begin
   if Assigned(FDialog) then
     FDialog.Free;
   FDialog := TDemoDialogContent.Create(Self);
-  FDialog.Parent := FContent;
+  FDialog.Parent := DemoContent;
   FDialog.Width := FLayout.Size(420);
   FDialog.Height := FLayout.Size(220);
   FillDialog(FDialog);
   FLayout.Place(FLayout.AddButton(FDialog, 'Close', @CloseDialog), daBottom, 32, 16, 0, 16, 16);
-  FDialog.Left := (FContent.Width - FDialog.Width) div 2;
-  FDialog.Top := (FContent.Height - FDialog.Height) div 2;
+  FDialog.Left := (DemoContent.Width - FDialog.Width) div 2;
+  FDialog.Top := (DemoContent.Height - FDialog.Height) div 2;
   FDialog.BringToFront;
 end;
 
@@ -1253,6 +1398,26 @@ begin
   UpdateStatus;
 end;
 
+procedure TForm1.ApplyComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+begin
+  ThemeManager.Aspects := TTMSFNCTheme.AspectsPreset(AItemIndex);
+end;
+
+procedure TForm1.CornersComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+begin
+  ThemeManager.Corners := TTMSFNCThemeCorners(AItemIndex);
+end;
+
+procedure TForm1.ShadowsComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+begin
+  ThemeManager.Shadows := TTMSFNCThemeShadows(AItemIndex);
+end;
+
+procedure TForm1.EdgesComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+begin
+  ThemeManager.Edges := TTMSFNCThemeEdges(AItemIndex);
+end;
+
 procedure TForm1.PreferenceClick(Sender: TObject);
 const
   Overrides: array[Boolean] of TTMSFNCSystemPreferenceOverride = (spoSystem, spoOn);
@@ -1276,6 +1441,15 @@ begin
   UpdateStatus;
 end;
 
+function TForm1.LimitReason(ALimit: TTMSFNCWindowBackdropLimit; ATheme: TTMSFNCResolvedTheme): string;
+begin
+  { a theme whose materials are not applied gives Auto no backdrop: the theme may well have one }
+  if (ALimit = wblNoMaterial) and not (taMaterials in ATheme.Aspects) then
+    Result := 'Apply leaves out the materials of the theme: Auto has no backdrop to show.'
+  else
+    Result := TTMSFNCWindowBackdropProvider.LimitText(ALimit);
+end;
+
 procedure TForm1.UpdateStatus;
 var
   t: TTMSFNCResolvedTheme;
@@ -1295,7 +1469,7 @@ begin
   why := '';
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then
-      why := why + ' ' + TTMSFNCWindowBackdropProvider.LimitText(l);
+      why := why + ' ' + LimitReason(l, t);
 
   if requested = wbdNone then
     s := '<b>Window</b>: no backdrop asked for; the window color of the theme shows.'
