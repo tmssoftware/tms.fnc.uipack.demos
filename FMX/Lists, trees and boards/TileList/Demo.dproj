@@ -287,7 +287,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="UMain.pas">
+        <DCCReference Include="UDemo.pas">
             <Form>Form2</Form>
             <FormType>fmx</FormType>
         </DCCReference>
