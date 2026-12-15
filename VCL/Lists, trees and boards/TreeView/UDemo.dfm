@@ -165,7 +165,7 @@ object Form130: TForm130
       item
         Values = <
           item
-            Text = 'Arvena'
+            Text = 'Audi'
           end>
         Expanded = True
         Extended = True
@@ -244,7 +244,7 @@ object Form130: TForm130
       item
         Values = <
           item
-            Text = 'Meridian'
+            Text = 'Mercedes'
           end>
         Expanded = True
         Extended = True

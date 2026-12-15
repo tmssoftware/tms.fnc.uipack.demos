@@ -145,27 +145,27 @@ begin
   it.Resource := 2;
   it.StatusKind := tskInfo;
 
-  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 1 + EncodeTime(20, 30, 0, 0), Int(dt) + c + 1 + EncodeTime(21, 30, 0, 0), 'Arvena Conditions', '<ul><li>Update iOS application<li>Change Arvena packs<li>Change online terms</ul>');
+  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 1 + EncodeTime(20, 30, 0, 0), Int(dt) + c + 1 + EncodeTime(21, 30, 0, 0), 'Audi Conditions', '<ul><li>Update iOS application<li>Change Audi packs<li>Change online terms</ul>');
   it.Resource := 2;
   it.StatusKind := tskInfo;
 
-  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 1 + EncodeTime(9, 30, 0, 0), Int(dt) + c + 1 + EncodeTime(12, 45, 0, 0), 'Arvena - Meridian fusion', 'Meeting with Bruno Fierens for approval<br><a href="http://www.tmssoftware.com">http://www.tmssoftware.com</a>');
+  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 1 + EncodeTime(9, 30, 0, 0), Int(dt) + c + 1 + EncodeTime(12, 45, 0, 0), 'Audi - Mercedes fusion', 'Meeting with Bruno Fierens for approval<br><a href="http://www.tmssoftware.com">http://www.tmssoftware.com</a>');
   it.Resource := 2;
   it.StatusKind := tskInfo;
 
   it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + 1 + C + EncodeTime(5, 45, 0, 0), Int(dt) + 1 + c + EncodeTime(7, 35, 0, 0), 'Test drive',
-    'Test drive of the new Brenmark E8');
+    'Test drive of the new BMW i8');
   it.StatusKind := tskWarning;
 
   it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + 1 + C + EncodeTime(9, 30, 0, 0), Int(dt) + 1 + c + EncodeTime(11, 35, 0, 0), 'Reminder',
-    'Trip to Brussels to present the future of Brenmark');
+    'Trip to Brussels to present the future of BMW');
   it.StatusKind := tskWarning;
 
   c := 0;
   if TMSFNCPlanner1.Mode = pmMultiResDay then
     c := -5;
 
-  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 6 + EncodeTime(12, 35, 0, 0), Int(dt) + c + 6 + EncodeTime(16, 50, 0, 0), 'Exposition', 'Meridian exposition on the GT Coupé');
+  it := TMSFNCPlanner1.AddOrUpdateItem(Int(dt) + c + 6 + EncodeTime(12, 35, 0, 0), Int(dt) + c + 6 + EncodeTime(16, 50, 0, 0), 'Exposition', 'Mercedes exposition on the AMG GT Coupé');
   it.Resource := 1;
   it.StatusKind := tskSuccess;
 

@@ -72,19 +72,19 @@ object Form1: TForm1
     ItemsAppearance.FixedHeight = 25
     Items = <    
       item
-        Text = 'Meridian'
+        Text = 'Mercedes'
       end    
       item
-        Text = 'Arvena'
+        Text = 'Audi'
       end    
       item
-        Text = 'Brenmark'
+        Text = 'BMW'
       end    
       item
-        Text = 'Highmoor'
+        Text = 'Land Rover'
       end    
       item
-        Text = 'Bravelli'
+        Text = 'Bugatti'
       end>
     Header.Text = 'Header'
     Header.Font.Color = clGray

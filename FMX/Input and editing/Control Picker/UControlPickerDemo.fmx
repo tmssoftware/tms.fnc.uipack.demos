@@ -133,7 +133,7 @@ object Form2: TForm2
       item
         Values = <
           item
-            Text = 'Arvena'
+            Text = 'Audi'
           end>
         Expanded = True
         Extended = True
@@ -212,7 +212,7 @@ object Form2: TForm2
       item
         Values = <
           item
-            Text = 'Meridian'
+            Text = 'Mercedes'
           end>
         Expanded = True
         Extended = True

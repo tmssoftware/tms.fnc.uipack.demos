@@ -278,7 +278,7 @@ object Form1: TForm1
           item
             Values = <
               item
-                Text = 'Arvena'
+                Text = 'Audi'
               end>
             Expanded = True
             Extended = True
@@ -357,7 +357,7 @@ object Form1: TForm1
           item
             Values = <
               item
-                Text = 'Meridian'
+                Text = 'Mercedes'
               end>
             Expanded = True
             Extended = True

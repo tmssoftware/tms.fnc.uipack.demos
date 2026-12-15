@@ -62,9 +62,9 @@ begin
     2:
     begin
       FActiveControl := TTMSFNCListBox.Create(Self);
-      (FActiveControl as TTMSFNCListBox).Items.Add('Brenmark');
-      (FActiveControl as TTMSFNCListBox).Items.Add('Arvena');
-      (FActiveControl as TTMSFNCListBox).Items.Add('Meridian');
+      (FActiveControl as TTMSFNCListBox).Items.Add('BMW');
+      (FActiveControl as TTMSFNCListBox).Items.Add('Audi');
+      (FActiveControl as TTMSFNCListBox).Items.Add('Mercedes');
     end;
     3:
     begin

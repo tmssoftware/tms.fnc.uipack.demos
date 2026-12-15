@@ -311,15 +311,15 @@ object Form1: TForm1
     Resources = <    
       item
         Name = 'Resource0'
-        Text = 'Brenmark'
+        Text = 'BMW'
       end    
       item
         Name = 'Resource1'
-        Text = 'Meridian'
+        Text = 'Mercedes'
       end    
       item
         Name = 'Resource2'
-        Text = 'Arvena'
+        Text = 'Audi'
       end>
     SelectionAppearance.Fill.Color = 16176533
     TimeLine.DisplayUnitSize = 25

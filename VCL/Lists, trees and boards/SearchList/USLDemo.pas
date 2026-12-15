@@ -125,13 +125,13 @@ begin
 
   TMSFNCSearchList2.ItemHeight := 70;
   TMSFNCSearchList2.Categories.Clear;
-  TMSFNCSearchList2.Categories.Add('Ashcombe',0);
-  TMSFNCSearchList2.Categories.Add('Arvena',1);
-  TMSFNCSearchList2.Categories.Add('Brenmark',2);
-  TMSFNCSearchList2.Categories.Add('Ferrova',3);
-  TMSFNCSearchList2.Categories.Add('Marlowe',4);
-  TMSFNCSearchList2.Categories.Add('Meridian',5);
-  TMSFNCSearchList2.Categories.Add('Portavia',6);
+  TMSFNCSearchList2.Categories.Add('Aston Martin',0);
+  TMSFNCSearchList2.Categories.Add('Audi',1);
+  TMSFNCSearchList2.Categories.Add('BMW',2);
+  TMSFNCSearchList2.Categories.Add('Ferarri',3);
+  TMSFNCSearchList2.Categories.Add('McLaren',4);
+  TMSFNCSearchList2.Categories.Add('Mercedes',5);
+  TMSFNCSearchList2.Categories.Add('Porsche',6);
 
   TMSFNCSearchList2.Columns.Clear;
   TMSFNCSearchList2.Columns.Add;

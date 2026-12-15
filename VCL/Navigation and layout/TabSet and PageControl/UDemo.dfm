@@ -281,7 +281,7 @@ object Form5: TForm5
     Margins.Bottom = 16
     Pages = <
       item
-        Text = 'Meridian'
+        Text = 'Mercedes'
         Bitmaps = <
           item
             BitmapName = 'Tools.png'
@@ -292,7 +292,7 @@ object Form5: TForm5
         ProgressKind = tpkRectangular
       end
       item
-        Text = 'Arvena'
+        Text = 'Audi'
         Bitmaps = <
           item
             BitmapName = 'Home.png'
@@ -301,7 +301,7 @@ object Form5: TForm5
         BitmapVisible = True
       end
       item
-        Text = 'Brenmark'
+        Text = 'BMW'
         Badge = 'Hello'
         Bitmaps = <
           item
@@ -457,7 +457,7 @@ object Form5: TForm5
           item
             Values = <
               item
-                Text = 'Arvena'
+                Text = 'Audi'
               end>
             Expanded = True
             Extended = True
@@ -536,7 +536,7 @@ object Form5: TForm5
           item
             Values = <
               item
-                Text = 'Meridian'
+                Text = 'Mercedes'
               end>
             Expanded = True
             Extended = True
