@@ -373,15 +373,15 @@ object Form1: TForm1
     Resources = <
       item
         Name = 'Resource0'
-        Text = 'BMW'
+        Text = 'Brenmark'
       end
       item
         Name = 'Resource1'
-        Text = 'Mercedes'
+        Text = 'Meridian'
       end
       item
         Name = 'Resource2'
-        Text = 'Audi'
+        Text = 'Arvena'
       end>
     TimeLine.DisplayUnitSize = 25.000000000000000000
     TimeLine.ViewStart = 44280.166666666660000000

@@ -69,12 +69,12 @@ begin
   TMSFNCDataGrid1.Columns[1].AddSetting(gcsEditor);
   TMSFNCDataGrid1.Columns[1].AddSetting(gcsEditorItems);
   TMSFNCDataGrid1.Columns[1].Editor := getComboBox;
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Mercedes');
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Audi');
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Bugatti');
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Alfa Romeo');
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Jaguar');
-  TMSFNCDataGrid1.Columns[1].EditorItems.Add('BMW');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Meridian');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Arvena');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Bravelli');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Valdoro');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Jasperline');
+  TMSFNCDataGrid1.Columns[1].EditorItems.Add('Brenmark');
   TMSFNCDataGrid1.Columns[3].AddSetting(gcsEditor);
   TMSFNCDataGrid1.Columns[3].Editor := getTrackBar;
   TMSFNCDataGrid1.Columns[4].AddSetting(gcsEditor);

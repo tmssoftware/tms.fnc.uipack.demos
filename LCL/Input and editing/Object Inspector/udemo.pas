@@ -58,9 +58,9 @@ begin
     2:
     begin
       FActiveControl := TListBox.Create(Self);
-      (FActiveControl as TListBox).Items.Add('BMW');
-      (FActiveControl as TListBox).Items.Add('Audi');
-      (FActiveControl as TListBox).Items.Add('Mercedes');
+      (FActiveControl as TListBox).Items.Add('Brenmark');
+      (FActiveControl as TListBox).Items.Add('Arvena');
+      (FActiveControl as TListBox).Items.Add('Meridian');
     end;
     3:
     begin
