@@ -114,6 +114,9 @@ implementation
 const
   Cities: array[0..7] of string = ('Seattle', 'Brussels', 'Ghent', 'Lyon', 'Austin', 'Rotterdam', 'Porto', 'Graz');
   Carriers: array[0..3] of string = ('Post', 'Courier', 'Express', 'Pick-up');
+  { the record form on the right: its width and the margin of its editors, as of the section captions }
+  FormWidth = 300;
+  FormMargin = 16;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -313,6 +316,9 @@ end;
 function TForm1.FieldLabel(AParent: TDemoParent; const AText: string): TTMSFNCHTMLText;
 begin
   Result := FLayout.AddCaption(AParent, AText, 6);
+  { in line with the editors under it: the scroll box keeps the margin }
+  Result.Margins.Left := 0;
+  Result.Margins.Right := 0;
   Result.Font.Style := [];
   Result.TextRole := gtrSecondary;
 end;
@@ -331,7 +337,7 @@ var
 begin
   stack := TTMSFNCStackPanel.Create(Self);
   stack.Parent := AParent;
-  stack.SetBounds(0, 0, FLayout.Size(300), FLayout.Size(100));
+  stack.SetBounds(0, 0, FLayout.Size(FormWidth - 2 * FormMargin), FLayout.Size(100));
   stack.SizeToContent := True;
   stack.ContentPadding.Rect := RectF(0, 4, 0, 8);
   stack.Appearance.Stroke.Kind := gskNone;
@@ -434,11 +440,12 @@ var
 begin
   FContent := FLayout.AddContentPanel(Self);
 
-  form := FLayout.AddPanel(FContent, daRight, 300, 16, 0, 0, 0);
+  form := FLayout.AddPanel(FContent, daRight, FormWidth, 16, 0, 0, 0);
   FLayout.AddCaption(form, 'Order', 12);
   FFormScroll := TTMSFNCScrollBox.Create(Self);
   FFormScroll.Parent := form;
-  FLayout.Place(FFormScroll, daClient, 0, 0, 0, 0, 0);
+  FLayout.Place(FFormScroll, daClient, 0, FormMargin, 0, FormMargin, 0);
+  FFormScroll.HorizontalScrolling := False;
   FFormScroll.Appearance.Fill.Kind := gfkNone;
   FFormScroll.Appearance.Stroke.Kind := gskNone;
   CreateForm(FFormScroll);
