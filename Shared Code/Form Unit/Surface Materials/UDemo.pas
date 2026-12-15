@@ -218,6 +218,7 @@ type
     procedure ThemeChanged(Sender: TObject);
     procedure UpdatePlayButton;
     procedure UpdateCard;
+    function LimitReason(ALimit: TTMSFNCWindowBackdropLimit; ATheme: TTMSFNCResolvedTheme): string;
     procedure UpdateStatus;
     procedure UpdateSurfaceStatus;
     function SurfaceText(AControl: TControl; ATheme: TTMSFNCResolvedTheme): string;
@@ -859,8 +860,8 @@ procedure TForm1.CreateContent;
 var
   bottom: TTMSFNCPanel;
 begin
-  { under the theme parts; below: the presets over the swell chart and the window; above: the pane beside the
-    journal }
+  { under the parts of the theme: at the bottom the presets over the swell chart and the window, above them the
+    pane beside the journal }
   bottom := FLayout.AddPanel(DemoContent, daBottom, BottomHeight, 0, Gutter, 0, 0);
   bottom.Fill.Kind := gfkNone;
   bottom.Stroke.Kind := gskNone;
@@ -1408,6 +1409,15 @@ begin
   UpdateStatus;
 end;
 
+function TForm1.LimitReason(ALimit: TTMSFNCWindowBackdropLimit; ATheme: TTMSFNCResolvedTheme): string;
+begin
+  { a theme whose materials are not applied gives Auto no backdrop: the theme may well have one }
+  if (ALimit = wblNoMaterial) and not (taMaterials in ATheme.Aspects) then
+    Result := 'Apply leaves out the materials of the theme: Auto has no backdrop to show.'
+  else
+    Result := TTMSFNCWindowBackdropProvider.LimitText(ALimit);
+end;
+
 procedure TForm1.UpdateStatus;
 var
   t: TTMSFNCResolvedTheme;
@@ -1427,7 +1437,7 @@ begin
   why := '';
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then
-      why := why + ' ' + TTMSFNCWindowBackdropProvider.LimitText(l);
+      why := why + ' ' + LimitReason(l, t);
 
   if requested = wbdNone then
     s := '<b>Window</b>: no backdrop asked for; the window color of the theme shows.'
