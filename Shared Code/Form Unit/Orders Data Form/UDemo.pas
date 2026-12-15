@@ -114,7 +114,7 @@ implementation
 const
   Cities: array[0..7] of string = ('Seattle', 'Brussels', 'Ghent', 'Lyon', 'Austin', 'Rotterdam', 'Porto', 'Graz');
   Carriers: array[0..3] of string = ('Post', 'Courier', 'Express', 'Pick-up');
-  { the record form on the right: its width and the margin of its editors, as of the section captions }
+  { the record form on the right: its width and the inner margin of its labels and editors }
   FormWidth = 300;
   FormMargin = 16;
 
