@@ -125,7 +125,7 @@ begin
   end;
 
   {$ELSE}
-  pth := '..\..\Shared Code\Resources\SVG\';
+  pth := '..\..\..\Shared Code\Resources\SVG\';
   {$ENDIF}
   for I := 0 to Length(IconNames) - 1 do
   begin
