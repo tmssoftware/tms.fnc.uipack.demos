@@ -80,6 +80,7 @@ object ShowcaseForm: TShowcaseForm
       Margins.Bottom = 0
       Align = alLeft
       TabOrder = 1
+      TabStop = False
       Font.Height = -16
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
@@ -110,6 +111,7 @@ object ShowcaseForm: TShowcaseForm
     Height = 28
     Align = alBottom
     TabOrder = 1
+    TabStop = False
     Panels = <
       item
         Text = 'Theme: '
@@ -263,6 +265,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -277,6 +280,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -368,6 +372,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -407,6 +412,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -446,6 +452,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -502,6 +509,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -541,6 +549,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -580,6 +589,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 4
             Align = alClient
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -660,6 +670,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -674,6 +685,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -729,6 +741,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -751,6 +764,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 2
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -779,6 +793,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -803,6 +818,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 32
               Anchors = [akTop, akRight]
               TabOrder = 6
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -815,6 +831,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -836,6 +853,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 200
               Height = 32
               TabOrder = 9
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -848,6 +866,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 10
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -871,6 +890,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 12
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -930,6 +950,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 102
               Height = 32
               TabOrder = 17
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -989,6 +1010,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 300
               Height = 24
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1068,6 +1090,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 300
               Height = 24
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1102,6 +1125,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 300
               Height = 24
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1133,6 +1157,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 300
               Height = 24
               TabOrder = 12
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1232,6 +1257,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1246,6 +1272,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -1297,6 +1324,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -1333,6 +1361,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 90
               Height = 28
               TabOrder = 1
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1347,6 +1376,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 2
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1359,6 +1389,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 90
               Height = 28
               TabOrder = 3
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1373,6 +1404,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 4
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1385,6 +1417,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 90
               Height = 28
               TabOrder = 5
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1399,6 +1432,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 6
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1411,6 +1445,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 90
               Height = 28
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1425,6 +1460,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 8
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1437,6 +1473,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 90
               Height = 28
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1451,6 +1488,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 10
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1476,6 +1514,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 28
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 12
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1563,6 +1602,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 16
             Align = alClient
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1589,6 +1629,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1603,6 +1644,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -1738,6 +1780,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -1763,6 +1806,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 212
               Height = 24
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1786,6 +1830,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 212
               Height = 24
               TabOrder = 2
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1809,6 +1854,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 212
               Height = 24
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1844,6 +1890,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 212
               Height = 24
               TabOrder = 6
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1876,6 +1923,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 212
               Height = 24
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1890,6 +1938,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 64
               Anchors = [akLeft, akTop, akRight]
               TabOrder = 10
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
               WordWrapping = True
@@ -2045,6 +2094,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2059,6 +2109,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2091,6 +2142,7 @@ object ShowcaseForm: TShowcaseForm
           Height = 32
           Align = alLeft
           TabOrder = 0
+          TabStop = False
           TextRole = gtrSecondary
           HorizontalTextAlign = gtaLeading
           Trimming = gttCharacter
@@ -2221,6 +2273,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 1
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2293,6 +2346,7 @@ object ShowcaseForm: TShowcaseForm
               Height = 88
               Align = alClient
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -2385,6 +2439,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2399,6 +2454,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2450,6 +2506,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2469,6 +2526,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 1
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2488,6 +2546,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 2
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2507,6 +2566,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 3
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2526,6 +2586,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 4
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -2556,6 +2617,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 0
             Align = alTop
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2575,6 +2637,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 8
             Align = alBottom
             TabOrder = 1
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -2664,6 +2727,7 @@ object ShowcaseForm: TShowcaseForm
             Margins.Bottom = 16
             Align = alClient
             TabOrder = 1
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2690,6 +2754,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2704,6 +2769,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2814,6 +2880,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 32
             Align = alTop
             TabOrder = 0
+            TabStop = False
             Font.Height = -20
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2828,6 +2895,7 @@ object ShowcaseForm: TShowcaseForm
             Height = 24
             Align = alTop
             TabOrder = 1
+            TabStop = False
             Font.Height = -13
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2894,6 +2962,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 270
               Height = 24
               TabOrder = 1
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -2960,6 +3029,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 210
               Height = 32
               TabOrder = 1
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -2980,6 +3050,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 210
               Height = 32
               TabOrder = 3
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -2992,6 +3063,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 270
               Height = 64
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -3036,6 +3108,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 210
               Height = 32
               TabOrder = 1
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3057,6 +3130,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 210
               Height = 32
               TabOrder = 3
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3069,6 +3143,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 270
               Height = 84
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -3083,6 +3158,7 @@ object ShowcaseForm: TShowcaseForm
               Width = 270
               Height = 84
               TabOrder = 5
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
               WordWrapping = True
@@ -3128,6 +3204,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 348
         Height = 24
         TabOrder = 0
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3171,6 +3248,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 348
         Height = 24
         TabOrder = 3
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3208,6 +3286,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 348
         Height = 24
         TabOrder = 5
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3239,6 +3318,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 348
         Height = 24
         TabOrder = 7
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3251,6 +3331,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 8
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3273,6 +3354,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 10
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3285,6 +3367,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 11
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3307,6 +3390,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 13
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3319,6 +3403,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 14
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3341,6 +3426,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 60
         Height = 32
         TabOrder = 16
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3353,6 +3439,7 @@ object ShowcaseForm: TShowcaseForm
         Width = 348
         Height = 24
         TabOrder = 17
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
