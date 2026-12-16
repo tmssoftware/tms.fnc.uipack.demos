@@ -37,9 +37,9 @@ implementation
 
 uses
   {$IFDEF WEBLIB}
-  SysUtils;
+  SysUtils, Classes;
   {$ELSE}
-  System.SysUtils;
+  System.SysUtils, System.Classes;
   {$ENDIF}
 
 function CurrentThemeFamily: Integer;

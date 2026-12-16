@@ -83,7 +83,9 @@ type
     FLinks: TStringList;
     FReadmeLoaded: Boolean;
     FSyncing: Boolean;
+    {$IFNDEF WEBLIB}
     function AddLink(const AFile: string): string;
+    {$ENDIF}
     function IndexLink: string;
     function ReadmeHTML(const AText: string): string;
     procedure ShowCrumb;
@@ -127,7 +129,9 @@ const
   { the README of a demo is in the folder of its project; the README index is at the root of the repository, the
     folder that holds Shared Code }
   ReadmeFile = 'README.md';
+  {$IFNDEF WEBLIB}
   RepositoryMarker = 'Shared Code';
+  {$ENDIF}
   CrumbSeparator = ' / ';
   CrumbArrow = ' '#$203A' ';
   DropDownMark = ' '#$25BE;
@@ -139,7 +143,9 @@ resourcestring
   sNoReadme = 'This demo has no README next to its project.';
   sFamily = '%s family';
   sThisDemo = 'this demo';
+  {$IFNDEF WEBLIB}
   sOpenReadme = 'Open the README';
+  {$ENDIF}
 
 function Plain(const AText: string): string;
 begin
@@ -204,6 +210,7 @@ begin
   LastActionText.Text := Plain(AText);
 end;
 
+{$IFNDEF WEBLIB}
 { an anchor for a file the user can open: its index in the list of links }
 function TDemoFrameForm.AddLink(const AFile: string): string;
 begin
@@ -211,6 +218,7 @@ begin
     FLinks := TStringList.Create;
   Result := IntToStr(FLinks.Add(AFile));
 end;
+{$ENDIF}
 
 function TDemoFrameForm.IndexLink: string;
 {$IFNDEF WEBLIB}
@@ -438,19 +446,25 @@ begin
         gap := '<br><br>';
         Continue;
       end;
-      if inFamily and StartsWith(line, '- [') then
+      { "- [Name](path)", or "- Name (other repository)" without a link }
+      if inFamily and StartsWith(line, '- ') then
       begin
         p := Pos('](', line);
-        name := Plain(Copy(line, 4, p - 4));
+        if StartsWith(line, '- [') and (p > 0) then
+          name := Plain(Copy(line, 4, p - 4))
+        else
+          name := PlainLine(Copy(line, 3, MaxInt));
         if not shown and (CompareText(name, title) > 0) then
           AddThis;
-        {$IFDEF WEBLIB}
-        AddSibling(name);
-        {$ELSE}
-        link := StringReplace(TNetEncoding.URL.Decode(Copy(line, p + 2, Length(line) - p - 2)), '/', PathDelim,
-          [rfReplaceAll]);
-        AddSibling('<a href="' + AddLink(ExpandFileName(TPath.Combine(dir, link))) + '">' + name + '</a>');
+        {$IFNDEF WEBLIB}
+        if StartsWith(line, '- [') and (p > 0) then
+        begin
+          link := StringReplace(TNetEncoding.URL.Decode(Copy(line, p + 2, Length(line) - p - 2)), '/', PathDelim,
+            [rfReplaceAll]);
+          name := '<a href="' + AddLink(ExpandFileName(TPath.Combine(dir, link))) + '">' + name + '</a>';
+        end;
         {$ENDIF}
+        AddSibling(name);
         Continue;
       end;
       EndFamily;
