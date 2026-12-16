@@ -104,6 +104,7 @@
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="..\..\..\Shared Code\Business Logic\FNC Showcase\UShowcaseModel.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas"/>
         <DCCReference Include="..\..\..\Shared Code\Form Unit\Start here\FNC Showcase\UDemo.pas">
             <Form>ShowcaseForm</Form>
             <FormType>dfm</FormType>
