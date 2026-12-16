@@ -97,7 +97,9 @@ HANDOFF. Core demos (`work/df`): 5194d7b the Core frame.
 | DemoShot Knob, Fluent Light / Fluent Dark | FMX 0 / 0 low contrast; VCL 1 / 0: HintText (12 px secondary on the white card) 2.99:1 in Fluent Light, the theme's own secondary text colour |
 | DemoShot Core probe, Light / Dark | 0 / 0 low contrast; 14 native controls (expected in Core) |
 
-Shots (scratch, removed at the end): democheck has no WEB shot (WEB is compile only), so there is none for WEB.
+Shots for the coordinator: `C:/Users/piete/AppData/Local/Temp/claude/s/185026894052/scratchpad/df-shots/`
+(Knob FMX and VCL in Fluent Light and Fluent Dark, the Core frame FMX light and VCL dark). democheck has no WEB shot
+(WEB is compile only), so there is none for WEB.
 
 ## 5. Gaps against the boards P0-P13
 
