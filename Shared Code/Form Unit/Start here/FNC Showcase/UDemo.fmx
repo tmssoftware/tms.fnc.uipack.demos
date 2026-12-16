@@ -74,6 +74,7 @@ object ShowcaseForm: TShowcaseForm
       Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
+      TabStop = False
       Font.Size = 16.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
@@ -106,6 +107,7 @@ object ShowcaseForm: TShowcaseForm
     Size.Height = 28.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 1
+    TabStop = False
     Panels = <
       item
         Text = 'Theme: '
@@ -263,6 +265,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -278,6 +281,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -364,6 +368,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -400,6 +405,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -435,6 +441,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -487,6 +494,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -523,6 +531,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -558,6 +567,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 212.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -640,6 +650,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -655,6 +666,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -708,6 +720,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -732,6 +745,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 2
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -762,6 +776,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -788,6 +803,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 6
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -801,6 +817,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -824,6 +841,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 9
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -837,6 +855,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 10
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -862,6 +881,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 12
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -926,6 +946,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 17
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -991,6 +1012,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1077,6 +1099,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1113,6 +1136,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1147,6 +1171,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 12
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1249,6 +1274,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1264,6 +1290,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -1311,6 +1338,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 64.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -1350,6 +1378,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 1
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1365,6 +1394,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 2
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1378,6 +1408,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 3
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1393,6 +1424,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 4
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1406,6 +1438,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 5
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1421,6 +1454,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 6
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1434,6 +1468,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 7
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1449,6 +1484,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 8
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1462,6 +1498,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1477,6 +1514,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 10
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1504,6 +1542,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 28.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 12
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -1592,6 +1631,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1620,6 +1660,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -1635,6 +1676,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -1758,6 +1800,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 80.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -1785,6 +1828,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1810,6 +1854,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 2
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1835,6 +1880,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1872,6 +1918,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 6
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1907,6 +1954,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 9
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -1922,6 +1970,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 64.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 10
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
               WordWrapping = True
@@ -2081,6 +2130,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2096,6 +2146,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2128,6 +2179,7 @@ object ShowcaseForm: TShowcaseForm
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
+          TabStop = False
           TextRole = gtrSecondary
           HorizontalTextAlign = gtaLeading
           Trimming = gttCharacter
@@ -2246,6 +2298,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 180.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2315,6 +2368,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 88.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -2412,6 +2466,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2427,6 +2482,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2474,6 +2530,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 64.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2492,6 +2549,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 64.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2510,6 +2568,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 64.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 2
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2528,6 +2587,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 64.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 3
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2546,6 +2606,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 84.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 4
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -2576,6 +2637,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 48.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
             WordWrapping = True
@@ -2594,6 +2656,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 40.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             VerticalTextAlign = gtaLeading
@@ -2682,6 +2745,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2710,6 +2774,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2725,6 +2790,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2837,6 +2903,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            TabStop = False
             Font.Size = 20.000000000000000000
             HorizontalTextAlign = gtaLeading
             Trimming = gttCharacter
@@ -2852,6 +2919,7 @@ object ShowcaseForm: TShowcaseForm
             Size.Height = 24.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 1
+            TabStop = False
             Font.Size = 13.000000000000000000
             TextRole = gtrSecondary
             HorizontalTextAlign = gtaLeading
@@ -2917,6 +2985,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 1
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
@@ -2984,6 +3053,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 1
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3006,6 +3076,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 3
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3019,6 +3090,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 64.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -3067,6 +3139,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 1
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3090,6 +3163,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 32.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 3
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               Trimming = gttCharacter
               Fill.Kind = gfkNone
@@ -3103,6 +3177,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 84.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 4
+              TabStop = False
               TextRole = gtrSecondary
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
@@ -3118,6 +3193,7 @@ object ShowcaseForm: TShowcaseForm
               Size.Height = 84.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 5
+              TabStop = False
               HorizontalTextAlign = gtaLeading
               VerticalTextAlign = gtaLeading
               WordWrapping = True
@@ -3167,6 +3243,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3213,6 +3290,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 3
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3252,6 +3330,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 5
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3285,6 +3364,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 7
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3298,6 +3378,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 8
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3322,6 +3403,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 10
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3335,6 +3417,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 11
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3359,6 +3442,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 13
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3372,6 +3456,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 14
+        TabStop = False
         TextRole = gtrSecondary
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
@@ -3396,6 +3481,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 16
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -3409,6 +3495,7 @@ object ShowcaseForm: TShowcaseForm
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 17
+        TabStop = False
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
