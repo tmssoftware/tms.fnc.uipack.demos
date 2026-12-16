@@ -14,9 +14,16 @@
 
   A demo sets in its form file the caption, the texts of DemoCrumb, DemoTitle and DemoDescription, its settings as
   children of SettingsPanel and its subject as children of DemoContent. Its code handles its own events and calls
-  ShowLastAction. }
+  ShowLastAction.
+
+  LCL has no theme manager: there the frame has no theme switch (ThemeManager, ThemeModeSelector, ThemeFamilyButton
+  and the theme pop-up are left out of the class and of UDemoFrame.lfm). }
 
 interface
+
+{$IFDEF LCL}
+{$mode delphi}{$H+}
+{$ENDIF}
 
 uses
   {$IFDEF VCL}
@@ -40,6 +47,12 @@ uses
   WEBLib.TMSFNCPopup, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCSegmentedControl;
   {$ENDIF}
 
+  {$IFDEF LCL}
+  SysUtils, Classes, Controls, Forms,
+  LCLTMSFNCTypes, LCLTMSFNCGraphicsTypes, LCLTMSFNCCustomControl, LCLTMSFNCPanel,
+  LCLTMSFNCHTMLText, LCLTMSFNCButton;
+  {$ENDIF}
+
 type
   {$IFDEF WEBLIB}
   TDemoFrameBase = TWebForm;
@@ -48,10 +61,7 @@ type
   {$ENDIF}
 
   TDemoFrameForm = class(TDemoFrameBase)
-    ThemeManager: TTMSFNCThemeManager;
     DemoHeader: TTMSFNCPanel;
-    ThemeModeSelector: TTMSFNCThemeSelector;
-    ThemeFamilyButton: TTMSFNCButton;
     AboutButton: TTMSFNCButton;
     DemoTexts: TTMSFNCPanel;
     DemoCrumb: TTMSFNCHTMLText;
@@ -68,28 +78,39 @@ type
     AboutCloseButton: TTMSFNCButton;
     AboutTitle: TTMSFNCHTMLText;
     AboutText: TTMSFNCHTMLText;
+    {$IFNDEF LCL}
+    ThemeManager: TTMSFNCThemeManager;
+    ThemeModeSelector: TTMSFNCThemeSelector;
+    ThemeFamilyButton: TTMSFNCButton;
     ThemePopup: TTMSFNCPopup;
     ThemePanel: TTMSFNCCardPanel;
     ThemePanelContent: TTMSFNCPanel;
     ThemeFamilySegmented: TTMSFNCSegmentedControl;
+    {$ENDIF}
     procedure AboutButtonClick(Sender: TObject);
     procedure AboutCloseButtonClick(Sender: TObject);
+    procedure LinkClick(Sender: TObject; AAnchor: string);
+    {$IFNDEF LCL}
     procedure ThemeFamilyButtonClick(Sender: TObject);
     procedure ThemeFamilySegmentedChange(Sender: TObject);
     procedure ThemePopupPopup(Sender: TObject);
-    procedure LinkClick(Sender: TObject; AAnchor: string);
+    {$ENDIF}
   private
     FCrumb: string;
     FLinks: TStringList;
     FReadmeLoaded: Boolean;
+    {$IFNDEF LCL}
     FSyncing: Boolean;
+    {$ENDIF}
     {$IFNDEF WEBLIB}
     function AddLink(const AFile: string): string;
     {$ENDIF}
     function IndexLink: string;
     function ReadmeHTML(const AText: string): string;
     procedure ShowCrumb;
+    {$IFNDEF LCL}
     procedure ShowThemeFamilyName;
+    {$ENDIF}
     procedure ShowAbout(AVisible: Boolean);
     procedure LoadReadme;
     procedure ReadmeLoaded(const AText: string);
@@ -115,15 +136,22 @@ implementation
 {$IFDEF WEBLIB}
 {$R *.dfm}
 {$ENDIF}
+{$IFDEF LCL}
+{$R *.lfm}
+{$ENDIF}
 
 uses
   {$IFDEF VCL}
-  System.IOUtils, System.NetEncoding, VCL.TMSFNCUtils,
+  System.NetEncoding, VCL.TMSFNCUtils,
   {$ENDIF}
   {$IFDEF FMX}
-  System.IOUtils, System.NetEncoding, FMX.TMSFNCUtils,
+  System.NetEncoding, FMX.TMSFNCUtils,
   {$ENDIF}
+  {$IFDEF LCL}
+  httpprotocol, LCLTMSFNCUtils;
+  {$ELSE}
   UDemoThemes;
+  {$ENDIF}
 
 const
   { the README of a demo is in the folder of its project; the README index is at the root of the repository, the
@@ -133,8 +161,11 @@ const
   RepositoryMarker = 'Shared Code';
   {$ENDIF}
   CrumbSeparator = ' / ';
-  CrumbArrow = ' '#$203A' ';
+  { U+203A; LCL strings are UTF-8 }
+  CrumbArrow = {$IFDEF LCL}' '#$E2#$80#$BA' '{$ELSE}' '#$203A' '{$ENDIF};
+  {$IFNDEF LCL}
   DropDownMark = ' '#$25BE;
+  {$ENDIF}
   { the anchor of the crumb on WEB, where the demo's own README is the only one deployed }
   AboutAnchor = 'about';
   SiblingSeparator = ', ';
@@ -167,6 +198,34 @@ begin
 end;
 
 {$IFNDEF WEBLIB}
+{ file helpers that Delphi and Free Pascal share }
+function JoinPath(const ADir, AName: string): string;
+begin
+  Result := IncludeTrailingPathDelimiter(ADir) + AName;
+end;
+
+function ReadTextFile(const AFile: string): string;
+var
+  l: TStringList;
+begin
+  l := TStringList.Create;
+  try
+    l.LoadFromFile(AFile, TEncoding.UTF8);
+    Result := l.Text;
+  finally
+    l.Free;
+  end;
+end;
+
+function DecodeURL(const AText: string): string;
+begin
+  {$IFDEF LCL}
+  Result := HTTPDecode(AText);
+  {$ELSE}
+  Result := TNetEncoding.URL.Decode(AText);
+  {$ENDIF}
+end;
+
 { the first folder from the application's folder up that holds AName (a file or a folder); '' when none does }
 function FolderWith(const AName: string): string;
 var
@@ -175,7 +234,7 @@ begin
   dir := ExcludeTrailingPathDelimiter(ExtractFilePath(ParamStr(0)));
   while dir <> '' do
   begin
-    if FileExists(TPath.Combine(dir, AName)) or DirectoryExists(TPath.Combine(dir, AName)) then
+    if FileExists(JoinPath(dir, AName)) or DirectoryExists(JoinPath(dir, AName)) then
       Exit(dir);
     up := ExcludeTrailingPathDelimiter(ExtractFilePath(dir));
     if up = dir then
@@ -202,7 +261,9 @@ begin
     FCrumb := DemoCrumb.Text;
     ShowCrumb;
   end;
+  {$IFNDEF LCL}
   ShowThemeFamilyName;
+  {$ENDIF}
 end;
 
 procedure TDemoFrameForm.ShowLastAction(const AText: string);
@@ -232,7 +293,7 @@ begin
   Result := '';
   root := FolderWith(RepositoryMarker);
   if root <> '' then
-    Result := AddLink(TPath.Combine(root, ReadmeFile));
+    Result := AddLink(JoinPath(root, ReadmeFile));
   {$ENDIF}
 end;
 
@@ -282,6 +343,7 @@ end;
 
 { theme }
 
+{$IFNDEF LCL}
 procedure TDemoFrameForm.ShowThemeFamilyName;
 var
   I: Integer;
@@ -314,6 +376,7 @@ begin
   ShowThemeFamilyName;
   ThemePopup.IsOpen := False;
 end;
+{$ENDIF}
 
 { About this demo }
 
@@ -357,7 +420,7 @@ begin
   {$ELSE}
   dir := FolderWith(ReadmeFile);
   if dir <> '' then
-    ReadmeLoaded(TFile.ReadAllText(TPath.Combine(dir, ReadmeFile), TEncoding.UTF8))
+    ReadmeLoaded(ReadTextFile(JoinPath(dir, ReadmeFile)))
   else
     ReadmeLoaded('');
   {$ENDIF}
@@ -384,7 +447,8 @@ function TDemoFrameForm.ReadmeHTML(const AText: string): string;
 var
   lines: TStringList;
   I, p: Integer;
-  line, name, html, gap, title: string;
+  { no local named like a member of the form (Name): Free Pascal takes it for a duplicate }
+  line, entry, html, gap, title: string;
   {$IFNDEF WEBLIB}
   dir, link: string;
   {$ENDIF}
@@ -451,20 +515,19 @@ begin
       begin
         p := Pos('](', line);
         if StartsWith(line, '- [') and (p > 0) then
-          name := Plain(Copy(line, 4, p - 4))
+          entry := Plain(Copy(line, 4, p - 4))
         else
-          name := PlainLine(Copy(line, 3, MaxInt));
-        if not shown and (CompareText(name, title) > 0) then
+          entry := PlainLine(Copy(line, 3, MaxInt));
+        if not shown and (CompareText(entry, title) > 0) then
           AddThis;
         {$IFNDEF WEBLIB}
         if StartsWith(line, '- [') and (p > 0) then
         begin
-          link := StringReplace(TNetEncoding.URL.Decode(Copy(line, p + 2, Length(line) - p - 2)), '/', PathDelim,
-            [rfReplaceAll]);
-          name := '<a href="' + AddLink(ExpandFileName(TPath.Combine(dir, link))) + '">' + name + '</a>';
+          link := StringReplace(DecodeURL(Copy(line, p + 2, Length(line) - p - 2)), '/', PathDelim, [rfReplaceAll]);
+          entry := '<a href="' + AddLink(ExpandFileName(JoinPath(dir, link))) + '">' + entry + '</a>';
         end;
         {$ENDIF}
-        AddSibling(name);
+        AddSibling(entry);
         Continue;
       end;
       EndFamily;
@@ -490,7 +553,7 @@ begin
   if dir <> '' then
   begin
     gap := '<br><br>';
-    Add('<a href="' + AddLink(TPath.Combine(dir, ReadmeFile)) + '">' + sOpenReadme + '</a>');
+    Add('<a href="' + AddLink(JoinPath(dir, ReadmeFile)) + '">' + sOpenReadme + '</a>');
   end;
   {$ENDIF}
   Result := html;
