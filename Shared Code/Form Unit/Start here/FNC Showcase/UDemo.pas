@@ -47,7 +47,7 @@ uses
   FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridData, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid,
   FMX.TMSFNCAIProviders, FMX.TMSFNCAIService, FMX.TMSFNCAICompanion, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIParts,
   {$ENDIF}
-  TMS.TMSFNCAIBase, TMS.TMSFNCCapabilityTypes, TMS.TMSFNCDataSettings, Data.DB, UShowcaseData, UShowcaseModel;
+  TMS.TMSFNCAIBase, TMS.TMSFNCCapabilityTypes, TMS.TMSFNCDataSettings, Data.DB, UShowcaseData, UShowcaseModel, UDemoThemes;
 
 type
   TShowcaseForm = class(TForm)
@@ -401,7 +401,6 @@ const
   PageAsk = 4;
   PageRows = 6;
   PageSettings = 7;
-  ThemeFamilies: array[0..3] of string = ('Glass', 'Fluent', 'Microsoft 365', 'Material 3');
   Backdrops: array[0..4] of TTMSFNCWindowBackdrop = (wbdAuto, wbdMica, wbdAcrylic, wbdGlass, wbdNone);
   ColumnNames: array[0..4] of string = ('Backlog', 'To do', 'In progress', 'Review', 'Done');
   ColumnLimits: array[0..4] of Integer = (0, 6, 3, 2, 0);
@@ -599,24 +598,9 @@ end;
 
 // themes and glass
 
-// the panel opens under the button, aligned to its right edge when it would not fit on the right of the form
 procedure TShowcaseForm.ThemesButtonClick(Sender: TObject);
-var
-  c: TControl;
-  x: Single;
 begin
-  c := Sender as TControl;
-  {$IFDEF FMX}
-  x := c.LocalToAbsolute(PointF(0, 0)).X;
-  {$ELSE}
-  x := c.ClientOrigin.X - ClientOrigin.X;
-  {$ENDIF}
-  if x + ThemePanel.Width > ClientWidth then
-    ThemePopup.HorizontalOffset := c.Width - ThemePanel.Width
-  else
-    ThemePopup.HorizontalOffset := 0;
-  ThemePopup.PlacementControl := c;
-  ThemePopup.Popup;
+  PopupUnder(ThemePopup, Sender as TControl);
 end;
 
 procedure TShowcaseForm.ThemePopupPopup(Sender: TObject);
@@ -627,19 +611,16 @@ end;
 procedure TShowcaseForm.SyncThemePanel;
 var
   I: Integer;
-  family: string;
   glass: Boolean;
 begin
   FSyncing := True;
   try
-    family := TTMSFNCTheme.ThemeFamily(TTMSFNCTheme.Current);
-    for I := 0 to High(ThemeFamilies) do
-      FamilySegmented.Items[I].Selected := SameText(family, ThemeFamilies[I]);
+    ShowThemeFamily(FamilySegmented);
     for I := 0 to High(Backdrops) do
       BackdropSegmented.Items[I].Selected := ThemeManager.WindowBackdrop = Backdrops[I];
     for I := 0 to GlassSegmented.Items.Count - 1 do
       GlassSegmented.Items[I].Selected := Ord(ThemeManager.WindowGlass) = I;
-    glass := SameText(family, ThemeFamilies[0]);
+    glass := CurrentThemeFamily = 0;
     BlurTrack.Enabled := glass;
     TintTrack.Enabled := glass;
     RimTrack.Enabled := glass;
@@ -665,15 +646,10 @@ begin
 end;
 
 procedure TShowcaseForm.FamilySegmentedChange(Sender: TObject);
-var
-  dark: Boolean;
-  d: TTMSFNCThemeDefinition;
 begin
-  if FSyncing or (FamilySegmented.ItemIndex < 0) then
+  if FSyncing then
     Exit;
-  d := TTMSFNCTheme.FindTheme(TTMSFNCTheme.Current);
-  dark := Assigned(d) and (d.Mode = tmDark);
-  ThemeManager.Theme := TTMSFNCTheme.ThemeForMode(ThemeFamilies[FamilySegmented.ItemIndex] + ' Light', dark);
+  ApplyThemeFamily(ThemeManager, FamilySegmented.ItemIndex);
   SyncThemePanel;
 end;
 
