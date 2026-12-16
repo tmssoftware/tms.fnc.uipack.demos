@@ -6,7 +6,7 @@ Ticks, labels and value formats, pointer styles and drag modes; turn a knob or u
 
 ## Controls
 
-`TTMSFNCKnob`, `TTMSFNCStackPanel`
+`TTMSFNCKnob`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`, `TTMSFNCSegmentedControl`
 
 ## Same family: Input and editing
 

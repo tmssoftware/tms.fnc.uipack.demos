@@ -2,68 +2,93 @@
 
 { TMS FNC UI Pack - Knob
 
-  Rotary knobs for volume, gain, balance and temperature: ticks and labels, a value format with a unit, the arc
-  drawn from the minimum or from the centre, dot or line pointers. Turn a knob with the mouse (rotary or vertical
-  drag), the mouse wheel or the arrow keys; a double click resets it. }
+  Channel 3 of the mixer in studio A: volume, gain and balance from the centre, the room temperature with one decimal
+  and a unit, and a compact row of effect sends. The settings change the pointer, the drag mode and the scale of every
+  knob. Turn a knob with the mouse, the mouse wheel or the arrow keys; a double click resets it. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCStackPanel, VCL.TMSFNCKnob, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCSegmentedControl,
+  VCL.TMSFNCKnob,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCStackPanel, FMX.TMSFNCKnob, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCSegmentedControl,
+  FMX.TMSFNCKnob,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCKnob,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
+  WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCKnob,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FPointerRadios: array[TTMSFNCKnobPointerStyle] of TTMSFNCRadioButton;
-    FRotaryRadio: TTMSFNCRadioButton;
-    FVerticalRadio: TTMSFNCRadioButton;
-    FTicksCheck: TTMSFNCCheckBox;
-    FLabelsCheck: TTMSFNCCheckBox;
-    FValueCheck: TTMSFNCCheckBox;
-    FReadOnlyCheck: TTMSFNCCheckBox;
-    FValuesText: TTMSFNCHTMLText;
-    FKnobs: array of TTMSFNCKnob;
-    function AddKnob(AParent: TTMSFNCStackPanel; const ACaption: string; AMin, AMax, AValue: Double; ASize: Integer): TTMSFNCKnob;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    PointerCaption: TTMSFNCHTMLText;
+    PointerSegmented: TTMSFNCSegmentedControl;
+    DragCaption: TTMSFNCHTMLText;
+    RotaryRadio: TTMSFNCRadioButton;
+    VerticalRadio: TTMSFNCRadioButton;
+    ScaleCaption: TTMSFNCHTMLText;
+    TicksCheck: TTMSFNCCheckBox;
+    LabelsCheck: TTMSFNCCheckBox;
+    ValueCheck: TTMSFNCCheckBox;
+    ReadOnlyCheck: TTMSFNCCheckBox;
+    ResetButton: TTMSFNCButton;
+    MixerPanel: TTMSFNCPanel;
+    MixerHeader: TTMSFNCPanel;
+    MixerChannel: TTMSFNCHTMLText;
+    MixerCaption: TTMSFNCHTMLText;
+    MainRow: TTMSFNCPanel;
+    VolumeGroup: TTMSFNCPanel;
+    VolumeKnob: TTMSFNCKnob;
+    VolumeName: TTMSFNCHTMLText;
+    VolumeRange: TTMSFNCHTMLText;
+    GainGroup: TTMSFNCPanel;
+    GainKnob: TTMSFNCKnob;
+    GainName: TTMSFNCHTMLText;
+    GainRange: TTMSFNCHTMLText;
+    BalanceGroup: TTMSFNCPanel;
+    BalanceKnob: TTMSFNCKnob;
+    BalanceName: TTMSFNCHTMLText;
+    BalanceRange: TTMSFNCHTMLText;
+    RoomGroup: TTMSFNCPanel;
+    RoomKnob: TTMSFNCKnob;
+    RoomName: TTMSFNCHTMLText;
+    RoomRange: TTMSFNCHTMLText;
+    EffectsHeader: TTMSFNCPanel;
+    EffectsSend: TTMSFNCHTMLText;
+    EffectsCaption: TTMSFNCHTMLText;
+    EffectsRow: TTMSFNCPanel;
+    ReverbGroup: TTMSFNCPanel;
+    ReverbKnob: TTMSFNCKnob;
+    ReverbName: TTMSFNCHTMLText;
+    DelayGroup: TTMSFNCPanel;
+    DelayKnob: TTMSFNCKnob;
+    DelayName: TTMSFNCHTMLText;
+    ChorusGroup: TTMSFNCPanel;
+    ChorusKnob: TTMSFNCKnob;
+    ChorusName: TTMSFNCHTMLText;
+    FlangerGroup: TTMSFNCPanel;
+    FlangerKnob: TTMSFNCKnob;
+    FlangerName: TTMSFNCHTMLText;
+    HintText: TTMSFNCHTMLText;
+    procedure SettingChange(Sender: TObject);
+    procedure ResetButtonClick(Sender: TObject);
     procedure KnobChange(Sender: TObject);
-    procedure ResetClick(Sender: TObject);
-    procedure UpdateValues;
-  public
+    procedure GainValueText(Sender: TObject; AValue: Double; var AText: string);
+    procedure BalanceValueText(Sender: TObject; AValue: Double; var AText: string);
+  private
+    function SettingText(Sender: TObject): string;
   end;
 
 var
@@ -81,182 +106,91 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
-begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-  UpdateValues;
-end;
-
-procedure TForm1.CreateSettings;
 const
-  PointerNames: array[TTMSFNCKnobPointerStyle] of string = ('Dot', 'Line', 'None');
+  OnOff: array[Boolean] of string = ('off', 'on');
+
+{ every knob of the form takes the settings; the segments of PointerSegmented are in the order of
+  TTMSFNCKnobPointerStyle }
+procedure TForm1.SettingChange(Sender: TObject);
 var
-  ps: TTMSFNCKnobPointerStyle;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Pointer');
-  for ps := Low(TTMSFNCKnobPointerStyle) to High(TTMSFNCKnobPointerStyle) do
-    FPointerRadios[ps] := FLayout.AddRadio(FSettings, PointerNames[ps], 'Pointer', ps = kpsDot, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Drag mode');
-  FRotaryRadio := FLayout.AddRadio(FSettings, 'Rotary: follow the pointer around the knob', 'Drag', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FVerticalRadio := FLayout.AddRadio(FSettings, 'Vertical: drag up and down', 'Drag', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Scale');
-  FTicksCheck := FLayout.AddCheck(FSettings, 'Ticks', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLabelsCheck := FLayout.AddCheck(FSettings, 'Labels at the major ticks', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FValueCheck := FLayout.AddCheck(FSettings, 'Value in the centre', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FReadOnlyCheck := FLayout.AddCheck(FSettings, 'Read only', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Reset all', {$IFDEF WEBLIB}@{$ENDIF}ResetClick);
-
-  FLayout.AddCaption(FSettings, 'Values');
-  FValuesText := FLayout.AddText(FSettings, '', 120);
-end;
-
-function TForm1.AddKnob(AParent: TTMSFNCStackPanel; const ACaption: string; AMin, AMax, AValue: Double; ASize: Integer): TTMSFNCKnob;
-begin
-  Result := TTMSFNCKnob.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(ASize);
-  Result.Height := FLayout.Size(ASize);
-  Result.Min := AMin;
-  Result.Max := AMax;
-  Result.Value := AValue;
-  Result.ResetValue := AValue;
-  Result.Text := ACaption;
-  Result.OnChange := {$IFDEF WEBLIB}@{$ENDIF}KnobChange;
-  SetLength(FKnobs, Length(FKnobs) + 1);
-  FKnobs[High(FKnobs)] := Result;
-end;
-
-procedure TForm1.CreateContent;
-var
-  row: TTMSFNCStackPanel;
+  I: Integer;
   k: TTMSFNCKnob;
 begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  FLayout.AddCaption(FContent, 'Mixer', 8);
-  row := TTMSFNCStackPanel.Create(Self);
-  row.Parent := FContent;
-  FLayout.Place(row, daTop, 200, 16, 0, 16, 8);
-  row.Orientation := spnoHorizontal;
-  row.Alignment := lpaCenter;
-  row.Gap := 16;
-  row.ContentPadding.Rect := RectF(8, 8, 8, 8);
-
-  { volume in percent }
-  k := AddKnob(row, 'Volume', 0, 100, 64, 170);
-  k.ValueFormat := '%.0f%%';
-
-  { gain with half steps and labels at the major ticks }
-  k := AddKnob(row, 'Gain', 0, 10, 7.5, 170);
-  k.Step := 0.5;
-  k.Decimals := 1;
-  k.MinorTickCount := 1;
-
-  { balance: the arc starts in the centre }
-  k := AddKnob(row, 'Balance', -50, 50, -20, 170);
-  k.ArcOrigin := kaoCenter;
-  k.TickCount := 3;
-  k.MinorTickCount := 4;
-
-  { temperature: one decimal and a unit }
-  k := AddKnob(row, 'Target', 10, 30, 21.5, 170);
-  k.Step := 0.5;
-  k.Decimals := 1;
-  k.ValueFormat := '%.1f '#$B0'C';
-  k.TickCount := 5;
-
-  FLayout.AddCaption(FContent, 'Compact', 8);
-  row := TTMSFNCStackPanel.Create(Self);
-  row.Parent := FContent;
-  FLayout.Place(row, daTop, 110, 16, 0, 16, 8);
-  row.Orientation := spnoHorizontal;
-  row.Alignment := lpaCenter;
-  row.Gap := 32;
-  row.ContentPadding.Rect := RectF(8, 8, 8, 8);
-  k := AddKnob(row, 'Bass', -12, 12, 3, 84);
-  k.TickCount := 3;
-  k.ArcOrigin := kaoCenter;
-  k.ValueFormat := '%.0f dB';
-  k := AddKnob(row, 'Mid', -12, 12, 0, 84);
-  k.TickCount := 3;
-  k.ArcOrigin := kaoCenter;
-  k.ValueFormat := '%.0f dB';
-  k := AddKnob(row, 'Treble', -12, 12, -2, 84);
-  k.TickCount := 3;
-  k.ArcOrigin := kaoCenter;
-  k.ValueFormat := '%.0f dB';
-  k := AddKnob(row, 'Disabled', 0, 100, 70, 84);
-  k.Enabled := False;
-
-  FLayout.AddText(FContent, 'Hover a knob and use the mouse wheel, or focus it and use the arrow keys (Page Up and ' +
-    'Page Down for large steps, Home and End for the limits). A double click returns the knob to its initial value.', 44);
+  if (csLoading in ComponentState) or (PointerSegmented.ItemIndex < 0) then
+    Exit;
+  for I := 0 to ComponentCount - 1 do
+  begin
+    if not (Components[I] is TTMSFNCKnob) then
+      Continue;
+    k := TTMSFNCKnob(Components[I]);
+    k.BeginUpdate;
+    k.PointerStyle := TTMSFNCKnobPointerStyle(PointerSegmented.ItemIndex);
+    if VerticalRadio.Checked then
+      k.DragMode := kdmVertical
+    else
+      k.DragMode := kdmRotary;
+    k.ShowTicks := TicksCheck.Checked;
+    k.ShowLabels := LabelsCheck.Checked;
+    k.ShowValue := ValueCheck.Checked;
+    k.ReadOnly := ReadOnlyCheck.Checked;
+    k.EndUpdate;
+  end;
+  { a radio button that is switched off reports the change too: the one switched on says it }
+  if not ((Sender is TTMSFNCRadioButton) and not TTMSFNCRadioButton(Sender).Checked) then
+    ShowLastAction(SettingText(Sender));
 end;
 
-procedure TForm1.ApplySettings;
+function TForm1.SettingText(Sender: TObject): string;
+begin
+  if Sender = PointerSegmented then
+    Result := 'Pointer: ' + PointerSegmented.Items[PointerSegmented.ItemIndex].Text
+  else if Sender = RotaryRadio then
+    Result := 'Drag mode: rotary'
+  else if Sender = VerticalRadio then
+    Result := 'Drag mode: vertical'
+  else if Sender is TTMSFNCCheckBox then
+    Result := TTMSFNCCheckBox(Sender).Text + ': ' + OnOff[TTMSFNCCheckBox(Sender).Checked]
+  else
+    Result := '';
+end;
+
+procedure TForm1.ResetButtonClick(Sender: TObject);
 var
   I: Integer;
-  ps: TTMSFNCKnobPointerStyle;
 begin
-  for I := 0 to High(FKnobs) do
-  begin
-    FKnobs[I].BeginUpdate;
-    for ps := Low(TTMSFNCKnobPointerStyle) to High(TTMSFNCKnobPointerStyle) do
-      if FPointerRadios[ps].Checked then
-        FKnobs[I].PointerStyle := ps;
-    if FVerticalRadio.Checked then
-      FKnobs[I].DragMode := kdmVertical
-    else
-      FKnobs[I].DragMode := kdmRotary;
-    FKnobs[I].ShowTicks := FTicksCheck.Checked;
-    FKnobs[I].ShowLabels := FLabelsCheck.Checked;
-    FKnobs[I].ShowValue := FValueCheck.Checked;
-    FKnobs[I].ReadOnly := FReadOnlyCheck.Checked;
-    FKnobs[I].EndUpdate;
-  end;
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TTMSFNCKnob then
+      TTMSFNCKnob(Components[I]).Value := TTMSFNCKnob(Components[I]).ResetValue;
+  ShowLastAction('Reset all: every knob at its first value');
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
-end;
-
+{ the knob's hint is its name }
 procedure TForm1.KnobChange(Sender: TObject);
+var
+  k: TTMSFNCKnob;
 begin
-  UpdateValues;
+  if csLoading in ComponentState then
+    Exit;
+  k := Sender as TTMSFNCKnob;
+  ShowLastAction(k.Hint + ': ' + k.ValueText(k.Value));
 end;
 
-procedure TForm1.ResetClick(Sender: TObject);
-var
-  I: Integer;
+{ a gain above 0 dB with its sign }
+procedure TForm1.GainValueText(Sender: TObject; AValue: Double; var AText: string);
 begin
-  for I := 0 to High(FKnobs) do
-    FKnobs[I].Value := FKnobs[I].ResetValue;
-  UpdateValues;
+  if AValue > 0 then
+    AText := '+' + AText;
 end;
 
-procedure TForm1.UpdateValues;
-var
-  I: Integer;
-  s: string;
+{ the balance as the side it leans to: L 10, C, R 25 }
+procedure TForm1.BalanceValueText(Sender: TObject; AValue: Double; var AText: string);
 begin
-  { two knobs per line }
-  s := '';
-  for I := 0 to High(FKnobs) do
-  begin
-    s := s + FKnobs[I].Text + ': <b>' + FormatFloat('0.0#', FKnobs[I].Value) + '</b>';
-    if Odd(I) then
-      s := s + '<br>'
-    else
-      s := s + ', ';
-  end;
-  FValuesText.Text := s;
+  if Round(AValue) < 0 then
+    AText := 'L ' + IntToStr(-Round(AValue))
+  else if Round(AValue) > 0 then
+    AText := 'R ' + IntToStr(Round(AValue))
+  else
+    AText := 'C';
 end;
 
 end.

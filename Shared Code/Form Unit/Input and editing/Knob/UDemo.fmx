@@ -1,76 +1,777 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Knob'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Knob'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Ticks, labels and value formats, pointer styles and drag modes; turn a knob or use the keyboard'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object PointerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Knob'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Ticks, labels and value formats, pointer styles and drag modes; turn a knob or use the keyboard'
+      Text = '<b>Pointer</b>'
+    end
+    object PointerSegmented: TTMSFNCSegmentedControl
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'Dot'
+          Selected = True
+        end
+        item
+          Text = 'Line'
+        end
+        item
+          Text = 'None'
+        end>
+      OnChange = SettingChange
+    end
+    object DragCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 82.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Drag mode</b>'
+    end
+    object RotaryRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'DragMode'
+      Text = 'Rotary: follow the pointer around the knob'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object VerticalRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'DragMode'
+      Text = 'Vertical: drag up and down'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ScaleCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 192.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Scale</b>'
+    end
+    object TicksCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 216.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Ticks'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LabelsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Labels at the major ticks'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ValueCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 272.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Value in the centre'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ReadOnlyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 300.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Read only'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ResetButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 146.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 342.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Reset all'
+      OnClick = ResetButtonClick
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object MixerPanel: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object MixerHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object MixerChannel: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 572.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 200.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Studio A, channel 3'
+        end
+        object MixerCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 572.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 14.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Mixer</b>'
+        end
+      end
+      object MainRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Position.X = 8.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 788.000000000000000000
+        Size.Height = 256.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ChildLayout = pclEqualColumns
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object VolumeGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 197.000000000000000000
+          Size.Height = 256.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object VolumeKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 200.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Volume'
+            Min = 0
+            Max = 100
+            Value = 72
+            ResetValue = 72
+            ValueFormat = '%.0f %%'
+            ShowLabels = True
+            TickCount = 11
+            OnChange = KnobChange
+          end
+          object VolumeName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 204.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Volume</b>'
+          end
+          object VolumeRange: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 226.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '0 to 100 %'
+          end
+        end
+        object GainGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 197.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 197.000000000000000000
+          Size.Height = 256.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object GainKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 200.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Gain'
+            Min = -20
+            Max = 20
+            Value = 6
+            Step = 0.5
+            ResetValue = 6
+            Decimals = 1
+            ValueFormat = '%.1f dB'
+            ShowLabels = True
+            TickCount = 9
+            MinorTickCount = 1
+            ArcOrigin = kaoCenter
+            OnChange = KnobChange
+            OnGetValueText = GainValueText
+            OnGetLabelText = GainValueText
+          end
+          object GainName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 204.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Gain</b>'
+          end
+          object GainRange: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 226.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '-20 to +20 dB, from the centre'
+          end
+        end
+        object BalanceGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 394.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 197.000000000000000000
+          Size.Height = 256.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object BalanceKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 200.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Balance'
+            Min = -50
+            Max = 50
+            Value = -10
+            ResetValue = -10
+            ShowLabels = True
+            TickCount = 5
+            MinorTickCount = 4
+            ArcOrigin = kaoCenter
+            OnChange = KnobChange
+            OnGetValueText = BalanceValueText
+            OnGetLabelText = BalanceValueText
+          end
+          object BalanceName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 204.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Balance</b>'
+          end
+          object BalanceRange: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 226.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'L 50 to R 50'
+          end
+        end
+        object RoomGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 591.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 197.000000000000000000
+          Size.Height = 256.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object RoomKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 200.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Room'
+            Min = 10
+            Max = 30
+            Value = 21.5
+            Step = 0.5
+            ResetValue = 21.5
+            Decimals = 1
+            ValueFormat = '%.1f '#176'C'
+            ShowLabels = True
+            TickCount = 5
+            MinorTickCount = 1
+            OnChange = KnobChange
+          end
+          object RoomName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 204.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Room</b>'
+          end
+          object RoomRange: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 226.000000000000000000
+            Size.Width = 197.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '10 to 30 '#176'C'
+          end
+        end
+      end
+      object EffectsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 300.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object EffectsSend: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 572.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 200.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Effects send'
+        end
+        object EffectsCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 572.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 14.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Compact</b>'
+        end
+      end
+      object EffectsRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 104.000000000000000000
+        Margins.Right = 104.000000000000000000
+        Position.X = 104.000000000000000000
+        Position.Y = 344.000000000000000000
+        Size.Width = 596.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ChildLayout = pclEqualColumns
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ReverbGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 149.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object ReverbKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 128.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Reverb'
+            Min = 0
+            Max = 100
+            Value = 40
+            ResetValue = 40
+            ShowLabels = True
+            TickCount = 5
+            OnChange = KnobChange
+          end
+          object ReverbName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 132.000000000000000000
+            Size.Width = 149.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Reverb'
+          end
+        end
+        object DelayGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 149.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 149.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object DelayKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 128.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Delay'
+            Min = 0
+            Max = 100
+            Value = 15
+            ResetValue = 15
+            ShowLabels = True
+            TickCount = 5
+            OnChange = KnobChange
+          end
+          object DelayName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 132.000000000000000000
+            Size.Width = 149.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Delay'
+          end
+        end
+        object ChorusGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 298.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 149.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object ChorusKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 128.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Chorus'
+            Min = 0
+            Max = 100
+            Value = 65
+            ResetValue = 65
+            ShowLabels = True
+            TickCount = 5
+            OnChange = KnobChange
+          end
+          object ChorusName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 132.000000000000000000
+            Size.Width = 149.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Chorus'
+          end
+        end
+        object FlangerGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 447.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 149.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object FlangerKnob: TTMSFNCKnob
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 128.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Flanger'
+            Min = 0
+            Max = 100
+            Value = 0
+            ResetValue = 0
+            ShowLabels = True
+            TickCount = 5
+            OnChange = KnobChange
+          end
+          object FlangerName: TTMSFNCHTMLText
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 132.000000000000000000
+            Size.Width = 149.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Flanger'
+          end
+        end
+      end
+      object HintText: TTMSFNCHTMLText
+        Align = Bottom
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 578.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Hover a knob and use the mouse wheel, or focus it and use the arrow keys; a double click resets it.'
+      end
+    end
   end
 end
