@@ -23,61 +23,63 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCSegmentedControl, VCL.TMSFNCSplitter, VCL.TMSFNCTreeView, VCL.TMSFNCKanbanBoard, VCL.TMSFNCListBox,
-  VCL.TMSFNCDataGridRenderer, VCL.TMSFNCMasterDetail, VCL.TMSFNCDetailView, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
-  VCL.TMSFNCDataGrid,
+  System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Winapi.Windows, Data.DB,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCMasterDetail,
+  VCL.TMSFNCDetailView, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCDataTools,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCRadioButton, VCL.TMSFNCSegmentedControl, VCL.TMSFNCCheckBox, VCL.TMSFNCPanel, VCL.TMSFNCSplitter, VCL.TMSFNCTreeView, VCL.TMSFNCKanbanBoard, VCL.TMSFNCListBox, VCL.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCSegmentedControl, FMX.TMSFNCSplitter, FMX.TMSFNCTreeView, FMX.TMSFNCKanbanBoard, FMX.TMSFNCListBox,
-  FMX.TMSFNCDataGridRenderer, FMX.TMSFNCMasterDetail, FMX.TMSFNCDetailView, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
-  FMX.TMSFNCDataGrid,
+  System.SysUtils, System.Types, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCMasterDetail,
+  FMX.TMSFNCDetailView, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCDataTools,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCRadioButton, FMX.TMSFNCSegmentedControl, FMX.TMSFNCCheckBox, FMX.TMSFNCPanel, FMX.TMSFNCSplitter, FMX.TMSFNCTreeView, FMX.TMSFNCKanbanBoard, FMX.TMSFNCListBox, FMX.TMSFNCDataGrid,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame, UDemoData;
 
 type
   TDemoMaster = (dmCustomers, dmGrid, dmBoard, dmAgents);
   TDemoWhere = (dwBeside, dwBelow, dwInPlace, dwInline);
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    MasterCaption: TTMSFNCHTMLText;
+    CustomersRadio: TTMSFNCRadioButton;
+    GridRadio: TTMSFNCRadioButton;
+    BoardRadio: TTMSFNCRadioButton;
+    AgentsRadio: TTMSFNCRadioButton;
+    TemplateCaption: TTMSFNCHTMLText;
+    GridTplRadio: TTMSFNCRadioButton;
+    FormTplRadio: TTMSFNCRadioButton;
+    CardsTplRadio: TTMSFNCRadioButton;
+    TabsTplRadio: TTMSFNCRadioButton;
+    WhereCaption: TTMSFNCHTMLText;
+    WhereSeg: TTMSFNCSegmentedControl;
+    DetailCaption: TTMSFNCHTMLText;
+    BarModeSeg: TTMSFNCSegmentedControl;
+    ToolBarCheck: TTMSFNCCheckBox;
+    EditingCheck: TTMSFNCCheckBox;
+    BottomHost: TTMSFNCPanel;
+    BottomSplitter: TTMSFNCSplitter;
+    RightHost: TTMSFNCPanel;
+    DetailView: TTMSFNCDetailView;
+    RightSplitter: TTMSFNCSplitter;
+    MasterHost: TTMSFNCPanel;
+    Tree: TTMSFNCTreeView;
+    Board: TTMSFNCKanbanBoard;
+    AgentList: TTMSFNCListBox;
+    CustomerGrid: TTMSFNCDataGrid;
     procedure FormCreate(Sender: TObject);
+    procedure MasterChange(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure ViewGetDetailData(Sender: TObject; AMaster: TTMSFNCDataGridRenderer; AMasterRow, ATab: Integer;
+      ADetail: TTMSFNCDataGridRenderer; var ANested: Boolean);
+    procedure ViewAddRecord(Sender: TObject; ADetail: TTMSFNCDataGridRenderer; var AHandled: Boolean);
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
     FMaster: TDemoMaster;
     FWhere: TDemoWhere;
     FTemplate: Integer;
     FMasterRadios: array[TDemoMaster] of TTMSFNCRadioButton;
     FTemplateRadios: array[0..3] of TTMSFNCRadioButton;
-    FPlacement: TTMSFNCSegmentedControl;
-    FToolBarCheck: TTMSFNCCheckBox;
-    FEditingCheck: TTMSFNCCheckBox;
-    FBarMode: TTMSFNCSegmentedControl;
-    FStatus: TTMSFNCHTMLText;
-    FTree: TTMSFNCTreeView;
-    FBoard: TTMSFNCKanbanBoard;
-    FAgents: TTMSFNCListBox;
-    FGrid: TTMSFNCDataGrid;
-    FSplitter: TTMSFNCSplitter;
-    FView: TTMSFNCDetailView;
     FCustomers: TDemoDataSet;
     FTickets: TDemoDataSet;
     FCustomerTickets: TDemoDataSet;
@@ -90,8 +92,7 @@ type
     FCustomerTicketsSource: TDataSource;
     FCommentsSource: TDataSource;
     procedure CreateData;
-    procedure CreateSettings;
-    procedure CreateContent;
+    procedure ConfigureMasters;
     procedure LinkMasters;
     procedure ShowMaster(AMaster: TDemoMaster);
     procedure PlaceDetail(AWhere: TDemoWhere);
@@ -101,16 +102,11 @@ type
       const ARecords: string);
     function MasterControl(AMaster: TDemoMaster): TControl;
     function MasterSettings(AMaster: TDemoMaster): TTMSFNCMasterDetail;
-    procedure MasterChanged(Sender: TObject);
-    procedure SettingChanged(Sender: TObject);
-    procedure ViewGetDetailData(Sender: TObject; AMaster: TTMSFNCDataGridRenderer; AMasterRow, ATab: Integer;
-      ADetail: TTMSFNCDataGridRenderer; var ANested: Boolean);
-    procedure ViewAddRecord(Sender: TObject; ADetail: TTMSFNCDataGridRenderer; var AHandled: Boolean);
     procedure SetFields(ADataSet: TDataSet);
     function AgentTickets(const AAgent: string; ADone: Boolean): Integer;
     procedure GetSectionBadge(Sender: TObject; ASection: TTMSFNCMasterDetailSection; ADataSet: TDataSet; ACount: Integer;
       var AText: string; var AState: TTMSFNCMasterDetailBadgeState);
-  public
+    function Px(AValue: Integer): Integer;
   end;
 
 var
@@ -124,9 +120,6 @@ implementation
 {$IFDEF VCL}
 {$R *.dfm}
 {$ENDIF}
-
-uses
-  System.Math;
 
 const
   Companies: array[0..5] of string = ('Larkhaven Traders', 'Blue Harbor Hotels', 'Brightvale Clinics', 'Ferrowick Labs',
@@ -144,12 +137,28 @@ const
     'Waiting for the vendor to answer.', 'Applied the latest update.', 'Customer confirmed it works again.',
     'Scheduled a visit on site.');
 
+{ a size in pixels at 96 DPI as the form's DPI shows it: sizes set in code are not scaled by the form }
+function TForm1.Px(AValue: Integer): Integer;
+begin
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
+end;
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
+  FMasterRadios[dmCustomers] := CustomersRadio;
+  FMasterRadios[dmGrid] := GridRadio;
+  FMasterRadios[dmBoard] := BoardRadio;
+  FMasterRadios[dmAgents] := AgentsRadio;
+  FTemplateRadios[0] := GridTplRadio;
+  FTemplateRadios[1] := FormTplRadio;
+  FTemplateRadios[2] := CardsTplRadio;
+  FTemplateRadios[3] := TabsTplRadio;
   CreateData;
-  CreateSettings;
-  CreateContent;
+  ConfigureMasters;
   LinkMasters;
   FWhere := dwBeside;
   PlaceDetail(dwBeside);
@@ -160,19 +169,19 @@ procedure TForm1.CreateData;
 var
   I, t, c: Integer;
 begin
-  FCustomers := FLayout.NewDataSet;
+  FCustomers := NewDemoDataSet(Self);
   FCustomers.FieldDefs.Add('CustomerID', ftInteger);
   FCustomers.FieldDefs.Add('Company', ftString, 40);
   FCustomers.FieldDefs.Add('Active', ftBoolean);
   FCustomers.FieldDefs.Add('City', ftString, 30);
   FCustomers.FieldDefs.Add('Country', ftString, 30);
   FCustomers.FieldDefs.Add('Since', ftDate);
-  FLayout.OpenDataSet(FCustomers);
+  OpenDemoDataSet(FCustomers);
   for I := 0 to High(Companies) do
     FCustomers.AppendRecord([I + 1, Companies[I], I <> 4, Cities[I], Countries[I], EncodeDate(2018 + I, 1 + I * 2, 1)]);
   FCustomers.First;
 
-  FTickets := FLayout.NewDataSet;
+  FTickets := NewDemoDataSet(Self);
   FTickets.FieldDefs.Add('TicketID', ftInteger);
   FTickets.FieldDefs.Add('CustomerID', ftInteger);
   FTickets.FieldDefs.Add('Title', ftString, 60);
@@ -180,25 +189,25 @@ begin
   FTickets.FieldDefs.Add('Priority', ftString, 10);
   FTickets.FieldDefs.Add('Agent', ftString, 30);
   FTickets.FieldDefs.Add('Opened', ftDate);
-  FLayout.OpenDataSet(FTickets);
+  OpenDemoDataSet(FTickets);
   for I := 0 to High(Titles) do
     FTickets.AppendRecord([101 + I, (I mod Length(Companies)) + 1, Titles[I], Statuses[(I * 3 + I div 4) mod Length(Statuses)],
       Priorities[(I * 2) mod Length(Priorities)], Agents[I mod Length(Agents)], Date - 20 + I]);
   FTickets.First;
 
   // the tickets of a customer: a second cursor on the same records, filtered by the tree's MasterDetail
-  FCustomerTickets := FLayout.NewDataSet;
+  FCustomerTickets := NewDemoDataSet(Self);
   FCustomerTickets.CloneCursor(FTickets, False, False);
   // the tab of a detail table is named after the table
   FCustomerTickets.Name := 'Tickets';
 
-  FComments := FLayout.NewDataSet;
+  FComments := NewDemoDataSet(Self);
   FComments.FieldDefs.Add('CommentID', ftInteger);
   FComments.FieldDefs.Add('TicketID', ftInteger);
   FComments.FieldDefs.Add('Author', ftString, 30);
   FComments.FieldDefs.Add('Comment', ftString, 120);
   FComments.FieldDefs.Add('Posted', ftDateTime);
-  FLayout.OpenDataSet(FComments);
+  OpenDemoDataSet(FComments);
   FComments.Name := 'Comments';
   // the number of a comment is no news to a reader of the detail
   FComments.FieldByName('CommentID').Visible := False;
@@ -212,18 +221,18 @@ begin
     end;
   FComments.First;
 
-  FCustomersSource := FLayout.NewSource(FCustomers);
+  FCustomersSource := NewDemoSource(Self, FCustomers);
 
   // the data grid: tables that follow the customers (MasterSource), the tickets with their comments
-  FGridTickets := FLayout.NewDataSet;
+  FGridTickets := NewDemoDataSet(Self);
   FGridTickets.CloneCursor(FTickets, False, False);
   // the names give the captions of the details (a chip per detail on the rows): Tickets, Comments
   FGridTickets.Name := 'qryTickets';
   FGridTickets.IndexFieldNames := 'CustomerID';
   FGridTickets.MasterSource := FCustomersSource;
   FGridTickets.MasterFields := 'CustomerID';
-  FGridTicketsSource := FLayout.NewSource(FGridTickets);
-  FGridComments := FLayout.NewDataSet;
+  FGridTicketsSource := NewDemoSource(Self, FGridTickets);
+  FGridComments := NewDemoDataSet(Self);
   FGridComments.CloneCursor(FComments, False, False);
   FGridComments.Name := 'qryComments';
   FGridComments.IndexFieldNames := 'TicketID';
@@ -242,9 +251,9 @@ begin
   // the number of a ticket next to the button that opens its comments
   FGridTickets.FieldByName('TicketID').DisplayWidth := 8;
 
-  FTicketsSource := FLayout.NewSource(FTickets);
-  FCustomerTicketsSource := FLayout.NewSource(FCustomerTickets);
-  FCommentsSource := FLayout.NewSource(FComments);
+  FTicketsSource := NewDemoSource(Self, FTickets);
+  FCustomerTicketsSource := NewDemoSource(Self, FCustomerTickets);
+  FCommentsSource := NewDemoSource(Self, FComments);
 end;
 
 { the captions a reader sees in a form, a card and a column header, and the widths of the columns: a column is as
@@ -275,204 +284,125 @@ begin
   end;
 end;
 
-procedure TForm1.CreateSettings;
+procedure TForm1.ConfigureMasters;
+var
+  I: Integer;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Master');
-  FMasterRadios[dmCustomers] := FLayout.AddRadio(FSettings, 'Customers and their tickets', 'master', True, MasterChanged);
-  FMasterRadios[dmGrid] := FLayout.AddRadio(FSettings, 'Customer grid', 'master', False, MasterChanged);
-  FMasterRadios[dmBoard] := FLayout.AddRadio(FSettings, 'Ticket board', 'master', False, MasterChanged);
-  FMasterRadios[dmAgents] := FLayout.AddRadio(FSettings, 'Agents (no database)', 'master', False, MasterChanged);
-
-  FLayout.AddCaption(FSettings, 'Show the records as');
-  FTemplateRadios[0] := FLayout.AddRadio(FSettings, 'Grid of the detail records', 'template', True, SettingChanged);
-  FTemplateRadios[1] := FLayout.AddRadio(FSettings, 'Form of one record', 'template', False, SettingChanged);
-  FTemplateRadios[2] := FLayout.AddRadio(FSettings, 'Cards', 'template', False, SettingChanged);
-  FTemplateRadios[3] := FLayout.AddRadio(FSettings, 'Tabs', 'template', False, SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Where');
-  FPlacement := TTMSFNCSegmentedControl.Create(Self);
-  FPlacement.Parent := FSettings;
-  FLayout.Place(FPlacement, daTop, 32, 16, 0, 16, 0);
-  FPlacement.Items.AddItem('Right');
-  FPlacement.Items.AddItem('Below');
-  FPlacement.Items.AddItem('Replace');
-  FPlacement.Items.AddItem('Rows');
-  // four places side by side: less room around their captions
-  FPlacement.SegmentAppearance.HorizontalPadding := 2;
-  FPlacement.ItemIndex := 0;
-  FPlacement.OnChange := SettingChanged;
-
-  FLayout.AddCaption(FSettings, 'Detail');
-  // the sections (the records and the record itself) offered as tabs above the detail, captions under each other or
-  // a list at the left; or no sections
-  FBarMode := TTMSFNCSegmentedControl.Create(Self);
-  FBarMode.Parent := FSettings;
-  FLayout.Place(FBarMode, daTop, 32, 16, 0, 16, 0);
-  FBarMode.Items.AddItem('No sections');
-  FBarMode.Items.AddItem('Tabs');
-  FBarMode.Items.AddItem('Stack');
-  FBarMode.Items.AddItem('List');
-  FBarMode.SegmentAppearance.HorizontalPadding := 2;
-  FBarMode.ItemIndex := 1;
-  FBarMode.OnChange := SettingChanged;
-  FToolBarCheck := FLayout.AddCheck(FSettings, 'Tool bar: search, Add, count', False, SettingChanged);
-  FEditingCheck := FLayout.AddCheck(FSettings, 'Edit in the detail', True, SettingChanged);
-
-  FStatus := FLayout.AddText(FSettings, '', 40);
-end;
-
-procedure TForm1.CreateContent;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  FTree := TTMSFNCTreeView.Create(Self);
-  FTree.Parent := FContent;
-  FTree.DataOptions.KeyField := 'CustomerID';
-  FTree.DataOptions.TextField := 'Company';
-  FTree.DataOptions.ExpandLevel := 1;
-  with FTree.DataOptions.Levels.Add do
+  Tree.DataOptions.KeyField := 'CustomerID';
+  Tree.DataOptions.TextField := 'Company';
+  Tree.DataOptions.ExpandLevel := 1;
+  with Tree.DataOptions.Levels.Add do
   begin
     DataSource := FTicketsSource;
     KeyField := 'TicketID';
     MasterKeyField := 'CustomerID';
     TextField := 'Title';
   end;
-  FTree.DataSource := FCustomersSource;
+  Tree.DataSource := FCustomersSource;
 
-  FBoard := TTMSFNCKanbanBoard.Create(Self);
-  FBoard.Parent := FContent;
-  FBoard.DataOptions.KeyField := 'TicketID';
-  FBoard.DataOptions.ColumnField := 'Status';
-  FBoard.DataOptions.TitleField := 'Title';
-  FBoard.DataOptions.TextField := 'Agent';
-  FBoard.DataSource := FTicketsSource;
+  Board.DataOptions.KeyField := 'TicketID';
+  Board.DataOptions.ColumnField := 'Status';
+  Board.DataOptions.TitleField := 'Title';
+  Board.DataOptions.TextField := 'Agent';
+  Board.DataSource := FTicketsSource;
 
-  FAgents := TTMSFNCListBox.Create(Self);
-  FAgents.Parent := FContent;
-  FAgents.BeginUpdate;
+  AgentList.BeginUpdate;
   try
-    FAgents.Items.Clear;
-    FAgents.Items.Add.Text := Agents[0];
-    FAgents.Items.Add.Text := Agents[1];
-    FAgents.Items.Add.Text := Agents[2];
-    FAgents.Items.Add.Text := Agents[3];
+    AgentList.Items.Clear;
+    for I := 0 to High(Agents) do
+      AgentList.Items.Add.Text := Agents[I];
   finally
-    FAgents.EndUpdate;
+    AgentList.EndUpdate;
   end;
 
-  // the details of a customer in the rows of the grid, its columns under two captions
-  FGrid := TTMSFNCDataGrid.Create(Self);
-  FGrid.Parent := FContent;
-  FGrid.DataOptions.NewRowLine := False;
-  // the room right of the columns goes to the last one: the chips of the sections are drawn there
-  FGrid.DataOptions.ColumnStretch := gdcsLastColumn;
-  FGrid.DataSource := FCustomersSource;
-  FGrid.MasterDetail.DetailHeight := FLayout.Size(380);
-  FGrid.ColumnGroups.Add('Customer', ['CustomerID', 'Company', 'Active']);
-  FGrid.ColumnGroups.Add('Location', ['City', 'Country']);
-
-  FView := TTMSFNCDetailView.Create(Self);
-  FView.Parent := FContent;
-  FView.OnGetDetailData := ViewGetDetailData;
-  FView.OnAddRecord := ViewAddRecord;
-  FSplitter := TTMSFNCSplitter.Create(Self);
-  FSplitter.Parent := FContent;
+  { the details of a customer in the rows of the grid, its columns under two captions }
+  CustomerGrid.DataOptions.NewRowLine := False;
+  { the room right of the columns goes to the last one: the chips of the sections are drawn there }
+  CustomerGrid.DataOptions.ColumnStretch := gdcsLastColumn;
+  CustomerGrid.DataSource := FCustomersSource;
+  CustomerGrid.MasterDetail.DetailHeight := Px(380);
+  CustomerGrid.ColumnGroups.Add('Customer', ['CustomerID', 'Company', 'Active']);
+  CustomerGrid.ColumnGroups.Add('Location', ['City', 'Country']);
 end;
 
 { what Data > Details sets at design time: the target, the detail table and its link field }
 procedure TForm1.LinkMasters;
 begin
-  FTree.MasterDetail.DataSource := FCustomerTicketsSource;
-  FTree.MasterDetail.DetailFields := 'CustomerID';
-  FTree.MasterDetail.Target := FView;
-  FTree.DataOptions.Levels[0].MasterDetail.DataSource := FCommentsSource;
-  FTree.DataOptions.Levels[0].MasterDetail.DetailFields := 'TicketID';
-  FTree.DataOptions.Levels[0].MasterDetail.Target := FView;
+  Tree.MasterDetail.DataSource := FCustomerTicketsSource;
+  Tree.MasterDetail.DetailFields := 'CustomerID';
+  Tree.MasterDetail.Target := DetailView;
+  Tree.DataOptions.Levels[0].MasterDetail.DataSource := FCommentsSource;
+  Tree.DataOptions.Levels[0].MasterDetail.DetailFields := 'TicketID';
+  Tree.DataOptions.Levels[0].MasterDetail.Target := DetailView;
 
-  FBoard.MasterDetail.DataSource := FCommentsSource;
-  FBoard.MasterDetail.DetailFields := 'TicketID';
-  FBoard.MasterDetail.Target := FView;
+  Board.MasterDetail.DataSource := FCommentsSource;
+  Board.MasterDetail.DetailFields := 'TicketID';
+  Board.MasterDetail.Target := DetailView;
 
-  FAgents.MasterDetail.Target := FView;
+  AgentList.MasterDetail.Target := DetailView;
 end;
 
 function TForm1.MasterControl(AMaster: TDemoMaster): TControl;
 begin
   case AMaster of
-    dmGrid: Result := FGrid;
-    dmBoard: Result := FBoard;
-    dmAgents: Result := FAgents;
+    dmGrid: Result := CustomerGrid;
+    dmBoard: Result := Board;
+    dmAgents: Result := AgentList;
   else
-    Result := FTree;
+    Result := Tree;
   end;
 end;
 
 function TForm1.MasterSettings(AMaster: TDemoMaster): TTMSFNCMasterDetail;
 begin
   case AMaster of
-    dmGrid: Result := FGrid.MasterDetail;
-    dmBoard: Result := FBoard.MasterDetail;
-    dmAgents: Result := FAgents.MasterDetail;
+    dmGrid: Result := CustomerGrid.MasterDetail;
+    dmBoard: Result := Board.MasterDetail;
+    dmAgents: Result := AgentList.MasterDetail;
   else
-    Result := FTree.MasterDetail;
+    Result := Tree.MasterDetail;
   end;
 end;
 
 procedure TForm1.PlaceDetail(AWhere: TDemoWhere);
+var
+  show: Boolean;
 begin
-  FView.DrillBack;
-  { the view and the splitter get their place in one go: aligned one after the other (a control that is shown again
-    is aligned on its own), VCL puts the one aligned last at the edge and the splitter ends up outside the view }
-  {$IFDEF VCL}
-  FContent.DisableAlign;
-  try
-  {$ENDIF}
-    // the grid shows the details in its rows, the tree under its nodes: no view beside them
-    FView.Visible := (AWhere <> dwInPlace) and (FMaster <> dmGrid) and not ((AWhere = dwInline) and (FMaster = dmCustomers));
-    FSplitter.Visible := FView.Visible;
-    case AWhere of
-      // a board or a list has no rows for a detail: the view beside it
-      dwBeside, dwInline:
-      begin
-        FLayout.Place(FView, daRight, 480, 0, 0, 0, 0);
-        FLayout.Place(FSplitter, daRight, 8, 0, 0, 0, 0);
-      end;
-      dwBelow:
-      begin
-        FLayout.Place(FSplitter, daBottom, 8, 0, 0, 0, 0);
-        FLayout.Place(FView, daBottom, 280, 0, 0, 0, 0);
-      end;
-    end;
-  {$IFDEF VCL}
-  finally
-    FContent.EnableAlign;
-  end;
-  {$ENDIF}
+  DetailView.DrillBack;
+  { the grid shows the details in its rows, the tree under its nodes: no view beside them; a board or a list has no
+    rows for a detail: the view beside it }
+  show := (AWhere <> dwInPlace) and (FMaster <> dmGrid) and not ((AWhere = dwInline) and (FMaster = dmCustomers));
+  RightHost.Visible := show and (AWhere <> dwBelow);
+  RightSplitter.Visible := RightHost.Visible;
+  BottomHost.Visible := show and (AWhere = dwBelow);
+  BottomSplitter.Visible := BottomHost.Visible;
+  { one view: it moves to the host that is shown }
+  if BottomHost.Visible then
+    DetailView.Parent := BottomHost
+  else
+    DetailView.Parent := RightHost;
+  DetailView.Visible := show;
 end;
 
 procedure TForm1.ShowMaster(AMaster: TDemoMaster);
 var
   m: TDemoMaster;
 begin
-  FView.DrillBack;
+  DetailView.DrillBack;
   FMaster := AMaster;
   for m := Low(TDemoMaster) to High(TDemoMaster) do
   begin
     MasterControl(m).Visible := m = AMaster;
-    if m = AMaster then
-      FLayout.Place(MasterControl(m), daClient, 0, 0, 0, 0, 0);
   end;
 
   // one master at a time feeds the view; the grid shows its details itself
-  FTree.MasterDetail.Enabled := AMaster = dmCustomers;
-  FTree.DataOptions.Levels[0].MasterDetail.Enabled := AMaster = dmCustomers;
-  FBoard.MasterDetail.Enabled := AMaster = dmBoard;
-  FAgents.MasterDetail.Enabled := AMaster = dmAgents;
-  FGrid.MasterDetail.Enabled := AMaster = dmGrid;
-  if (AMaster = dmAgents) and (FAgents.ItemIndex < 0) then
-    FAgents.ItemIndex := 0;
+  Tree.MasterDetail.Enabled := AMaster = dmCustomers;
+  Tree.DataOptions.Levels[0].MasterDetail.Enabled := AMaster = dmCustomers;
+  Board.MasterDetail.Enabled := AMaster = dmBoard;
+  AgentList.MasterDetail.Enabled := AMaster = dmAgents;
+  CustomerGrid.MasterDetail.Enabled := AMaster = dmGrid;
+  if (AMaster = dmAgents) and (AgentList.ItemIndex < 0) then
+    AgentList.ItemIndex := 0;
 
   PlaceDetail(FWhere);
   ApplySettings;
@@ -488,7 +418,7 @@ begin
   ASettings.Sections.BeginUpdate;
   try
     ASettings.Sections.Clear;
-    if (FBarMode.ItemIndex <= 0) then
+    if (BarModeSeg.ItemIndex <= 0) then
       Exit;
 
     if AMaster = dmAgents then
@@ -531,12 +461,12 @@ begin
     md.BeginUpdate;
     try
       md.Template := Templates[t];
-      md.ToolBar.Visible := FToolBarCheck.Checked;
+      md.ToolBar.Visible := ToolBarCheck.Checked;
       // Add adds a ticket or a comment (OnAddRecord); the tickets of an agent are a list to read
       md.ToolBar.ShowAddButton := m <> dmAgents;
       md.Cards.TitleField := 'Title';
-      md.AllowEdit := FEditingCheck.Checked;
-      md.SectionBar.Mode := Modes[Max(0, FBarMode.ItemIndex)];
+      md.AllowEdit := EditingCheck.Checked;
+      md.SectionBar.Mode := Modes[Max(0, BarModeSeg.ItemIndex)];
       md.OnGetSectionBadge := GetSectionBadge;
       // the grid: a chip per section on every customer, and a button in the tool bar that opens the detail in place
       // of the list and back
@@ -560,7 +490,7 @@ begin
         md.Placement := mdpTarget;
       // under the nodes of the tree: no target, a chip per section on each node
       if m = dmCustomers then
-        ShowUnderNodes(FTree.MasterDetail);
+        ShowUnderNodes(Tree.MasterDetail);
       if m = dmBoard then
         SetSections(m, md, Templates[t], 'Comments')
       else
@@ -569,40 +499,34 @@ begin
       md.EndUpdate;
     end;
   end;
-  md := FTree.DataOptions.Levels[0].MasterDetail;
+  md := Tree.DataOptions.Levels[0].MasterDetail;
   md.BeginUpdate;
   try
-    md.Template := FTree.MasterDetail.Template;
-    md.ToolBar.Visible := FToolBarCheck.Checked;
+    md.Template := Tree.MasterDetail.Template;
+    md.ToolBar.Visible := ToolBarCheck.Checked;
     md.Cards.TitleField := 'Author';
-    md.AllowEdit := FEditingCheck.Checked;
-    md.Placement := FTree.MasterDetail.Placement;
-    md.SectionBar.Mode := FTree.MasterDetail.SectionBar.Mode;
-    ShowUnderNodes(FTree.DataOptions.Levels[0].MasterDetail);
+    md.AllowEdit := EditingCheck.Checked;
+    md.Placement := Tree.MasterDetail.Placement;
+    md.SectionBar.Mode := Tree.MasterDetail.SectionBar.Mode;
+    ShowUnderNodes(Tree.DataOptions.Levels[0].MasterDetail);
     SetSections(dmCustomers, md, Templates[t], 'Comments');
   finally
     md.EndUpdate;
   end;
 
-  FBoard.MasterDetail.Cards.TitleField := 'Author';
+  Board.MasterDetail.Cards.TitleField := 'Author';
 
-  // two lines under the settings
+  { what to do now, in a line }
   case FMaster of
-    dmGrid: s := 'Click a chip or drag a group caption.';
-    dmBoard: s := 'Pick a card: the view shows its comments.';
-    dmAgents: s := 'Pick an agent: its tickets come from code.';
+    dmGrid: s := 'Click a chip or drag a caption.';
+    dmBoard: s := 'Pick a card: its comments show.';
+    dmAgents: s := 'Pick an agent: tickets come from code.';
   else if FWhere = dwInline then
-    s := 'Ctrl+Enter or a chip: the detail under the node.'
+    s := 'Ctrl+Enter or a chip opens a detail.'
   else
     s := 'Pick a customer, then a ticket.';
   end;
-  if (FBarMode.ItemIndex > 0) and (FMaster in [dmCustomers, dmGrid]) then
-    s := s + ' Ctrl+PgDn: next section.'
-  else if (FWhere = dwInPlace) and (FMaster <> dmGrid) then
-    s := s + ' Enter opens, Back returns.'
-  else
-    s := s + ' Enter: into the detail.';
-  FStatus.Text := s;
+  ShowLastAction(s);
 end;
 
 { the detail of a customer and of a ticket under its node, or in the view }
@@ -611,12 +535,12 @@ begin
   if FWhere = dwInline then
     ASettings.Target := nil
   else
-    ASettings.Target := FView;
+    ASettings.Target := DetailView;
   ASettings.SectionChips := FWhere = dwInline;
-  ASettings.DetailHeight := FLayout.Size(260);
+  ASettings.DetailHeight := Px(260);
 end;
 
-procedure TForm1.MasterChanged(Sender: TObject);
+procedure TForm1.MasterChange(Sender: TObject);
 var
   m: TDemoMaster;
 begin
@@ -625,7 +549,7 @@ begin
       ShowMaster(m);
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 var
   w: TDemoWhere;
   I: Integer;
@@ -638,7 +562,7 @@ begin
     if Sender = FTemplateRadios[I] then
       FTemplate := I;
 
-  w := TDemoWhere(FPlacement.ItemIndex);
+  w := TDemoWhere(Max(0, WhereSeg.ItemIndex));
   if w <> FWhere then
   begin
     FWhere := w;
@@ -721,11 +645,11 @@ var
   bm: TBookmark;
   done: Boolean;
 begin
-  if (FMaster <> dmAgents) or (FAgents.ItemIndex < 0) then
+  if (FMaster <> dmAgents) or (AgentList.ItemIndex < 0) then
     Exit;
 
-  agent := FAgents.Items[FAgents.ItemIndex].Text;
-  if (FAgents.MasterDetail.Template = mdtForm) and (FAgents.MasterDetail.Sections.Count = 0) then
+  agent := AgentList.Items[AgentList.ItemIndex].Text;
+  if (AgentList.MasterDetail.Template = mdtForm) and (AgentList.MasterDetail.Sections.Count = 0) then
   begin
     // the form of an item has a line per field of the item: its text, called Agent here
     r := ADetail.RowCount;
@@ -740,7 +664,7 @@ begin
   end;
 
   // with sections ATab is the section (Open, Done); the tabs template without sections has the same two
-  done := ((FAgents.MasterDetail.Sections.Count > 0) or (FAgents.MasterDetail.Template = mdtTabs)) and (ATab = 1);
+  done := ((AgentList.MasterDetail.Sections.Count > 0) or (AgentList.MasterDetail.Template = mdtTabs)) and (ATab = 1);
   ADetail.ColumnCount := 4;
   ADetail.RowCount := 1;
   ADetail.Cells[0, 0] := 'Ticket';
@@ -785,14 +709,14 @@ var
   ds: TDataSet;
   key: Variant;
 begin
-  if (FMaster = dmAgents) or not Assigned(FView.Link) or (FView.Link.DataSource = nil) or
-    (Length(FView.Link.MasterRecord.Keys) = 0) then
+  if (FMaster = dmAgents) or not Assigned(DetailView.Link) or (DetailView.Link.DataSource = nil) or
+    (Length(DetailView.Link.MasterRecord.Keys) = 0) then
     Exit;
 
-  ds := FView.Link.DataSource.DataSet;
-  key := FView.Link.MasterRecord.Keys[0];
+  ds := DetailView.Link.DataSource.DataSet;
+  key := DetailView.Link.MasterRecord.Keys[0];
   ds.Append;
-  ds.FieldByName(FView.Link.ActiveDetailFields).Value := key;
+  ds.FieldByName(DetailView.Link.ActiveDetailFields).Value := key;
   if ds = FComments then
   begin
     ds.FieldByName('CommentID').AsInteger := FComments.RecordCount + 1000;
