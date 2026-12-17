@@ -6,7 +6,7 @@ One tasks dataset on a Kanban board, a planner and a timeline with write-back: c
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCKanbanBoard`, `TTMSFNCPlanner`, `TTMSFNCTimeline`
+`TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`, `TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCKanbanBoard`, `TTMSFNCPlanner`, `TTMSFNCTimeline`
 
 ## Same family: Data binding and forms
 

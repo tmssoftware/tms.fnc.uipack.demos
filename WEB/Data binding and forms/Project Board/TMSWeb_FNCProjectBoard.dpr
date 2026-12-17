@@ -2,7 +2,9 @@ program TMSWeb_FNCProjectBoard;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemoData in '..\..\..\Shared Code\Business Logic\Demo Data\UDemoData.pas',
   UDemo in '..\..\..\Shared Code\Form Unit\Data binding and forms\Project Board\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
