@@ -1,121 +1,52 @@
-object Main: TMain
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - XData Board'
-  ClientHeight = 720
-  ClientWidth = 1180
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
-  Position = poScreenCenter
-  TextHeight = 15
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 900
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 716
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 676
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Orders and team tasks from TMS XData'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 676
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'A DataGrid and a Kanban board bound to a TMS XData server with Bind to data, no code'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Data binding and forms'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Orders and team tasks from TMS XData'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A DataGrid and a Kanban board bound to a TMS XData server with Bind to data, no code'
+      end
     end
   end
-  object InfoPanel: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 16
-    Top = 72
-    Width = 260
-    Height = 632
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 16
-    Align = alLeft
-    TabOrder = 1
-    Header.Visible = False
+  inherited SettingsPanel: TTMSFNCPanel
     object OrdersCaption: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 16
-      Width = 228
-      Height = 24
-      Margins.Left = 16
-      Margins.Top = 16
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 0
+      Left = 14
+      Top = 12
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
+      Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Orders'
+      Text = '<b>Orders</b>'
     end
     object OrdersText: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 48
-      Width = 228
-      Height = 112
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      TabOrder = 1
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 76
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
       TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -124,39 +55,38 @@ object Main: TMain
       Text = 'The entity set Order with its customer expanded ($expand=Customer), the newest first ($orderby on the server): the members of the customer are columns of the grid.'
     end
     object TasksCaption: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 156
-      Width = 228
-      Height = 24
-      Margins.Left = 16
-      Margins.Top = 16
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 2
+      Left = 14
+      Top = 126
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
+      Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Team tasks'
+      Text = '<b>Team tasks</b>'
     end
     object TasksText: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 188
-      Width = 228
-      Height = 132
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      TabOrder = 3
+      Left = 14
+      Top = 150
+      Width = 232
+      Height = 94
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
       TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -165,39 +95,38 @@ object Main: TMain
       Text = 'The entity set Task, only for a signed-in user: the board signs in with the service operation LoginService/Login and sends its JWT. Sign in as demo with the password the server window shows.'
     end
     object ServerCaption: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 314
-      Width = 228
-      Height = 24
-      Margins.Left = 16
-      Margins.Top = 16
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 4
+      Left = 14
+      Top = 258
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
+      Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Server'
+      Text = '<b>Server</b>'
     end
     object ServerText: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 346
-      Width = 228
-      Height = 132
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      TabOrder = 5
+      Left = 14
+      Top = 282
+      Width = 232
+      Height = 94
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
       TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
@@ -206,30 +135,22 @@ object Main: TMain
       Text = 'Start XDataDemoServer (Shared Code\XData Demo Server, needs TMS XData) first. Without it both controls say so and offer Retry. The address is in Demo.data.json.'
     end
   end
-  object ContentPanel: TTMSFNCPanel
-    Left = 276
-    Top = 72
-    Width = 904
-    Height = 648
-    Align = alClient
-    TabOrder = 2
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object TMSFNCDataGrid1: TTMSFNCDataGrid
-      AlignWithMargins = True
+  inherited LastActionPanel: TTMSFNCPanel
+    Visible = False
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object OrdersGrid: TTMSFNCDataGrid
+      Align = alTop
       Left = 16
-      Top = 16
+      Top = 0
       Width = 872
       Height = 320
+      AlignWithMargins = True
       Margins.Left = 16
-      Margins.Top = 0
+      Margins.Top = 16
       Margins.Right = 16
       Margins.Bottom = 0
-      Align = alTop
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 0
+      TabOrder = 1
       ShowAcceleratorChar = False
       Footer.Fill.Color = 16381942
       Footer.Stroke.Color = 15592168
@@ -1918,20 +1839,16 @@ object Main: TMain
       Stroke.Color = 15592168
       ThemeDropLook = 'Fluent Light'
     end
-    object TMSFNCKanbanBoard1: TTMSFNCKanbanBoard
-      AlignWithMargins = True
-      Left = 16
-      Top = 336
+    object TasksBoard: TTMSFNCKanbanBoard
+      Align = alClient
       Width = 872
       Height = 296
+      AlignWithMargins = True
       Margins.Left = 16
       Margins.Top = 16
       Margins.Right = 16
       Margins.Bottom = 16
-      Align = alClient
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 1
+      TabOrder = 2
       DataSource = AppData.dsDsTask
       DataOptions.KeyField = 'Id'
       DataOptions.ColumnField = 'Status'
@@ -2037,10 +1954,5 @@ object Main: TMain
       ItemsAppearance.FixedHeight = 25.000000000000000000
       ThemeDropLook = 'Fluent Light'
     end
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end
