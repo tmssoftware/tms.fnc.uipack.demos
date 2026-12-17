@@ -23,6 +23,8 @@ interface
 
 {$IFDEF LCL}
 {$mode delphi}{$H+}
+{ an event handler keeps the Sender of its event type, also when it does not use it }
+{$WARN 5024 OFF}
 {$ENDIF}
 
 uses
