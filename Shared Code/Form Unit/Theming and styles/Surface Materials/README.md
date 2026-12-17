@@ -27,7 +27,7 @@ its title and keeps it there until the search is cleared.
 
 ## Controls
 
-`TTMSFNCComboBox`, `TTMSFNCEdit`, `TTMSFNCGraphics`, `TTMSFNCPopup`
+`TTMSFNCRadioButton`, `TTMSFNCComboBox`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCGraphics`, `TTMSFNCPopup`
 
 ## Same family: Theming and styles
 
