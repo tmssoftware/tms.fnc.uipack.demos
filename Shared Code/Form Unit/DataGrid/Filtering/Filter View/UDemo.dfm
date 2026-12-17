@@ -1,1060 +1,306 @@
-object FilterViewDemoForm: TFilterViewDemoForm
-  Left = 0
-  Top = 0
-  ActiveControl = TMSFNCDataGrid1
-  Caption = 'TMS FNC UI Pack - FilterView - data set'
-  ClientHeight = 720
-  ClientWidth = 1100
-  Color = clWhite
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
-  Icon.Data = {
-    0000010001002020000001002000A81000001600000028000000200000004000
-    0000010020000000000000100000640000006400000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    00002A2A2A061F1F24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F
-    24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F
-    24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F24311F1F
-    24311F1F24311F1F24311F1F24311F1F24311F1F24312121262E000000000000
-    00001E1E1E21201F23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F
-    23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F
-    23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F23FF201F
-    23FF201F23FF201F23FF201F23FF201F23FF201F23FF232225EF000000000000
-    00001C1C1C09211E2144211E2144211E2144211E2144211E2144211E2144211E
-    2144211E2144211E2144211E2144211E2144211E2144211E2144211E2144211E
-    2144211E2144211E2144211E2144211E2144211E2144211E2144211E2144211E
-    2144211E2144211E2144211E2144211E2144212124A9232225EF000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000002321268A232225EF000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000002321268A232225EF000000000000
-    00000000000000000001242024462320256D242424310000000026262C282525
-    285825252A36000000000000000027272B402525285827272720000000000000
-    000028282C4B2525285826262614000000003F3F3F04222226422121256C2222
-    246122222E160000000000000000000000002321268A232225EF000000000000
-    00000000000021212492201F23FF201F23FF201F23FE2323274123202574201F
-    23FF201E239D0000000000000000212123B9201F23FF201E235D000000000000
-    0000212025DB201F23FF1E1E223B22222734212023DF201F23FF201F23FF201F
-    23FF212023EF2323283200000000000000002323264F24222884000000000000
-    00003333330F201F23FC201F23FF21212579212125963333330523202574201F
-    23FF201E239D0000000000000000212123B9201F23FF201E235D000000000000
-    0000212025DB201F23FF1E1E223B2A2A2A12202024C921212469252525292222
-    2575201F23FF212124A20000000000000000D4AA0006F0B40F11000000000000
-    00001E1E2621201F23FF212024F500000000000000000000000023202574201F
-    23FF201E239D0000000000000000212123B9201F23FF201E235D000000000000
-    0000212025DB201F23FF1E1E223B00000000000000002626261422222468211F
-    23D8201F23FF2120259E00000000E6A90015EFAE01E1EEAE00FCEEAC025D0000
-    00001E1E1E21201F23FF212024F500000000000000000000000023202574201F
-    23FF2020239F0000000000000000211F23B9201F23FF2020235E000000000000
-    0000212024DB201F23FF1E1E223B0000000024212663201F23F5201F23FF201F
-    23FF202024C3271F272000000000ECAE0346EFAE00FFEFAE00FFEEAD00A90000
-    00001E1E1E21201F23FF212024F500000000000000000000000023202574201F
-    23FF202024CB0000000100000000212023CF201F23FF2121248B000000002A2A
-    2A06201F24F0201F23FF2520253755555503201F23F6201F23FC232125822727
-    2727000000010000000000000000DF9F0008EEAE01AEEFAE01D3EDAB003A0000
-    00002422267D201F23FF201F23F92424286A2626294F0000000023202574201F
-    23FF201F23FF202024C2211F24AA201F23FF201F22F8201F23FC211F24A8211F
-    23C1201F23FF201F23F42727270D00000001201F23EA201F23F8211F23722220
-    257C212024D4271F272000000000000000000000000000000000000000000000
-    0000201F23FF201F23FF201F23FF201F23FF222125C00000000023202574201F
-    23FF1F1F23C8201F23E4201F23FF201F23ED2520253E21202596201F23FC201F
-    23FF201F23F32222255800000000000000002222254A201F23EA201F23FF201F
-    23FF212023DF2424283F00000000000000000000000000000000000000000000
-    00001E1E2333201F23FF212024F6242424151F1F1F10000000001919190A2424
-    24152727270D1F1F3F08251F25302727270D000000000000000022222E162424
-    24312A2A2A0C000000000000000000000000000000002A2A2A062121272D2626
-    2628000000020000000000000000000000000000000000000000000000000000
-    00001E1E1E21201F23FF212024F5000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    00001919330A2323264F2424284C000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    0000000000000000000000000000000000000000000000000000000000000000
-    000000000000000000000000000000000000000000000000000000000000}
-  Position = poScreenCenter
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - DataGrid Filter View'
   OnCreate = FormCreate
-  TextHeight = 15
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 934
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
+  OnDestroy = FormDestroy
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Filtering'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Filter View: data set'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Filter a data set with expression editors, a check box, a track bar and a combo box'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object FilterView: TTMSFNCFilterView
+      Align = alClient
+      Left = 8
+      Top = 8
+      Width = 244
+      Height = 480
       AlignWithMargins = True
-      Left = 750
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 710
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'FilterView: data set'
-      Font.Name = 'Segoe UI Semibold'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 710
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Filter a data set with expression editors, a check box, a track bar and a combo box'
+      Margins.Left = 8
+      Margins.Top = 8
+      Margins.Right = 8
+      Margins.Bottom = 8
+      OnFilterTextChanged = FilterViewFilterTextChanged
+      object ExtinctCheck: TTMSFNCFilterViewCheckBox
+        Align = alTop
+        Left = 5
+        Top = 172
+        Width = 190
+        Height = 22
+        AlignWithMargins = True
+        Margins.Left = 5
+        Margins.Top = 5
+        Margins.Right = 5
+        Margins.Bottom = 0
+        TabOrder = 2
+        Text = 'Hide extinct animals'
+        FilterExpressions.DefaultFilterProperties.FilterFieldName = 'EXTINCT'
+        FilterExpressions = <
+          item
+            FilterFieldName = 'EXTINCT'
+            FilterFieldType = fdtBoolean
+            ExpressionOperator = feoEqual
+            FilterValueText = 'False'
+            PropertyValue = 'True'
+          end>
+      end
+      object SizeLabel: TTMSFNCHTMLText
+        Align = alTop
+        Left = 10
+        Top = 199
+        Width = 190
+        Height = 20
+        AlignWithMargins = True
+        Margins.Left = 10
+        Margins.Top = 5
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Text = 'Minimum Size (cm):'
+        TabOrder = 3
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object SizeValueLbl: TTMSFNCHTMLText
+          Align = alRight
+          Left = 126
+          Width = 54
+          Height = 20
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 0
+          Margins.Right = 10
+          Margins.Bottom = 0
+          Text = '0'
+          TabOrder = 4
+          HorizontalTextAlign = gtaTrailing
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+        end
+      end
+      object SizeTrackBar: TTMSFNCFilterViewTrackBar
+        Align = alTop
+        Left = 5
+        Top = 224
+        Width = 190
+        Height = 40
+        AlignWithMargins = True
+        Margins.Left = 5
+        Margins.Top = 5
+        Margins.Right = 5
+        Margins.Bottom = 0
+        TabOrder = 4
+        Appearance.ThumbStroke.Width = 2.000000000000000000
+        Appearance.ThumbWidth = 16
+        Appearance.ThumbShape = tsEllipse
+        Appearance.TickMarkSpacing = 10
+        Stroke.Kind = gskNone
+        Max = 200.000000000000000000
+        OnChanged = SizeTrackBarChanged
+        FilterExpressions.DefaultFilterProperties.FilterFieldName = 'SIZE'
+        FilterExpressions.DefaultFilterProperties.ExpressionOperator = feoLargerThanOrEqual
+        FilterExpressions = <>
+      end
+      object AreaCombo: TTMSFNCComboBox
+        Align = alTop
+        Items.Strings = (
+          'Programmatically Handled')
+        ItemIndex = 0
+        Left = 5
+        Top = 289
+        Width = 190
+        Height = 22
+        AlignWithMargins = True
+        Margins.Left = 5
+        Margins.Top = 5
+        Margins.Right = 5
+        Margins.Bottom = 0
+        TabOrder = 5
+        OnChange = AreaComboChange
+        Style = csDropDownList
+      end
+      object AreaLabel: TTMSFNCHTMLText
+        Align = alTop
+        Left = 4
+        Top = 264
+        Width = 196
+        Height = 20
+        AlignWithMargins = True
+        Margins.Left = 4
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Text = 'Area:'
+        TabOrder = 6
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+      end
+      object NamePanel: TTMSFNCFilterViewPanel
+        Align = alTop
+        Left = 1
+        Top = 38
+        Width = 198
+        Height = 128
+        AlignWithMargins = True
+        Margins.Left = 1
+        Margins.Top = 5
+        Margins.Right = 1
+        Margins.Bottom = 1
+        TabOrder = 7
+        GroupOperator = fgoOR
+        Header.Text = 'Name'
+        Header.Font.Charset = DEFAULT_CHARSET
+        Header.Font.Height = -13
+        Header.Font.Style = [fsBold]
+        Header.Buttons = [pbExpander]
+        Footer.Text = 'Footer'
+        Footer.Font.Charset = DEFAULT_CHARSET
+        Footer.Font.Height = -13
+        Footer.Font.Style = []
+        ButtonsAppearance.ButtonAppearance.FlatStyle = True
+        ButtonsAppearance.CollapseBitmap.Data = {
+          1054544D53464E435356474269746D6170E00000003C7376672077696474683D
+          223234707822206865696768743D2232347078222076696577426F783D223020
+          302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
+          672F323030302F737667223E0D0A20203C706174682066696C6C3D226E6F6E65
+          22207374726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C
+          696E656361703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22
+          726F756E6422207374726F6B652D77696474683D22322220643D226D37203134
+          20352D3520352035222F3E0D0A3C2F7376673E0D0A}
+        ButtonsAppearance.ExpandBitmap.Data = {07544269746D617000000000}
+        ButtonsAppearance.CloseBitmap.Data = {
+          1054544D53464E435356474269746D6170EF0000003C7376672077696474683D
+          223234707822206865696768743D2232347078222076696577426F783D223020
+          302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
+          672F323030302F737667222066696C6C3D226E6F6E65223E3C70617468207374
+          726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
+          61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
+          6422207374726F6B652D77696474683D22322220643D224D3132203132203720
+          376D352035203520356D2D352D3520352D356D2D3520352D352035222F3E3C2F
+          7376673E}
+        ButtonsAppearance.CompactBitmap.Data = {
+          1054544D53464E435356474269746D6170D80000003C7376672077696474683D
+          223234707822206865696768743D2232347078222076696577426F783D223020
+          302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
+          672F323030302F737667223E3C706174682066696C6C3D226E6F6E6522207374
+          726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
+          61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
+          6422207374726F6B652D77696474683D22322220643D226D313420372D352035
+          20352035222F3E3C2F7376673E}
+        ButtonsAppearance.StretchBitmap.Data = {
+          1054544D53464E435356474269746D6170D80000003C7376672077696474683D
+          223234707822206865696768743D2232347078222076696577426F783D223020
+          302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
+          672F323030302F737667223E3C706174682066696C6C3D226E6F6E6522207374
+          726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
+          61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
+          6422207374726F6B652D77696474683D22322220643D226D3130203720352035
+          2D352035222F3E3C2F7376673E}
+        ButtonsAppearance.DropDownBitmap.Data = {
+          1054544D53464E435356474269746D6170E00000003C7376672077696474683D
+          223234707822206865696768743D2232347078222076696577426F783D223020
+          302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
+          672F323030302F737667223E0D0A20203C706174682066696C6C3D226E6F6E65
+          22207374726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C
+          696E656361703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22
+          726F756E6422207374726F6B652D77696474683D22322220643D226D37203130
+          2035203520352D35222F3E0D0A3C2F7376673E0D0A}
+        object NameCombo1: TTMSFNCFilterViewExpressionValueEdit
+          Align = alTop
+          Left = 5
+          Top = 33
+          Width = 188
+          Height = 64
+          AlignWithMargins = True
+          Margins.Left = 5
+          Margins.Top = 5
+          Margins.Right = 5
+          Margins.Bottom = 0
+          TabOrder = 5
+          ShowNameLabel = False
+          FilterExpression.FilterFieldName = 'NAME'
+          FilterExpression.FilterFieldType = fdtText
+        end
+        object SecondConditionCheck: TTMSFNCCheckBox
+          Align = alTop
+          Left = 8
+          Top = 102
+          Width = 185
+          Height = 19
+          AlignWithMargins = True
+          Margins.Left = 8
+          Margins.Top = 5
+          Margins.Right = 5
+          Margins.Bottom = 0
+          TabOrder = 6
+          Text = 'Add second condition'
+          OnChange = SecondConditionCheckChange
+        end
+      end
     end
   end
-  object TMSFNCDataGrid1: TTMSFNCDataGrid
-    AlignWithMargins = True
-    Left = 225
-    Top = 10
-    Width = 699
-    Height = 481
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 16
-    Align = alClient
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    TabOrder = 1
-    ShowAcceleratorChar = False
-    Footer.Bar.Buttons = <>
-    Header.VisualGrouping.Layout.Font.Charset = DEFAULT_CHARSET
-    Header.VisualGrouping.Layout.Font.Height = -12
-    Header.VisualGrouping.Layout.Font.Style = []
-    Header.Bar.Buttons = <>
-    Adapter = TMSFNCDataGridDatabaseAdapter1
-    CellAppearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FilterMatchLayout.Font.Height = -12
-    CellAppearance.FilterMatchLayout.Font.Style = []
-    CellAppearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FilterInverseMatchLayout.Font.Height = -12
-    CellAppearance.FilterInverseMatchLayout.Font.Style = []
-    CellAppearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.BandLayout.Font.Height = -11
-    CellAppearance.BandLayout.Font.Style = []
-    CellAppearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FixedLayout.Font.Height = -11
-    CellAppearance.FixedLayout.Font.Style = []
-    CellAppearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FixedSelectedLayout.Font.Height = -11
-    CellAppearance.FixedSelectedLayout.Font.Style = []
-    CellAppearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FocusedLayout.Font.Height = -11
-    CellAppearance.FocusedLayout.Font.Style = []
-    CellAppearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.GroupLayout.Font.Height = -11
-    CellAppearance.GroupLayout.Font.Style = []
-    CellAppearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.NormalLayout.Font.Height = -11
-    CellAppearance.NormalLayout.Font.Style = []
-    CellAppearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.SelectedLayout.Font.Height = -11
-    CellAppearance.SelectedLayout.Font.Style = []
-    CellAppearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.SummaryLayout.Font.Height = -11
-    CellAppearance.SummaryLayout.Font.Style = []
-    ColumnCount = 7
-    Columns = <
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'NAME'
-        Settings = [gcsEditorItems]
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'SIZE'
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'WEIGHT'
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'AREA'
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Formatting.Type = gdftDate
-        Header = 'DISCOVERY_DATE'
-        Settings = [gcsFormatting]
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'EXTINCT'
-        Width = 95.000000000000000000
-      end
-      item
-        Appearance.FilterMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterMatchLayout.Font.Color = clWindowText
-        Appearance.FilterMatchLayout.Font.Height = -12
-        Appearance.FilterMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterMatchLayout.Font.Style = []
-        Appearance.FilterInverseMatchLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FilterInverseMatchLayout.Font.Color = clWindowText
-        Appearance.FilterInverseMatchLayout.Font.Height = -12
-        Appearance.FilterInverseMatchLayout.Font.Name = 'Segoe UI'
-        Appearance.FilterInverseMatchLayout.Font.Style = []
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -12
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -12
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -12
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -12
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -12
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -12
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -12
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -12
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Formatting.Type = gdftDate
-        Header = 'BMP'
-        Settings = [gcsFormatting]
-        Width = 101.000000000000000000
-      end>
-    Designer = False
-    FilterActions = <>
-    FilterAppearance.Font.Charset = DEFAULT_CHARSET
-    FilterAppearance.Font.Height = -11
-    FilterAppearance.Font.Style = []
-    Icons.ExpandIcon.Data = {
-      1054544D53464E435356474269746D6170080200003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220776964
-      74683D22333222206865696768743D223332222076696577426F783D22302030
-      203332200D0A3332223E3C646566733E3C7374796C653E2E636C732D317B6669
-      6C6C3A2330303030303B7D3C2F7374796C653E3C2F646566733E3C7469746C65
-      3E506C75733C2F7469746C653E203C67200D0A69643D2249636F6E223E3C7265
-      637420636C6173733D22636C732D312220783D22372220793D22313522207769
-      6474683D22313822206865696768743D2231222F3E3C72656374200D0A636C61
-      73733D22636C732D312220783D2231352220793D2237222077696474683D2231
-      22206865696768743D223138222F3E3C7265637420636C6173733D22636C732D
-      312220783D223122200D0A793D2231222077696474683D223122206865696768
-      743D223330222F3E3C7265637420636C6173733D22636C732D312220783D2231
-      2220793D2231222077696474683D22333022200D0A6865696768743D2231222F
-      3E3C7265637420636C6173733D22636C732D312220783D2233302220793D2231
-      222077696474683D223122206865696768743D223330222F3E3C72656374200D
-      0A636C6173733D22636C732D312220783D22312220793D223330222077696474
-      683D22333022206865696768743D2231222F3E3C2F673E3C2F7376673E}
-    Icons.CollapseIcon.Data = {
-      1054544D53464E435356474269746D6170CE0100003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220776964
-      74683D22333222206865696768743D223332222076696577426F783D22302030
-      203332200D0A3332223E3C646566733E3C7374796C653E2E636C732D317B6669
-      6C6C3A2330303030303B7D3C2F7374796C653E3C2F646566733E3C7469746C65
-      3E506C75733C2F7469746C653E203C67200D0A69643D2249636F6E223E3C7265
-      637420636C6173733D22636C732D312220783D22372220793D22313522207769
-      6474683D22313822206865696768743D2231222F3E3C7265637420636C617373
-      3D22636C732D312220783D223122200D0A793D2231222077696474683D223122
-      206865696768743D223330222F3E3C7265637420636C6173733D22636C732D31
-      2220783D22312220793D2231222077696474683D22333022200D0A6865696768
-      743D2231222F3E3C7265637420636C6173733D22636C732D312220783D223330
-      2220793D2231222077696474683D223122206865696768743D223330222F3E3C
-      72656374200D0A636C6173733D22636C732D312220783D22312220793D223330
-      222077696474683D22333022206865696768743D2231222F3E3C2F673E3C2F73
-      76673E}
-    Icons.FilterIcon.Data = {
-      1054544D53464E435356474269746D6170E30200003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2366
-      61666166613B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F32293B7D2E636C732D347B66696C6C3A2333613361
-      33383B7D3C2F7374796C653E3C7061747465726E2069643D224E65775F506174
-      7465726E5F5377617463685F322220646174612D6E616D653D224E6577205061
-      747465726E205377617463682032222077696474683D22363822206865696768
-      743D22363822207061747465726E556E6974733D227573657253706163654F6E
-      557365222076696577426F783D22302030203638203638223E3C726563742063
-      6C6173733D22636C732D31222077696474683D22363822206865696768743D22
-      3638222F3E3C7265637420636C6173733D22636C732D32222077696474683D22
-      363822206865696768743D223638222F3E3C2F7061747465726E3E3C2F646566
-      733E3C7469746C653E46696C7465723C2F7469746C653E3C672069643D224963
-      6F6E223E3C706F6C79676F6E20636C6173733D22636C732D332220706F696E74
-      733D22312E3520362031322E352031352031322E352033302E352031382E3520
-      33302E352031382E352031352032392E3520362032392E3520312E3520312E35
-      20312E3520312E352036222F3E3C7061746820636C6173733D22636C732D3422
-      20643D224D31392C33314831325631352E32346C2D31312D3956314833305636
-      2E32346C2D31312C395A6D2D362D3168355631342E37366C31312D3956324832
-      56352E37366C31312C395A222F3E3C2F673E3C2F7376673E}
-    Icons.FilterActiveIcon.Data = {
-      1054544D53464E435356474269746D6170E30200003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2334
-      36383242343B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F32293B7D2E636C732D347B66696C6C3A2333613361
-      33383B7D3C2F7374796C653E3C7061747465726E2069643D224E65775F506174
-      7465726E5F5377617463685F322220646174612D6E616D653D224E6577205061
-      747465726E205377617463682032222077696474683D22363822206865696768
-      743D22363822207061747465726E556E6974733D227573657253706163654F6E
-      557365222076696577426F783D22302030203638203638223E3C726563742063
-      6C6173733D22636C732D31222077696474683D22363822206865696768743D22
-      3638222F3E3C7265637420636C6173733D22636C732D32222077696474683D22
-      363822206865696768743D223638222F3E3C2F7061747465726E3E3C2F646566
-      733E3C7469746C653E46696C7465723C2F7469746C653E3C672069643D224963
-      6F6E223E3C706F6C79676F6E20636C6173733D22636C732D332220706F696E74
-      733D22312E3520362031322E352031352031322E352033302E352031382E3520
-      33302E352031382E352031352032392E3520362032392E3520312E3520312E35
-      20312E3520312E352036222F3E3C7061746820636C6173733D22636C732D3422
-      20643D224D31392C33314831325631352E32346C2D31312D3956314833305636
-      2E32346C2D31312C395A6D2D362D3168355631342E37366C31312D3956324832
-      56352E37366C31312C395A222F3E3C2F673E3C2F7376673E}
-    Icons.FilterClearIcon.Data = {
-      1054544D53464E435356474269746D61709D0400003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2361
-      37346162303B7D2E636C732D337B66696C6C3A236433393464363B7D2E636C73
-      2D347B66696C6C3A236661666166613B7D2E636C732D357B66696C6C3A75726C
-      28234E65775F5061747465726E5F5377617463685F38293B7D2E636C732D367B
-      66696C6C3A75726C28234E65775F5061747465726E5F5377617463685F37293B
-      7D3C2F7374796C653E3C7061747465726E2069643D224E65775F506174746572
-      6E5F5377617463685F382220646174612D6E616D653D224E6577205061747465
-      726E205377617463682038222077696474683D22363822206865696768743D22
-      363822207061747465726E556E6974733D227573657253706163654F6E557365
-      222076696577426F783D22302030203638203638223E3C7265637420636C6173
-      733D22636C732D31222077696474683D22363822206865696768743D22363822
-      2F3E3C7265637420636C6173733D22636C732D33222077696474683D22363822
-      206865696768743D223638222F3E3C2F7061747465726E3E3C7061747465726E
-      2069643D224E65775F5061747465726E5F5377617463685F372220646174612D
-      6E616D653D224E6577205061747465726E205377617463682037222077696474
-      683D22363822206865696768743D22363822207061747465726E556E6974733D
-      227573657253706163654F6E557365222076696577426F783D22302030203638
-      203638223E3C7265637420636C6173733D22636C732D31222077696474683D22
-      363822206865696768743D223638222F3E3C7265637420636C6173733D22636C
-      732D32222077696474683D22363822206865696768743D223638222F3E3C2F70
-      61747465726E3E3C2F646566733E3C7469746C653E436C6561723C2F7469746C
-      653E3C672069643D2249636F6E223E3C7265637420636C6173733D22636C732D
-      342220783D22312E38362220793D2231302E3334222077696474683D2232382E
-      323822206865696768743D2231312E333122207472616E73666F726D3D227472
-      616E736C617465282D362E36332031362920726F74617465282D343529222F3E
-      3C706F6C79676F6E20636C6173733D22636C732D352220706F696E74733D2232
-      2E37312032322031302032392E32392031352E37392032332E3520382E352031
-      362E323120322E3731203232222F3E3C7061746820636C6173733D22636C732D
-      362220643D224D31302E37312C33306C32302D32304C32322C312E32392C312E
-      32392C32322C31302C33302E37315633314833315633305A4D32322C322E3731
-      2C32392E32392C31302C31362E352C32322E37392C392E32312C31352E355A4D
-      322E37312C32322C382E352C31362E32316C372E32392C372E32394C31302C32
-      392E32395A222F3E3C2F673E3C2F7376673E}
-    Icons.FilterTypeIcon.Data = {
-      1054544D53464E435356474269746D6170CB0700003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2337
-      39373737343B7D2E636C732D337B66696C6C3A236661666166613B7D2E636C73
-      2D347B66696C6C3A233361336133383B7D2E636C732D357B66696C6C3A75726C
-      28234E65775F5061747465726E5F5377617463685F34293B7D3C2F7374796C65
-      3E3C7061747465726E2069643D224E65775F5061747465726E5F537761746368
-      5F342220646174612D6E616D653D224E6577205061747465726E205377617463
-      682034222077696474683D22363822206865696768743D223638222070617474
-      65726E556E6974733D227573657253706163654F6E557365222076696577426F
-      783D22302030203638203638223E3C7265637420636C6173733D22636C732D31
-      222077696474683D22363822206865696768743D223638222F3E3C7265637420
-      636C6173733D22636C732D32222077696474683D22363822206865696768743D
-      223638222F3E3C2F7061747465726E3E3C2F646566733E3C7469746C653E5465
-      78742D46696C7465723C2F7469746C653E3C672069643D224D61736B223E3C70
-      6F6C79676F6E20636C6173733D22636C732D332220706F696E74733D2232352E
-      35203920313920322E3520313920392032352E352039222F3E3C706174682063
-      6C6173733D22636C732D332220643D224D31382C313056324836563330483231
-      5632362E31384C31392E38342C323548385632344831382E38356C2D322D3248
-      3856323168385631394838563138683856313648385631354832347631683256
-      31305A4D382C396838763148385A6D302C3456313248323476315A222F3E3C70
-      6F6C79676F6E20636C6173733D22636C732D342220706F696E74733D22352031
-      2035203331203620333120323120333120323120333020362033302036203220
-      313820322031382E352032203139203220313920322E352032352E3520392032
-      36203920323620392E3520323620313020323620313620323720313620323720
-      392E372032372039203139203120352031222F3E3C706F6C79676F6E20636C61
-      73733D22636C732D342220706F696E74733D22323620313020323620392E3520
-      323620392032352E352039203139203920313920322E3520313920322031382E
-      3520322031382032203138203130203236203130222F3E3C7265637420636C61
-      73733D22636C732D332220783D22382220793D2239222077696474683D223822
-      206865696768743D2231222F3E3C7265637420636C6173733D22636C732D3522
-      20783D22382220793D2239222077696474683D223822206865696768743D2231
-      222F3E3C7265637420636C6173733D22636C732D332220783D22382220793D22
-      3132222077696474683D22313622206865696768743D2231222F3E3C72656374
-      20636C6173733D22636C732D352220783D22382220793D223132222077696474
-      683D22313622206865696768743D2231222F3E3C706F6C79676F6E20636C6173
-      733D22636C732D332220706F696E74733D223820313520382031362031362031
-      362032342031362032342031352038203135222F3E3C706F6C79676F6E20636C
-      6173733D22636C732D352220706F696E74733D22382031352038203136203136
-      2031362032342031362032342031352038203135222F3E3C7265637420636C61
-      73733D22636C732D332220783D22382220793D223138222077696474683D2238
-      22206865696768743D2231222F3E3C7265637420636C6173733D22636C732D35
-      2220783D22382220793D223138222077696474683D223822206865696768743D
-      2231222F3E3C706F6C79676F6E20636C6173733D22636C732D332220706F696E
-      74733D22382032322031362E38372032322031362032312E3132203136203231
-      20382032312038203232222F3E3C706F6C79676F6E20636C6173733D22636C73
-      2D352220706F696E74733D22382032322031362E38372032322031362032312E
-      313220313620323120382032312038203232222F3E3C706F6C79676F6E20636C
-      6173733D22636C732D332220706F696E74733D22382032352031392E38342032
-      352031382E383520323420382032342038203235222F3E3C706F6C79676F6E20
-      636C6173733D22636C732D352220706F696E74733D22382032352031392E3834
-      2032352031382E383520323420382032342038203235222F3E3C2F673E3C6720
-      69643D224F7665726C6179223E3C706F6C79676F6E20636C6173733D22636C73
-      2D332220706F696E74733D2233312E352031372E352031372E352031372E3520
-      31372E352032302E352032322E352032352E35362032322E352033312E352032
-      362E352033312E352032362E352032352E35362033312E352032302E35203331
-      2E352031372E35222F3E3C7061746820636C6173733D22636C732D342220643D
-      224D32372C33324832325632352E37376C2D352D352E30365631374833327633
-      2E37316C2D352C352E30365A6D2D342D3168335632352E33366C352D352E3037
-      56313848313876322E32396C352C352E30375A222F3E3C2F673E3C2F7376673E}
-    Icons.SortAscendingIcon.Data = {
-      1054544D53464E435356474269746D6170990300003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2361
-      37346162303B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F37293B7D2E636C732D347B66696C6C3A2331653862
-      63643B7D2E636C732D357B66696C6C3A233361336133383B7D3C2F7374796C65
-      3E3C7061747465726E2069643D224E65775F5061747465726E5F537761746368
-      5F372220646174612D6E616D653D224E6577205061747465726E205377617463
-      682037222077696474683D22363822206865696768743D223638222070617474
-      65726E556E6974733D227573657253706163654F6E557365222076696577426F
-      783D22302030203638203638223E3C7265637420636C6173733D22636C732D31
-      222077696474683D22363822206865696768743D223638222F3E3C7265637420
-      636C6173733D22636C732D32222077696474683D22363822206865696768743D
-      223638222F3E3C2F7061747465726E3E3C2F646566733E3C7469746C653E536F
-      72742D415A3C2F7469746C653E3C672069643D2249636F6E223E3C7061746820
-      636C6173733D22636C732D332220643D224D322C32392E36346C372D31305632
-      304833563138683976312E34344C352C32392E33365632396837763248325A22
-      2F3E3C7061746820636C6173733D22636C732D342220643D224D352E372C3131
-      2C342E35322C313548312E39334C362E33332C3148392E35344C31342C313568
-      2D322E376C2D312E32342D345A4D392E36342C392E31312C382E35362C352E36
-      36632D2E32372D2E38352D2E34392D312E382D2E36392D322E36316830632D2E
-      322E38312D2E342C312E37382D2E36352C322E36314C362E31312C392E31315A
-      222F3E3C706F6C79676F6E20636C6173733D22636C732D352220706F696E7473
-      3D2232332032352E3132203233203620323220362032322032352E3132203136
-      2E34342031392E35362031352E35362032302E34342032322E352032372E3338
-      2032392E34342032302E34342032382E35362031392E35362032332032352E31
-      32222F3E3C2F673E3C2F7376673E}
-    Icons.SortDescendingIcon.Data = {
-      1054544D53464E435356474269746D6170990300003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2361
-      37346162303B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F37293B7D2E636C732D347B66696C6C3A2331653862
-      63643B7D2E636C732D357B66696C6C3A233361336133383B7D3C2F7374796C65
-      3E3C7061747465726E2069643D224E65775F5061747465726E5F537761746368
-      5F372220646174612D6E616D653D224E6577205061747465726E205377617463
-      682037222077696474683D22363822206865696768743D223638222070617474
-      65726E556E6974733D227573657253706163654F6E557365222076696577426F
-      783D22302030203638203638223E3C7265637420636C6173733D22636C732D31
-      222077696474683D22363822206865696768743D223638222F3E3C7265637420
-      636C6173733D22636C732D32222077696474683D22363822206865696768743D
-      223638222F3E3C2F7061747465726E3E3C2F646566733E3C7469746C653E536F
-      72742D5A413C2F7469746C653E3C672069643D2249636F6E223E3C7061746820
-      636C6173733D22636C732D332220643D224D322C31322E36346C372D31305633
-      48335631683956322E34344C352C31322E33365631326837763248325A222F3E
-      3C7061746820636C6173733D22636C732D342220643D224D352E372C32372C34
-      2E35322C333148312E39336C342E342D313448392E35344C31342C3331682D32
-      2E376C2D312E32342D345A6D332E39342D312E39334C382E35362C32312E3636
-      632D2E32372D2E38352D2E34392D312E382D2E36392D322E36316830632D2E32
-      2E38312D2E342C312E37382D2E36352C322E36314C362E31312C32352E31315A
-      222F3E3C706F6C79676F6E20636C6173733D22636C732D352220706F696E7473
-      3D2232332032352E3132203233203620323220362032322032352E3132203136
-      2E34342031392E35362031352E35362032302E34342032322E352032372E3338
-      2032392E34342032302E34342032382E35362031392E35362032332032352E31
-      32222F3E3C2F673E3C2F7376673E}
-    Icons.CloseIcon.Data = {
-      1054544D53464E435356474269746D6170180400003C21444F43545950452073
-      7667205055424C494320222D2F2F5733432F2F4454442053564720312E312F2F
-      454E222022687474703A2F2F7777772E77332E6F72672F47726170686963732F
-      5356472F312E312F4454442F73766731312E647464223E0A0D3C212D2D205570
-      6C6F6164656420746F3A20535647205265706F2C207777772E7376677265706F
-      2E636F6D2C205472616E73666F726D65642062793A20535647205265706F204D
-      6978657220546F6F6C73202D2D3E0A3C7376672077696474683D223634707822
-      206865696768743D2236347078222076696577426F783D223020302032342032
-      34222066696C6C3D226E6F6E652220786D6C6E733D22687474703A2F2F777777
-      2E77332E6F72672F323030302F73766722207374726F6B653D22233030303030
-      30223E0A0D3C672069643D225356475265706F5F626743617272696572222073
-      74726F6B652D77696474683D2230222F3E0A0D3C672069643D22535647526570
-      6F5F7472616365724361727269657222207374726F6B652D6C696E656361703D
-      22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E64222F
-      3E0A0D3C672069643D225356475265706F5F69636F6E43617272696572223E20
-      3C706174682066696C6C2D72756C653D226576656E6F64642220636C69702D72
-      756C653D226576656E6F64642220643D224D352E323932383920352E32393238
-      3943352E363833343220342E393032333720362E333136353820342E39303233
-      3720362E373037313120352E32393238394C31322031302E353835384C31372E
-      3239323920352E32393238394331372E3638333420342E39303233372031382E
-      3331363620342E39303233372031382E3730373120352E32393238394331392E
-      3039373620352E36383334322031392E3039373620362E33313635382031382E
-      3730373120362E37303731314C31332E343134322031324C31382E3730373120
-      31372E323932394331392E303937362031372E363833342031392E3039373620
-      31382E333136362031382E373037312031382E373037314331382E3331363620
-      31392E303937362031372E363833342031392E303937362031372E3239323920
-      31382E373037314C31322031332E343134324C362E37303731312031382E3730
-      373143362E33313635382031392E3039373620352E36383334322031392E3039
-      373620352E32393238392031382E3730373143342E39303233372031382E3331
-      363620342E39303233372031372E3638333420352E32393238392031372E3239
-      32394C31302E353835382031324C352E323932383920362E373037313143342E
-      393032333720362E333136353820342E393032333720352E363833343220352E
-      323932383920352E32393238395A222066696C6C3D2223304631373239222F3E
-      203C2F673E0A0D3C2F7376673E}
-    Icons.FirstPageIcon.Data = {
-      1054544D53464E435356474269746D6170800300003C3F786D6C207665727369
-      6F6E3D22312E3022203F3E3C21444F43545950452073766720205055424C4943
-      20272D2F2F5733432F2F4454442053564720312E312F2F454E27202027687474
-      703A2F2F7777772E77332E6F72672F47726170686963732F5356472F312E312F
-      4454442F73766731312E647464273E3C73766720656E61626C652D6261636B67
-      726F756E643D226E65772030203020333220333222206865696768743D223332
-      7078222069643D22D0A1D0BBD0BED0B95F31222076657273696F6E3D22312E31
-      222076696577426F783D22302030203332203332222077696474683D22333270
-      782220786D6C3A73706163653D2270726573657276652220786D6C6E733D2268
-      7474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C6E73
-      3A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F313939392F78
-      6C696E6B223E3C672069643D22446F75626C655F43686576726F6E5F4C656674
-      223E3C7061746820643D224D31302E3435362C31366C362E3139362D362E3238
-      3563302E3339312D302E3339342C302E3339312D312E3033342C302D312E3432
-      38632D302E3339312D302E3339342D312E3032342D302E3339342D312E343134
-      2C306C2D362E3839392C362E393939202020632D302E3337352C302E3337392D
-      302E3337372C312E3034382C302C312E3432396C362E392C362E39393963302E
-      33392C302E3339342C312E3032342C302E3339342C312E3431342C3063302E33
-      39312D302E3339342C302E3339312D312E3033342C302D312E3432384C31302E
-      3435362C31367A222066696C6C3D2223313231333133222F3E3C706174682064
-      3D224D31372E3435362C31366C362E3139362D362E32383563302E3339312D30
-      2E3339342C302E3339312D312E3033342C302D312E343238632D302E3339312D
-      302E3339342D312E3032342D302E3339342D312E3431342C306C2D362E383939
-      2C362E393939202020632D302E3337352C302E3337392D302E3337372C312E30
-      34382C302C312E3432396C362E3839392C362E39393963302E3339312C302E33
-      39342C312E3032342C302E3339342C312E3431342C3063302E3339312D302E33
-      39342C302E3339312D312E3033342C302D312E3432384C31372E3435362C3136
-      7A222066696C6C3D2223313231333133222F3E3C2F673E3C672F3E3C672F3E3C
-      672F3E3C672F3E3C672F3E3C672F3E3C2F7376673E}
-    Icons.LastPageIcon.Data = {
-      1054544D53464E435356474269746D6170A60300003C3F786D6C207665727369
-      6F6E3D22312E3022203F3E3C21444F43545950452073766720205055424C4943
-      20272D2F2F5733432F2F4454442053564720312E312F2F454E27202027687474
-      703A2F2F7777772E77332E6F72672F47726170686963732F5356472F312E312F
-      4454442F73766731312E647464273E3C73766720656E61626C652D6261636B67
-      726F756E643D226E65772030203020333220333222206865696768743D223332
-      7078222069643D22D0A1D0BBD0BED0B95F31222076657273696F6E3D22312E31
-      222076696577426F783D22302030203332203332222077696474683D22333270
-      782220786D6C3A73706163653D2270726573657276652220786D6C6E733D2268
-      7474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C6E73
-      3A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F313939392F78
-      6C696E6B223E3C672069643D22446F75626C655F43686576726F6E5F52696768
-      74223E3C7061746820643D224D32332E3636322C31352E3238366C2D362E392D
-      362E393939632D302E33392D302E3339342D312E3032342D302E3339342D312E
-      3431342C30632D302E3339312C302E3339342D302E3339312C312E3033342C30
-      2C312E3432384C32312E3534342C31362020206C2D362E3139362C362E323835
-      632D302E3339312C302E3339342D302E3339312C312E3033342C302C312E3432
-      3863302E3339312C302E3339342C312E3032342C302E3339342C312E3431342C
-      306C362E3839392D362E3939392020204332342E3033382C31362E3333352C32
-      342E3033392C31352E3636362C32332E3636322C31352E3238367A222066696C
-      6C3D2223313231333133222F3E3C7061746820643D224D31362E3636322C3135
-      2E3238364C392E3736332C382E323837632D302E3339312D302E3339342D312E
-      3032342D302E3339342D312E3431342C30632D302E3339312C302E3339342D30
-      2E3339312C312E3033342C302C312E3432384C31342E3534342C31362020206C
-      2D362E3139362C362E323835632D302E3339312C302E3339342D302E3339312C
-      312E3033342C302C312E34323863302E3339312C302E3339342C312E3032342C
-      302E3339342C312E3431342C306C362E3839392D362E3939392020204331372E
-      3033382C31362E3333352C31372E3033392C31352E3636362C31362E3636322C
-      31352E3238367A222066696C6C3D2223313231333133222F3E3C2F673E3C672F
-      3E3C672F3E3C672F3E3C672F3E3C672F3E3C672F3E3C2F7376673E}
-    Icons.NextPageIcon.Data = {
-      1054544D53464E435356474269746D6170B50200003C3F786D6C207665727369
-      6F6E3D22312E3022203F3E3C21444F43545950452073766720205055424C4943
-      20272D2F2F5733432F2F4454442053564720312E312F2F454E27202027687474
-      703A2F2F7777772E77332E6F72672F47726170686963732F5356472F312E312F
-      4454442F73766731312E647464273E3C73766720656E61626C652D6261636B67
-      726F756E643D226E65772030203020333220333222206865696768743D223332
-      7078222069643D22D0A1D0BBD0BED0B95F31222076657273696F6E3D22312E31
-      222076696577426F783D22302030203332203332222077696474683D22333270
-      782220786D6C3A73706163653D2270726573657276652220786D6C6E733D2268
-      7474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C6E73
-      3A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F313939392F78
-      6C696E6B223E3C7061746820636C69702D72756C653D226576656E6F64642220
-      643D224D32312E3639382C31352E3238366C2D392E3030322D382E3939392020
-      632D302E3339352D302E3339342D312E3033352D302E3339342D312E3433312C
-      30632D302E3339352C302E3339342D302E3339352C312E3033342C302C312E34
-      32384C31392E3535332C31366C2D382E3238372C382E323835632D302E333935
-      2C302E3339342D302E3339352C312E3033342C302C312E343239202063302E33
-      39352C302E3339342C312E3033362C302E3339342C312E3433312C306C392E30
-      30322D382E3939394332322E3038382C31362E3332352C32322E3038382C3135
-      2E3637352C32312E3639382C31352E3238367A222066696C6C3D222331323133
-      3133222066696C6C2D72756C653D226576656E6F6464222069643D2243686576
-      726F6E5F5269676874222F3E3C672F3E3C672F3E3C672F3E3C672F3E3C672F3E
-      3C672F3E3C2F7376673E}
-    Icons.PreviousPageIcon.Data = {
-      1054544D53464E435356474269746D6170B20200003C3F786D6C207665727369
-      6F6E3D22312E3022203F3E3C21444F43545950452073766720205055424C4943
-      20272D2F2F5733432F2F4454442053564720312E312F2F454E27202027687474
-      703A2F2F7777772E77332E6F72672F47726170686963732F5356472F312E312F
-      4454442F73766731312E647464273E3C73766720656E61626C652D6261636B67
-      726F756E643D226E65772030203020333220333222206865696768743D223332
-      7078222069643D22D0A1D0BBD0BED0B95F31222076657273696F6E3D22312E31
-      222076696577426F783D22302030203332203332222077696474683D22333270
-      782220786D6C3A73706163653D2270726573657276652220786D6C6E733D2268
-      7474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C6E73
-      3A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F313939392F78
-      6C696E6B223E3C7061746820636C69702D72756C653D226576656E6F64642220
-      643D224D31312E3236322C31362E3731346C392E3030322C382E393939202063
-      302E3339352C302E3339342C312E3033352C302E3339342C312E3433312C3063
-      302E3339352D302E3339342C302E3339352D312E3033342C302D312E3432384C
-      31332E3430372C31366C382E3238372D382E32383563302E3339352D302E3339
-      342C302E3339352D312E3033342C302D312E3432392020632D302E3339352D30
-      2E3339342D312E3033362D302E3339342D312E3433312C306C2D392E3030322C
-      382E3939394331302E3837322C31352E3637352C31302E3837322C31362E3332
-      352C31312E3236322C31362E3731347A222066696C6C3D222331323133313322
-      2066696C6C2D72756C653D226576656E6F6464222069643D2243686576726F6E
-      5F5269676874222F3E3C672F3E3C672F3E3C672F3E3C672F3E3C672F3E3C672F
-      3E3C2F7376673E}
-    Options.Column.Stretching.Enabled = True
-    Options.Editing.Enabled = False
-    Options.Mouse.ClickMargin = 0
-    Options.Selection.Mode = gsmSingleRow
-    RowCount = 53
-    ExplicitWidth = 693
-    ExplicitHeight = 464
+  inherited DemoContent: TTMSFNCPanel
+    object Grid: TTMSFNCDataGrid
+      Align = alClient
+      Left = 0
+      Top = 0
+      Width = 784
+      Height = 616
+      ShowAcceleratorChar = False
+      Footer.Bar.Buttons = <>
+      Header.Bar.Buttons = <>
+      Adapter = Adapter
+      ColumnCount = 7
+      Columns = <
+        item
+          Header = 'NAME'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'SIZE'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'WEIGHT'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'AREA'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'DISCOVERY_DATE'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'EXTINCT'
+          Width = 100.000000000000000000
+        end
+        item
+          Header = 'BMP'
+          Width = 103.000000000000000000
+        end>
+      Designer = False
+      FilterActions = <>
+      Options.Column.Stretching.Enabled = True
+      Options.Editing.Enabled = False
+      Options.Mouse.ClickMargin = 0
+      Options.Selection.Mode = gsmSingleRow
+      RowCount = 53
+    end
   end
-  object TMSFNCDataGridDatabaseAdapter1: TTMSFNCDataGridDatabaseAdapter
+  object Adapter: TTMSFNCDataGridDatabaseAdapter
     Left = 752
     Top = 336
     Width = 26
     Height = 26
-    Visible = True
     Columns = <
       item
         FieldName = 'NAME'
@@ -1085,272 +331,12 @@ object FilterViewDemoForm: TFilterViewDemoForm
         PictureField = True
         AutoCreated = True
       end>
-    DataSource = DataSource1
+    DataSource = AnimalSource
   end
-  object TMSFNCFilterView1: TTMSFNCFilterView
-    AlignWithMargins = True
-    Left = 10
-    Top = 10
-    Width = 200
-    Height = 481
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 16
-    Align = alLeft
-    TabOrder = 3
-    OnFilterTextChanged = TMSFNCFilterView1FilterTextChanged
-    ExplicitHeight = 464
-    object Label2: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 5
-      Top = 318
-      Width = 186
-      Height = 15
-      Margins.Left = 5
-      Margins.Top = 5
-      Margins.Right = 5
-      Align = alTop
-      Text = 'Area:'
-      HorizontalTextAlign = gtaLeading
-      AutoSize = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-    end
-    object TMSFNCHTMLText1: TTMSFNCHTMLText
-      Left = 0
-      Top = 0
-      Width = 196
-      Height = 33
-      Align = alTop
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      Font.Charset = DEFAULT_CHARSET
-      Font.Height = -18
-      Font.Style = []
-      TabOrder = 0
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = '<FONT color="#3583b9"><B><U>Filter Database</U></B></FONT>'
-    end
-    object TMSFNCFilterViewPanel1: TTMSFNCFilterViewPanel
-      AlignWithMargins = True
-      Left = 5
-      Top = 38
-      Width = 186
-      Height = 181
-      Margins.Left = 5
-      Margins.Top = 5
-      Margins.Right = 5
-      Margins.Bottom = 1
-      Align = alTop
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 1
-      GroupOperator = fgoOR
-      Header.Text = 'Name'
-      Header.Font.Charset = DEFAULT_CHARSET
-      Header.Font.Height = -13
-      Header.Font.Style = [fsBold]
-      Header.Buttons = [pbExpander]
-      Footer.Text = 'Footer'
-      Footer.Font.Charset = DEFAULT_CHARSET
-      Footer.Font.Height = -13
-      Footer.Font.Style = []
-      ButtonsAppearance.ButtonAppearance.FlatStyle = True
-      ButtonsAppearance.CollapseBitmap.Data = {
-        1054544D53464E435356474269746D6170E00000003C7376672077696474683D
-        223234707822206865696768743D2232347078222076696577426F783D223020
-        302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
-        672F323030302F737667223E0D0A20203C706174682066696C6C3D226E6F6E65
-        22207374726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C
-        696E656361703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22
-        726F756E6422207374726F6B652D77696474683D22322220643D226D37203134
-        20352D3520352035222F3E0D0A3C2F7376673E0D0A}
-      ButtonsAppearance.ExpandBitmap.Data = {07544269746D617000000000}
-      ButtonsAppearance.CloseBitmap.Data = {
-        1054544D53464E435356474269746D6170EF0000003C7376672077696474683D
-        223234707822206865696768743D2232347078222076696577426F783D223020
-        302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
-        672F323030302F737667222066696C6C3D226E6F6E65223E3C70617468207374
-        726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
-        61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
-        6422207374726F6B652D77696474683D22322220643D224D3132203132203720
-        376D352035203520356D2D352D3520352D356D2D3520352D352035222F3E3C2F
-        7376673E}
-      ButtonsAppearance.CompactBitmap.Data = {
-        1054544D53464E435356474269746D6170D80000003C7376672077696474683D
-        223234707822206865696768743D2232347078222076696577426F783D223020
-        302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
-        672F323030302F737667223E3C706174682066696C6C3D226E6F6E6522207374
-        726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
-        61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
-        6422207374726F6B652D77696474683D22322220643D226D313420372D352035
-        20352035222F3E3C2F7376673E}
-      ButtonsAppearance.StretchBitmap.Data = {
-        1054544D53464E435356474269746D6170D80000003C7376672077696474683D
-        223234707822206865696768743D2232347078222076696577426F783D223020
-        302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
-        672F323030302F737667223E3C706174682066696C6C3D226E6F6E6522207374
-        726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C696E6563
-        61703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22726F756E
-        6422207374726F6B652D77696474683D22322220643D226D3130203720352035
-        2D352035222F3E3C2F7376673E}
-      ButtonsAppearance.DropDownBitmap.Data = {
-        1054544D53464E435356474269746D6170E00000003C7376672077696474683D
-        223234707822206865696768743D2232347078222076696577426F783D223020
-        302032342032342220786D6C6E733D22687474703A2F2F7777772E77332E6F72
-        672F323030302F737667223E0D0A20203C706174682066696C6C3D226E6F6E65
-        22207374726F6B653D2263757272656E74436F6C6F7222207374726F6B652D6C
-        696E656361703D22726F756E6422207374726F6B652D6C696E656A6F696E3D22
-        726F756E6422207374726F6B652D77696474683D22322220643D226D37203130
-        2035203520352D35222F3E0D0A3C2F7376673E0D0A}
-      object SecondConditionCheck: TTMSFNCCheckBox
-        AlignWithMargins = True
-        Left = 10
-        Top = 110
-        Width = 171
-        Height = 17
-        Margins.Left = 10
-        Margins.Top = 5
-        Margins.Right = 5
-        Align = alTop
-        Text = 'Use Second Condition'
-        TabOrder = 1
-        OnClick = SecondConditionCheckClick
-      end
-      object NameCombo1: TTMSFNCFilterViewExpressionValueEdit
-        AlignWithMargins = True
-        Left = 5
-        Top = 33
-        Width = 176
-        Height = 72
-        Margins.Left = 5
-        Margins.Top = 5
-        Margins.Right = 5
-        Margins.Bottom = 0
-        Align = alTop
-        ParentDoubleBuffered = False
-        DoubleBuffered = True
-        TabOrder = 2
-        ShowNameLabel = False
-        FilterExpression.FilterFieldName = 'NAME'
-        FilterExpression.FilterFieldType = fdtText
-      end
-    end
-    object ExtinctCheck: TTMSFNCFilterViewCheckBox
-      AlignWithMargins = True
-      Left = 5
-      Top = 225
-      Width = 186
-      Height = 22
-      Margins.Left = 5
-      Margins.Top = 5
-      Margins.Right = 5
-      Margins.Bottom = 0
-      Align = alTop
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      Font.Charset = DEFAULT_CHARSET
-      Font.Height = -12
-      Font.Style = []
-      TabOrder = 2
-      Text = 'Hide extinct animals'
-      FilterExpressions.DefaultFilterProperties.FilterFieldName = 'EXTINCT'
-      FilterExpressions = <
-        item
-          FilterFieldName = 'EXTINCT'
-          FilterFieldType = fdtBoolean
-          ExpressionOperator = feoEqual
-          FilterValueText = 'False'
-          PropertyValue = 'True'
-        end>
-    end
-    object Panel1: TTMSFNCPanel
-      AlignWithMargins = True
-      Left = 5
-      Top = 252
-      Width = 186
-      Height = 21
-      Margins.Left = 5
-      Margins.Top = 5
-      Margins.Right = 5
-      Margins.Bottom = 0
-      Align = alTop
-      TabOrder = 3
-      Header.Visible = False
-      object Label1: TTMSFNCHTMLText
-        Left = 0
-        Top = 0
-        Width = 180
-        Height = 21
-        Align = alClient
-        Text = 'Minimum Size (cm):'
-        HorizontalTextAlign = gtaLeading
-        AutoSize = True
-        Fill.Kind = gfkNone
-        Stroke.Kind = gskNone
-      end
-      object SizeValueLbl: TTMSFNCHTMLText
-        Left = 180
-        Top = 0
-        Width = 6
-        Height = 21
-        Align = alRight
-        Text = '0'
-        HorizontalTextAlign = gtaLeading
-        AutoSize = True
-        Fill.Kind = gfkNone
-        Stroke.Kind = gskNone
-      end
-    end
-    object SizeTrackBar: TTMSFNCFilterViewTrackBar
-      AlignWithMargins = True
-      Left = 5
-      Top = 273
-      Width = 186
-      Height = 40
-      Margins.Left = 5
-      Margins.Top = 0
-      Margins.Right = 5
-      Margins.Bottom = 0
-      Align = alTop
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 4
-      Appearance.ThumbStroke.Width = 2.000000000000000000
-      Appearance.ThumbWidth = 16
-      Appearance.ThumbShape = tsEllipse
-      Appearance.TickMarkSpacing = 10
-      Appearance.TickMarkLabelFont.Charset = DEFAULT_CHARSET
-      Appearance.TickMarkLabelFont.Height = -12
-      Appearance.TickMarkLabelFont.Style = []
-      Appearance.TrackLabelFont.Charset = DEFAULT_CHARSET
-      Appearance.TrackLabelFont.Height = -12
-      Appearance.TrackLabelFont.Style = []
-      OnChanged = SizeTrackBarChanged
-      FilterExpressions.DefaultFilterProperties.FilterFieldName = 'SIZE'
-      FilterExpressions.DefaultFilterProperties.ExpressionOperator = feoLargerThanOrEqual
-      FilterExpressions = <>
-    end
-    object CustomAreaComboBox: TTMSFNCComboBox
-      AlignWithMargins = True
-      Left = 5
-      Top = 337
-      Width = 186
-      Height = 23
-      Margins.Left = 5
-      Margins.Top = 1
-      Margins.Right = 5
-      Align = alTop
-      ItemIndex = 0
-      TabOrder = 5
-      Text = 'Programmatically Handled'
-      OnChange = CustomAreaComboBoxChange
-      Items.Strings = (
-        'Programmatically Handled')
-      Style = csDropDownList
-    end
+  object AnimalSource: TDataSource
+    DataSet = AnimalDataSet
+    Left = 754
+    Top = 307
   end
   object AnimalDataSet: TClientDataSet
     PersistDataPacket.Data = {
@@ -2483,65 +1469,8 @@ object FilterViewDemoForm: TFilterViewDemoForm
     Active = True
     Aggregates = <>
     FilterOptions = [foCaseInsensitive]
-    FieldDefs = <
-      item
-        Name = 'NAME'
-        Attributes = [faUnNamed]
-        DataType = ftString
-        Size = 50
-      end
-      item
-        Name = 'SIZE'
-        Attributes = [faUnNamed]
-        DataType = ftSmallint
-      end
-      item
-        Name = 'WEIGHT'
-        Attributes = [faUnNamed]
-        DataType = ftSmallint
-      end
-      item
-        Name = 'AREA'
-        Attributes = [faUnNamed]
-        DataType = ftString
-        Size = 50
-      end
-      item
-        Name = 'DISCOVERY_DATE'
-        Attributes = [faUnNamed]
-        DataType = ftDate
-      end
-      item
-        Name = 'EXTINCT'
-        Attributes = [faUnNamed]
-        DataType = ftBoolean
-      end
-      item
-        Name = 'BMP'
-        Attributes = [faUnNamed]
-        DataType = ftTypedBinary
-        Size = 1
-      end>
-    IndexDefs = <>
     Params = <>
-    StoreDefs = True
-    Left = 754
-    Top = 195
-  end
-  object DataSource1: TDataSource
-    DataSet = AnimalDataSet
-    Left = 754
-    Top = 307
-  end
-  object BindSourceDB1: TBindSourceDB
-    DataSet = AnimalDataSet
-    ScopeMappings = <>
-    Left = 456
-    Top = 256
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+    Left = 640
+    Top = 184
   end
 end
