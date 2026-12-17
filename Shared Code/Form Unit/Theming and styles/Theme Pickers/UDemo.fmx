@@ -126,7 +126,7 @@ inherited Form1: TForm1
       Position.X = 14.000000000000000000
       Position.Y = 252.000000000000000000
       Size.Width = 272.000000000000000000
-      Size.Height = 64.000000000000000000
+      Size.Height = 96.000000000000000000
       Size.PlatformDefault = False
       Items = <
         item
@@ -151,6 +151,7 @@ inherited Form1: TForm1
         end>
       Shape = sssRounded
       TextPosition = sstpBottom
+      Wrap = True
       OnChange = PaletteChange
     end
     object DensityCaption: TTMSFNCHTMLText
@@ -159,7 +160,7 @@ inherited Form1: TForm1
       Margins.Top = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 330.000000000000000000
+      Position.Y = 362.000000000000000000
       Size.Width = 272.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
@@ -177,7 +178,7 @@ inherited Form1: TForm1
       Margins.Top = 4.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 354.000000000000000000
+      Position.Y = 386.000000000000000000
       Size.Width = 272.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False

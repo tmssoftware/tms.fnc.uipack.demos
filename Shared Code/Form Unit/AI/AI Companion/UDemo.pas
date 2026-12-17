@@ -15,7 +15,7 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.DateUtils, Vcl.Controls, Vcl.Forms,
+  System.SysUtils, System.Classes, System.DateUtils, Winapi.Windows, Vcl.Controls, Vcl.Forms,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
   VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCKanbanBoard, VCL.TMSFNCTreeView,
   VCL.TMSFNCTreeViewData, VCL.TMSFNCPlanner, VCL.TMSFNCPlannerData, VCL.TMSFNCAIService,
@@ -75,6 +75,7 @@ type
     function Companions: TArray<TTMSFNCAICompanion>;
     procedure FillBoard;
     procedure FillPlanner;
+    function Px(AValue: Integer): Integer;
     procedure FillTree;
     procedure ShowState;
   end;
@@ -159,6 +160,16 @@ begin
   end;
 end;
 
+{ a size in pixels at 96 DPI as the form's DPI shows it: sizes set in code are not scaled by the form }
+function TForm1.Px(AValue: Integer): Integer;
+begin
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
+end;
+
 procedure TForm1.FillPlanner;
 var
   I: Integer;
@@ -175,7 +186,7 @@ begin
     DeliveryPlanner.Positions.Count := 5;
     DeliveryPlanner.TimeLine.DisplayStart := PlannerFirstUnit;
     DeliveryPlanner.TimeLine.DisplayEnd := PlannerLastUnit;
-    DeliveryPlanner.TimeLine.DisplayUnitSize := PlannerUnitSize;
+    DeliveryPlanner.TimeLine.DisplayUnitSize := Px(PlannerUnitSize);
     DeliveryPlanner.Items.Clear;
     orders.OrderList.First;
     for I := 0 to PlannedOrders - 1 do

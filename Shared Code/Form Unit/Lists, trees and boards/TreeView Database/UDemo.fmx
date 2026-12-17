@@ -43,7 +43,9 @@ inherited Form1: TForm1
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Edit in place (taoEdit)'
+      Text = 'Edit in place'
+      Hint = 'taoEdit'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -54,10 +56,12 @@ inherited Form1: TForm1
       Position.X = 14.000000000000000000
       Position.Y = 64.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Check box writes Active (taoCheck)'
+      Text = 'Check box writes Active'
+      Hint = 'taoCheck'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -66,12 +70,14 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 108.000000000000000000
+      Position.Y = 92.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Drag onto a node moves it (taoReparent)'
+      Text = 'Drag onto a node moves it'
+      Hint = 'taoReparent'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -80,12 +86,14 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 152.000000000000000000
+      Position.Y = 120.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Drag between siblings reorders (taoReorder)'
+      Text = 'Drag between nodes reorders'
+      Hint = 'taoReorder'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -94,12 +102,14 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 196.000000000000000000
+      Position.Y = 148.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Selection follows the record (taoSyncSelection)'
+      Text = 'Selection follows the record'
+      Hint = 'taoSyncSelection'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -109,7 +119,7 @@ inherited Form1: TForm1
       Margins.Top = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 254.000000000000000000
+      Position.Y = 190.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
@@ -127,11 +137,13 @@ inherited Form1: TForm1
       Margins.Top = 4.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 278.000000000000000000
+      Position.Y = 214.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      Text = 'Load children when a node expands'
+      Text = 'Load children on expand'
+      Hint = 'Load the children of a node when it expands'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -140,7 +152,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 322.000000000000000000
+      Position.Y = 242.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -154,7 +166,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 350.000000000000000000
+      Position.Y = 270.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -169,7 +181,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 378.000000000000000000
+      Position.Y = 298.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -183,34 +195,16 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 406.000000000000000000
+      Position.Y = 326.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Caption row per level (LevelHeaders)'
+      Text = 'Caption row per level'
+      Hint = 'LevelHeaders'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
-    end
-    object SettingsNote: TTMSFNCHTMLText
-      Align = Top
-      Margins.Left = 14.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 14.000000000000000000
-      Position.X = 14.000000000000000000
-      Position.Y = 458.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 80.000000000000000000
-      Size.PlatformDefault = False
-      TabStop = False
-      TextRole = gtrSecondary
-      Font.Size = 12.000000000000000000
-      HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Deleting a category moves its products to its parent (DeleteChildrenMode of the internal adapter).'
     end
   end
   inherited DemoContent: TTMSFNCPanel
@@ -301,6 +295,8 @@ inherited Form1: TForm1
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           Text = 'Delete the selected node'
+      Hint = 'Deleting a category moves its products to its parent (DeleteChildrenMode of the internal adapter).'
+      ShowHint = True
           OnClick = DeleteClick
         end
       end

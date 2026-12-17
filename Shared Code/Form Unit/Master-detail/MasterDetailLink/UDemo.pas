@@ -66,6 +66,7 @@ implementation
 {$ENDIF}
 
 const
+  CountColumnWidth = 6;
   ReasonText: array[TTMSFNCMasterChangeReason] of string = ('another record', 'values changed', 'reloaded',
     'settings changed');
 
@@ -79,6 +80,9 @@ begin
   d.CustomersRevenue.Visible := False;
   d.OrderListCustomer.Visible := False;
   d.OrderListRegion.Visible := False;
+  { the counts need six characters: the width left in the 300 px grid goes to the customer name }
+  d.CustomersLate.DisplayWidth := CountColumnWidth;
+  d.CustomersOrderCount.DisplayWidth := CountColumnWidth;
 end;
 
 procedure TForm1.SettingChange(Sender: TObject);

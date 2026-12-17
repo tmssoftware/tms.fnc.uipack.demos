@@ -129,7 +129,7 @@ inherited Form1: TForm1
       Left = 14
       Top = 252
       Width = 272
-      Height = 64
+      Height = 96
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 4
@@ -158,12 +158,13 @@ inherited Form1: TForm1
         end>
       Shape = sssRounded
       TextPosition = sstpBottom
+      Wrap = True
       OnChange = PaletteChange
     end
     object DensityCaption: TTMSFNCHTMLText
       Align = alTop
       Left = 14
-      Top = 330
+      Top = 362
       Width = 272
       Height = 20
       AlignWithMargins = True
@@ -182,7 +183,7 @@ inherited Form1: TForm1
     object DensitySegmented: TTMSFNCSegmentedControl
       Align = alTop
       Left = 14
-      Top = 354
+      Top = 386
       Width = 272
       Height = 32
       AlignWithMargins = True
