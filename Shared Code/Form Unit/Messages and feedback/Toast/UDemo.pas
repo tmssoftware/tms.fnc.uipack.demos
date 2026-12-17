@@ -4,39 +4,31 @@
 
   Stackly project board. Six tasks in two status columns. Completing a task fires a success
   toast; assigning one fires an info toast; a task with a past due date fires a warning on
-  load. All five toast kinds appear when the demo header sends a sampler. The toast host is
-  the form; the position can be changed with the corner radio buttons in the content. }
+  load. All five toast kinds appear when the "Send all kinds" button sends a sampler. The toast host is
+  the content area; the corner can be changed with the corner radio buttons in the settings. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCToast,
-  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  VCL.TMSFNCButton, VCL.TMSFNCRadioButton, VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCToast,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCToast,
-  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Forms, FMX.Controls,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  FMX.TMSFNCButton, FMX.TMSFNCRadioButton, FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCToast,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
-  WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCToast,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCardPanel,
+  WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCToast,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   TTask = record
@@ -47,32 +39,65 @@ type
     Overdue: Boolean;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FContent: TTMSFNCPanel;
-    FToast: TTMSFNCToast;
-    FPositionRadios: array[0..3] of TTMSFNCRadioButton;
-    FTaskDone: array[0..5] of Boolean;
-    FTaskButtons: array[0..5] of TTMSFNCButton;
-    procedure CreateContent;
-    procedure AddTaskCard(AParent: TDemoParent; AIndex: Integer);
+  TForm1 = class(TDemoFrameForm)
+    SamplerCaption: TTMSFNCHTMLText;
+    SamplerButton: TTMSFNCButton;
+    CornerCaption: TTMSFNCHTMLText;
+    CornerRadio0: TTMSFNCRadioButton;
+    CornerRadio1: TTMSFNCRadioButton;
+    CornerRadio2: TTMSFNCRadioButton;
+    CornerRadio3: TTMSFNCRadioButton;
+    ToastNote: TTMSFNCHTMLText;
+    TodoColumn: TTMSFNCPanel;
+    TodoColumnTitle: TTMSFNCHTMLText;
+    TaskCard0: TTMSFNCCardPanel;
+    TaskButtons0: TTMSFNCStackPanel;
+    DoneButton0: TTMSFNCButton;
+    AssignButton0: TTMSFNCButton;
+    TaskCard1: TTMSFNCCardPanel;
+    TaskButtons1: TTMSFNCStackPanel;
+    DoneButton1: TTMSFNCButton;
+    AssignButton1: TTMSFNCButton;
+    TaskCard2: TTMSFNCCardPanel;
+    TaskButtons2: TTMSFNCStackPanel;
+    DoneButton2: TTMSFNCButton;
+    AssignButton2: TTMSFNCButton;
+    TaskCard5: TTMSFNCCardPanel;
+    TaskButtons5: TTMSFNCStackPanel;
+    DoneButton5: TTMSFNCButton;
+    AssignButton5: TTMSFNCButton;
+    DoneColumn: TTMSFNCPanel;
+    DoneColumnTitle: TTMSFNCHTMLText;
+    TaskCard3: TTMSFNCCardPanel;
+    TaskCard4: TTMSFNCCardPanel;
+    TaskToast: TTMSFNCToast;
     procedure DoneClick(Sender: TObject);
     procedure AssignClick(Sender: TObject);
     procedure SamplerClick(Sender: TObject);
-    procedure PositionChanged(Sender: TObject);
+    procedure CornerChange(Sender: TObject);
     procedure ToastActionClick(Sender: TObject; AItem: TTMSFNCToastItem);
-  public
+  protected
+    procedure DoShow; override;
+  private
+    FCards: array[0..5] of TTMSFNCCardPanel;
+    FCornerRadios: array[0..3] of TTMSFNCRadioButton;
+    procedure CollectControls;
   end;
 
 var
   Form1: TForm1;
+
+implementation
+
+{$IFDEF FMX}
+{$R *.fmx}
+{$ENDIF}
+{$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
+{$IFDEF WEBLIB}
+{$R *.dfm}
+{$ENDIF}
 
 const
   Tasks: array[0..5] of TTask = (
@@ -87,151 +112,42 @@ const
   PositionNames: array[0..3] of string = ('Top left', 'Top right', 'Bottom left', 'Bottom right');
   PositionValues: array[0..3] of TTMSFNCToastPosition = (tpsTopLeft, tpsTopRight, tpsBottomLeft, tpsBottomRight);
 
-implementation
 
-{$IFDEF FMX}
-{$R *.fmx}
-{$ENDIF}
-{$IFDEF VCL}
-{$R *.dfm}
-{$ENDIF}
-{$IFDEF WEBLIB}
-{$R *.dfm}
-{$ENDIF}
+{ the task cards and the corner radio buttons of the form file, by index }
+procedure TForm1.CollectControls;
+begin
+  FCards[0] := TaskCard0;
+  FCards[1] := TaskCard1;
+  FCards[2] := TaskCard2;
+  FCards[3] := TaskCard3;
+  FCards[4] := TaskCard4;
+  FCards[5] := TaskCard5;
+  FCornerRadios[0] := CornerRadio0;
+  FCornerRadios[1] := CornerRadio1;
+  FCornerRadios[2] := CornerRadio2;
+  FCornerRadios[3] := CornerRadio3;
+end;
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.DoShow;
 var
   I: Integer;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  inherited;
+  CollectControls;
   for I := 0 to 5 do
-    FTaskDone[I] := Tasks[I].Done;
-  FToast := TTMSFNCToast.Create(Self);
-  FToast.Position := tpsBottomRight;
-  FToast.OnActionClick := {$IFDEF WEBLIB}@{$ENDIF}ToastActionClick;
-  FContent := FLayout.AddContentPanel(Self);
-  FToast.Host := FContent;
-  CreateContent;
+  begin
+    FCards[I].Header.Text := Tasks[I].Name;
+    FCards[I].Header.Description := Tasks[I].Owner + '  ·  Due ' + Tasks[I].Due;
+    if Tasks[I].Overdue then
+    begin
+      FCards[I].Appearance.AccentPosition := capLeft;
+      FCards[I].Appearance.AccentColor := gcOrange;
+    end;
+  end;
   { warn about overdue tasks on load }
   for I := 0 to 5 do
     if Tasks[I].Overdue and not Tasks[I].Done then
-      FToast.Show(Tasks[I].Name, 'Due ' + Tasks[I].Due + ' - past due', tskWarning, 6000);
-end;
-
-procedure TForm1.CreateContent;
-const
-  ColTitles: array[0..1] of string = ('To Do', 'Done');
-var
-  toolbar: TTMSFNCPanel;
-  samplerBtn: TTMSFNCButton;
-  posLabel: TTMSFNCHTMLText;
-  cols: TTMSFNCPanel;
-  colTodo: TTMSFNCPanel;
-  colDone: TTMSFNCPanel;
-  I: Integer;
-begin
-  { top toolbar: sampler button + corner radios }
-  toolbar := FLayout.AddPanel(FContent, daTop, 48, 0, 0, 0, 1);
-  toolbar.Fill.Kind := gfkNone;
-  toolbar.Stroke.Kind := gskNone;
-
-  samplerBtn := TTMSFNCButton.Create(Self);
-  samplerBtn.Parent := toolbar;
-  FLayout.Place(samplerBtn, daLeft, 160, 16, 8, 0, 8);
-  samplerBtn.Text := 'Send all kinds';
-  samplerBtn.OnClick := {$IFDEF WEBLIB}@{$ENDIF}SamplerClick;
-
-  posLabel := TTMSFNCHTMLText.Create(Self);
-  posLabel.Parent := toolbar;
-  FLayout.Place(posLabel, daLeft, 56, 16, 0, 0, 0);
-  posLabel.Text := 'Corner:';
-  posLabel.VerticalTextAlign := gtaCenter;
-
-  for I := 0 to 3 do
-  begin
-    FPositionRadios[I] := TTMSFNCRadioButton.Create(Self);
-    FPositionRadios[I].Parent := toolbar;
-    FLayout.Place(FPositionRadios[I], daLeft, 108, 0, 8, 0, 8);
-    FPositionRadios[I].Text := PositionNames[I];
-    FPositionRadios[I].GroupName := 'Pos';
-    FPositionRadios[I].Checked := I = 3;
-    FPositionRadios[I].Tag := I;
-    FPositionRadios[I].OnChange := {$IFDEF WEBLIB}@{$ENDIF}PositionChanged;
-  end;
-
-  { two-column task board }
-  cols := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-  cols.Fill.Kind := gfkNone;
-  cols.Stroke.Kind := gskNone;
-
-  colTodo := FLayout.AddPanel(cols, daLeft, 320, 16, 16, 16, 16);
-  FLayout.AddCaption(colTodo, ColTitles[0], 0);
-
-  colDone := FLayout.AddPanel(cols, daLeft, 320, 0, 16, 16, 16);
-  FLayout.AddCaption(colDone, ColTitles[1], 0);
-
-  { add task cards to the right column based on done state }
-  for I := 0 to 5 do
-    if not Tasks[I].Done then
-      AddTaskCard(colTodo, I)
-    else
-      AddTaskCard(colDone, I);
-end;
-
-procedure TForm1.AddTaskCard(AParent: TDemoParent; AIndex: Integer);
-var
-  card: TTMSFNCCardPanel;
-  doneBtn: TTMSFNCButton;
-  assignBtn: TTMSFNCButton;
-  row: TTMSFNCStackPanel;
-begin
-  card := TTMSFNCCardPanel.Create(Self);
-  card.Parent := AParent;
-  { a card with buttons is taller: at 100 the button row covered the owner and due date under the title; at 124
-    the fourth card of To Do fell below the form }
-  if Tasks[AIndex].Done then
-    FLayout.Place(card, daTop, 76, 0, 8, 0, 0)
-  else
-    FLayout.Place(card, daTop, 112, 0, 8, 0, 0);
-  card.Header.Text := Tasks[AIndex].Name;
-  card.Header.Description := Tasks[AIndex].Owner + '  ·  Due ' + Tasks[AIndex].Due;
-  card.Header.Height := FLayout.Size(48);
-  if Tasks[AIndex].Overdue then
-  begin
-    card.Appearance.AccentPosition := capLeft;
-    card.Appearance.AccentColor := gcOrange;
-  end
-  else
-    card.Appearance.AccentPosition := capNone;
-  card.Tag := AIndex;
-
-  if not Tasks[AIndex].Done then
-  begin
-    row := TTMSFNCStackPanel.Create(Self);
-    row.Parent := card;
-    FLayout.Place(row, daBottom, 36, 8, 0, 8, 8);
-    row.Orientation := spnoHorizontal;
-    row.Gap := 8;
-    row.Appearance.Fill.Kind := gfkNone;
-    row.Appearance.Stroke.Kind := gskNone;
-
-    doneBtn := TTMSFNCButton.Create(Self);
-    doneBtn.Parent := row;
-    doneBtn.Width := FLayout.Size(100);
-    doneBtn.Height := FLayout.Size(28);
-    doneBtn.Text := 'Mark done';
-    doneBtn.Tag := AIndex;
-    doneBtn.OnClick := {$IFDEF WEBLIB}@{$ENDIF}DoneClick;
-    FTaskButtons[AIndex] := doneBtn;
-
-    assignBtn := TTMSFNCButton.Create(Self);
-    assignBtn.Parent := row;
-    assignBtn.Width := FLayout.Size(80);
-    assignBtn.Height := FLayout.Size(28);
-    assignBtn.Text := 'Assign';
-    assignBtn.Tag := AIndex;
-    assignBtn.OnClick := {$IFDEF WEBLIB}@{$ENDIF}AssignClick;
-  end;
+      TaskToast.Show(Tasks[I].Name, 'Due ' + Tasks[I].Due + ' - past due', tskWarning, 6000);
 end;
 
 procedure TForm1.DoneClick(Sender: TObject);
@@ -239,45 +155,48 @@ var
   idx: Integer;
 begin
   idx := (Sender as TTMSFNCButton).Tag;
-  FTaskDone[idx] := True;
   (Sender as TTMSFNCButton).Enabled := False;
-  FToast.Show(Tasks[idx].Name, 'Task completed by ' + Tasks[idx].Owner, tskSuccess);
+  TaskToast.Show(Tasks[idx].Name, 'Task completed by ' + Tasks[idx].Owner, tskSuccess);
+  ShowLastAction('Completed: ' + Tasks[idx].Name);
 end;
 
 procedure TForm1.AssignClick(Sender: TObject);
+const
+  Owners: array[0..3] of string = ('Olivia', 'Noah', 'Ava', 'Mateo');
 var
   idx: Integer;
-  owners: array[0..3] of string;
-  I: Integer;
 begin
   idx := (Sender as TTMSFNCButton).Tag;
-  owners[0] := 'Olivia'; owners[1] := 'Noah'; owners[2] := 'Ava'; owners[3] := 'Mateo';
-  I := (idx + 1) mod 4;
-  FToast.Show(Tasks[idx].Name, 'Reassigned to ' + owners[I], tskInfo);
+  TaskToast.Show(Tasks[idx].Name, 'Reassigned to ' + Owners[(idx + 1) mod 4], tskInfo);
+  ShowLastAction('Assigned: ' + Tasks[idx].Name + ' to ' + Owners[(idx + 1) mod 4]);
 end;
 
 procedure TForm1.SamplerClick(Sender: TObject);
 begin
-  FToast.Show('Information', 'The build started on the CI server.', tskInfo, 4000);
-  FToast.Show('Success', 'All 42 tests passed.', tskSuccess, 4000);
-  FToast.Show('Warning', 'Disk space below 10 %.', tskWarning, 4000);
-  FToast.Show('Error', 'Deploy failed: permission denied.', tskError, 4000);
-  FToast.ShowAction('Update ready', 'Version 2.4.1 is available.', 'Install now',
-    tskNone, 8000);
+  TaskToast.Show('Information', 'The build started on the CI server.', tskInfo, 4000);
+  TaskToast.Show('Success', 'All 42 tests passed.', tskSuccess, 4000);
+  TaskToast.Show('Warning', 'Disk space below 10 %.', tskWarning, 4000);
+  TaskToast.Show('Error', 'Deploy failed: permission denied.', tskError, 4000);
+  TaskToast.ShowAction('Update ready', 'Version 2.4.1 is available.', 'Install now', tskNone, 8000);
+  ShowLastAction('Sent all five kinds');
 end;
 
-procedure TForm1.PositionChanged(Sender: TObject);
+procedure TForm1.CornerChange(Sender: TObject);
 var
   I: Integer;
 begin
   for I := 0 to 3 do
-    if FPositionRadios[I].Checked then
-      FToast.Position := PositionValues[I];
+    if (FCornerRadios[I] <> nil) and FCornerRadios[I].Checked then
+    begin
+      TaskToast.Position := PositionValues[I];
+      ShowLastAction('Corner: ' + PositionNames[I]);
+    end;
 end;
 
 procedure TForm1.ToastActionClick(Sender: TObject; AItem: TTMSFNCToastItem);
 begin
-  FToast.Show('Installing', 'Update 2.4.1 is being installed...', tskInfo, 3000);
+  TaskToast.Show('Installing', 'Update 2.4.1 is being installed...', tskInfo, 3000);
+  ShowLastAction('Installing update 2.4.1');
 end;
 
 end.
