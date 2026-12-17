@@ -20,6 +20,7 @@ Compile = D13 FMX win32 + win64 / VCL win32 + win64 / WEB. Click = democheck at 
 | ProgressBar and Rating | ok / ok / ok | 0 errors, 0 warnings | ok | b2183fb |
 | Timeline Positions | ok / ok / ok | 0 errors, 0 warnings | ok | 4e462f5 |
 | NavigationPanel | ok / ok / n/a | 0 errors; warn: the code-built section panels lie outside the collapsed container in compact mode (the walk switches compact mode on), Tab stays in the grid | n/a (no WEB) | 1cfd852 |
+| Database Adapter Detail | ok / ok / n/a | 0 errors, 0 warnings (info: shell execute Export.pdf, the export button) | n/a (no WEB) | cbc93da |
 
 LCL twins keep their own LCL form, as in part 1.
 
@@ -35,7 +36,7 @@ LCL twins keep their own LCL form, as in part 1.
 ## Left (my groups), with notes
 
 Not started: SearchList (M; two lists side by side, data files in the project folder, VCL code uses TColor), TableView
-(L), TreeView (L), TreeView Database Adapter (L), Database Adapter Detail (M), Chat Client and Chat Server (M; Indy TCP
+(L), TreeView (L), TreeView Database Adapter (L), Chat Client and Chat Server (M; Indy TCP
 on FMX / VCL and a VCL WebSocket server under WEB: the click walk would open listening ports, firewall prompt risk:
 run with the server off and the Connect button not clicked, or exclude from the walk), TaskDialog (L), Ribbon (L),
 TabSet and PageControl (L), Calendar and DatePicker (L), Planner (L), Planner Database Adapter (L), Planner TV Guide
@@ -47,9 +48,20 @@ choice of one design first (recommended: the FMX design, it is the newer one).
 
 ## Findings
 
+Database Adapter Detail: the unused LiveBindings navigator (TBindNavigator + TBindSourceDB) and the hidden
+"Expand / Collapse" button were left out; the tables now open at start (they started closed before).
+NavigationPanel: the Appearance / Settings sections and the walk's warnings are as in the original demo (code-built
+section panels hide with the container in compact mode).
+
 ## Lessons
 
 - A shared .dfm that WEB also compiles needs WEBLib.Graphics in the WEB uses as soon as it holds a `cl...` colour
   (pas2js turns the form into code).
 - A plain TTMSFNCPanel used as a row in VCL needs `Header.Visible = False`, or its Align Left children are reported
   outside the parent.
+- democheck click folders are named after the project file too (`<fw>-<group>-<demo>-<project>`): glob with
+  `*-<demo>*` (check.sh fixed).
+- A Python edit that inserts a block into a CRLF unit must write CRLF itself; git's "LF will be replaced" warning on
+  commit is the sign (Timeline Positions, amended).
+
+Scratchpad `r20c/` keeps the scripts for the next lane; its `out/` and `work/` build folders were removed.
