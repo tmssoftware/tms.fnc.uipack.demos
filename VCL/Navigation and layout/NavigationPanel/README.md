@@ -6,7 +6,7 @@ Pick an entry to show a grid, tree view or image; collapse the panel to its comp
 
 ## Controls
 
-`TTMSFNCNavigationPanel`, `TTMSFNCImage`, `TTMSFNCColorPicker`, `TTMSFNCTreeView`, `TTMSFNCButton`, `TTMSFNCCalendar`, `TTMSFNCDataGrid`, `TTMSFNCTrackBar`
+`TTMSFNCNavigationPanel`, `TTMSFNCImage`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCTreeView`, `TTMSFNCColorPicker`, `TTMSFNCDataGrid`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 
