@@ -296,7 +296,11 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas">
+            <Form>DemoFrameForm</Form>
+            <FormType>fmx</FormType>
+        </DCCReference>
         <DCCReference Include="..\..\..\Shared Code\Form Unit\Navigation and layout\ScrollBox\UDemo.pas">
             <Form>Form1</Form>
             <FormType>fmx</FormType>

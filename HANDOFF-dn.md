@@ -26,7 +26,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | HeaderControl | done | this commit | ok / ok / ok | 24 windows, 0 clipped (table wider than its window: Orders cut at the edge on purpose) |
 | MenuBar | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | PageSlider | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| ScrollBox | open | | | |
+| ScrollBox | done | this commit | ok / ok / ok | 24 windows, 0 clipped (tiles scrolled out of the box report as cut by the surface: expected) |
 | SplitView | open | | | |
 | StackPanel and FlowPanel | open | | | |
 | Stepper | open | | | |
