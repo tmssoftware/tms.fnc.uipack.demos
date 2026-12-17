@@ -8,41 +8,36 @@
   shows its tag, owner, points and due date in HTML with theme colours and its priority as a status kind; an
   overdue date turns red. Type in the filter box to filter every column, drag cards between columns and lanes,
   double-click or press F2 to rename a card, and edit the selected card in the details pane. Delete removes a
-  card with an undo toast. }
+  card with an undo message. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, System.DateUtils, System.Math,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCKanbanBoard, VCL.TMSFNCEdit, VCL.TMSFNCComboBox, VCL.TMSFNCSegmentedControl, VCL.TMSFNCNumberBox,
-  VCL.TMSFNCDatePicker, VCL.TMSFNCProgressBar, VCL.TMSFNCToast, VCL.TMSFNCAvatar, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.DateUtils, System.Math, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCKanbanBoard, VCL.TMSFNCEdit,
+  VCL.TMSFNCComboBox, VCL.TMSFNCSegmentedControl, VCL.TMSFNCNumberBox, VCL.TMSFNCDatePicker,
+  VCL.TMSFNCProgressBar, VCL.TMSFNCToast, VCL.TMSFNCAvatar,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.DateUtils, System.Math,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCKanbanBoard, FMX.TMSFNCEdit, FMX.TMSFNCComboBox, FMX.TMSFNCSegmentedControl, FMX.TMSFNCNumberBox,
-  FMX.TMSFNCDatePicker, FMX.TMSFNCProgressBar, FMX.TMSFNCToast, FMX.TMSFNCAvatar, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.DateUtils, System.Math, FMX.Types, FMX.Forms, FMX.Controls,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCKanbanBoard, FMX.TMSFNCEdit,
+  FMX.TMSFNCComboBox, FMX.TMSFNCSegmentedControl, FMX.TMSFNCNumberBox, FMX.TMSFNCDatePicker,
+  FMX.TMSFNCProgressBar, FMX.TMSFNCToast, FMX.TMSFNCAvatar,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, DateUtils, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
+  SysUtils, Classes, DateUtils, Math, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCEdit,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCEdit,
   WEBLib.TMSFNCComboBox, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCNumberBox, WEBLib.TMSFNCDatePicker,
-  WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCToast, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCToast, WEBLib.TMSFNCAvatar,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   TCard = record
@@ -57,52 +52,51 @@ type
     Lane: Integer;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FCards: array of TCard;
-    FToolBar: TTMSFNCPanel;
-    FSprint: TTMSFNCHTMLText;
-    FProgress: TTMSFNCProgressBar;
-    FFilter: TTMSFNCEdit;
-    FLanesCheck: TTMSFNCCheckBox;
-    FLimitCheck: TTMSFNCCheckBox;
-    FBoard: TTMSFNCKanbanBoard;
-    FDetails: TTMSFNCPanel;
-    FEmpty: TTMSFNCHTMLText;
-    FTitleEdit: TTMSFNCEdit;
-    FOwnerCombo: TTMSFNCComboBox;
-    FPriority: TTMSFNCSegmentedControl;
-    FPoints: TTMSFNCNumberBox;
-    FDue: TTMSFNCDatePicker;
-    FNotes: TTMSFNCHTMLText;
-    FMoveButton: TTMSFNCButton;
-    FDeleteButton: TTMSFNCButton;
-    FDetailBody: TTMSFNCPanel;
-    FToast: TTMSFNCToast;
-    FDeleted: TCard;
-    FDeletedIndex: Integer;
-    FUpdating: Boolean;
-    procedure CreateCards;
-    procedure CreateToolBar;
-    procedure CreateDetails;
-    procedure CreateBoard;
-    procedure AddLanes;
-    procedure FillBoard;
-    function AddCardItem(AIndex: Integer): TTMSFNCKanbanBoardItem;
-    procedure UpdateCardItem(AItem: TTMSFNCKanbanBoardItem);
-    function CardOf(AItem: TTMSFNCKanbanBoardItem): Integer;
-    function CardText(AIndex: Integer): string;
-    procedure UpdateTotals;
-    procedure ShowCard(AItem: TTMSFNCKanbanBoardItem);
-    procedure ApplyFilter;
-    procedure DeleteCard(AItem: TTMSFNCKanbanBoardItem);
+  TForm1 = class(TDemoFrameForm)
+    BoardCaption: TTMSFNCHTMLText;
+    LanesCheck: TTMSFNCCheckBox;
+    LimitCheck: TTMSFNCCheckBox;
+    NewCardButton: TTMSFNCButton;
+    FilterCaption: TTMSFNCHTMLText;
+    FilterEdit: TTMSFNCEdit;
+    SprintCaption: TTMSFNCHTMLText;
+    SprintText: TTMSFNCHTMLText;
+    SprintProgress: TTMSFNCProgressBar;
+    BoardNote: TTMSFNCHTMLText;
+    DetailsPanel: TTMSFNCPanel;
+    DetailsEmpty: TTMSFNCHTMLText;
+    DetailsBody: TTMSFNCPanel;
+    DetailsLeft: TTMSFNCPanel;
+    TitleCaption: TTMSFNCHTMLText;
+    TitleEdit: TTMSFNCEdit;
+    OwnerCaption: TTMSFNCHTMLText;
+    OwnerCombo: TTMSFNCComboBox;
+    DetailsMiddle: TTMSFNCPanel;
+    PriorityCaption: TTMSFNCHTMLText;
+    PrioritySegments: TTMSFNCSegmentedControl;
+    PointsCaption: TTMSFNCHTMLText;
+    PointsRow: TTMSFNCPanel;
+    PointsBox: TTMSFNCNumberBox;
+    DueDate: TTMSFNCDatePicker;
+    DetailsRight: TTMSFNCPanel;
+    NotesCaption: TTMSFNCHTMLText;
+    NotesText: TTMSFNCHTMLText;
+    ButtonsRow: TTMSFNCPanel;
+    DeleteButton: TTMSFNCButton;
+    MoveButton: TTMSFNCButton;
+    KanbanBoard: TTMSFNCKanbanBoard;
+    CardToast: TTMSFNCToast;
+    procedure LanesChange(Sender: TObject);
+    procedure LimitChange(Sender: TObject);
+    procedure NewCardClick(Sender: TObject);
+    procedure FilterChange(Sender: TObject);
+    procedure TitleChange(Sender: TObject);
+    procedure OwnerSelect(Sender: TObject; AText: string; AItemIndex: Integer);
+    procedure PriorityChange(Sender: TObject);
+    procedure PointsChange(Sender: TObject);
+    procedure DueSelect(Sender: TObject; ADate: TDate);
+    procedure MoveClick(Sender: TObject);
+    procedure DeleteClick(Sender: TObject);
     procedure BoardSelectItem(Sender: TObject; AColumn: TTMSFNCKanbanBoardColumn; AItem: TTMSFNCKanbanBoardItem);
     procedure BoardAfterDrop(Sender: TObject; AFromColumn, AToColumn: TTMSFNCKanbanBoardColumn;
       AFromItem, AToItem: TTMSFNCKanbanBoardItem);
@@ -113,19 +107,29 @@ type
     {$ELSE}
     procedure BoardKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     {$ENDIF}
-    procedure FilterChanged(Sender: TObject);
-    procedure LanesChanged(Sender: TObject);
-    procedure LimitChanged(Sender: TObject);
-    procedure NewCardClick(Sender: TObject);
-    procedure TitleChanged(Sender: TObject);
-    procedure OwnerSelected(Sender: TObject; AText: string; AItemIndex: Integer);
-    procedure PriorityChanged(Sender: TObject);
-    procedure PointsChanged(Sender: TObject);
-    procedure DueSelected(Sender: TObject; ADate: TDate);
-    procedure MoveClick(Sender: TObject);
-    procedure DeleteClick(Sender: TObject);
     procedure ToastAction(Sender: TObject; AItem: TTMSFNCToastItem);
-  public
+  protected
+    procedure DoShow; override;
+  private
+    FCards: array of TCard;
+    { the column names and work-in-progress limits of the board, as the form file has them }
+    FColumnNames: array of string;
+    FColumnLimits: array of Integer;
+    FDeleted: TCard;
+    FDeletedIndex: Integer;
+    FUpdating: Boolean;
+    procedure CreateCards;
+    procedure AddLanes;
+    procedure FillBoard;
+    function AddCardItem(AIndex: Integer): TTMSFNCKanbanBoardItem;
+    procedure UpdateCardItem(AItem: TTMSFNCKanbanBoardItem);
+    function CardOf(AItem: TTMSFNCKanbanBoardItem): Integer;
+    function CardText(AIndex: Integer): string;
+    function DoneColumn: Integer;
+    procedure UpdateTotals;
+    procedure ShowCard(AItem: TTMSFNCKanbanBoardItem);
+    procedure ApplyFilter;
+    procedure DeleteCard(AItem: TTMSFNCKanbanBoardItem);
   end;
 
 var
@@ -144,21 +148,27 @@ implementation
 {$ENDIF}
 
 const
-  ColumnNames: array[0..4] of string = ('Backlog', 'To do', 'In progress', 'Review', 'Done');
-  ColumnLimits: array[0..4] of Integer = (0, 6, 3, 2, 0);
   LaneNames: array[0..1] of string = ('Expedite', 'Planned');
   Owners: array[0..4] of string = ('Ana Ruiz', 'Ben Okafor', 'Chen Wei', 'Dana Kim', 'Erik Lund');
-  Priorities: array[0..3] of string = ('Low', 'Normal', 'High', 'Blocker');
-  ColumnDone = 4;
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.DoShow;
+var
+  I: Integer;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  inherited;
   FDeletedIndex := -1;
+  SetLength(FColumnNames, KanbanBoard.Columns.Count);
+  SetLength(FColumnLimits, KanbanBoard.Columns.Count);
+  for I := 0 to KanbanBoard.Columns.Count - 1 do
+  begin
+    FColumnNames[I] := KanbanBoard.Columns[I].HeaderText;
+    FColumnLimits[I] := KanbanBoard.Columns[I].WIPLimit;
+  end;
+  for I := Low(Owners) to High(Owners) do
+    OwnerCombo.Items.Add(Owners[I]);
+  CardToast.Position := tpsBottomRight;
   CreateCards;
-  CreateToolBar;
-  CreateDetails;
-  CreateBoard;
+  AddLanes;
   FillBoard;
   ShowCard(nil);
 end;
@@ -210,184 +220,27 @@ begin
   Add('Sign-out on every device', 'One button in the profile page.', 'security', 3, 2, 20, 0, 0, 1);
 end;
 
-procedure TForm1.CreateToolBar;
-var
-  b: TTMSFNCButton;
-begin
-  FToolBar := FLayout.AddPanel(Self, daTop, 56, 16, 0, 16, 8);
-
-  FSprint := TTMSFNCHTMLText.Create(Self);
-  FSprint.Parent := FToolBar;
-  FLayout.Place(FSprint, daLeft, 260, 12, 6, 8, 6);
-  FSprint.HorizontalTextAlign := gtaLeading;
-  FSprint.VerticalTextAlign := gtaCenter;
-  FSprint.Fill.Kind := gfkNone;
-  FSprint.Stroke.Kind := gskNone;
-
-  FProgress := TTMSFNCProgressBar.Create(Self);
-  FProgress.Parent := FToolBar;
-  FLayout.Place(FProgress, daLeft, 160, 0, 22, 16, 22);
-  FProgress.Layout.ShowValue := False;
-
-  { right to left: the last control placed on the right is the rightmost }
-  FFilter := TTMSFNCEdit.Create(Self);
-  FFilter.Parent := FToolBar;
-  FLayout.Place(FFilter, daRight, 220, 8, 12, 16, 12);
-  {$IFDEF FMX}
-  FFilter.TextPrompt := 'Filter cards';
-  FFilter.ShowClearButton := True;
-  {$ELSE}
-  FFilter.TextHint := 'Filter cards';
-  {$IFNDEF WEBLIB}
-  FFilter.ShowClearButton := True;
-  {$ENDIF}
-  {$ENDIF}
-  FLanesCheck := FLayout.AddCheck(FToolBar, 'Swimlanes', True, {$IFDEF WEBLIB}@{$ENDIF}LanesChanged);
-  FLayout.Place(FLanesCheck, daRight, 110, 8, 12, 8, 12);
-  FLimitCheck := FLayout.AddCheck(FToolBar, 'Limit work in progress', True, {$IFDEF WEBLIB}@{$ENDIF}LimitChanged);
-  FLayout.Place(FLimitCheck, daRight, 190, 8, 12, 8, 12);
-  b := FLayout.AddButton(FToolBar, 'New card', {$IFDEF WEBLIB}@{$ENDIF}NewCardClick);
-  FLayout.Place(b, daRight, 110, 8, 12, 12, 12);
-  b.Default := True;
-
-  FFilter.OnChange := {$IFDEF WEBLIB}@{$ENDIF}FilterChanged;
-end;
-
-procedure TForm1.CreateDetails;
-var
-  I: Integer;
-  row: TTMSFNCPanel;
-
-  procedure Field(AControl: TControl; AHeight: Integer);
-  begin
-    AControl.Parent := FDetailBody;
-    FLayout.Place(AControl, daTop, AHeight, 16, 0, 16, 0);
-  end;
-
-  function AddRow: TTMSFNCPanel;
-  begin
-    Result := FLayout.AddPanel(FDetailBody, daTop, 32, 16, 0, 16, 0);
-    Result.Fill.Kind := gfkNone;
-    Result.Stroke.Kind := gskNone;
-  end;
-
-begin
-  FDetails := FLayout.AddPanel(Self, daRight, 300, 0, 0, 16, 16);
-  FLayout.AddCaption(FDetails, 'Card');
-  FEmpty := FLayout.AddText(FDetails, 'Select a card to see and change its details here.', 40);
-
-  { the fields live in one panel that is shown or hidden as a whole: the order of the aligned fields stays }
-  FDetailBody := FLayout.AddPanel(FDetails, daClient, 0, 0, 0, 0, 0);
-  FDetailBody.Fill.Kind := gfkNone;
-  FDetailBody.Stroke.Kind := gskNone;
-
-  FLayout.AddCaption(FDetailBody, 'Title', 0);
-  FTitleEdit := TTMSFNCEdit.Create(Self);
-  Field(FTitleEdit, 32);
-  FTitleEdit.OnChange := {$IFDEF WEBLIB}@{$ENDIF}TitleChanged;
-
-  FLayout.AddCaption(FDetailBody, 'Owner', 12);
-  FOwnerCombo := TTMSFNCComboBox.Create(Self);
-  Field(FOwnerCombo, 32);
-  FOwnerCombo.Style := csDropDownList;
-  for I := Low(Owners) to High(Owners) do
-    FOwnerCombo.Items.Add(Owners[I]);
-  FOwnerCombo.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}OwnerSelected;
-
-  FLayout.AddCaption(FDetailBody, 'Priority', 12);
-  FPriority := TTMSFNCSegmentedControl.Create(Self);
-  Field(FPriority, 32);
-  for I := Low(Priorities) to High(Priorities) do
-    FPriority.Items.AddItem(Priorities[I]);
-  FPriority.OnChange := {$IFDEF WEBLIB}@{$ENDIF}PriorityChanged;
-
-  FLayout.AddCaption(FDetailBody, 'Story points and due date', 12);
-  row := AddRow;
-  FPoints := TTMSFNCNumberBox.Create(Self);
-  FPoints.Parent := row;
-  FLayout.Place(FPoints, daLeft, 80, 0, 0, 8, 0);
-  FPoints.Decimals := 0;
-  FPoints.MinValue := 0;
-  FPoints.MaxValue := 21;
-  FPoints.OnChange := {$IFDEF WEBLIB}@{$ENDIF}PointsChanged;
-  FDue := TTMSFNCDatePicker.Create(Self);
-  FDue.Parent := row;
-  FLayout.Place(FDue, daClient, 0, 0, 0, 0, 0);
-  FDue.OnDateSelected := {$IFDEF WEBLIB}@{$ENDIF}DueSelected;
-
-  FLayout.AddCaption(FDetailBody, 'Notes', 12);
-  FNotes := FLayout.AddText(FDetailBody, '', 40);
-
-  row := AddRow;
-  row.Margins.Top := FLayout.Size(16);
-  FMoveButton := FLayout.AddButton(row, 'Move to next column', {$IFDEF WEBLIB}@{$ENDIF}MoveClick);
-  FLayout.Place(FMoveButton, daClient, 0, 0, 0, 8, 0);
-  FDeleteButton := FLayout.AddButton(row, 'Delete', {$IFDEF WEBLIB}@{$ENDIF}DeleteClick);
-  FLayout.Place(FDeleteButton, daRight, 80, 0, 0, 0, 0);
-
-  FToast := TTMSFNCToast.Create(Self);
-  FToast.Position := tpsBottomRight;
-  FToast.OnActionClick := {$IFDEF WEBLIB}@{$ENDIF}ToastAction;
-end;
-
-procedure TForm1.CreateBoard;
-var
-  I: Integer;
-  c: TTMSFNCKanbanBoardColumn;
-begin
-  FBoard := TTMSFNCKanbanBoard.Create(Self);
-  FBoard.Parent := Self;
-  FLayout.Place(FBoard, daClient, 0, 16, 0, 16, 16);
-  FToast.Host := FBoard;
-
-  FBoard.BeginUpdate;
-  try
-    FBoard.Interaction.DragDropMode := kbdmMove;
-    FBoard.Interaction.EnforceWIPLimit := True;
-    FBoard.Interaction.MouseEditMode := kbemDoubleClick;
-    FBoard.Columns.Clear;
-    for I := Low(ColumnNames) to High(ColumnNames) do
-    begin
-      c := FBoard.Columns.Add;
-      c.HeaderText := ColumnNames[I];
-      c.WIPLimit := ColumnLimits[I];
-      c.FooterVisible := True;
-      { VCL: the column width is in pixels of the form }
-      c.Width := FLayout.Size(230);
-      c.Expandable := I = ColumnDone;
-    end;
-    AddLanes;
-  finally
-    FBoard.EndUpdate;
-  end;
-
-  FBoard.OnSelectItem := {$IFDEF WEBLIB}@{$ENDIF}BoardSelectItem;
-  FBoard.OnAfterDropItem := {$IFDEF WEBLIB}@{$ENDIF}BoardAfterDrop;
-  FBoard.OnUpdateItemText := {$IFDEF WEBLIB}@{$ENDIF}BoardUpdateItemText;
-  FBoard.OnKeyDown := {$IFDEF WEBLIB}@{$ENDIF}BoardKeyDown;
-end;
-
 procedure TForm1.AddLanes;
 var
   I: Integer;
 begin
   for I := Low(LaneNames) to High(LaneNames) do
-    FBoard.Lanes.Add.Text := LaneNames[I];
+    KanbanBoard.Lanes.Add.Text := LaneNames[I];
 end;
 
 procedure TForm1.FillBoard;
 var
   I: Integer;
 begin
-  FBoard.BeginUpdate;
+  KanbanBoard.BeginUpdate;
   try
-    for I := 0 to FBoard.Columns.Count - 1 do
-      FBoard.Columns[I].Items.Clear;
+    for I := 0 to KanbanBoard.Columns.Count - 1 do
+      KanbanBoard.Columns[I].Items.Clear;
     for I := 0 to High(FCards) do
       if FCards[I].Column >= 0 then
         AddCardItem(I);
   finally
-    FBoard.EndUpdate;
+    KanbanBoard.EndUpdate;
   end;
   ApplyFilter;
   UpdateTotals;
@@ -396,7 +249,7 @@ end;
 { the card's index is kept in Tag, which a drop carries over to the new item }
 function TForm1.AddCardItem(AIndex: Integer): TTMSFNCKanbanBoardItem;
 begin
-  Result := FBoard.Columns[FCards[AIndex].Column].Items.Add;
+  Result := KanbanBoard.Columns[FCards[AIndex].Column].Items.Add;
   Result.Tag := AIndex + 1;
   UpdateCardItem(Result);
 end;
@@ -407,6 +260,12 @@ begin
     Result := AItem.Tag - 1
   else
     Result := -1;
+end;
+
+{ the last column of the board is the done column }
+function TForm1.DoneColumn: Integer;
+begin
+  Result := KanbanBoard.Columns.Count - 1;
 end;
 
 function TForm1.CardText(AIndex: Integer): string;
@@ -422,7 +281,7 @@ begin
   begin
     due := IncDay(Date, c.Due);
     s := StringReplace(FormatDateTime('mmm d', due), ' ', '&nbsp;', []);
-    if (c.Due < 0) and (c.Column <> ColumnDone) then
+    if (c.Due < 0) and (c.Column <> DoneColumn) then
       Result := Result + '&nbsp;&nbsp;<font color="var(--error)">overdue&nbsp;' + s + '</font>'
     else
       Result := Result + '&nbsp;&nbsp;<font color="var(--text-secondary)">due&nbsp;' + s + '</font>';
@@ -441,7 +300,7 @@ begin
   AItem.Title := FCards[I].Title;
   AItem.Text := CardText(I);
   AItem.StatusKind := Kinds[FCards[I].Priority];
-  if FLanesCheck.Checked then
+  if LanesCheck.Checked then
     AItem.Lane := FCards[I].Lane
   else
     AItem.Lane := -1;
@@ -454,9 +313,9 @@ var
 begin
   done := 0;
   total := 0;
-  for I := 0 to FBoard.Columns.Count - 1 do
+  for I := 0 to KanbanBoard.Columns.Count - 1 do
   begin
-    col := FBoard.Columns[I];
+    col := KanbanBoard.Columns[I];
     pts := 0;
     for J := 0 to col.Items.Count - 1 do
     begin
@@ -470,17 +329,17 @@ begin
     col.FooterText := IntToStr(pts) + ' points';
     { a column with a limit shows count/limit by itself }
     if col.WIPLimit > 0 then
-      col.HeaderText := ColumnNames[I]
+      col.HeaderText := FColumnNames[I]
     else
-      col.HeaderText := ColumnNames[I] + '  ' + IntToStr(col.Items.Count);
+      col.HeaderText := FColumnNames[I] + '  ' + IntToStr(col.Items.Count);
     Inc(total, pts);
-    if I = ColumnDone then
+    if I = DoneColumn then
       done := pts;
   end;
-  FSprint.Text := '<b>Sprint 14 &middot; Harbor payments</b><br><font color="var(--text-secondary)">' +
+  SprintText.Text := '<b>Sprint 14 &middot; Harbor payments</b><br><font color="var(--text-secondary)">' +
     IntToStr(done) + ' of ' + IntToStr(total) + ' points done</font>';
-  FProgress.Maximum := Max(1, total);
-  FProgress.Value := done;
+  SprintProgress.Maximum := Max(1, total);
+  SprintProgress.Value := done;
 end;
 
 procedure TForm1.ApplyFilter;
@@ -489,19 +348,19 @@ var
   f: string;
   it: TTMSFNCKanbanBoardItem;
 begin
-  f := LowerCase(Trim(FFilter.Text));
-  FBoard.BeginUpdate;
+  f := LowerCase(Trim(FilterEdit.Text));
+  KanbanBoard.BeginUpdate;
   try
-    for I := 0 to FBoard.Columns.Count - 1 do
-      for J := 0 to FBoard.Columns[I].Items.Count - 1 do
+    for I := 0 to KanbanBoard.Columns.Count - 1 do
+      for J := 0 to KanbanBoard.Columns[I].Items.Count - 1 do
       begin
-        it := FBoard.Columns[I].Items[J];
+        it := KanbanBoard.Columns[I].Items[J];
         k := CardOf(it);
         it.Visible := (f = '') or ((k >= 0) and ((Pos(f, LowerCase(FCards[k].Title)) > 0) or
           (Pos(f, LowerCase(FCards[k].Tag)) > 0) or (Pos(f, LowerCase(Owners[FCards[k].Owner])) > 0)));
       end;
   finally
-    FBoard.EndUpdate;
+    KanbanBoard.EndUpdate;
   end;
 end;
 
@@ -510,23 +369,23 @@ var
   k: Integer;
 begin
   k := CardOf(AItem);
-  FEmpty.Visible := k < 0;
-  FDetailBody.Visible := k >= 0;
+  DetailsEmpty.Visible := k < 0;
+  DetailsBody.Visible := k >= 0;
   if k < 0 then
     Exit;
 
   FUpdating := True;
   try
-    FTitleEdit.Text := FCards[k].Title;
-    FOwnerCombo.ItemIndex := FCards[k].Owner;
-    FPriority.ItemIndex := FCards[k].Priority;
-    FPoints.Value := FCards[k].Points;
+    TitleEdit.Text := FCards[k].Title;
+    OwnerCombo.ItemIndex := FCards[k].Owner;
+    PrioritySegments.ItemIndex := FCards[k].Priority;
+    PointsBox.Value := FCards[k].Points;
     if FCards[k].Due <> 0 then
-      FDue.SelectedDate := IncDay(Date, FCards[k].Due)
+      DueDate.SelectedDate := IncDay(Date, FCards[k].Due)
     else
-      FDue.SelectedDate := Date;
-    FNotes.Text := FCards[k].Notes;
-    FMoveButton.Enabled := FCards[k].Column < ColumnDone;
+      DueDate.SelectedDate := Date;
+    NotesText.Text := FCards[k].Notes;
+    MoveButton.Enabled := FCards[k].Column < DoneColumn;
   finally
     FUpdating := False;
   end;
@@ -545,12 +404,18 @@ begin
   AItem.Column.Items.Delete(AItem.Index);
   ShowCard(nil);
   UpdateTotals;
-  FToast.ShowAction('Card deleted', '"' + FDeleted.Title + '" was removed from the board.', 'Undo', tskInfo);
+  CardToast.ShowAction('Card deleted', '"' + FDeleted.Title + '" was removed from the board.', 'Undo', tskInfo);
+  ShowLastAction('Deleted: ' + FDeleted.Title);
 end;
 
 procedure TForm1.BoardSelectItem(Sender: TObject; AColumn: TTMSFNCKanbanBoardColumn; AItem: TTMSFNCKanbanBoardItem);
+var
+  k: Integer;
 begin
   ShowCard(AItem);
+  k := CardOf(AItem);
+  if k >= 0 then
+    ShowLastAction('Selected: ' + FCards[k].Title);
 end;
 
 procedure TForm1.BoardAfterDrop(Sender: TObject; AFromColumn, AToColumn: TTMSFNCKanbanBoardColumn;
@@ -562,10 +427,11 @@ begin
   k := CardOf(AToItem);
   if k >= 0 then
   begin
-    if FLanesCheck.Checked then
+    if LanesCheck.Checked then
       FCards[k].Lane := Max(0, AToItem.Lane);
     { the date colour depends on the column: a done card is never overdue }
     AToItem.Text := CardText(k);
+    ShowLastAction(FCards[k].Title + ' moved to ' + FColumnNames[AToColumn.Index]);
   end;
   ShowCard(AToItem);
 end;
@@ -580,6 +446,7 @@ begin
     Exit;
   FCards[k].Title := AItem.Title;
   ShowCard(AItem);
+  ShowLastAction('Renamed to ' + FCards[k].Title);
 end;
 
 {$IFDEF FMX}
@@ -590,7 +457,7 @@ procedure TForm1.BoardKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState
 begin
   if Key = KEY_DELETE then
   begin
-    DeleteCard(FBoard.SelectedItem);
+    DeleteCard(KanbanBoard.SelectedItem);
     Key := 0;
   end
   else if Key = KEY_INSERT then
@@ -600,38 +467,38 @@ begin
   end;
 end;
 
-procedure TForm1.FilterChanged(Sender: TObject);
+procedure TForm1.FilterChange(Sender: TObject);
 begin
   ApplyFilter;
 end;
 
-procedure TForm1.LanesChanged(Sender: TObject);
+procedure TForm1.LanesChange(Sender: TObject);
 var
   I, J: Integer;
 begin
-  FBoard.BeginUpdate;
+  KanbanBoard.BeginUpdate;
   try
-    for I := 0 to FBoard.Columns.Count - 1 do
-      for J := 0 to FBoard.Columns[I].Items.Count - 1 do
-        UpdateCardItem(FBoard.Columns[I].Items[J]);
-    FBoard.Lanes.Clear;
-    if FLanesCheck.Checked then
+    for I := 0 to KanbanBoard.Columns.Count - 1 do
+      for J := 0 to KanbanBoard.Columns[I].Items.Count - 1 do
+        UpdateCardItem(KanbanBoard.Columns[I].Items[J]);
+    KanbanBoard.Lanes.Clear;
+    if LanesCheck.Checked then
       AddLanes;
   finally
-    FBoard.EndUpdate;
+    KanbanBoard.EndUpdate;
   end;
 end;
 
-procedure TForm1.LimitChanged(Sender: TObject);
+procedure TForm1.LimitChange(Sender: TObject);
 var
   I: Integer;
 begin
-  FBoard.Interaction.EnforceWIPLimit := FLimitCheck.Checked;
-  for I := 0 to FBoard.Columns.Count - 1 do
-    if FLimitCheck.Checked then
-      FBoard.Columns[I].WIPLimit := ColumnLimits[I]
+  KanbanBoard.Interaction.EnforceWIPLimit := LimitCheck.Checked;
+  for I := 0 to KanbanBoard.Columns.Count - 1 do
+    if LimitCheck.Checked then
+      KanbanBoard.Columns[I].WIPLimit := FColumnLimits[I]
     else
-      FBoard.Columns[I].WIPLimit := 0;
+      KanbanBoard.Columns[I].WIPLimit := 0;
   UpdateTotals;
 end;
 
@@ -641,7 +508,7 @@ var
   it: TTMSFNCKanbanBoardItem;
 begin
   c.Title := 'New card';
-  c.Notes := 'Describe the work, then drag the card to To do.';
+  c.Notes := 'Describe the work, then drag the card to ' + FColumnNames[1] + '.';
   c.Tag := 'triage';
   c.Owner := 0;
   c.Points := 1;
@@ -652,70 +519,75 @@ begin
   SetLength(FCards, Length(FCards) + 1);
   FCards[High(FCards)] := c;
   it := AddCardItem(High(FCards));
-  FFilter.Text := '';
+  FilterEdit.Text := '';
   ApplyFilter;
   UpdateTotals;
-  FBoard.SelectedItem := it;
+  KanbanBoard.SelectedItem := it;
   ShowCard(it);
-  FTitleEdit.SetFocus;
+  TitleEdit.SetFocus;
+  ShowLastAction('Card added to ' + FColumnNames[0]);
 end;
 
-procedure TForm1.TitleChanged(Sender: TObject);
+procedure TForm1.TitleChange(Sender: TObject);
 var
   k: Integer;
 begin
-  k := CardOf(FBoard.SelectedItem);
-  if FUpdating or (k < 0) or (Trim(FTitleEdit.Text) = '') then
+  k := CardOf(KanbanBoard.SelectedItem);
+  if FUpdating or (k < 0) or (Trim(TitleEdit.Text) = '') then
     Exit;
-  FCards[k].Title := FTitleEdit.Text;
-  FBoard.SelectedItem.Title := FCards[k].Title;
+  FCards[k].Title := TitleEdit.Text;
+  KanbanBoard.SelectedItem.Title := FCards[k].Title;
 end;
 
-procedure TForm1.OwnerSelected(Sender: TObject; AText: string; AItemIndex: Integer);
+procedure TForm1.OwnerSelect(Sender: TObject; AText: string; AItemIndex: Integer);
 var
   k: Integer;
 begin
-  k := CardOf(FBoard.SelectedItem);
+  k := CardOf(KanbanBoard.SelectedItem);
   if FUpdating or (k < 0) or (AItemIndex < 0) then
     Exit;
   FCards[k].Owner := AItemIndex;
-  UpdateCardItem(FBoard.SelectedItem);
+  UpdateCardItem(KanbanBoard.SelectedItem);
+  ShowLastAction('Owner: ' + Owners[AItemIndex]);
 end;
 
-procedure TForm1.PriorityChanged(Sender: TObject);
+procedure TForm1.PriorityChange(Sender: TObject);
 var
   k: Integer;
 begin
-  k := CardOf(FBoard.SelectedItem);
-  if FUpdating or (k < 0) or (FPriority.ItemIndex < 0) then
+  k := CardOf(KanbanBoard.SelectedItem);
+  if FUpdating or (k < 0) or (PrioritySegments.ItemIndex < 0) then
     Exit;
-  FCards[k].Priority := FPriority.ItemIndex;
-  UpdateCardItem(FBoard.SelectedItem);
+  FCards[k].Priority := PrioritySegments.ItemIndex;
+  UpdateCardItem(KanbanBoard.SelectedItem);
+  ShowLastAction('Priority: ' + PrioritySegments.Items[PrioritySegments.ItemIndex].Text);
 end;
 
-procedure TForm1.PointsChanged(Sender: TObject);
+procedure TForm1.PointsChange(Sender: TObject);
 var
   k: Integer;
 begin
-  k := CardOf(FBoard.SelectedItem);
+  k := CardOf(KanbanBoard.SelectedItem);
   if FUpdating or (k < 0) then
     Exit;
-  FCards[k].Points := Round(FPoints.Value);
-  UpdateCardItem(FBoard.SelectedItem);
+  FCards[k].Points := Round(PointsBox.Value);
+  UpdateCardItem(KanbanBoard.SelectedItem);
   UpdateTotals;
+  ShowLastAction('Story points: ' + IntToStr(FCards[k].Points));
 end;
 
-procedure TForm1.DueSelected(Sender: TObject; ADate: TDate);
+procedure TForm1.DueSelect(Sender: TObject; ADate: TDate);
 var
   k: Integer;
 begin
-  k := CardOf(FBoard.SelectedItem);
+  k := CardOf(KanbanBoard.SelectedItem);
   if FUpdating or (k < 0) then
     Exit;
   FCards[k].Due := DaysBetween(Date, ADate);
   if ADate < Date then
     FCards[k].Due := -FCards[k].Due;
-  UpdateCardItem(FBoard.SelectedItem);
+  UpdateCardItem(KanbanBoard.SelectedItem);
+  ShowLastAction('Due date: ' + FormatDateTime('mmm d', ADate));
 end;
 
 procedure TForm1.MoveClick(Sender: TObject);
@@ -723,28 +595,30 @@ var
   it, nw: TTMSFNCKanbanBoardItem;
   col: Integer;
 begin
-  it := FBoard.SelectedItem;
-  if not Assigned(it) or (it.Column.Index >= ColumnDone) then
+  it := KanbanBoard.SelectedItem;
+  if not Assigned(it) or (it.Column.Index >= DoneColumn) then
     Exit;
   col := it.Column.Index + 1;
-  if FLimitCheck.Checked and (ColumnLimits[col] > 0) and (FBoard.Columns[col].Items.Count >= ColumnLimits[col]) then
+  if LimitCheck.Checked and (FColumnLimits[col] > 0) and (KanbanBoard.Columns[col].Items.Count >= FColumnLimits[col]) then
   begin
-    FToast.ShowWarning('Column is full', ColumnNames[col] + ' holds at most ' + IntToStr(ColumnLimits[col]) +
+    CardToast.ShowWarning('Column is full', FColumnNames[col] + ' holds at most ' + IntToStr(FColumnLimits[col]) +
       ' cards. Finish one first.');
+    ShowLastAction(FColumnNames[col] + ' is full');
     Exit;
   end;
-  nw := FBoard.Columns[col].Items.Add;
+  nw := KanbanBoard.Columns[col].Items.Add;
   nw.Assign(it);
   it.Column.Items.Delete(it.Index);
   UpdateTotals;
   nw.Text := CardText(CardOf(nw));
-  FBoard.SelectedItem := nw;
+  KanbanBoard.SelectedItem := nw;
   ShowCard(nw);
+  ShowLastAction(FCards[CardOf(nw)].Title + ' moved to ' + FColumnNames[col]);
 end;
 
 procedure TForm1.DeleteClick(Sender: TObject);
 begin
-  DeleteCard(FBoard.SelectedItem);
+  DeleteCard(KanbanBoard.SelectedItem);
 end;
 
 procedure TForm1.ToastAction(Sender: TObject; AItem: TTMSFNCToastItem);
@@ -758,8 +632,9 @@ begin
   FDeletedIndex := -1;
   ApplyFilter;
   UpdateTotals;
-  FBoard.SelectedItem := it;
+  KanbanBoard.SelectedItem := it;
   ShowCard(it);
+  ShowLastAction('Restored: ' + FDeleted.Title);
 end;
 
 end.

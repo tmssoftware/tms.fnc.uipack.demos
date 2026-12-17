@@ -10,7 +10,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 
 | Demo | State | Compile FMX / VCL (win32, win64) / WEB | Clip check FMX + VCL, 96 + 144 |
 |---|---|---|---|
-| Kanban Board | open | | |
+| Kanban Board | done | ok / ok / ok | 24 windows, 0 clipped; 'cut by the surface' only for cards at the scroll edge of a column and the Also-see line |
 | ListBox | open | | |
 | ListView | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | Repeater | done | ok / ok / ok | 24 windows, 0 clipped (About-pane "Also see" line only, see Findings) |
@@ -27,6 +27,14 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
   has an "Also see" section shows it.
 - FMX: `TTMSFNCAvatar` publishes its own `Size` (a preset), which hides `TControl.Size`: a form file cannot hold
   `Size.Width` / `Size.Height` for an avatar (AutoSize and the preset give the size).
+
+- Kanban Board (R-52, control bug, not fixed): with swimlanes on, a white strip shows behind the column scroll bars and the
+  cards sit left of their lane header. In the clip check at 144 PPI the lane headers ("Expedite (1)", "Planned (1)") and
+  cards in a lane report "cut by the surface" with 0 px visible.
+- Kanban Board: the clip check lists cards at the scroll edge of a column as "cut by the surface" (a scrolled list shows
+  half a card at its edge); no text or control is clipped.
+- FMX names the placeholder of `TTMSFNCEdit` `TextPrompt`, VCL and WEB `TextHint` (WEB does not know `TextPrompt`): the
+  form generator writes `TextPrompt` and renames it for the DFM.
 
 ## Lessons
 

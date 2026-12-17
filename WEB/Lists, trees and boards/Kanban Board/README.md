@@ -8,7 +8,7 @@ with a double click or F2, a details pane that edits the selected card and Delet
 
 ## Controls
 
-`TTMSFNCKanbanBoard`, `TTMSFNCEdit`, `TTMSFNCColorPicker`, `TTMSFNCComboBox`, `TTMSFNCDatePicker`, `TTMSFNCKanbanBoardDatabaseAdapter`, `TTMSFNCNumberBox`, `TTMSFNCProgressBar`
+`TTMSFNCKanbanBoard`, `TTMSFNCButton`, `TTMSFNCEdit`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCDatePicker`, `TTMSFNCNumberBox`, `TTMSFNCProgressBar`
 
 ## Same family: Lists, trees and boards
 
