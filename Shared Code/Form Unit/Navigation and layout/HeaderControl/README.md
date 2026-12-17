@@ -6,7 +6,7 @@ Column headers to resize, drag into another order, sort and size to their conten
 
 ## Controls
 
-`TTMSFNCHeaderControl`
+`TTMSFNCHeaderControl`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 

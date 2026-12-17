@@ -1,76 +1,348 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - HeaderControl'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'HeaderControl'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Column headers to resize, move, sort and size to their content, with a fixed first section'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SortCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'HeaderControl'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Column headers to resize, drag into another order, sort and size to their content; a fixed first section and a stretched last one'
+      Text = '<b>Sorting on click</b>'
+    end
+    object NoSortRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Sort'
+      Text = 'None'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SortRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Sort'
+      Text = 'Ascending, descending'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TriStateRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Sort'
+      Text = 'Ascending, descending, none'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SectionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sections</b>'
+    end
+    object ResizeCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Resize by dragging the border'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MoveCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Move by dragging the section'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object StretchCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Stretch the last section'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FixedCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Fixed first section in the table'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ScrollLeftButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 296.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Scroll the table left'
+      OnClick = ScrollLeftClick
+    end
+    object ScrollRightButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Scroll the table right'
+      OnClick = ScrollRightClick
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object FilesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Files</b>'
+    end
+    object FilesHeader: TTMSFNCHeaderControl
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Sections = <
+        item
+          Text = 'Name'
+          Width = 220
+          SortIndicator = hsiAscending
+        end
+        item
+          Text = 'Date modified'
+          Width = 150
+        end
+        item
+          Text = 'Type'
+          Width = 120
+        end
+        item
+          Text = 'Size'
+          Width = 100
+          Alignment = gtaTrailing
+        end>
+      SortMode = hsmSingle
+      StretchLastSection = True
+      OnSectionClick = SectionClick
+      OnSectionResized = SectionResized
+      OnSectionMoved = SectionMoved
+      OnSortChanged = SortChanged
+      OnSectionAutoSize = SectionAutoSize
+    end
+    object FilesRows: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 100.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Budget 2026.xlsx &nbsp; 28/10/2026 &nbsp; Spreadsheet &nbsp; 48 KB<br>Contract draft.pdf &nbsp; 30/10/2026 &nbsp; PDF &nbsp; 1.4 MB<br>Logo.png &nbsp; 14/10/2026 &nbsp; Image &nbsp; 126 KB<br>Release notes.docx &nbsp; 05/11/2026 &nbsp; Document &nbsp; 212 KB<br>'
+    end
+    object TableCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 194.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Table wider than its window</b>'
+    end
+    object TableHeader: TTMSFNCHeaderControl
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 222.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Sections = <
+        item
+          Text = '#'
+          Width = 48
+          Alignment = gtaCenter
+          AllowMove = False
+          Fixed = True
+        end
+        item
+          Text = 'Customer'
+          Width = 220
+        end
+        item
+          Text = 'City'
+          Width = 160
+        end
+        item
+          Text = 'Country'
+          Width = 140
+        end
+        item
+          Text = 'Revenue'
+          Width = 140
+          Alignment = gtaTrailing
+          SortIndicator = hsiDescending
+        end
+        item
+          Text = 'Orders'
+          Width = 100
+          Alignment = gtaTrailing
+        end
+        item
+          Text = 'Notes'
+          Width = 240
+        end>
+      SortMode = hsmSingle
+      StretchLastSection = True
+      OnSectionClick = SectionClick
+      OnSectionResized = SectionResized
+      OnSectionMoved = SectionMoved
+      OnSortChanged = SortChanged
+    end
+    object TableNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 268.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The scroll buttons on the left change OffsetX: an application sets it from the horizontal scroll position of the grid or list under the header.'
+    end
   end
 end
