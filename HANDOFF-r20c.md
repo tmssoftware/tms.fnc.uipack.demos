@@ -1,8 +1,8 @@
 <!-- HANDOFF-r20c.md of demos, branch work/r20c -->
 # HANDOFF - lane R20c: older demos on the demo frame, part 3 (R-20)
 
-Engine: Claude (Opus 5.5, medium). Branch `work/r20c` in `E:/Delphi/tms.fnc.uipack.demos-theming-r20c`, from -rev
-531d84d. Not pushed, not merged. Hand-over material: keep this file out of the merge.
+Engine: Claude (Opus 5.5, medium). Branch `work/r20c` in `E:/Delphi/tms.fnc.uipack.demos-theming-r20c`, rebased on
+-rev `work/revision` 46acd36 (part 3). Not pushed, not merged. Hand-over material: keep this file out of the merge.
 
 Groups: Lists, trees and boards; Master-detail; Messages and feedback; Navigation and layout; Planning and time;
 Start here; Theming and styles. Recipe and scripts as lane R20a (handoff-r20a.md); this lane's copies are in the
@@ -16,19 +16,26 @@ Compile = D13 FMX win32 + win64 / VCL win32 + win64 / WEB. Click = democheck at 
 
 | Demo | Compile FMX / VCL / WEB | Click 96 + 144 | WEB run | Commit |
 |---|---|---|---|---|
-| TileList | ok / ok / ok | 0 errors, 0 warnings | ok, 14 tiles | e4c194d |
-| ProgressBar and Rating | ok / ok / ok | 0 errors, 0 warnings | ok | b2183fb |
-| Timeline Positions | ok / ok / ok | 0 errors, 0 warnings | ok | 4e462f5 |
-| NavigationPanel | ok / ok / n/a | 0 errors; warn: the code-built section panels lie outside the collapsed container in compact mode (the walk switches compact mode on), Tab stays in the grid | n/a (no WEB) | 1cfd852 |
-| Database Adapter Detail | ok / ok / n/a | 0 errors, 0 warnings (info: shell execute Export.pdf, the export button) | n/a (no WEB) | cbc93da |
-| TreeView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 31d628a |
-| TableView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 31975dc |
-| Planner | ok / ok / n/a | 0 errors, 0 warnings (info: the hint text lies outside the settings panel in the small window) | n/a (no WEB) | 1ff8e72 |
-| Calendar and DatePicker | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | cd54ce1 |
-| TabSet and PageControl | ok / ok / n/a | 0 errors; warn: Tab stays in the data grid | n/a (no WEB) | 22ab437 |
-| TaskDialog | ok / ok / n/a | 0 errors; VCL 0 warnings, FMX warn: the walk cannot close the FMX task dialog window (a form of its own) | n/a (no WEB) | 491027c |
-| SearchList | ok / ok / n/a | 0 errors; VCL warn: Tab stays in the car list | n/a (no WEB) | 99a3669 |
-| Timeline Custom Drawing | ok / ok / ok | 0 errors, 0 warnings | ok (0 exceptions, 0 console errors) | 8581be5 |
+| TileList | ok / ok / ok | 0 errors, 0 warnings | ok, 14 tiles | 9e15029 |
+| ProgressBar and Rating | ok / ok / ok | 0 errors, 0 warnings | ok | ad3348d |
+| Timeline Positions | ok / ok / ok | 0 errors, 0 warnings | ok | 07e8cf8 |
+| NavigationPanel | ok / ok / n/a | 0 errors; warn: the code-built section panels lie outside the collapsed container in compact mode (the walk switches compact mode on), Tab stays in the grid | n/a (no WEB) | e69747f |
+| Database Adapter Detail | ok / ok / n/a | 0 errors, 0 warnings (info: shell execute Export.pdf, the export button) | n/a (no WEB) | eba155d |
+| TreeView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 614b2c4 |
+| TableView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 00e7b12 |
+| Planner | ok / ok / n/a | 0 errors, 0 warnings (info: the hint text lies outside the settings panel in the small window) | n/a (no WEB) | 019b6a5 |
+| Calendar and DatePicker | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | ad21626 |
+| TabSet and PageControl | ok / ok / n/a | 0 errors; warn: Tab stays in the data grid | n/a (no WEB) | 2c55d5a |
+| TaskDialog | ok / ok / n/a | 0 errors; VCL 0 warnings, FMX warn: the walk cannot close the FMX task dialog window (a form of its own) | n/a (no WEB) | 53ac55a |
+| SearchList | ok / ok / n/a | 0 errors; VCL warn: Tab stays in the car list | n/a (no WEB) | 7b8cdeb |
+| Timeline Custom Drawing | ok / ok / ok | 0 errors, 0 warnings | ok (0 exceptions, 0 console errors) | 1dcbbbd |
+| TreeView Database Adapter | ok / ok / ok | 0 errors, 0 warnings | ok | 8e4b71d |
+| Planner Database Adapter | ok / ok / ok | 0 errors, 0 warnings (info: shell execute of the exported PDF) | ok | e493194 |
+| Planner TV Guide | ok / ok / ok | 0 errors, 0 warnings | ok (tvguide.json next to the page) | 2831ae0 |
+| Timeline Database Adapter | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 10f1e66 |
+| Timeline Timetable | ok / n/a / n/a (FMX only) | 24 errors "List index out of bounds (0)" outside the steps, the same in the original -rev demo (component, not the move); the new Connect button was left out | n/a | be72c37 |
+| Theming in Code | ok / ok / n/a | FMX 0 errors (info: small window, list outside the settings panel); VCL ends at start with EPNGOutMemory, the same in the original -rev demo | n/a | c775e7f |
+| Styles | ok / ok / n/a | FMX 0 errors, 0 warnings; VCL ends at start with "Unable to load styles: WINDOWS10,WINDOWSDARK", the same in the original -rev demo | n/a | a099bcc |
 
 LCL twins keep their own LCL form, as in part 1.
 
@@ -43,16 +50,30 @@ LCL twins keep their own LCL form, as in part 1.
 
 ## Left (my groups), with notes
 
-Not started: Ribbon (L; a TTMSFNCRibbonForm: the ribbon is the window's own title bar and caption, so on the frame it
-would sit inside the content area; recommended: keep it its own window like the Showcase, decision for the
-coordinator), TreeView Database Adapter (L), Chat Client and Chat Server (M; Indy TCP on FMX / VCL and a VCL
-WebSocket server under WEB: run the click with the network actions left out), Planner Database Adapter (L), Planner TV
-Guide (L), Timeline Database Adapter (M), Timeline Timetable (M, FMX only), Styles (L), Theming in Code (S, its own
-theme manager vs the frame's switch).
-Decided by the coordinator: FNC Showcase and Theming Dashboard stay their own windows; the LCL-only rows stay; Timeline
-Custom Drawing uses the FMX design on every framework (done).
+Not started: Chat Client and Chat Server (M; Indy TCP on FMX / VCL, near-identical units, so one shared form each is
+easy; the WEB client talks to `WEB/.../Chat Server`, a Win32 VCL WebSocket server, not a WEB project). The server
+listens at start: the click check needs the network actions left out (no skip option used yet).
+Decided by the coordinator: FNC Showcase, Theming Dashboard and Ribbon stay their own windows; the LCL-only rows stay;
+Timeline Custom Drawing uses the FMX design on every framework (done).
 
 ## Findings
+
+B12 "WEB Chat Server DemoServer.dproj has no TMSWebHTMLFile": not a defect of the demo. `WEB/Messages and
+feedback/Chat Server` is the Win32 VCL WebSocket server (FrameworkType VCL, WEBLib.WebSocketServer.pas over Indy-free
+sockets) that the WEB Chat Client connects to; it has no page, and democheck classifies it as VCL from its .dproj. The
+harness `tools/rewire.py` takes the framework from the folder (WEB) and asserts a TMSWebHTMLFile: it should take it
+from the .dproj as democheck.py does (line 150). Adding a TMSWebHTMLFile to a VCL project would be wrong; left as is.
+
+Part 3: TreeView Database Adapter, Planner Database Adapter, Planner TV Guide and Styles were code-built: now the
+controls, the adapters (field mapping included where the dataset is in the form) and the settings are in the designer;
+data that differs per framework (TFDMemTable / TClientDataSet / TWebClientDataSet) stays created in code. Planner
+Database Adapter: the VCL avatars (eight SVG resources) gave way to the bitmap container streamed in the form (the WEB
+one, PNG), the eight .svg files and their RcItems were removed; the bookings are a const table; the PDF export is one
+routine for all frameworks (WEB: Roboto from the font cache, as before). Planner TV Guide: the channel / show classes
+were dropped, the JSON goes straight into the planner. Timeline Database Adapter and Timetable: the dataset's
+FieldDefs and the adapter's field mapping are in the form. Theming in Code: the Acme switch moved from the header to
+the settings and keeps the frame's light / dark mode. Styles: the --self-check mode for the harness stays; the
+harness demos/styles_check.py still writes to `FMX/Styles/output` (the pre-family path), so it is stale anyway.
 
 TableView: the "Check boxes on the items" setting was dropped (Edit already shows the check boxes); the bitmap
 container is linked in the form so the car logos show. Calendar and DatePicker: the right calendar's "Own colors" off
@@ -85,5 +106,9 @@ section panels hide with the container in compact mode).
   `*-<demo>*` (check.sh fixed).
 - A Python edit that inserts a block into a CRLF unit must write CRLF itself; git's "LF will be replaced" warning on
   commit is the sign (Timeline Positions, amended).
+
+- rewire.py (scratchpad) now also takes a project that already points at its shared UDemo (any path, with or without
+  the {Form1} comment, self-closing DCCReference).
+- Before blaming a move for a click error, click the original in the -rev worktree (read only, own --out/--work).
 
 Scratchpad `r20c/` keeps the scripts for the next lane; its `out/` and `work/` build folders were removed.
