@@ -6,7 +6,7 @@ Files and folders in icon, list and report views: sortable columns, groups, chec
 
 ## Controls
 
-`TTMSFNCListView`
+`TTMSFNCListView`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: Lists, trees and boards
 

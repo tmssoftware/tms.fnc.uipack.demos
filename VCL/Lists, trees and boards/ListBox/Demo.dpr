@@ -2,8 +2,9 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
-  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\ListBox\UDemo.pas';
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\ListBox\UDemo.pas' {Form1};
 
 {$R *.res}
 

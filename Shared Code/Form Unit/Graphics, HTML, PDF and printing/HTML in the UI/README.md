@@ -6,7 +6,7 @@ HTML with CSS in an HTML text, in list box items and in grid cells; theme colour
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCHTMLEditor`, `TTMSFNCKanbanBoard`, `TTMSFNCListBox`
+`TTMSFNCRadioButton`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGrid`, `TTMSFNCHTMLEditor`, `TTMSFNCKanbanBoard`, `TTMSFNCListBox`
 
 ## Same family: Graphics, HTML, PDF and printing
 

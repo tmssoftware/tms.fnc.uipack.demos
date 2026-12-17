@@ -20,53 +20,76 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Data.DB,
   FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCTabSet, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
-  VCL.TMSFNCTreeViewDatabaseAdapter,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCDataNavigator, VCL.TMSFNCDataTools, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton,
+  VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCTabSet, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView,
+  VCL.TMSFNCTreeView, VCL.TMSFNCTreeViewDatabaseAdapter, VCL.TMSFNCDataGrid, VCL.TMSFNCDataNavigator,
+  VCL.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  Data.DB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Forms, FMX.Controls, Data.DB,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCTabSet, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
-  FMX.TMSFNCTreeViewDatabaseAdapter,
-  FMX.TMSFNCDataGrid, FMX.TMSFNCDataNavigator, FMX.TMSFNCDataTools, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton,
+  FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCTabSet, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView,
+  FMX.TMSFNCTreeView, FMX.TMSFNCTreeViewDatabaseAdapter, FMX.TMSFNCDataGrid, FMX.TMSFNCDataNavigator,
+  FMX.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, DB, WEBLib.DB, WEBLib.CDS,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB, WEBLib.DB, WEBLib.CDS,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCTabSet, WEBLib.TMSFNCTreeViewData,
-  WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCTreeView, WEBLib.TMSFNCTreeViewDatabaseAdapter, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataNavigator,
-  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCTreeView, WEBLib.TMSFNCTreeViewDatabaseAdapter, WEBLib.TMSFNCDataGrid,
+  WEBLib.TMSFNCDataNavigator, WEBLib.TMSFNCDataTools,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
+  {$IFDEF WEBLIB}
+  TDemoDataSet = TWebClientDataSet;
+  {$ELSE}
+  TDemoDataSet = TFDMemTable;
+  {$ENDIF}
+
+  TForm1 = class(TDemoFrameForm)
+    OptionsCaption: TTMSFNCHTMLText;
+    EditCheck: TTMSFNCCheckBox;
+    CheckCheck: TTMSFNCCheckBox;
+    ReparentCheck: TTMSFNCCheckBox;
+    ReorderCheck: TTMSFNCCheckBox;
+    SyncCheck: TTMSFNCCheckBox;
+    LoadingCaption: TTMSFNCHTMLText;
+    OnExpandCheck: TTMSFNCCheckBox;
+    CollapsedRadio: TTMSFNCRadioButton;
+    FirstLevelRadio: TTMSFNCRadioButton;
+    AllRadio: TTMSFNCRadioButton;
+    HeadersCheck: TTMSFNCCheckBox;
+    SettingsNote: TTMSFNCHTMLText;
+    ContentTabs: TTMSFNCTabSet;
+    CatalogPage: TTMSFNCPanel;
+    CatalogNavigator: TTMSFNCDataNavigator;
+    CatalogBar: TTMSFNCPanel;
+    AddChildButton: TTMSFNCButton;
+    AddRootButton: TTMSFNCButton;
+    DeleteButton: TTMSFNCButton;
+    CatalogTree: TTMSFNCTreeView;
+    OrdersPage: TTMSFNCPanel;
+    LinesGrid: TTMSFNCDataGrid;
+    OrdersTree: TTMSFNCTreeView;
+    procedure SettingChange(Sender: TObject);
+    procedure TabChange(Sender: TObject; APreviousTabIndex, ACurrentTabIndex: Integer);
+    procedure AddChildClick(Sender: TObject);
+    procedure AddRootClick(Sender: TObject);
+    procedure DeleteClick(Sender: TObject);
+    procedure CatalogDataChange(Sender: TObject; Field: TField);
+    procedure CatalogNewRecord(DataSet: TDataSet);
+  protected
+    procedure DoShow; override;
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FTabs: TTMSFNCTabSet;
-    FPages: array[0..1] of TTMSFNCPanel;
     FCatalog: TDemoDataSet;
     FVendors: TDemoDataSet;
     FCatalogSource: TDataSource;
@@ -76,35 +99,15 @@ type
     FOrdersSource: TDataSource;
     FLines: TDemoDataSet;
     FLinesSource: TDataSource;
-    FCatalogTree: TTMSFNCTreeView;
-    FNavigator: TTMSFNCDataNavigator;
-    FOrdersTree: TTMSFNCTreeView;
-    FLinesGrid: TTMSFNCDataGrid;
-    FEditCheck: TTMSFNCCheckBox;
-    FCheckCheck: TTMSFNCCheckBox;
-    FReparentCheck: TTMSFNCCheckBox;
-    FReorderCheck: TTMSFNCCheckBox;
-    FSyncCheck: TTMSFNCCheckBox;
-    FOnExpandCheck: TTMSFNCCheckBox;
-    FHeadersCheck: TTMSFNCCheckBox;
-    FExpandRadios: array[0..2] of TTMSFNCRadioButton;
-    FStatus: TTMSFNCHTMLText;
     FNextID: Integer;
+    function NewDataSet: TDemoDataSet;
+    procedure OpenDataSet(ADataSet: TDemoDataSet);
+    function NewSource(ADataSet: TDataSet): TDataSource;
     procedure AddItem(AID, AParentID, AOrder: Integer; const AName: string; APrice: Double; AStock: Integer;
       AActive: Boolean);
     procedure CreateData;
-    procedure CreateSettings;
-    procedure CreatePages;
     procedure BindTrees;
     procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure TabChanged(Sender: TObject; APreviousTabIndex, ACurrentTabIndex: Integer);
-    procedure AddChildClick(Sender: TObject);
-    procedure AddRootClick(Sender: TObject);
-    procedure DeleteClick(Sender: TObject);
-    procedure CatalogDataChange(Sender: TObject; Field: TField);
-    procedure CatalogNewRecord(DataSet: TDataSet);
-  public
   end;
 
 var
@@ -122,17 +125,44 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  inherited;
   CreateData;
-  CreateSettings;
-  CreatePages;
   BindTrees;
   ApplySettings;
 end;
 
-{ data }
+{ the datasets are in memory: the demo needs no database }
+function TForm1.NewDataSet: TDemoDataSet;
+begin
+  Result := TDemoDataSet.Create(Self);
+end;
+
+procedure TForm1.OpenDataSet(ADataSet: TDemoDataSet);
+begin
+  { an empty in-memory dataset with the field definitions (WEB: opening it creates it) }
+  {$IFDEF WEBLIB}
+  ADataSet.Active := True;
+  {$ELSE}
+  ADataSet.CreateDataSet;
+  ADataSet.LogChanges := False;
+  {$ENDIF}
+end;
+
+function TForm1.NewSource(ADataSet: TDataSet): TDataSource;
+begin
+  {$IFDEF WEBLIB}
+  Result := TWebDataSource.Create(Self);
+  {$ELSE}
+  Result := TDataSource.Create(Self);
+  {$ENDIF}
+  Result.DataSet := ADataSet;
+end;
+
+const
+  { the width of the name column of the catalog tree, in pixels }
+  CatalogNameWidth = 240;
 
 procedure TForm1.AddItem(AID, AParentID, AOrder: Integer; const AName: string; APrice: Double; AStock: Integer;
   AActive: Boolean);
@@ -166,16 +196,16 @@ var
   lookup: TStringField;
 begin
   { the vendors a product comes from: the lookup table of the Vendor column }
-  FVendors := FLayout.NewDataSet;
+  FVendors := NewDataSet;
   FVendors.FieldDefs.Add('VendorID', ftInteger);
   FVendors.FieldDefs.Add('Name', ftString, 30);
-  FLayout.OpenDataSet(FVendors);
+  OpenDataSet(FVendors);
   FVendors.AppendRecord([1, 'TMS software']);
   FVendors.AppendRecord([2, 'Partner network']);
   FVendors.AppendRecord([3, 'Reseller']);
 
   { a self-referencing table: categories and the products under them }
-  FCatalog := FLayout.NewDataSet;
+  FCatalog := NewDataSet;
   FCatalog.FieldDefs.Add('ID', ftInteger);
   FCatalog.FieldDefs.Add('ParentID', ftInteger);
   FCatalog.FieldDefs.Add('SortOrder', ftInteger);
@@ -196,7 +226,7 @@ begin
   lookup.LookupKeyFields := 'VendorID';
   lookup.LookupResultField := 'Name';
   lookup.DataSet := FCatalog;
-  FLayout.OpenDataSet(FCatalog);
+  OpenDataSet(FCatalog);
   AddItem(1, 0, 1, 'Components', 0, -1, True);
   AddItem(2, 1, 1, 'FNC UI Pack', 295, 120, True);
   AddItem(3, 1, 2, 'FNC Core', 0, 500, True);
@@ -213,16 +243,16 @@ begin
   AddItem(14, 11, 3, 'Priority support', 495, 50, False);
   FNextID := 100;
   FCatalog.First;
-  FCatalogSource := FLayout.NewSource(FCatalog);
+  FCatalogSource := NewSource(FCatalog);
   FCatalogSource.OnDataChange := {$IFDEF WEBLIB}@{$ENDIF}CatalogDataChange;
   FCatalog.OnNewRecord := {$IFDEF WEBLIB}@{$ENDIF}CatalogNewRecord;
 
   { customers, their orders and the order lines, linked by CustNo and OrderNo }
-  FCustomers := FLayout.NewDataSet;
+  FCustomers := NewDataSet;
   FCustomers.FieldDefs.Add('CustNo', ftInteger);
   FCustomers.FieldDefs.Add('Company', ftString, 40);
   FCustomers.FieldDefs.Add('City', ftString, 30);
-  FLayout.OpenDataSet(FCustomers);
+  OpenDataSet(FCustomers);
   customers := TTMSFNCSampleData.Customers;
   for I := 0 to Length(customers) - 1 do
   begin
@@ -233,22 +263,22 @@ begin
     FCustomers.Post;
   end;
   FCustomers.First;
-  FCustomersSource := FLayout.NewSource(FCustomers);
+  FCustomersSource := NewSource(FCustomers);
 
-  FOrders := FLayout.NewDataSet;
+  FOrders := NewDataSet;
   FOrders.FieldDefs.Add('OrderNo', ftInteger);
   FOrders.FieldDefs.Add('CustNo', ftInteger);
   FOrders.FieldDefs.Add('SaleDate', ftDate);
   FOrders.FieldDefs.Add('Total', ftFloat);
   FOrders.FieldDefs.Add('Status', ftString, 20);
-  FLayout.OpenDataSet(FOrders);
+  OpenDataSet(FOrders);
 
-  FLines := FLayout.NewDataSet;
+  FLines := NewDataSet;
   FLines.FieldDefs.Add('OrderNo', ftInteger);
   FLines.FieldDefs.Add('Item', ftString, 40);
   FLines.FieldDefs.Add('Quantity', ftInteger);
   FLines.FieldDefs.Add('Price', ftFloat);
-  FLayout.OpenDataSet(FLines);
+  OpenDataSet(FLines);
 
   orders := TTMSFNCSampleData.Orders;
   for I := 0 to Length(orders) - 1 do
@@ -279,127 +309,48 @@ begin
   end;
   FOrders.First;
   FLines.First;
-  FOrdersSource := FLayout.NewSource(FOrders);
-  FLinesSource := FLayout.NewSource(FLines);
-end;
-
-{ user interface }
-
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'DataOptions.Options');
-  FEditCheck := FLayout.AddCheck(FSettings, 'Edit in place (taoEdit)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FCheckCheck := FLayout.AddCheck(FSettings, 'Check box writes Active (taoCheck)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FReparentCheck := FLayout.AddCheck(FSettings, 'Drag onto a node moves it (taoReparent)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FReorderCheck := FLayout.AddCheck(FSettings, 'Drag between siblings reorders (taoReorder)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FSyncCheck := FLayout.AddCheck(FSettings, 'Selection follows the record (taoSyncSelection)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Loading');
-  FOnExpandCheck := FLayout.AddCheck(FSettings, 'Load children when a node expands', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FExpandRadios[0] := FLayout.AddRadio(FSettings, 'Collapsed', 'Expand', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FExpandRadios[1] := FLayout.AddRadio(FSettings, 'Expand the first level', 'Expand', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FExpandRadios[2] := FLayout.AddRadio(FSettings, 'Expand everything', 'Expand', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FHeadersCheck := FLayout.AddCheck(FSettings, 'Caption row per level (LevelHeaders)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FStatus := FLayout.AddText(FSettings, 'Deleting a category moves its products to its parent ' +
-    '(DeleteChildrenMode of the internal adapter).', 48);
-end;
-
-procedure TForm1.CreatePages;
-var
-  I: Integer;
-  bar: TTMSFNCPanel;
-  b: TTMSFNCButton;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  FTabs := TTMSFNCTabSet.Create(Self);
-  FTabs.Parent := FContent;
-  FLayout.Place(FTabs, daTop, 36, 0, 0, 0, 0);
-  FTabs.Tabs.Clear;
-  FTabs.Tabs.Add.Text := 'Catalog';
-  FTabs.Tabs.Add.Text := 'Customers and orders';
-  FTabs.ActiveTabIndex := 0;
-  FTabs.OnChangeTab := {$IFDEF WEBLIB}@{$ENDIF}TabChanged;
-
-  for I := 0 to 1 do
-  begin
-    FPages[I] := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-    FPages[I].Fill.Kind := gfkNone;
-    FPages[I].Stroke.Kind := gskNone;
-    FPages[I].Visible := I = 0;
-  end;
-
-  { page 1: the catalog tree with a data navigator on the same data source }
-  FNavigator := TTMSFNCDataNavigator.Create(Self);
-  FNavigator.Parent := FPages[0];
-  FLayout.Place(FNavigator, daBottom, 36, 0, 8, 0, 0);
-  FNavigator.DataSource := FCatalogSource;
-  FNavigator.VisibleButtons := [dnbFirst, dnbPrior, dnbNext, dnbLast, dnbDelete];
-
-  { the record buttons above the tree they act on (in the settings column they fell below the form) }
-  bar := FLayout.AddPanel(FPages[0], daTop, 40, 0, 0, 0, 4);
-  bar.Fill.Kind := gfkNone;
-  bar.Stroke.Kind := gskNone;
-  b := FLayout.AddButton(bar, 'Add a child', {$IFDEF WEBLIB}@{$ENDIF}AddChildClick);
-  FLayout.Place(b, daLeft, 120, 0, 4, 8, 4);
-  b := FLayout.AddButton(bar, 'Add a root category', {$IFDEF WEBLIB}@{$ENDIF}AddRootClick);
-  FLayout.Place(b, daLeft, 170, 0, 4, 8, 4);
-  b := FLayout.AddButton(bar, 'Delete the selected node', {$IFDEF WEBLIB}@{$ENDIF}DeleteClick);
-  FLayout.Place(b, daLeft, 190, 0, 4, 8, 4);
-
-  FCatalogTree := TTMSFNCTreeView.Create(Self);
-  FCatalogTree.Parent := FPages[0];
-  FLayout.Place(FCatalogTree, daClient, 0, 0, 8, 0, 0);
-  FCatalogTree.Interaction.DragDropMode := tdmMove;
-  FCatalogTree.Interaction.MultiSelect := True;
-
-  { page 2: customers and orders as levels, the lines of the selected order in a grid }
-  FLinesGrid := TTMSFNCDataGrid.Create(Self);
-  FLinesGrid.Parent := FPages[1];
-  FLayout.Place(FLinesGrid, daRight, 300, 8, 8, 0, 0);
-  FLinesGrid.Options.Editing.Enabled := False;
-
-  FOrdersTree := TTMSFNCTreeView.Create(Self);
-  FOrdersTree.Parent := FPages[1];
-  FLayout.Place(FOrdersTree, daClient, 0, 0, 8, 0, 0);
+  FOrdersSource := NewSource(FOrders);
+  FLinesSource := NewSource(FLines);
 end;
 
 procedure TForm1.BindTrees;
 var
   lv: TTMSFNCTreeViewDataLevel;
 begin
-  FCatalogTree.DataOptions.KeyField := 'ID';
-  FCatalogTree.DataOptions.ParentField := 'ParentID';
-  FCatalogTree.DataOptions.OrderField := 'SortOrder';
-  FCatalogTree.DataOptions.ColumnFields := 'Name;Vendor;Price;Stock';
-  FCatalogTree.DataOptions.CheckField := 'Active';
-  FCatalogTree.DataOptions.ExpandLevel := 1;
-  FCatalogTree.DataSource := FCatalogSource;
-  FCatalogTree.DataAdapter.DeleteChildrenMode := tdcReparent;
+  CatalogTree.Interaction.DragDropMode := tdmMove;
+  CatalogTree.Interaction.MultiSelect := True;
+  CatalogNavigator.DataSource := FCatalogSource;
+  CatalogNavigator.VisibleButtons := [dnbFirst, dnbPrior, dnbNext, dnbLast, dnbDelete];
+  CatalogTree.DataOptions.KeyField := 'ID';
+  CatalogTree.DataOptions.ParentField := 'ParentID';
+  CatalogTree.DataOptions.OrderField := 'SortOrder';
+  CatalogTree.DataOptions.ColumnFields := 'Name;Vendor;Price;Stock';
+  CatalogTree.DataOptions.CheckField := 'Active';
+  CatalogTree.DataOptions.ExpandLevel := 1;
+  CatalogTree.DataSource := FCatalogSource;
+  CatalogTree.Columns[0].Width := CatalogNameWidth;
+  CatalogTree.DataAdapter.DeleteChildrenMode := tdcReparent;
 
-  FOrdersTree.DataOptions.KeyField := 'CustNo';
-  FOrdersTree.DataOptions.ColumnFields := 'Company;City';
-  FOrdersTree.DataOptions.ExpandLevel := 1;
-  FOrdersTree.DataOptions.LevelHeaders := True;
-  lv := FOrdersTree.DataOptions.Levels.Add;
+  OrdersTree.DataOptions.KeyField := 'CustNo';
+  OrdersTree.DataOptions.ColumnFields := 'Company;City';
+  OrdersTree.DataOptions.ExpandLevel := 1;
+  OrdersTree.DataOptions.LevelHeaders := True;
+  lv := OrdersTree.DataOptions.Levels.Add;
   lv.DataSource := FOrdersSource;
   lv.KeyField := 'OrderNo';
   lv.MasterKeyField := 'CustNo';
   lv.ColumnFields := 'OrderNo;SaleDate;Total;Status';
   lv.MasterDetail.DataSource := FLinesSource;
   lv.MasterDetail.DetailFields := 'OrderNo';
-  lv.MasterDetail.Target := FLinesGrid;
+  lv.MasterDetail.Target := LinesGrid;
   lv.MasterDetail.Enabled := True;
-  FOrdersTree.DataSource := FCustomersSource;
+  OrdersTree.DataSource := FCustomersSource;
 
   { the bound columns: the status as pills coloured by the theme, the company as an avatar }
-  if FOrdersTree.Columns.Count > 3 then
+  if OrdersTree.Columns.Count > 3 then
   begin
-    FOrdersTree.Columns[0].ShowAvatar := True;
-    FOrdersTree.Columns[3].StatusValues.Text := 'Shipped=Success'#13#10'Open=Info'#13#10'Packing=Warning'#13#10'Late=Error';
+    OrdersTree.Columns[0].ShowAvatar := True;
+    OrdersTree.Columns[3].StatusValues.Text := 'Shipped=Success'#13#10'Open=Info'#13#10'Packing=Warning'#13#10'Late=Error';
   end;
 end;
 
@@ -409,75 +360,71 @@ var
   lm: TTMSFNCTreeViewDatabaseAdapterLoadMode;
   level: Integer;
 begin
-  if not Assigned(FOrdersTree) then
-    Exit;
-
   o := [taoInsert, taoDelete];
-  if FEditCheck.Checked then
+  if EditCheck.Checked then
     Include(o, taoEdit);
-  if FCheckCheck.Checked then
+  if CheckCheck.Checked then
     Include(o, taoCheck);
-  if FReparentCheck.Checked then
+  if ReparentCheck.Checked then
     Include(o, taoReparent);
-  if FReorderCheck.Checked then
+  if ReorderCheck.Checked then
     Include(o, taoReorder);
-  if FSyncCheck.Checked then
+  if SyncCheck.Checked then
     Include(o, taoSyncSelection);
 
-  if FOnExpandCheck.Checked then
+  if OnExpandCheck.Checked then
     lm := tlmOnExpand
   else
     lm := tlmAll;
 
-  if FExpandRadios[0].Checked then
+  if CollapsedRadio.Checked then
     level := 0
-  else if FExpandRadios[2].Checked then
+  else if AllRadio.Checked then
     level := 10
   else
     level := 1;
 
-  FCatalogTree.DataOptions.Options := o;
-  FCatalogTree.DataOptions.LoadMode := lm;
-  FCatalogTree.DataOptions.ExpandLevel := level;
+  CatalogTree.DataOptions.Options := o;
+  CatalogTree.DataOptions.LoadMode := lm;
+  CatalogTree.DataOptions.ExpandLevel := level;
 
-  FOrdersTree.DataOptions.Options := o - [taoReparent, taoReorder];
-  FOrdersTree.DataOptions.LoadMode := lm;
-  FOrdersTree.DataOptions.ExpandLevel := level;
-  FOrdersTree.DataOptions.LevelHeaders := FHeadersCheck.Checked;
+  OrdersTree.DataOptions.Options := o - [taoReparent, taoReorder];
+  OrdersTree.DataOptions.LoadMode := lm;
+  OrdersTree.DataOptions.ExpandLevel := level;
+  OrdersTree.DataOptions.LevelHeaders := HeadersCheck.Checked;
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  ApplySettings;
+  if Assigned(FCatalog) then
+    ApplySettings;
 end;
 
-procedure TForm1.TabChanged(Sender: TObject; APreviousTabIndex, ACurrentTabIndex: Integer);
-var
-  I: Integer;
+procedure TForm1.TabChange(Sender: TObject; APreviousTabIndex, ACurrentTabIndex: Integer);
 begin
-  for I := 0 to 1 do
-    FPages[I].Visible := I = ACurrentTabIndex;
+  CatalogPage.Visible := ACurrentTabIndex = 0;
+  OrdersPage.Visible := ACurrentTabIndex = 1;
 end;
 
 procedure TForm1.AddChildClick(Sender: TObject);
 begin
   { the adapter fills ParentID and SortOrder, CatalogNewRecord the other fields }
-  if Assigned(FCatalogTree.SelectedNode) then
-    FCatalogTree.DataAdapter.AddRecord(FCatalogTree.SelectedNode);
+  if Assigned(CatalogTree.SelectedNode) then
+    CatalogTree.DataAdapter.AddRecord(CatalogTree.SelectedNode);
 end;
 
 procedure TForm1.AddRootClick(Sender: TObject);
 begin
-  FCatalogTree.DataAdapter.AddRecord(nil);
+  CatalogTree.DataAdapter.AddRecord(nil);
 end;
 
 procedure TForm1.DeleteClick(Sender: TObject);
 var
   n: TTMSFNCTreeViewNode;
 begin
-  n := FCatalogTree.SelectedNode;
+  n := CatalogTree.SelectedNode;
   if Assigned(n) then
-    FCatalogTree.DataAdapter.DeleteRecord(n);
+    CatalogTree.DataAdapter.DeleteRecord(n);
 end;
 
 procedure TForm1.CatalogNewRecord(DataSet: TDataSet);
@@ -491,10 +438,9 @@ end;
 
 procedure TForm1.CatalogDataChange(Sender: TObject; Field: TField);
 begin
-  if Assigned(Field) or not Assigned(FStatus) or FCatalog.IsEmpty then
+  if Assigned(Field) or FCatalog.IsEmpty then
     Exit;
-  FStatus.Text := 'Current record: ' + FCatalog.FieldByName('Name').AsString + ' (ID ' +
-    FCatalog.FieldByName('ID').AsString + '). Deleting a category moves its products to its parent.';
+  ShowLastAction('Current record: ' + FCatalog.FieldByName('Name').AsString + ' (ID ' + FCatalog.FieldByName('ID').AsString + ')');
 end;
 
 end.

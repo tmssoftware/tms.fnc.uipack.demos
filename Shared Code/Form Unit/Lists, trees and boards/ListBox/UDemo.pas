@@ -1,6 +1,6 @@
 ﻿unit UDemo;
 
-{ TMS FNC UI Pack - Listbox
+{ TMS FNC UI Pack - ListBox
 
   A small mail client made of list boxes. The folder list shows tinted theme icons, a Modern pill selection and an
   unread count as a badge per folder (accent for the inbox, warning for spam). The message list shows sender,
@@ -13,32 +13,27 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, System.Math,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCCustomTreeView, VCL.TMSFNCListBox, VCL.TMSFNCCheckedListBox, VCL.TMSFNCEdit,
-  VCL.TMSFNCSegmentedControl, VCL.TMSFNCThemeIcons, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.Math, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
+  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCCustomTreeView, VCL.TMSFNCListBox, VCL.TMSFNCCheckedListBox,
+  VCL.TMSFNCEdit, VCL.TMSFNCSegmentedControl, VCL.TMSFNCThemeIcons,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.Math,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCCustomTreeView, FMX.TMSFNCListBox, FMX.TMSFNCCheckedListBox, FMX.TMSFNCEdit,
-  FMX.TMSFNCSegmentedControl, FMX.TMSFNCThemeIcons, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.Math, FMX.Types, FMX.Forms, FMX.Controls,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
+  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCCustomTreeView, FMX.TMSFNCListBox, FMX.TMSFNCCheckedListBox,
+  FMX.TMSFNCEdit, FMX.TMSFNCSegmentedControl, FMX.TMSFNCThemeIcons,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCListBox,
+  SysUtils, Classes, Math, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
+  WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCListBox,
   WEBLib.TMSFNCCheckedListBox, WEBLib.TMSFNCEdit, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCThemeIcons,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   TMessage = record
@@ -52,43 +47,40 @@ type
     Labels: Integer;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    FoldersCaption: TTMSFNCHTMLText;
+    FolderList: TTMSFNCListBox;
+    SearchCaption: TTMSFNCHTMLText;
+    SearchEdit: TTMSFNCEdit;
+    SortCaption: TTMSFNCHTMLText;
+    SortSegments: TTMSFNCSegmentedControl;
+    MailNote: TTMSFNCHTMLText;
+    ReaderPanel: TTMSFNCPanel;
+    ReadSubject: TTMSFNCHTMLText;
+    ReadBody: TTMSFNCHTMLText;
+    LabelsCaption: TTMSFNCHTMLText;
+    LabelList: TTMSFNCCheckedListBox;
+    LabelsNote: TTMSFNCHTMLText;
+    MessageList: TTMSFNCListBox;
+    procedure FolderSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
+    procedure MessageSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
+    procedure FolderBeforeDrop(Sender: TObject; AFromItem, AToItem: TTMSFNCListBoxItem; var ACanDrop: Boolean);
+    procedure ListBeforeDrop(Sender: TObject; AFromItem, AToItem: TTMSFNCListBoxItem; var ACanDrop: Boolean);
+    procedure LabelCheckChange(Sender: TObject; AItem: TTMSFNCCheckedListBoxItem);
+    procedure SearchChange(Sender: TObject);
+    procedure SortChange(Sender: TObject);
+  protected
+    procedure DoShow; override;
   private
-    FLayout: TDemoLayout;
     FMessages: array of TMessage;
-    FFolders: TTMSFNCListBox;
-    FList: TTMSFNCListBox;
-    FSearch: TTMSFNCEdit;
-    FSort: TTMSFNCSegmentedControl;
-    FReader: TTMSFNCPanel;
-    FReadSubject: TTMSFNCHTMLText;
-    FReadBody: TTMSFNCHTMLText;
-    FLabels: TTMSFNCCheckedListBox;
     FUpdating: Boolean;
     procedure CreateMessages;
-    procedure CreateFolders;
-    procedure CreateMessageList;
-    procedure CreateReader;
     procedure FillFolders;
     procedure FillMessages;
     procedure ShowMessageAt(AIndex: Integer);
     function CurrentFolder: Integer;
     function MessageOf(AItem: TTMSFNCListBoxItem): Integer;
     function UnreadCount(AFolder: Integer): Integer;
-    procedure FolderSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
-    procedure MessageSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
-    procedure FolderBeforeDrop(Sender: TObject; AFromItem, AToItem: TTMSFNCListBoxItem; var ACanDrop: Boolean);
-    procedure ListBeforeDrop(Sender: TObject; AFromItem, AToItem: TTMSFNCListBoxItem; var ACanDrop: Boolean);
-    procedure LabelCheckChanged(Sender: TObject; AItem: TTMSFNCCheckedListBoxItem);
-    procedure SearchChanged(Sender: TObject);
-    procedure SortChanged(Sender: TObject);
-  public
   end;
 
 var
@@ -109,18 +101,15 @@ implementation
 const
   FolderNames: array[0..5] of string = ('Inbox', 'Flagged', 'Drafts', 'Sent', 'Archive', 'Spam');
   FolderIcons: array[0..5] of string = ('Document', 'StarFilled', 'Edit', 'Send', 'Folder', 'Warning');
-  LabelNames: array[0..3] of string = ('Work', 'Travel', 'Invoices', 'Family');
   FolderSpam = 5;
+  FolderIconSize = 20;
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  inherited;
   CreateMessages;
-  CreateFolders;
-  CreateReader;
-  CreateMessageList;
   FillFolders;
-  FFolders.ItemIndex := 0;
+  FolderList.ItemIndex := 0;
   FillMessages;
 end;
 
@@ -169,82 +158,6 @@ begin
   Add(FolderSpam, 'Account Team', 'Verify your password', 'Your mailbox is almost full.', 'Mon', True, 0);
 end;
 
-procedure TForm1.CreateFolders;
-begin
-  FFolders := TTMSFNCListBox.Create(Self);
-  FFolders.Parent := Self;
-  FLayout.Place(FFolders, daLeft, 200, 16, 0, 0, 16);
-  FFolders.Header.Text := 'Mail';
-  FFolders.Header.HorizontalTextAlign := gtaLeading;
-  FFolders.Look := lkModern;
-  FFolders.ItemsAppearance.TintBitmaps := True;
-  FFolders.Interaction.DragDropMode := ldmMove;
-  FFolders.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}FolderSelected;
-  FFolders.OnBeforeDropItem := {$IFDEF WEBLIB}@{$ENDIF}FolderBeforeDrop;
-end;
-
-procedure TForm1.CreateMessageList;
-var
-  bar: TTMSFNCPanel;
-begin
-  bar := FLayout.AddPanel(Self, daTop, 40, 16, 0, 16, 8);
-  bar.Fill.Kind := gfkNone;
-  bar.Stroke.Kind := gskNone;
-  FSearch := TTMSFNCEdit.Create(Self);
-  FSearch.Parent := bar;
-  FLayout.Place(FSearch, daClient, 0, 0, 4, 12, 4);
-  {$IFDEF FMX}
-  FSearch.TextPrompt := 'Search sender, subject or text';
-  {$ELSE}
-  FSearch.TextHint := 'Search sender, subject or text';
-  {$ENDIF}
-  FSearch.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SearchChanged;
-  FSort := TTMSFNCSegmentedControl.Create(Self);
-  FSort.Parent := bar;
-  FLayout.Place(FSort, daRight, 240, 0, 4, 0, 4);
-  FSort.Items.AddItem('Newest');
-  FSort.Items.AddItem('Sender');
-  FSort.Items.AddItem('Subject');
-  FSort.ItemIndex := 0;
-  FSort.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SortChanged;
-
-  FList := TTMSFNCListBox.Create(Self);
-  FList.Parent := Self;
-  FLayout.Place(FList, daClient, 0, 16, 0, 16, 16);
-  FList.Header.HorizontalTextAlign := gtaLeading;
-  FList.Look := lkModern;
-  FList.ItemsAppearance.HeightMode := lihmVariable;
-  FList.Interaction.Lookup.Enabled := True;
-  FList.Interaction.DragDropMode := ldmMove;
-  FList.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}MessageSelected;
-  FList.OnBeforeDropItem := {$IFDEF WEBLIB}@{$ENDIF}ListBeforeDrop;
-end;
-
-procedure TForm1.CreateReader;
-var
-  I: Integer;
-begin
-  FReader := FLayout.AddPanel(Self, daRight, 340, 0, 0, 16, 16);
-  FReadSubject := FLayout.AddCaption(FReader, '', 16);
-  FReadSubject.Height := FLayout.Size(48);
-  FReadSubject.WordWrapping := True;
-  {$IFDEF FMX}
-  FReadSubject.Font.Size := 16;
-  {$ELSE}
-  FReadSubject.Font.Height := -FLayout.Size(16);
-  {$ENDIF}
-  FReadBody := FLayout.AddText(FReader, '', 120);
-  FLayout.AddCaption(FReader, 'Labels', 16);
-  FLabels := TTMSFNCCheckedListBox.Create(Self);
-  FLabels.Parent := FReader;
-  FLayout.Place(FLabels, daTop, 4 * 34 + 2, 16, 0, 16, 0);
-  FLabels.Header.Visible := False;
-  for I := Low(LabelNames) to High(LabelNames) do
-    FLabels.Items.Add.Text := LabelNames[I];
-  FLabels.OnItemCheckChanged := {$IFDEF WEBLIB}@{$ENDIF}LabelCheckChanged;
-  FLayout.AddText(FReader, 'Check a label to tag the message: the first label shows as a badge in the list.', 40);
-end;
-
 function TForm1.UnreadCount(AFolder: Integer): Integer;
 var
   I: Integer;
@@ -260,17 +173,17 @@ var
   I, n, sel: Integer;
   it: TTMSFNCListBoxItem;
 begin
-  sel := Max(0, FFolders.ItemIndex);
+  sel := Max(0, FolderList.ItemIndex);
   FUpdating := True;
-  FFolders.BeginUpdate;
+  FolderList.BeginUpdate;
   try
-    FFolders.Items.Clear;
+    FolderList.Items.Clear;
     for I := Low(FolderNames) to High(FolderNames) do
     begin
-      it := FFolders.Items.Add;
+      it := FolderList.Items.Add;
       it.Text := FolderNames[I];
       it.DataInteger := I;
-      TTMSFNCThemeIcons.LoadInto(it.Bitmap, FolderIcons[I], 20, gcBlack);
+      TTMSFNCThemeIcons.LoadInto(it.Bitmap, FolderIcons[I], FolderIconSize, gcBlack);
       n := UnreadCount(I);
       if n > 0 then
         it.Badge := IntToStr(n);
@@ -280,15 +193,15 @@ begin
         it.BadgeKind := tskWarning;
     end;
   finally
-    FFolders.EndUpdate;
+    FolderList.EndUpdate;
     FUpdating := False;
   end;
-  FFolders.ItemIndex := sel;
+  FolderList.ItemIndex := sel;
 end;
 
 function TForm1.CurrentFolder: Integer;
 begin
-  Result := Max(0, FFolders.ItemIndex);
+  Result := Max(0, FolderList.ItemIndex);
 end;
 
 function TForm1.MessageOf(AItem: TTMSFNCListBoxItem): Integer;
@@ -309,7 +222,7 @@ var
 
   function Before(A, B: Integer): Boolean;
   begin
-    case FSort.ItemIndex of
+    case SortSegments.ItemIndex of
       1: Result := CompareText(FMessages[A].Sender, FMessages[B].Sender) < 0;
       2: Result := CompareText(FMessages[A].Subject, FMessages[B].Subject) < 0;
     else
@@ -318,7 +231,7 @@ var
   end;
 
 begin
-  f := LowerCase(Trim(FSearch.Text));
+  f := LowerCase(Trim(SearchEdit.Text));
   SetLength(idx, 0);
   for I := 0 to High(FMessages) do
   begin
@@ -343,14 +256,14 @@ begin
   end;
 
   FUpdating := True;
-  FList.BeginUpdate;
+  MessageList.BeginUpdate;
   try
-    FList.Items.Clear;
+    MessageList.Items.Clear;
     n := 0;
     for I := 0 to High(idx) do
     begin
       m := FMessages[idx[I]];
-      it := FList.Items.Add;
+      it := MessageList.Items.Add;
       it.DataInteger := idx[I];
       it.DataString := 'message';
       if m.Unread then
@@ -359,25 +272,25 @@ begin
         s := m.Sender;
       it.Text := s + '&nbsp;&nbsp;<font color="var(--text-secondary)">' + m.Time + '</font><br>' + m.Subject +
         '<br><font color="var(--text-secondary)">' + Copy(m.Body, 1, 60) + '...</font>';
-      for J := Low(LabelNames) to High(LabelNames) do
+      for J := 0 to LabelList.Items.Count - 1 do
         if m.Labels and (1 shl J) <> 0 then
         begin
-          it.Badge := LabelNames[J];
+          it.Badge := LabelList.Items[J].Text;
           Break;
         end;
       if m.Unread then
         Inc(n);
     end;
-    FList.Header.Text := FolderNames[CurrentFolder] + '&nbsp;&nbsp;<font color="var(--text-secondary)">' +
+    MessageList.Header.Text := FolderNames[CurrentFolder] + '&nbsp;&nbsp;<font color="var(--text-secondary)">' +
       IntToStr(Length(idx)) + ' messages, ' + IntToStr(n) + ' unread</font>';
   finally
-    FList.EndUpdate;
+    MessageList.EndUpdate;
     FUpdating := False;
   end;
-  if FList.Items.Count > 0 then
+  if MessageList.Items.Count > 0 then
   begin
-    FList.ItemIndex := 0;
-    ShowMessageAt(MessageOf(FList.Items[0]));
+    MessageList.ItemIndex := 0;
+    ShowMessageAt(MessageOf(MessageList.Items[0]));
   end
   else
     ShowMessageAt(-1);
@@ -389,27 +302,30 @@ var
 begin
   FUpdating := True;
   try
-    for I := 0 to FLabels.Items.Count - 1 do
-      FLabels.Checked[I] := (AIndex >= 0) and (FMessages[AIndex].Labels and (1 shl I) <> 0);
+    for I := 0 to LabelList.Items.Count - 1 do
+      LabelList.Checked[I] := (AIndex >= 0) and (FMessages[AIndex].Labels and (1 shl I) <> 0);
   finally
     FUpdating := False;
   end;
-  FLabels.Enabled := AIndex >= 0;
+  LabelList.Enabled := AIndex >= 0;
   if AIndex < 0 then
   begin
-    FReadSubject.Text := 'No message';
-    FReadBody.Text := 'This folder has no messages that match.';
+    ReadSubject.Text := '<b>No message</b>';
+    ReadBody.Text := 'This folder has no messages that match.';
     Exit;
   end;
-  FReadSubject.Text := FMessages[AIndex].Subject;
-  FReadBody.Text := '<b>' + FMessages[AIndex].Sender + '</b>&nbsp;&nbsp;' + FMessages[AIndex].Time + '<br><br>' +
+  ReadSubject.Text := '<b>' + FMessages[AIndex].Subject + '</b>';
+  ReadBody.Text := '<b>' + FMessages[AIndex].Sender + '</b>&nbsp;&nbsp;' + FMessages[AIndex].Time + '<br><br>' +
     '<font color="var(--text)">' + FMessages[AIndex].Body + '</font>';
 end;
 
 procedure TForm1.FolderSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
 begin
   if not FUpdating then
+  begin
     FillMessages;
+    ShowLastAction('Folder: ' + FolderNames[CurrentFolder]);
+  end;
 end;
 
 procedure TForm1.MessageSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
@@ -420,7 +336,10 @@ begin
     Exit;
   k := MessageOf(AItem);
   ShowMessageAt(k);
-  if (k >= 0) and FMessages[k].Unread then
+  if k < 0 then
+    Exit;
+  ShowLastAction('Message: ' + FMessages[k].Subject);
+  if FMessages[k].Unread then
   begin
     { reading a message marks it read: the sender is no longer bold and the folder badge counts one less }
     FMessages[k].Unread := False;
@@ -443,6 +362,7 @@ begin
   FMessages[k].Folder := AToItem.DataInteger;
   FillFolders;
   FillMessages;
+  ShowLastAction('Moved to ' + FolderNames[AToItem.DataInteger] + ': ' + FMessages[k].Subject);
 end;
 
 { the message list is sorted by the segmented control: no reordering by drag inside it }
@@ -451,36 +371,38 @@ begin
   ACanDrop := False;
 end;
 
-procedure TForm1.LabelCheckChanged(Sender: TObject; AItem: TTMSFNCCheckedListBoxItem);
+procedure TForm1.LabelCheckChange(Sender: TObject; AItem: TTMSFNCCheckedListBoxItem);
 var
   k, I, sel: Integer;
 begin
-  k := MessageOf(FList.SelectedItem);
+  k := MessageOf(MessageList.SelectedItem);
   if FUpdating or (k < 0) then
     Exit;
   FMessages[k].Labels := 0;
-  for I := 0 to FLabels.Items.Count - 1 do
-    if FLabels.Checked[I] then
+  for I := 0 to LabelList.Items.Count - 1 do
+    if LabelList.Checked[I] then
       FMessages[k].Labels := FMessages[k].Labels or (1 shl I);
-  sel := FList.ItemIndex;
-  FList.SelectedItem.Badge := '';
-  for I := 0 to FLabels.Items.Count - 1 do
-    if FLabels.Checked[I] then
+  sel := MessageList.ItemIndex;
+  MessageList.SelectedItem.Badge := '';
+  for I := 0 to LabelList.Items.Count - 1 do
+    if LabelList.Checked[I] then
     begin
-      FList.SelectedItem.Badge := LabelNames[I];
+      MessageList.SelectedItem.Badge := LabelList.Items[I].Text;
       Break;
     end;
-  FList.ItemIndex := sel;
+  MessageList.ItemIndex := sel;
+  ShowLastAction('Label ' + AItem.Text + ' on: ' + FMessages[k].Subject);
 end;
 
-procedure TForm1.SearchChanged(Sender: TObject);
+procedure TForm1.SearchChange(Sender: TObject);
 begin
   FillMessages;
 end;
 
-procedure TForm1.SortChanged(Sender: TObject);
+procedure TForm1.SortChange(Sender: TObject);
 begin
   FillMessages;
+  ShowLastAction('Sorted by ' + LowerCase(SortSegments.Items[SortSegments.ItemIndex].Text));
 end;
 
 end.

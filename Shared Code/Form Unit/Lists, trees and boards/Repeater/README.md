@@ -6,7 +6,7 @@ A template of controls repeated per item, as a list or a grid, with hover and se
 
 ## Controls
 
-`TTMSFNCRepeater`, `TTMSFNCAvatar`, `TTMSFNCSwitch`
+`TTMSFNCRepeater`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCAvatar`, `TTMSFNCButton`, `TTMSFNCSwitch`
 
 ## Same family: Lists, trees and boards
 

@@ -11,67 +11,57 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCRepeater, VCL.TMSFNCAvatar, VCL.TMSFNCSwitch, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Types, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCRepeater,
+  VCL.TMSFNCAvatar, VCL.TMSFNCSwitch, VCL.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCRepeater, FMX.TMSFNCAvatar, FMX.TMSFNCSwitch, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Types, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCRepeater,
+  FMX.TMSFNCAvatar, FMX.TMSFNCSwitch, FMX.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCRepeater, WEBLib.TMSFNCAvatar,
-  WEBLib.TMSFNCSwitch, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Types, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCRepeater, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCSwitch,
+  WEBLib.TMSFNCDataTools,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    LayoutCaption: TTMSFNCHTMLText;
+    ListRadio: TTMSFNCRadioButton;
+    GridRadio: TTMSFNCRadioButton;
+    BehaviourCaption: TTMSFNCHTMLText;
+    HoverCheck: TTMSFNCCheckBox;
+    SmoothCheck: TTMSFNCCheckBox;
+    BorderCheck: TTMSFNCCheckBox;
+    MoreButton: TTMSFNCButton;
+    SettingsNote: TTMSFNCHTMLText;
+    ContactsList: TTMSFNCRepeater;
+    ContactAvatar: TTMSFNCAvatar;
+    ContactName: TTMSFNCHTMLText;
+    ContactMail: TTMSFNCHTMLText;
+    ContactSwitch: TTMSFNCSwitch;
+    procedure SettingChange(Sender: TObject);
+    procedure MoreClick(Sender: TObject);
+    procedure ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer;
+      var AAllow: Boolean; var ADefaultDraw: Boolean);
+    procedure ItemClick(Sender: TObject; AIndex: Integer; AControl: TControl);
+    procedure ItemIndexChange(Sender: TObject);
+  protected
+    procedure DoShow; override;
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FListRadio: TTMSFNCRadioButton;
-    FGridRadio: TTMSFNCRadioButton;
-    FHoverCheck: TTMSFNCCheckBox;
-    FSmoothCheck: TTMSFNCCheckBox;
-    FBorderCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FList: TTMSFNCRepeater;
-    FAvatar: TTMSFNCAvatar;
-    FName: TTMSFNCHTMLText;
-    FMail: TTMSFNCHTMLText;
-    FSwitch: TTMSFNCSwitch;
     FNames: TArray<string>;
     FActive: array of Boolean;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure MoreClick(Sender: TObject);
-    procedure ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer; var AAllow: Boolean; var ADefaultDraw: Boolean);
-    procedure ItemClick(Sender: TObject; AIndex: Integer; AControl: TControl);
-    procedure ItemIndexChanged(Sender: TObject);
+    procedure AddItems(ACount: Integer);
     function PersonName(AIndex: Integer): string;
-  public
   end;
 
 var
@@ -89,36 +79,29 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
-var
-  I: Integer;
+const
+  { every third contact starts inactive }
+  InactiveEvery = 3;
+  ItemsPerBatch = 500;
+
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  inherited;
   FNames := TTMSFNCSampleData.People;
-  SetLength(FActive, 500);
-  for I := 0 to High(FActive) do
-    FActive[I] := I mod 3 <> 1;
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
+  AddItems(ItemsPerBatch);
+  ContactsList.ItemIndex := 1;
+  SettingChange(nil);
 end;
 
-procedure TForm1.CreateSettings;
+procedure TForm1.AddItems(ACount: Integer);
+var
+  I, n: Integer;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Layout');
-  FListRadio := FLayout.AddRadio(FSettings, 'List: one item per row', 'Layout', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FGridRadio := FLayout.AddRadio(FSettings, 'Grid: tiles that wrap', 'Layout', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Behaviour');
-  FHoverCheck := FLayout.AddCheck(FSettings, 'Highlight the item under the mouse', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FSmoothCheck := FLayout.AddCheck(FSettings, 'Smooth scrolling', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FBorderCheck := FLayout.AddCheck(FSettings, 'Border and rounding per item', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Add 500 items', {$IFDEF WEBLIB}@{$ENDIF}MoreClick);
-
-  FLayout.AddCaption(FSettings, 'Selection');
-  FStatus := FLayout.AddText(FSettings, 'Click an item; the switch toggles its active state.', 80);
+  n := Length(FActive);
+  SetLength(FActive, n + ACount);
+  for I := n to High(FActive) do
+    FActive[I] := I mod InactiveEvery <> 1;
+  ContactsList.ItemCount := Length(FActive);
 end;
 
 function TForm1.PersonName(AIndex: Integer): string;
@@ -128,123 +111,69 @@ begin
     Result := Result + ' ' + IntToStr(AIndex div Length(FNames) + 1);
 end;
 
-procedure TForm1.CreateContent;
+{ the list takes the layout and behaviour settings; Sender is nil when the form shows }
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  FList := TTMSFNCRepeater.Create(Self);
-  FList.Parent := FContent;
-  FLayout.Place(FList, daClient, 0, 0, 0, 0, 0);
-  FList.ItemHeight := 60;
-  FList.ItemWidth := 220;
-
-  { the template: controls on the list, positioned inside one item }
-  FAvatar := TTMSFNCAvatar.Create(Self);
-  FAvatar.Parent := FList;
-  FAvatar.Size := avzSmall;
-  {$IFDEF FMX}
-  FAvatar.Position.Point := PointF(14, 14);
-  {$ELSE}
-  FAvatar.Left := FLayout.Size(14);
-  FAvatar.Top := FLayout.Size(14);
-  {$ENDIF}
-  FName := TTMSFNCHTMLText.Create(Self);
-  FName.Parent := FList;
-  FName.SetBounds(FLayout.Size(62), FLayout.Size(9), FLayout.Size(200), FLayout.Size(22));
-  FName.Fill.Kind := gfkNone;
-  FName.Stroke.Kind := gskNone;
-  FName.HorizontalTextAlign := gtaLeading;
-  FMail := TTMSFNCHTMLText.Create(Self);
-  FMail.Parent := FList;
-  FMail.SetBounds(FLayout.Size(62), FLayout.Size(30), FLayout.Size(200), FLayout.Size(20));
-  FMail.Fill.Kind := gfkNone;
-  FMail.Stroke.Kind := gskNone;
-  FMail.HorizontalTextAlign := gtaLeading;
-  FMail.TextRole := gtrSecondary;
-  FSwitch := TTMSFNCSwitch.Create(Self);
-  FSwitch.Parent := FList;
-  FSwitch.SetBounds(FLayout.Size(300), FLayout.Size(18), FLayout.Size(48), FLayout.Size(24));
-
-  FList.OnBeforeDrawItem := {$IFDEF WEBLIB}@{$ENDIF}ItemDraw;
-  FList.OnItemClick := {$IFDEF WEBLIB}@{$ENDIF}ItemClick;
-  FList.OnItemIndexChanged := {$IFDEF WEBLIB}@{$ENDIF}ItemIndexChanged;
-  FList.ItemCount := Length(FActive);
-  FList.ItemIndex := 1;
-end;
-
-procedure TForm1.ApplySettings;
-begin
-  FList.BeginUpdate;
-  if FGridRadio.Checked then
+  ContactsList.BeginUpdate;
+  if GridRadio.Checked then
   begin
-    FList.Layout := rlGrid;
-    FList.ItemWidth := 360;
+    ContactsList.Layout := rlGrid;
+    ContactsList.ItemWidth := 360;
   end
   else
-    FList.Layout := rlSingleColumn;
-  FList.ShowHover := FHoverCheck.Checked;
-  FList.SmoothScrolling := FSmoothCheck.Checked;
-  if FBorderCheck.Checked then
+    ContactsList.Layout := rlSingleColumn;
+  ContactsList.ShowHover := HoverCheck.Checked;
+  ContactsList.SmoothScrolling := SmoothCheck.Checked;
+  if BorderCheck.Checked then
   begin
-    FList.Appearance.ItemStroke.Kind := gskSolid;
-    FList.Appearance.ItemMargin := 4;
-    FList.Appearance.ItemRounding := 8;
+    ContactsList.Appearance.ItemStroke.Kind := gskSolid;
+    ContactsList.Appearance.ItemMargin := 4;
+    ContactsList.Appearance.ItemRounding := 8;
   end
   else
   begin
-    FList.Appearance.ItemStroke.Kind := gskNone;
-    FList.Appearance.ItemMargin := 0;
-    FList.Appearance.ItemRounding := 0;
+    ContactsList.Appearance.ItemStroke.Kind := gskNone;
+    ContactsList.Appearance.ItemMargin := 0;
+    ContactsList.Appearance.ItemRounding := 0;
   end;
-  FList.EndUpdate;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  ContactsList.EndUpdate;
 end;
 
 procedure TForm1.MoreClick(Sender: TObject);
-var
-  I, n: Integer;
 begin
-  n := Length(FActive);
-  SetLength(FActive, n + 500);
-  for I := n to High(FActive) do
-    FActive[I] := I mod 3 <> 1;
-  FList.ItemCount := Length(FActive);
-  FStatus.Text := IntToStr(FList.ItemCount) + ' items';
+  AddItems(ItemsPerBatch);
+  ShowLastAction(IntToStr(ContactsList.ItemCount) + ' items');
 end;
 
-procedure TForm1.ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer; var AAllow: Boolean; var ADefaultDraw: Boolean);
+{ the template controls take the values of the item about to be drawn }
+procedure TForm1.ItemDraw(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AIndex: Integer;
+  var AAllow: Boolean; var ADefaultDraw: Boolean);
 var
   n: string;
 begin
-  { the template controls take the values of the item about to be drawn }
   n := PersonName(AIndex);
-  FAvatar.Text := n;
-  FName.Text := '<b>' + n + '</b>';
-  FMail.Text := LowerCase(StringReplace(n, ' ', '.', [rfReplaceAll])) + '@example.com';
-  FSwitch.Checked := FActive[AIndex];
+  ContactAvatar.Text := n;
+  ContactName.Text := '<b>' + n + '</b>';
+  ContactMail.Text := LowerCase(StringReplace(n, ' ', '.', [rfReplaceAll])) + '@example.com';
+  ContactSwitch.Checked := FActive[AIndex];
 end;
 
 procedure TForm1.ItemClick(Sender: TObject; AIndex: Integer; AControl: TControl);
+const
+  StateText: array[Boolean] of string = ('inactive', 'active');
 begin
-  if AControl = FSwitch then
+  if AControl = ContactSwitch then
   begin
     FActive[AIndex] := not FActive[AIndex];
-    FList.Invalidate;
+    ContactsList.Invalidate;
   end;
-  if FActive[AIndex] then
-    FStatus.Text := '<b>' + PersonName(AIndex) + '</b> is active'
-  else
-    FStatus.Text := '<b>' + PersonName(AIndex) + '</b> is inactive';
+  ShowLastAction(PersonName(AIndex) + ' is ' + StateText[FActive[AIndex]]);
 end;
 
-procedure TForm1.ItemIndexChanged(Sender: TObject);
+procedure TForm1.ItemIndexChange(Sender: TObject);
 begin
-  if FList.ItemIndex >= 0 then
-    FStatus.Text := 'Item ' + IntToStr(FList.ItemIndex) + ': <b>' + PersonName(FList.ItemIndex) + '</b>';
+  if ContactsList.ItemIndex >= 0 then
+    ShowLastAction('Item ' + IntToStr(ContactsList.ItemIndex) + ': ' + PersonName(ContactsList.ItemIndex));
 end;
 
 end.

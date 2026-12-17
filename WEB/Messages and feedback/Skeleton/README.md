@@ -6,7 +6,7 @@ Placeholders while content loads: text, circle, rectangle, card and list presets
 
 ## Controls
 
-`TTMSFNCSkeleton`, `TTMSFNCCardPanel`, `TTMSFNCStackPanel`
+`TTMSFNCSkeleton`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCStackPanel`, `TTMSFNCCardPanel`
 
 ## Same family: Messages and feedback
 

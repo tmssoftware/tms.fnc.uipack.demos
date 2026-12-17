@@ -6,7 +6,7 @@ Pictures and initials, presence status, sizes and shapes, badges and groups that
 
 ## Controls
 
-`TTMSFNCAvatar`, `TTMSFNCCardPanel`, `TTMSFNCFlowPanel`
+`TTMSFNCAvatar`, `TTMSFNCCardPanel`, `TTMSFNCRadioButton`, `TTMSFNCFlowPanel`
 
 ## Same family: Messages and feedback
 
