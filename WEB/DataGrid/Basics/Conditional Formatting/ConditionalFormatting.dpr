@@ -3,13 +3,15 @@ program ConditionalFormatting;
 uses
   VCL.Forms,
   WEBLib.Forms,
-  UConditionalFormatting in 'UConditionalFormatting.pas' {frmConditionalFormatting: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Basics\Conditional Formatting\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TfrmConditionalFormatting, frmConditionalFormatting);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.
