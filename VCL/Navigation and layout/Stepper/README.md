@@ -6,7 +6,7 @@ Wizard and checkout steps with numbers, icons or dots, states per step and a ver
 
 ## Controls
 
-`TTMSFNCStepper`, `TTMSFNCButton`
+`TTMSFNCStepper`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 

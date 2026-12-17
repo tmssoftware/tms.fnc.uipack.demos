@@ -29,7 +29,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | ScrollBox | done | this commit | ok / ok / ok | 24 windows, 0 clipped (tiles scrolled out of the box report as cut by the surface: expected) |
 | SplitView | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | StackPanel and FlowPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| Stepper | open | | | |
+| Stepper | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | ToolBar Family | open | | | |
 
 ## How a demo is made here
