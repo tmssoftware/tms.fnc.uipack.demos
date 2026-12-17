@@ -2,7 +2,9 @@ program TMSWeb_FNCGrid;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemoData in '..\..\..\Shared Code\Business Logic\Demo Data\UDemoData.pas',
   UDemo in '..\..\..\Shared Code\Form Unit\Grids and spreadsheets\Grid\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}

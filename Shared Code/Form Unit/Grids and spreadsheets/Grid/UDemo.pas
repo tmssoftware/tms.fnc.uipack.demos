@@ -11,60 +11,54 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCGridOptions, VCL.TMSFNCGridData, VCL.TMSFNCCustomGrid, VCL.TMSFNCGrid, VCL.TMSFNCGridDatabaseAdapter,
-  VCL.TMSFNCGridPDFIO, VCL.TMSFNCGridPrintIO, VCL.TMSFNCGridToolBarPopup, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Winapi.Windows, Data.DB,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCLooks, VCL.TMSFNCGridOptions, VCL.TMSFNCGridData,
+  VCL.TMSFNCCustomGrid, VCL.TMSFNCGridDatabaseAdapter, VCL.TMSFNCGridPDFIO, VCL.TMSFNCGridPrintIO,
+  VCL.TMSFNCGridToolBarPopup, VCL.TMSFNCDataTools,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCRadioButton, VCL.TMSFNCCheckBox, VCL.TMSFNCButton, VCL.TMSFNCGrid,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCGridOptions, FMX.TMSFNCGridData, FMX.TMSFNCCustomGrid, FMX.TMSFNCGrid, FMX.TMSFNCGridDatabaseAdapter,
-  FMX.TMSFNCGridPDFIO, FMX.TMSFNCGridPrintIO, FMX.TMSFNCGridToolBarPopup, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCLooks, FMX.TMSFNCGridOptions, FMX.TMSFNCGridData,
+  FMX.TMSFNCCustomGrid, FMX.TMSFNCGridDatabaseAdapter, FMX.TMSFNCGridPDFIO, FMX.TMSFNCGridPrintIO,
+  FMX.TMSFNCGridToolBarPopup, FMX.TMSFNCDataTools,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCRadioButton, FMX.TMSFNCCheckBox, FMX.TMSFNCButton, FMX.TMSFNCGrid,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, DB, WEBLib.DB, WEBLib.CDS,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCGridOptions, WEBLib.TMSFNCGridData,
-  WEBLib.TMSFNCCustomGrid, WEBLib.TMSFNCGrid, WEBLib.TMSFNCGridDatabaseAdapter, WEBLib.TMSFNCGridPDFIO,
-  WEBLib.TMSFNCGridPrintIO, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCLooks, WEBLib.TMSFNCGridOptions, WEBLib.TMSFNCGridData,
+  WEBLib.TMSFNCCustomGrid, WEBLib.TMSFNCGridDatabaseAdapter, WEBLib.TMSFNCGridPDFIO, WEBLib.TMSFNCGridPrintIO,
+  WEBLib.TMSFNCDataTools,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCButton, WEBLib.TMSFNCGrid,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame, UDemoData;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    LookCaption: TTMSFNCHTMLText;
+    ClassicRadio: TTMSFNCRadioButton;
+    ModernRadio: TTMSFNCRadioButton;
+    InteractionCaption: TTMSFNCHTMLText;
+    SortCheck: TTMSFNCCheckBox;
+    FilterCheck: TTMSFNCCheckBox;
+    EditCheck: TTMSFNCCheckBox;
+    DataCaption: TTMSFNCHTMLText;
+    BoundCheck: TTMSFNCCheckBox;
+    BoundText: TTMSFNCHTMLText;
+    ExportCaption: TTMSFNCHTMLText;
+    OnScreenCheck: TTMSFNCCheckBox;
+    PDFButton: TTMSFNCButton;
+    PrintButton: TTMSFNCButton;
+    ResultText: TTMSFNCHTMLText;
+    Grid: TTMSFNCGrid;
     procedure FormCreate(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure PDFClick(Sender: TObject);
+    procedure PrintClick(Sender: TObject);
+    procedure CellChanged(Sender: TObject; ACol, ARow: Integer; CellEditor: TTMSFNCGridEditor);
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FClassicRadio: TTMSFNCRadioButton;
-    FModernRadio: TTMSFNCRadioButton;
-    FSortCheck: TTMSFNCCheckBox;
-    FFilterCheck: TTMSFNCCheckBox;
-    FEditCheck: TTMSFNCCheckBox;
-    FBoundCheck: TTMSFNCCheckBox;
-    FOnScreenCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FGrid: TTMSFNCGrid;
     FOrders: TDemoDataSet;
     FSource: TDataSource;
     FAdapter: TTMSFNCGridDatabaseAdapter;
@@ -75,16 +69,10 @@ type
     FPopup: TTMSFNCGridToolBarPopup;
     {$ENDIF}
     procedure CreateData;
-    procedure CreateSettings;
-    procedure CreateContent;
     procedure FillCells;
     procedure SizeColumns;
     procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure PDFClick(Sender: TObject);
-    procedure PrintClick(Sender: TObject);
-    procedure CellChanged(Sender: TObject; ACol, ARow: Integer; CellEditor: TTMSFNCGridEditor);
-  public
+    function Px(AValue: Integer): Integer;
   end;
 
 var
@@ -102,12 +90,38 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
+{ a size in pixels at 96 DPI as the form's DPI shows it: sizes set in code are not scaled by the form }
+function TForm1.Px(AValue: Integer): Integer;
+begin
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
+end;
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
   CreateData;
-  CreateSettings;
-  CreateContent;
+  { the database adapter: created once, switched on and off by the check box }
+  FAdapter := TTMSFNCGridDatabaseAdapter.Create(Self);
+  FAdapter.Grid := Grid;
+  FAdapter.DataSource := FSource;
+
+  { the export components take the grid as their source }
+  FPDF := TTMSFNCGridPDFIO.Create(Self);
+  FPDF.Grid := Grid;
+  FPDF.Options.Header := 'Orders';
+  FPrint := TTMSFNCGridPrintIO.Create(Self);
+  FPrint.Grid := Grid;
+  FPrint.Options.Header := 'Orders';
+
+  {$IFNDEF WEBLIB}
+  { the format pop-up appears above the active cell while editing }
+  FPopup := TTMSFNCGridToolBarPopup.Create(Self);
+  FPopup.Grid := Grid;
+  {$ENDIF}
+  FillCells;
   ApplySettings;
 end;
 
@@ -117,14 +131,14 @@ var
   I: Integer;
 begin
   { the sample orders in an in-memory dataset for the adapter }
-  FOrders := FLayout.NewDataSet;
+  FOrders := NewDemoDataSet(Self);
   FOrders.FieldDefs.Add('Number', ftString, 10);
   FOrders.FieldDefs.Add('Date', ftDate);
   FOrders.FieldDefs.Add('Customer', ftString, 40);
   FOrders.FieldDefs.Add('Total', ftFloat);
   FOrders.FieldDefs.Add('Status', ftString, 20);
   FOrders.FieldDefs.Add('Progress', ftInteger);
-  FLayout.OpenDataSet(FOrders);
+  OpenDemoDataSet(FOrders);
   orders := TTMSFNCSampleData.Orders;
   for I := 0 to High(orders) do
   begin
@@ -138,69 +152,7 @@ begin
     FOrders.Post;
   end;
   FOrders.First;
-  FSource := FLayout.NewSource(FOrders);
-end;
-
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Look');
-  FClassicRadio := FLayout.AddRadio(FSettings, 'Classic', 'Look', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FModernRadio := FLayout.AddRadio(FSettings, 'Modern', 'Look', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Interaction');
-  FSortCheck := FLayout.AddCheck(FSettings, 'Sort on a header click', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FFilterCheck := FLayout.AddCheck(FSettings, 'Filter drop-down in the header', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FEditCheck := FLayout.AddCheck(FSettings, 'Edit cells (format pop-up above the cell)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Data');
-  FBoundCheck := FLayout.AddCheck(FSettings, 'Bind to the orders dataset (adapter)', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddText(FSettings, 'Bound, the adapter makes a column per field and writes edits back.', 44);
-
-  FLayout.AddCaption(FSettings, 'Export');
-  FOnScreenCheck := FLayout.AddCheck(FSettings, 'Export as on screen (dark stays dark)', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Save as PDF', {$IFDEF WEBLIB}@{$ENDIF}PDFClick);
-  FLayout.AddButton(FSettings, 'Print', {$IFDEF WEBLIB}@{$ENDIF}PrintClick);
-end;
-
-procedure TForm1.CreateContent;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-  { what the last action did, under the grid }
-  FStatus := FLayout.AddText(FContent, '', 36);
-  FLayout.Place(FStatus, daBottom, 36, 0, 8, 0, 0);
-
-  FGrid := TTMSFNCGrid.Create(Self);
-  FGrid.Parent := FContent;
-  FLayout.Place(FGrid, daClient, 0, 0, 0, 0, 0);
-  FGrid.Options.Filtering.Rows := frAll;
-  FGrid.Options.Filtering.DropDownFixedRow := 0;
-  FGrid.Options.Sorting.Row := 0;
-  FGrid.OnCellEditDone := {$IFDEF WEBLIB}@{$ENDIF}CellChanged;
-  { the customer column takes the width the other columns leave }
-  FGrid.Options.ColumnSize.Stretch := True;
-  FGrid.Options.ColumnSize.StretchColumn := 2;
-
-  { the database adapter: created once, switched on and off by the check box }
-  FAdapter := TTMSFNCGridDatabaseAdapter.Create(Self);
-  FAdapter.Grid := FGrid;
-  FAdapter.DataSource := FSource;
-
-  { the export components take the grid as their source }
-  FPDF := TTMSFNCGridPDFIO.Create(Self);
-  FPDF.Grid := FGrid;
-  FPDF.Options.Header := 'Orders';
-  FPrint := TTMSFNCGridPrintIO.Create(Self);
-  FPrint.Grid := FGrid;
-  FPrint.Options.Header := 'Orders';
-
-  {$IFNDEF WEBLIB}
-  { the format pop-up appears above the active cell while editing }
-  FPopup := TTMSFNCGridToolBarPopup.Create(Self);
-  FPopup.Grid := FGrid;
-  {$ENDIF}
-  FillCells;
+  FSource := NewDemoSource(Self, FOrders);
 end;
 
 procedure TForm1.FillCells;
@@ -209,85 +161,88 @@ var
   I: Integer;
 begin
   orders := TTMSFNCSampleData.Orders;
-  FGrid.BeginUpdate;
-  FGrid.Clear;
-  FGrid.FixedRows := 1;
-  FGrid.FixedColumns := 1;
-  FGrid.ColumnCount := 6;
-  FGrid.RowCount := Length(orders) + 1;
-  FGrid.Cells[0, 0] := 'Order';
-  FGrid.Cells[1, 0] := 'Date';
-  FGrid.Cells[2, 0] := 'Customer';
-  FGrid.Cells[3, 0] := 'Total';
-  FGrid.Cells[4, 0] := 'Status';
-  FGrid.Cells[5, 0] := 'Progress';
+  Grid.BeginUpdate;
+  Grid.Clear;
+  Grid.FixedRows := 1;
+  Grid.FixedColumns := 1;
+  Grid.ColumnCount := 6;
+  Grid.RowCount := Length(orders) + 1;
+  Grid.Cells[0, 0] := 'Order';
+  Grid.Cells[1, 0] := 'Date';
+  Grid.Cells[2, 0] := 'Customer';
+  Grid.Cells[3, 0] := 'Total';
+  Grid.Cells[4, 0] := 'Status';
+  Grid.Cells[5, 0] := 'Progress';
   for I := 0 to High(orders) do
   begin
-    FGrid.Cells[0, I + 1] := orders[I].Number;
-    FGrid.Cells[1, I + 1] := DateToStr(orders[I].Date);
-    FGrid.Cells[2, I + 1] := orders[I].Customer;
-    FGrid.Floats[3, I + 1] := orders[I].Total;
-    FGrid.Cells[4, I + 1] := orders[I].Status;
-    FGrid.Ints[5, I + 1] := orders[I].Progress;
+    Grid.Cells[0, I + 1] := orders[I].Number;
+    Grid.Cells[1, I + 1] := DateToStr(orders[I].Date);
+    Grid.Cells[2, I + 1] := orders[I].Customer;
+    Grid.Floats[3, I + 1] := orders[I].Total;
+    Grid.Cells[4, I + 1] := orders[I].Status;
+    Grid.Ints[5, I + 1] := orders[I].Progress;
   end;
   SizeColumns;
-  FGrid.EndUpdate;
+  Grid.EndUpdate;
 end;
 
 procedure TForm1.SizeColumns;
 begin
   { order, date, customer (stretched), total, status, progress: the same for the cells filled in code and for the
     fields of the adapter. VCL: widths in pixels of the form (the grid scales them only when the DPI changes later) }
-  if FGrid.ColumnCount < 6 then
+  if Grid.ColumnCount < 6 then
     Exit;
-  FGrid.ColumnWidths[0] := FLayout.Size(90);
-  FGrid.ColumnWidths[1] := FLayout.Size(110);
-  FGrid.ColumnWidths[2] := FLayout.Size(220);
-  FGrid.ColumnWidths[3] := FLayout.Size(100);
-  FGrid.ColumnWidths[4] := FLayout.Size(110);
-  FGrid.ColumnWidths[5] := FLayout.Size(90);
+  Grid.ColumnWidths[0] := Px(90);
+  Grid.ColumnWidths[1] := Px(110);
+  Grid.ColumnWidths[2] := Px(220);
+  Grid.ColumnWidths[3] := Px(100);
+  Grid.ColumnWidths[4] := Px(110);
+  Grid.ColumnWidths[5] := Px(90);
 end;
 
 procedure TForm1.ApplySettings;
 begin
-  FGrid.BeginUpdate;
-  if FModernRadio.Checked then
-    FGrid.Look := lkModern
+  Grid.BeginUpdate;
+  if ModernRadio.Checked then
+    Grid.Look := lkModern
   else
-    FGrid.Look := lkClassic;
-  if FSortCheck.Checked then
-    FGrid.Options.Sorting.Mode := gsmNormal
+    Grid.Look := lkClassic;
+  if SortCheck.Checked then
+    Grid.Options.Sorting.Mode := gsmNormal
   else
-    FGrid.Options.Sorting.Mode := gsmNone;
-  FGrid.Options.Filtering.DropDown := FFilterCheck.Checked;
-  FGrid.Options.Editing.Enabled := FEditCheck.Checked;
-  if FBoundCheck.Checked <> FAdapter.Active then
+    Grid.Options.Sorting.Mode := gsmNone;
+  Grid.Options.Filtering.DropDown := FilterCheck.Checked;
+  Grid.Options.Editing.Enabled := EditCheck.Checked;
+  if BoundCheck.Checked <> FAdapter.Active then
   begin
     { the fields take every column: the fixed column of the cells filled in code kept its order numbers next to
       the Number field (two order columns) }
-    if FBoundCheck.Checked then
+    if BoundCheck.Checked then
     begin
-      FGrid.Clear;
-      FGrid.FixedColumns := 0;
+      Grid.Clear;
+      Grid.FixedColumns := 0;
     end;
-    FAdapter.Active := FBoundCheck.Checked;
+    FAdapter.Active := BoundCheck.Checked;
     if FAdapter.Active then
       SizeColumns
     else
       FillCells;
   end;
-  FGrid.EndUpdate;
-  FPDF.Options.ExportAsOnScreen := FOnScreenCheck.Checked;
-  FPrint.Options.ExportAsOnScreen := FOnScreenCheck.Checked;
-  if FBoundCheck.Checked then
-    FStatus.Text := 'Bound: ' + IntToStr(FOrders.RecordCount) + ' records through the adapter.'
+  Grid.EndUpdate;
+  FPDF.Options.ExportAsOnScreen := OnScreenCheck.Checked;
+  FPrint.Options.ExportAsOnScreen := OnScreenCheck.Checked;
+  if BoundCheck.Checked then
+    ResultText.Text := 'Bound: ' + IntToStr(FOrders.RecordCount) + ' records through the adapter.'
   else
-    FStatus.Text := 'Unbound: ' + IntToStr(FGrid.RowCount - 1) + ' rows filled in code.';
+    ResultText.Text := 'Unbound: ' + IntToStr(Grid.RowCount - 1) + ' rows filled in code.';
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
+  if not Assigned(FAdapter) then
+    Exit;
   ApplySettings;
+  ShowLastAction(ResultText.Text);
 end;
 
 procedure TForm1.PDFClick(Sender: TObject);
@@ -306,10 +261,11 @@ begin
   try
     try
       FPDF.Save(f);
-      FStatus.Text := 'Saved <b>' + f + '</b>.';
+      ResultText.Text := 'Saved <b>' + f + '</b>.';
+      ShowLastAction('Saved the PDF');
     except
       on E: Exception do
-        FStatus.Text := 'Could not save <b>' + f + '</b>: ' + E.Message;
+        ResultText.Text := 'Could not save <b>' + f + '</b>: ' + E.Message;
     end;
   finally
     FBusy := False;
@@ -323,7 +279,8 @@ begin
   FBusy := True;
   try
     FPrint.Print;
-    FStatus.Text := 'Sent to the printer.';
+    ResultText.Text := 'Sent to the printer.';
+    ShowLastAction('Printed');
   finally
     FBusy := False;
   end;
@@ -331,7 +288,8 @@ end;
 
 procedure TForm1.CellChanged(Sender: TObject; ACol, ARow: Integer; CellEditor: TTMSFNCGridEditor);
 begin
-  FStatus.Text := 'Cell ' + IntToStr(ACol) + ',' + IntToStr(ARow) + ' is now <b>' + FGrid.Cells[ACol, ARow] + '</b>.';
+  ResultText.Text := 'Cell ' + IntToStr(ACol) + ',' + IntToStr(ARow) + ' is now <b>' + Grid.Cells[ACol, ARow] + '</b>.';
+  ShowLastAction('Edited cell ' + IntToStr(ACol) + ',' + IntToStr(ARow));
 end;
 
 end.
