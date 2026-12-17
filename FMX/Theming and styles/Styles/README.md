@@ -16,7 +16,7 @@ one PNG per style and exit. If you omit `--output`, the demo writes to an
 
 ## Controls
 
-`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCEdit`, `TTMSFNCGrid`, `TTMSFNCTreeView`
+`TTMSFNCComboBox`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCGrid`, `TTMSFNCTreeView`
 
 ## Same family: Theming and styles
 

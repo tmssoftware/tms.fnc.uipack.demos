@@ -1,9 +1,269 @@
-object Form1: TForm1
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Styles'
-  ClientHeight = 620
-  ClientWidth = 1000
-  Constraints.MinHeight = 592.000000000000000000
-  Constraints.MinWidth = 920.000000000000000000
-  Position = ScreenCenter
   OnCreate = FormCreate
+  OnResize = FormResize
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Platform styles'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Choose a style to compare standard and TMS FNC controls side by side'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object StyleCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Platform style</b>'
+    end
+    object StylePicker: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = StylePickerChange
+    end
+    object StyleNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 70.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 76.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'A dark application theme picks a dark style; a light theme picks the light style chosen before.'
+    end
+    object AdaptCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 160.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Adapt to style</b>'
+    end
+    object AdaptNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 184.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 76.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The FNC check box, combo box, tree view and grid use AdaptToStyle (VCL: the button too).'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object NativeColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 552.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object NativeCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 15.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Standard controls</b>'
+      end
+      object NativeEdit: TEdit
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 64.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Design workspace'
+      end
+      object NativeButton: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Create workspace'
+      end
+      object NativeCheck: TCheckBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        Text = 'Keep me updated'
+      end
+      object NativeCombo: TComboBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object NativeList: TListBox
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Position.Y = 388.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+    object FNCColumn: TTMSFNCPanel
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 300.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 440.000000000000000000
+      Size.Height = 552.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object FNCCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 15.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>TMS FNC controls</b>'
+      end
+      object FNCEdit: TTMSFNCEdit
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 64.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Design workspace'
+      end
+      object FNCButton: TTMSFNCButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Create workspace'
+      end
+      object FNCCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        AdaptToStyle = True
+        Checked = True
+        Text = 'Keep me updated'
+      end
+      object FNCCombo: TTMSFNCComboBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        AdaptToStyle = True
+      end
+      object FNCTree: TTMSFNCTreeView
+        Align = Left
+        Margins.Top = 8.000000000000000000
+        Position.Y = 388.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        AdaptToStyle = True
+      end
+      object FNCGrid: TTMSFNCGrid
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Position.Y = 596.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        AdaptToStyle = True
+        FixedColumns = 0
+      end
+    end
+  end
 end
