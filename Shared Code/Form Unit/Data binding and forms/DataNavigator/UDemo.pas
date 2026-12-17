@@ -11,66 +11,59 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCDataNavigator, VCL.TMSFNCDataTools, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Data.DB,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataTools,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCPanel, VCL.TMSFNCDataNavigator, VCL.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCDataGrid, FMX.TMSFNCDataNavigator, FMX.TMSFNCDataTools, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCDataTools,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCPanel, FMX.TMSFNCDataNavigator, FMX.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, DB, WEBLib.DB, WEBLib.CDS,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataNavigator,
-  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCDataTools,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCPanel, WEBLib.TMSFNCDataNavigator, WEBLib.TMSFNCDataGrid,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame, UDemoData;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    ButtonsCaption: TTMSFNCHTMLText;
+    FirstCheck: TTMSFNCCheckBox;
+    PriorCheck: TTMSFNCCheckBox;
+    NextCheck: TTMSFNCCheckBox;
+    LastCheck: TTMSFNCCheckBox;
+    InsertCheck: TTMSFNCCheckBox;
+    DeleteCheck: TTMSFNCCheckBox;
+    EditCheck: TTMSFNCCheckBox;
+    PostCheck: TTMSFNCCheckBox;
+    CancelCheck: TTMSFNCCheckBox;
+    RefreshCheck: TTMSFNCCheckBox;
+    OptionsCaption: TTMSFNCHTMLText;
+    HorizontalRadio: TTMSFNCRadioButton;
+    VerticalRadio: TTMSFNCRadioButton;
+    ConfirmCheck: TTMSFNCCheckBox;
+    AppendCheck: TTMSFNCCheckBox;
+    DatasetCaption: TTMSFNCHTMLText;
+    DatasetText: TTMSFNCHTMLText;
+    NavHolder: TTMSFNCPanel;
+    Navigator: TTMSFNCDataNavigator;
+    Grid: TTMSFNCDataGrid;
     procedure FormCreate(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure NavigatorButtonClick(Sender: TObject; AButton: TTMSFNCDataNavigatorButton);
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FButtonChecks: array[TTMSFNCDataNavigatorButton] of TTMSFNCCheckBox;
-    FHorizontalRadio: TTMSFNCRadioButton;
-    FVerticalRadio: TTMSFNCRadioButton;
-    FConfirmCheck: TTMSFNCCheckBox;
-    FAppendCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
     FOrders: TDemoDataSet;
     FSource: TDataSource;
-    FNavigator: TTMSFNCDataNavigator;
-    FGrid: TTMSFNCDataGrid;
+    FButtonChecks: array[TTMSFNCDataNavigatorButton] of TTMSFNCCheckBox;
     FNextNumber: Integer;
     procedure CreateData;
-    procedure CreateSettings;
-    procedure CreateContent;
     procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure NavigatorButtonClick(Sender: TObject; AButton: TTMSFNCDataNavigatorButton);
     procedure DataChange(Sender: TObject; Field: TField);
     procedure NewRecord(DataSet: TDataSet);
-  public
   end;
 
 var
@@ -88,12 +81,25 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
+const
+  ButtonNames: array[TTMSFNCDataNavigatorButton] of string = ('First', 'Prior', 'Next', 'Last', 'Insert', 'Delete',
+    'Edit', 'Post', 'Cancel', 'Refresh');
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
+  FButtonChecks[dnbFirst] := FirstCheck;
+  FButtonChecks[dnbPrior] := PriorCheck;
+  FButtonChecks[dnbNext] := NextCheck;
+  FButtonChecks[dnbLast] := LastCheck;
+  FButtonChecks[dnbInsert] := InsertCheck;
+  FButtonChecks[dnbDelete] := DeleteCheck;
+  FButtonChecks[dnbEdit] := EditCheck;
+  FButtonChecks[dnbPost] := PostCheck;
+  FButtonChecks[dnbCancel] := CancelCheck;
+  FButtonChecks[dnbRefresh] := RefreshCheck;
   CreateData;
-  CreateSettings;
-  CreateContent;
+  Navigator.DataSource := FSource;
+  Grid.DataSource := FSource;
   ApplySettings;
   DataChange(nil, nil);
 end;
@@ -104,14 +110,14 @@ var
   I: Integer;
 begin
   { the sample orders of the Core sample data unit in an in-memory dataset }
-  FOrders := FLayout.NewDataSet;
+  FOrders := NewDemoDataSet(Self);
   FOrders.FieldDefs.Add('Number', ftString, 10);
   FOrders.FieldDefs.Add('Date', ftDate);
   FOrders.FieldDefs.Add('Customer', ftString, 40);
   FOrders.FieldDefs.Add('Total', ftCurrency);
   FOrders.FieldDefs.Add('Status', ftString, 20);
   FOrders.FieldDefs.Add('Progress', ftInteger);
-  FLayout.OpenDataSet(FOrders);
+  OpenDemoDataSet(FOrders);
   orders := TTMSFNCSampleData.Orders;
   for I := 0 to High(orders) do
   begin
@@ -127,46 +133,8 @@ begin
   FNextNumber := Length(orders) + 1;
   FOrders.First;
   FOrders.OnNewRecord := {$IFDEF WEBLIB}@{$ENDIF}NewRecord;
-  FSource := FLayout.NewSource(FOrders);
+  FSource := NewDemoSource(Self, FOrders);
   FSource.OnDataChange := {$IFDEF WEBLIB}@{$ENDIF}DataChange;
-end;
-
-procedure TForm1.CreateSettings;
-const
-  ButtonNames: array[TTMSFNCDataNavigatorButton] of string = ('First', 'Prior', 'Next', 'Last', 'Insert', 'Delete',
-    'Edit', 'Post', 'Cancel', 'Refresh');
-var
-  b: TTMSFNCDataNavigatorButton;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Buttons');
-  for b := Low(TTMSFNCDataNavigatorButton) to High(TTMSFNCDataNavigatorButton) do
-    FButtonChecks[b] := FLayout.AddCheck(FSettings, ButtonNames[b], b <> dnbRefresh, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Options');
-  FHorizontalRadio := FLayout.AddRadio(FSettings, 'Horizontal above the grid', 'Orientation', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FVerticalRadio := FLayout.AddRadio(FSettings, 'Vertical next to the grid', 'Orientation', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FConfirmCheck := FLayout.AddCheck(FSettings, 'Confirm before deleting', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FAppendCheck := FLayout.AddCheck(FSettings, 'Insert appends at the end', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Dataset');
-  FStatus := FLayout.AddText(FSettings, '', 56);
-end;
-
-procedure TForm1.CreateContent;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  FNavigator := TTMSFNCDataNavigator.Create(Self);
-  FNavigator.Parent := FContent;
-  FNavigator.DataSource := FSource;
-  FNavigator.OnButtonClick := {$IFDEF WEBLIB}@{$ENDIF}NavigatorButtonClick;
-
-  FGrid := TTMSFNCDataGrid.Create(Self);
-  FGrid.Parent := FContent;
-  FLayout.Place(FGrid, daClient, 0, 0, 0, 0, 0);
-  FGrid.DataSource := FSource;
 end;
 
 procedure TForm1.ApplySettings;
@@ -178,54 +146,51 @@ begin
   for b := Low(TTMSFNCDataNavigatorButton) to High(TTMSFNCDataNavigatorButton) do
     if FButtonChecks[b].Checked then
       Include(vis, b);
-  FNavigator.BeginUpdate;
-  FNavigator.VisibleButtons := vis;
-  if FVerticalRadio.Checked then
+  Navigator.BeginUpdate;
+  Navigator.VisibleButtons := vis;
+  if VerticalRadio.Checked then
   begin
-    FNavigator.Orientation := dnoVertical;
-    FLayout.Place(FNavigator, daLeft, 40, 0, 0, 8, 0);
+    Navigator.Orientation := dnoVertical;
+    NavHolder.Align := {$IFDEF FMX}TAlignLayout.Left{$ELSE}alLeft{$ENDIF};
+    NavHolder.Width := 48;
   end
   else
   begin
-    FNavigator.Orientation := dnoHorizontal;
-    FLayout.Place(FNavigator, daTop, 36, 0, 0, 0, 8);
+    Navigator.Orientation := dnoHorizontal;
+    NavHolder.Align := {$IFDEF FMX}TAlignLayout.Top{$ELSE}alTop{$ENDIF};
+    NavHolder.Height := 44;
   end;
-  FNavigator.ConfirmDelete := FConfirmCheck.Checked;
-  if FAppendCheck.Checked then
-    FNavigator.InsertMode := dnimAppend
+  Navigator.ConfirmDelete := ConfirmCheck.Checked;
+  if AppendCheck.Checked then
+    Navigator.InsertMode := dnimAppend
   else
-    FNavigator.InsertMode := dnimInsert;
-  FNavigator.KeyboardShortcuts := True;
-  FNavigator.EndUpdate;
+    Navigator.InsertMode := dnimInsert;
+  Navigator.KeyboardShortcuts := True;
+  Navigator.EndUpdate;
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  ApplySettings;
+  if Assigned(FSource) then
+    ApplySettings;
 end;
 
 procedure TForm1.NavigatorButtonClick(Sender: TObject; AButton: TTMSFNCDataNavigatorButton);
-const
-  Names: array[TTMSFNCDataNavigatorButton] of string = ('First', 'Prior', 'Next', 'Last', 'Insert', 'Delete',
-    'Edit', 'Post', 'Cancel', 'Refresh');
 begin
-  FStatus.Text := '<b>' + Names[AButton] + '</b> clicked<br>' + FStatus.Text;
+  ShowLastAction(ButtonNames[AButton] + ' clicked');
 end;
 
 procedure TForm1.DataChange(Sender: TObject; Field: TField);
 var
   s: string;
 begin
-  if not Assigned(FStatus) then
-    Exit;
   case FOrders.State of
     dsEdit: s := 'editing';
     dsInsert: s := 'inserting';
   else
     s := 'browsing';
   end;
-  FStatus.Text := 'Record ' + IntToStr(FOrders.RecNo) + ' of ' + IntToStr(FOrders.RecordCount) + ', ' + s +
-    '<br><b>' + FOrders.FieldByName('Number').AsString + '</b> ' + FOrders.FieldByName('Customer').AsString;
+  DatasetText.Text := 'Record ' + IntToStr(FOrders.RecNo) + ' of ' + IntToStr(FOrders.RecordCount) + ', ' + s;
 end;
 
 procedure TForm1.NewRecord(DataSet: TDataSet);
