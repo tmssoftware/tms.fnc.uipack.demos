@@ -3,13 +3,15 @@ program AutoFill;
 uses
   VCL.Forms,
   WEBLib.Forms,
-  UAutoFill in 'UAutoFill.pas' {FormAutoFill: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Basics\AutoFill\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TFormAutoFill, FormAutoFill);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.
