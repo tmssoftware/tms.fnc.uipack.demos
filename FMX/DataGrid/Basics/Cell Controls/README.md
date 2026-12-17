@@ -6,7 +6,7 @@ Buttons placed in cells, aligned and positioned inside the cell.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 
@@ -15,6 +15,7 @@ Buttons placed in cells, aligned and positioned inside the cell.
 - Editing and import: [Database Editing](../../Editing%20and%20import/Database%20Editing/README.md) &middot; [Editing](../../Editing%20and%20import/Editing/README.md) &middot; [Import](../../Editing%20and%20import/Import/README.md)
 - Databases: [ClientDataSet](../../Databases/ClientDataSet/README.md) &middot; [ClientDataSet Filtering and Sorting](../../Databases/ClientDataSet%20Filtering%20and%20Sorting/README.md) &middot; [FireDAC SQLite](../../Databases/FireDAC%20SQLite/README.md) &middot; [StellarDS](../../Databases/StellarDS/README.md)
 - Export and print: [Export without a Grid](../../Export%20and%20print/Export%20without%20a%20Grid/README.md) &middot; [PDF Export](../../Export%20and%20print/PDF%20Export/README.md) &middot; [XLS Export](../../Export%20and%20print/XLS%20Export/README.md)
+- Views and AI: [Ask the Grid](../../Views%20and%20AI/Ask%20the%20Grid/README.md) &middot; [View Editor](../../Views%20and%20AI/View%20Editor/README.md)
 - Master-detail: [Grid in Grid](../../Master-detail/Grid%20in%20Grid/README.md)
 - Templates: [DataGrid Starter](../../../../Template/DataGrid/README.md)
 
