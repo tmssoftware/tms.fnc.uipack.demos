@@ -46,7 +46,7 @@ inherited Form1: TForm1
       Margins.Bottom = 0
       Checked = True
       GroupName = 'MaskVisibility'
-      Text = 'Shown while the field has the focus'
+      Text = 'Shown while focused'
       WordWrapping = True
       OnChange = SettingChange
     end
