@@ -6,7 +6,7 @@
   the Acme red accent, a 6 px control radius and a class override for the data grid. Everything else is set up in
   the designer: the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
   TEdit and TListBox, which follow the theme through the platform style the frame's theme manager recolors. The
-  button in the settings switches between Acme and Fluent; the light or dark one follows the frame's mode. }
+  button in the settings switches between Acme and the built-in theme; the light or dark one follows the frame's mode. }
 
 interface
 
