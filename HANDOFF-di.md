@@ -11,7 +11,7 @@ README: demo_readmes.py rewrites every README of the repository; run it, then re
 | NumberBox | done | ok |
 | TagEdit | done | ok |
 | Input Forms | done | ok |
-| Label Maker | open | |
+| Label Maker | done | ok |
 | Touch Keyboard | open | |
 
 ## Findings
