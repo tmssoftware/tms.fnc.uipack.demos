@@ -1,76 +1,725 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Buttons and Toggles'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Buttons and Toggles'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Buttons, switches, check boxes and radio buttons, themed or in their own look, also disabled'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ThemeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Buttons and Toggles'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Buttons in every look with a primary default, switches, check boxes and radio buttons under the theme, enabled and disabled'
+      Text = '<b>Theme</b>'
+    end
+    object ThemedCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Theme manager active'
+      WordWrapping = True
+      OnChange = ThemedCheckChange
+    end
+    object ThemedNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Off: the manager''s Theme is cleared and every control shows its own Look.'
+    end
+    object LookCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 118.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Look without a theme</b>'
+    end
+    object ModernRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 142.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Look'
+      Text = 'Modern'
+      WordWrapping = True
+      OnChange = LookRadioChange
+    end
+    object ClassicRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 170.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Look'
+      Text = 'Classic'
+      WordWrapping = True
+      OnChange = LookRadioChange
+    end
+    object StateCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>State</b>'
+    end
+    object EnabledCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 236.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Controls enabled'
+      WordWrapping = True
+      OnChange = EnabledCheckChange
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object CardPanel: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object CardHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object CardOwner: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 512.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Design team workspace'
+        end
+        object CardCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 512.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 14.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Notifications</b>'
+        end
+      end
+      object ChannelsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ChannelsClass: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 512.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCSwitch'
+        end
+        object ChannelsCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 512.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Channels</b>'
+        end
+      end
+      object ChannelsRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 84.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object EmailGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 48.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object EmailSwitch: TTMSFNCSwitch
+            Align = Left
+            Margins.Top = 12.000000000000000000
+            Margins.Bottom = 12.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 12.000000000000000000
+            Size.Width = 48.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Email'
+            State = ssOn
+            OnChange = ToggleChange
+          end
+          object EmailLabel: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 10.000000000000000000
+            Position.X = 58.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 182.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Email'
+          end
+        end
+        object PushGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 240.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 48.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object PushSwitch: TTMSFNCSwitch
+            Align = Left
+            Margins.Top = 12.000000000000000000
+            Margins.Bottom = 12.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 12.000000000000000000
+            Size.Width = 48.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            Hint = 'Push messages'
+            OnChange = ToggleChange
+          end
+          object PushLabel: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 10.000000000000000000
+            Position.X = 58.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 182.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Push messages'
+          end
+        end
+        object TextGroup: TTMSFNCPanel
+          Align = Left
+          Position.X = 480.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 48.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object TextSwitch: TTMSFNCSwitch
+            Align = Left
+            Margins.Top = 12.000000000000000000
+            Margins.Bottom = 12.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 12.000000000000000000
+            Size.Width = 48.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            Enabled = False
+            Hint = 'Text messages (not in this plan)'
+            State = ssOn
+            OnChange = ToggleChange
+          end
+          object TextLabel: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 10.000000000000000000
+            Position.X = 58.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 182.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Text messages (not in this plan)'
+          end
+        end
+      end
+      object TopicsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 144.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object TopicsClass: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 512.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCCheckBox'
+        end
+        object TopicsCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 512.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Topics</b>'
+        end
+      end
+      object TopicsRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object AlertsCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Security alerts'
+          OnChange = ToggleChange
+        end
+        object NewsCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 240.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Product news'
+          OnChange = ToggleChange
+        end
+        object SummaryCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 480.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Activity summary'
+          OnChange = ToggleChange
+        end
+      end
+      object DigestHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 232.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object DigestClass: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 512.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCRadioButton'
+        end
+        object DigestCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 512.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Digest</b>'
+        end
+      end
+      object DigestRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 260.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object DailyRadio: TTMSFNCRadioButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          GroupName = 'Digest'
+          Text = 'Daily'
+          OnChange = ToggleChange
+        end
+        object WeeklyRadio: TTMSFNCRadioButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 240.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          GroupName = 'Digest'
+          Text = 'Weekly'
+          OnChange = ToggleChange
+        end
+        object MonthlyRadio: TTMSFNCRadioButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 480.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          GroupName = 'Digest'
+          Text = 'Monthly'
+          OnChange = ToggleChange
+        end
+      end
+      object ActionsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 320.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ActionsClass: TTMSFNCHTMLText
+          Align = Right
+          Position.X = 512.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCButton'
+        end
+        object ActionsCaption: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 512.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Actions</b>'
+        end
+      end
+      object ActionsRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 348.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object SaveButton: TTMSFNCButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Save'
+          Default = True
+          OnClick = ButtonClick
+        end
+        object CancelButton: TTMSFNCButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 156.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Cancel'
+          OnClick = ButtonClick
+        end
+        object OptionsButton: TTMSFNCButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 312.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Options...'
+          OnClick = ButtonClick
+        end
+        object TestButton: TTMSFNCButton
+          Align = Left
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 468.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Send a test'
+          Enabled = False
+          OnClick = ButtonClick
+        end
+      end
+      object HintText: TTMSFNCHTMLText
+        Align = Bottom
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 570.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Enter activates the default button; Space toggles the focused switch, check box or radio button; the arrow keys move within a radio group.'
+      end
+    end
   end
 end
