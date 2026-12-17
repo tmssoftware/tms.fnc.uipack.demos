@@ -6,7 +6,7 @@ Editing a dataset in the grid: a new row line, append on the last row, drag rows
 
 ## Controls
 
-`TTMSFNCDataGrid`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`
 
 ## Same family: DataGrid
 
