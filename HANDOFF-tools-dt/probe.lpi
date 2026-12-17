@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags><MainUnitHasCreateFormStatements Value="False"/></Flags>
+      <Title Value="probe"/>
+    </General>
+    <RequiredPackages>
+      <Item><PackageName Value="LCLTMSFNCUIPackPkg"/></Item>
+      <Item><PackageName Value="LCLTMSFNCCorePkg"/></Item>
+      <Item><PackageName Value="LCL"/></Item>
+    </RequiredPackages>
+    <Units>
+      <Unit><Filename Value="probe.lpr"/><IsPartOfProject Value="True"/></Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target><Filename Value="out\probe"/></Target>
+    <SearchPaths>
+      <OtherUnitFiles Value="E:\Delphi\tms.fnc.uipack.demos-theming-p5\Shared Code\Business Logic\Demo Frame"/>
+      <UnitOutputDirectory Value="out\lib"/>
+    </SearchPaths>
+    <Other><Verbosity><ShowHints Value="True"/></Verbosity></Other>
+  </CompilerOptions>
+</CONFIG>
