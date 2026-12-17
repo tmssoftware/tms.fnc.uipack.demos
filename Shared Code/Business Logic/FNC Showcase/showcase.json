@@ -244,6 +244,16 @@
     {"column": "Region", "op": "=", "value": "Europe", "value2": ""}]}},
    {"kind": "data.sort", "why": "the biggest first", "args": {"sort": [{"column": "Amount", "descending": true}]}}]},
   {"name": "explain", "answer": "Fulfilment is the share of an order that has left the warehouse: 0 % when nothing is packed, 100 % when the last item shipped. A late order with a low fulfilment needs a call; a late order near 100 % ships today.", "steps": []},
+  {"name": "board", "answer": "The refund cards are marked and wait in Review.", "steps": [
+   {"kind": "data.change", "why": "the cards about refunds", "args": {"conditions": [
+    {"column": "Title", "op": "contains", "value": "refund", "value2": ""}],
+    "values": {"Marked": "True", "Column": "Review"}}}]},
+  {"name": "plan", "answer": "A release review on Thursday from 14:00 to 15:00.", "steps": [
+   {"kind": "schedule.add", "why": "Thursday at 2 pm, one hour", "args": {"title": "Release review",
+    "start": "2026-11-05T14:00", "end": "2026-11-05T15:00"}}]},
+  {"name": "tree", "answer": "A studio monitor is added under Audio.", "steps": [
+   {"kind": "data.add", "why": "a new product in Audio", "args": {"rows": [{"Text": "Studio monitor", "Parent": "Audio"}]}}]},
+  {"name": "desk", "answer": "A follow-up of the late orders in four steps.", "steps": [{"kind": "data.filter", "target": "OrdersGrid", "title": "Show the late orders", "why": "the follow-up starts from the late orders", "args": {"conditions": [{"column": "Status", "op": "=", "value": "Late", "value2": ""}]}}, {"kind": "data.add", "target": "FollowUpBoard", "title": "A card for the three largest", "why": "the largest late orders first, one card per customer", "args": {"rows": [{"Title": "Call Ferrowick Inc.", "Text": "Order 10405, 5,412, 36 % packed", "Column": "To call"}, {"Title": "Call Brushfield Design Institute", "Text": "Order 10410, 4,713, 43 % packed", "Column": "To call"}, {"Title": "Call Quillstone", "Text": "Order 10438, 3,899, 47 % packed", "Column": "To call"}]}}, {"kind": "schedule.add", "target": "CallPlanner", "title": "Call Ferrowick Inc.", "why": "a call on Monday morning for order 10405", "args": {"title": "Call Ferrowick Inc.", "text": "Order 10405", "start": "2026-11-02T09:00", "end": "2026-11-02T09:30"}}, {"kind": "schedule.add", "target": "CallPlanner", "title": "Call Brushfield Design Institute", "why": "a call on Monday morning for order 10410", "args": {"title": "Call Brushfield Design Institute", "text": "Order 10410", "start": "2026-11-02T10:00", "end": "2026-11-02T10:30"}}]},
   {"name": "other", "answer": "The demo model knows the three examples next to Try. Choose a model in AI settings to ask anything.", "steps": []}
  ],
  "owners": ["Ana Ruiz", "Ben Okafor", "Chen Wei", "Dana Kim", "Erik Lund"],

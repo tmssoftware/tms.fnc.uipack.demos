@@ -1,0 +1,269 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - AI Data Desk'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / AI'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'AI Data Desk'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'One request becomes a plan over three controls, applied only when the user accepts it'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object RequestCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Request</b>'
+    end
+    object RequestNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The desk turns one sentence into a plan of steps on the grid, the board and the planner.'
+    end
+    object ViewCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Plan view</b>'
+    end
+    object DetailsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 126.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'What each step does'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object HeaderCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Header with the state'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ReadOnlyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 178.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Read only: show the plan'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ModelCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 218.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Model</b>'
+    end
+    object ModelText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Demo model: a scripted plan, nothing leaves this computer.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object AskBar: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object UndoAllButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 720.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Undo all'
+        Enabled = False
+        OnClick = UndoAllClick
+      end
+      object AcceptAllButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 622.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Accept all'
+        Enabled = False
+        OnClick = AcceptAllClick
+      end
+      object PlanButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 544.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Plan'
+        OnClick = PlanClick
+      end
+      object AskEdit: TTMSFNCEdit
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 538.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Plan the follow-up of the late orders'
+      end
+    end
+    object DeskPlan: TTMSFNCAIPlanView
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Position.X = 528.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 276.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      OnStepChanged = StepChanged
+    end
+    object WorkPanel: TTMSFNCPanel
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object OrdersGrid: TTMSFNCDataGrid
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 520.000000000000000000
+        Size.Height = 236.000000000000000000
+        Size.PlatformDefault = False
+        DataSource = ShowcaseData.OrderListSource
+        DataOptions.AllowDelete = False
+        DataOptions.AllowInsert = False
+        DataOptions.NewRowLine = False
+        DataOptions.LoadMode = gdslmAllRecords
+        Options.Selection.Mode = gsmSingleRow
+      end
+      object FollowUpBoard: TTMSFNCKanbanBoard
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 244.000000000000000000
+        Size.Width = 520.000000000000000000
+        Size.Height = 150.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object CallPlanner: TTMSFNCPlanner
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 402.000000000000000000
+        Size.Width = 520.000000000000000000
+        Size.Height = 170.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+  end
+end
