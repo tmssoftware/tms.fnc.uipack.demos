@@ -6,7 +6,7 @@ A TClientDataSet behind the planner: edit an item and it is saved, reconnect to 
 
 ## Controls
 
-`TTMSFNCPlanner`, `TTMSFNCPlannerDatabaseAdapter`, `TTMSFNCButton`, `TTMSFNCPDFLib`, `TTMSFNCPlannerItemEditorRecurrency`
+`TTMSFNCPlanner`, `TTMSFNCPlannerDatabaseAdapter`, `TTMSFNCButton`, `TTMSFNCPlannerItemEditorRecurrency`, `TTMSFNCPDFLib`
 
 ## Same family: Planning and time
 
