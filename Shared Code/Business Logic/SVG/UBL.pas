@@ -46,7 +46,8 @@ type
     {$ENDIF}
   public
     destructor Destroy; override;
-    procedure InitSVG(AForm: TCustomForm);
+    { AParent: the content area of a demo frame; without it the two panels go on the form }
+    procedure InitSVG(AForm: TCustomForm; AParent: TTMSFNCPanel = nil);
     {$IFNDEF WEBLIB}
     procedure SetRichText(ABitmap: TTMSFNCBitmap; ARichEditor: TTMSFNCRichEditor);
     {$ENDIF}
@@ -109,7 +110,7 @@ begin
   AGraphics.DrawBitmap(ARect, (Sender as TTMSFNCBitmapPicker).BitmapContainer.FindBitmap(n), True, True);
 end;
 
-procedure TSVGLogic.InitSVG(AForm: TCustomForm);
+procedure TSVGLogic.InitSVG(AForm: TCustomForm; AParent: TTMSFNCPanel);
 var
   pth: string;
   I: Integer;
@@ -125,7 +126,9 @@ begin
   end;
 
   {$ELSE}
-  pth := '..\..\..\Shared Code\Resources\SVG\';
+  { the icons the demos share, from the project folder; as a full path, which stays within the length limit of a
+    file name where the relative form does not }
+  pth := ExpandFileName('..\..\..\Shared Code\Resources\SVG');
   {$ENDIF}
   for I := 0 to Length(IconNames) - 1 do
   begin
@@ -134,13 +137,16 @@ begin
   end;
 
   pnl1 := TTMSFNCPanel.Create(FForm);
-  pnl1.Parent := FForm;
+  if Assigned(AParent) then
+    pnl1.Parent := AParent
+  else
+    pnl1.Parent := FForm;
   pnl1.BitmapContainer := b;
   pnl1.Header.Text := '<img src="'+ IconNames[6] +'.png"/> <font size="18">PNG</font>';
   pnl1.Header.Size := 40;
 
   pnl2 := TTMSFNCPanel.Create(FForm);
-  pnl2.Parent := FForm;
+  pnl2.Parent := pnl1.Parent;
   pnl2.BitmapContainer := b;
   pnl2.Header.Text := '<img src="'+ IconNames[6] +'.svg"/> <font size="18">SVG</font>';
   pnl2.Header.Size := 40;
@@ -168,7 +174,10 @@ begin
   {$IF DEFINED(VCL) OR DEFINED(WEBLIB)}
   { the PNG and the SVG side get the same width (VCL: in pixels of the form, which is scaled by now; a fixed 360
     made the PNG side half as wide as the SVG side at 144 and 192) }
-  pnl1.Width := (FForm.ClientWidth - 48) div 2;
+  if Assigned(AParent) then
+    pnl1.Width := (AParent.Width - 48) div 2
+  else
+    pnl1.Width := (FForm.ClientWidth - 48) div 2;
   pnl1.Align := alLeft;
   pnl1.AlignWithMargins := True;
   pnl1.Margins.Left := 16;
