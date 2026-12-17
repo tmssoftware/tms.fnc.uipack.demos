@@ -6,7 +6,7 @@ Switch the grid between several data layers that share one renderer.
 
 ## Controls
 
-`TTMSFNCDataGridRendererSource`, `TTMSFNCDataGrid`, `TTMSFNCButton`
+`TTMSFNCDataGridRendererSource`, `TTMSFNCDataGrid`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: DataGrid
 

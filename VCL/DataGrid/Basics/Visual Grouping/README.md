@@ -6,7 +6,7 @@ Drag column headers to the group bar to group the data, with calculations per gr
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 

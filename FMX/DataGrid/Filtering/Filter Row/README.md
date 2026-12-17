@@ -6,7 +6,7 @@ Type in the filter row under the column headers to filter the data.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCButton`, `TTMSFNCComboBox`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCComboBox`
 
 ## Same family: DataGrid
 

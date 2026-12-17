@@ -1,0 +1,143 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - DataGrid Sorting'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Basics'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Sorting'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Click a column header to sort the grid, click again to reverse the order'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SortingCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sorting</b>'
+    end
+    object SortingNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Text, numbers and prices are each compared as what they are.'
+    end
+    object SortCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Sort on a click on a header'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CaseCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 104.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Case sensitive'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CodeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 146.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sort in code</b>'
+    end
+    object BrandButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 170.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Brand, A to Z'
+      OnClick = BrandButtonClick
+    end
+    object PriceButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Price, highest first'
+      OnClick = PriceButtonClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      Options.IO.StartColumn = 1
+      Options.IO.StartRow = 1
+      Options.Sorting.Enabled = True
+      OnAfterSortColumn = GridAfterSortColumn
+    end
+  end
+end

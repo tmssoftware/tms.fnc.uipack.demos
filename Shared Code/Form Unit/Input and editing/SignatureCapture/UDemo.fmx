@@ -1,0 +1,304 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Signature Capture'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Signature Capture'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Sign with the mouse, a pen or your finger'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object PenCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Pen</b>'
+    end
+    object PenColorLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Pen color'
+    end
+    object PenColorPicker: TTMSFNCColorPicker
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 56.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Color = claBlack
+        end
+        item
+          Color = claMaroon
+        end
+        item
+          Color = claGreen
+        end
+        item
+          Color = claOlive
+        end
+        item
+          Color = claNavy
+        end
+        item
+          Color = claPurple
+        end
+        item
+          Color = claTeal
+        end
+        item
+          Color = claSilver
+        end
+        item
+          Color = claGray
+        end
+        item
+          Color = claRed
+        end
+        item
+          Color = claLime
+        end
+        item
+          Color = claYellow
+        end
+        item
+          Color = claBlue
+        end
+        item
+          Color = claFuchsia
+        end
+        item
+          Color = claAqua
+        end
+        item
+          Color = claWhite
+        end>
+      SelectedColor = claTeal
+      SelectedItemIndex = 6
+      OnColorSelected = PenColorPickerColorSelected
+    end
+    object PenWidthLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 96.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Pen width (1 to 10)'
+    end
+    object PenWidthTrackBar: TTMSFNCTrackBar
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 116.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Max = 10
+      Min = 1
+      Value = 1
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      OnValueChanged = PenWidthTrackBarValueChanged
+    end
+    object FilesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Files</b>'
+    end
+    object SigFileLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Signature file (strokes)'
+    end
+    object SigFileEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 206.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'demo.txt'
+    end
+    object SaveButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save to file'
+      OnClick = SaveButtonClick
+    end
+    object LoadButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Load from file'
+      OnClick = LoadButtonClick
+    end
+    object ImageFileLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 320.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Image file'
+    end
+    object ImageFileEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 340.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'demo.png'
+    end
+    object SaveImageButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 374.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save to image'
+      OnClick = SaveImageButtonClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Signature: TTMSFNCSignatureCapture
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      ClearSig.Image.PNG = {
+        89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+        F8000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+        01ED49444154484BD555CB550241109CD58BC70D81A3478C80210388408C4089
+        6097082403F6E65189408840BC794323900CB0AAA767DECEEEB0C2E344BDB7AF
+        677AE8EAAE9E0FE6E291A9354551F4B22C7BC630DFEFF74BD86A369BED64F10C
+        5CA9354A3EC26739C6B745D25216CF40505096E52B0C1334B181A2E1B16A5054
+        0E233C88A98202904C6152247D55D3D7791258B7287281DFFEE27B846B457F50
+        40E83E5049920C453CB02A9D0A103341CC3D86D679CC1C8958AC204AE081A012
+        41854E23F824AC18BF59C0D5732BE65BD7A4728F640202046C0D09526A36F8EA
+        FE39C8C1DDDEA783093CBAD400C9AAEB089B7C08082E4132D46913AB2E72E25A
+        ED4140C1080A5E30BC719E08FDC160F0B35EAFD9B2243A15E034F0C2F154F16C
+        13ECF19B1B3A709FB85F3A6D2199000139C83F307C721EC18EAD827FCCBEAB4F
+        C02218A3D308AD04AC06015B0CEB550939FA2DAD80AD1A49787F78E25A88F640
+        C9DF31AC5713917BB0EFD65ADE015FC82DF6E313FE2F9D0BC2310539AB605B22
+        A9201F833CEA7B1D7C1E60266E26C7F60EBF0FF721B4482536C9A75DE40412B0
+        55FEF96091D19D1105DA1A565F47A5C147A1AE4455484BBD82E6337D123941B5
+        30428A62F9DF22F00928D1F78DAFE149E404FB8E24BCF14C62D115795DFF7D8B
+        4E058873DD871E0A1D3BEFE5C2983FE2BEE02B964D075A0000000049454E44AE
+        426082}
+      Pen.Color = claTeal
+    end
+  end
+end

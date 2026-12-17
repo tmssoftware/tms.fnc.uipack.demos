@@ -6,7 +6,7 @@ Group the rows on a column, then expand or collapse the groups.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: DataGrid
 

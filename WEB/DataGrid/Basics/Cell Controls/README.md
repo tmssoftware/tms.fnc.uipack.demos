@@ -6,7 +6,7 @@ Buttons placed in cells, aligned and positioned inside the cell.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 

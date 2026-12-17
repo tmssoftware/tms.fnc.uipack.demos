@@ -6,7 +6,7 @@ Select cells with seed values (rows 1-2), then drag the fill handle at the selec
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 

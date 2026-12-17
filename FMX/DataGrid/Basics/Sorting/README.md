@@ -6,7 +6,7 @@ Click a column header to sort the grid, click again to reverse the order.
 
 ## Controls
 
-`TTMSFNCDataGrid`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 

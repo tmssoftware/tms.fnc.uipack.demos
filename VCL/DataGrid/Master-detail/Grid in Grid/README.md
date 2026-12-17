@@ -6,7 +6,7 @@ Expand a row to see a complete grid inside the cell, next to HTML text and check
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 

@@ -6,7 +6,7 @@ Export the grid to a PDF file with header, footer and page numbers.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 

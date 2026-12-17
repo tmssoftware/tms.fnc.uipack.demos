@@ -160,11 +160,19 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="UFilterRow.pas">
-            <Form>Form130</Form>
+        <DCCReference Include="..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas"/>
+        <DCCReference Include="..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas">
+            <Form>DemoFrameForm</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TWebForm</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Shared Code\Form Unit\DataGrid\Filtering\Filter Row\UDemo.pas">
+            <Form>Form1</Form>
+            <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
         <None Include="index.html"/>
+        <None Include="README.md"/>
         <None Include="CARS.CSV"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

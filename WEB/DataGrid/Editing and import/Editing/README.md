@@ -6,7 +6,7 @@ Edit cells with the built-in editors: combo box, date, spin box, colour picker a
 
 ## Controls
 
-`TTMSFNCDataGrid`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 

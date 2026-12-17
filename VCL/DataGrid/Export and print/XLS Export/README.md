@@ -6,7 +6,7 @@ Import an Excel file into the grid or export the grid to Excel.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridExcelIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridExcelIO`
 
 ## Same family: DataGrid
 

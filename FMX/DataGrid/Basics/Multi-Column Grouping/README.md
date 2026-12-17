@@ -6,7 +6,7 @@ Group the rows by several columns, with a custom group and calculations per grou
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCDataGridPDFIO`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`
 
 ## Same family: DataGrid
 

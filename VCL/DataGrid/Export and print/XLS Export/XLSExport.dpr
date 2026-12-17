@@ -2,13 +2,15 @@ program XLSExport;
 
 uses
   VCL.Forms, 
-  UXLSExport in 'UXLSExport.pas' {Form130};
+  UDemoThemes in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Export and print\XLS Export\UDemo.pas' {Form1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TForm130, Form130);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.

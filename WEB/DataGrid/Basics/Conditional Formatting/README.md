@@ -6,7 +6,7 @@ Colour scales, data bars, icon sets and text rules driven by the cell values.
 
 ## Controls
 
-`TTMSFNCDataGrid`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 

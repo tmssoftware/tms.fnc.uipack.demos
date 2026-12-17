@@ -6,7 +6,7 @@ Select a range of cells and merge it, or split a merged cell.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 

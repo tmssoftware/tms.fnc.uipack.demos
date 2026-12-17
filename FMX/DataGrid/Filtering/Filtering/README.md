@@ -6,7 +6,7 @@ Filter from code with an expression, or with the filter buttons in the column he
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCEdit`, `TTMSFNCButton`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCEdit`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 
