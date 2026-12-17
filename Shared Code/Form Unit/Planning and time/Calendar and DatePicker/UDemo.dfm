@@ -1,521 +1,614 @@
-object Form130: TForm130
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Calendar and DatePicker'
-  ClientHeight = 764
-  ClientWidth = 688
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -11
-  Font.Name = 'Tahoma'
-  Font.Style = []
-  OldCreateOrder = False
-  Position = poScreenCenter
   OnCreate = FormCreate
-  PixelsPerInch = 96
-  TextHeight = 13
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 499
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 315
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Planning and time'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Calendar and DatePicker'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Date selection, navigation modes, badges and an own look'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SyncSettingsCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
       Top = 12
-      Width = 275
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Calendar and DatePicker'
+      Text = '<b>Left calendar</b>'
     end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 275
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
+    object MultiSelectCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Select several dates'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SwipeCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 64
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Swipe on the header'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object NavigationLabel: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 100
+      Width = 232
+      Height = 18
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
       TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Date selection, navigation modes, badges and a customized look'
+      Text = 'The arrows move by'
     end
-  end
-  object TMSFNCCalendar1: TTMSFNCCalendar
-    Left = 16
-    Top = 88
-    Width = 320
-    Height = 280
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    TabOrder = 0
-    Header.Arrow.ArrowLeftBitmap = <>
-    Header.Arrow.ArrowRightBitmap = <>
-    Header.Font.Charset = DEFAULT_CHARSET
-    Header.Font.Height = -11
-    Header.Font.Name = 'Tahoma'
-    Header.Font.Style = []
-    Footer.Font.Charset = DEFAULT_CHARSET
-    Footer.Font.Height = -11
-    Footer.Font.Name = 'Tahoma'
-    Footer.Font.Style = []
-    Month = 5
-    Year = 2018
-    Events = <>
-    WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
-    WeekNumberAppearance.Font.Height = -11
-    WeekNumberAppearance.Font.Name = 'Tahoma'
-    WeekNumberAppearance.Font.Style = []
-    DayNameAppearance.Font.Charset = DEFAULT_CHARSET
-    DayNameAppearance.Font.Height = -11
-    DayNameAppearance.Font.Name = 'Tahoma'
-    DayNameAppearance.Font.Style = []
-    DateAppearance.Font.Charset = DEFAULT_CHARSET
-    DateAppearance.Font.Height = -11
-    DateAppearance.Font.Name = 'Tahoma'
-    DateAppearance.Font.Style = []
-    DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
-    DateAppearance.SelectedFont.Height = -11
-    DateAppearance.SelectedFont.Name = 'Tahoma'
-    DateAppearance.SelectedFont.Style = []
-    DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DisabledFont.Height = -11
-    DateAppearance.DisabledFont.Name = 'Tahoma'
-    DateAppearance.DisabledFont.Style = []
-    DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateBeforeFont.Height = -11
-    DateAppearance.DateBeforeFont.Name = 'Tahoma'
-    DateAppearance.DateBeforeFont.Style = []
-    DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateAFterFont.Height = -11
-    DateAppearance.DateAFterFont.Name = 'Tahoma'
-    DateAppearance.DateAFterFont.Style = []
-    DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
-    DateAppearance.TodayFont.Height = -11
-    DateAppearance.TodayFont.Name = 'Tahoma'
-    DateAppearance.TodayFont.Style = []
-    DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.BadgeFont.Height = -9
-    DateAppearance.BadgeFont.Name = 'Tahoma'
-    DateAppearance.BadgeFont.Style = []
-    OnSelectDate = TMSFNCCalendar1SelectDate
-    OnSelectMultiDate = TMSFNCCalendar1SelectMultiDate
-    OnYearChanged = TMSFNCCalendar1YearChanged
-    OnMonthChanged = TMSFNCCalendar1MonthChanged
-    OnCustomNavigation = TMSFNCCalendar1CustomNavigation
-  end
-  object TMSFNCDatePicker1: TTMSFNCDatePicker
-    Left = 16
-    Top = 376
-    Width = 160
-    Height = 32
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    TabOrder = 1
-    FirstDay = 1
-    Events = <>
-    BadgeSize = 14
-    Header.Arrow.ArrowLeftBitmap = <>
-    Header.Arrow.ArrowRightBitmap = <>
-    Header.Font.Charset = DEFAULT_CHARSET
-    Header.Font.Height = -11
-    Header.Font.Name = 'Tahoma'
-    Header.Font.Style = []
-    Footer.Fill.Color = 15000804
-    Footer.Font.Charset = DEFAULT_CHARSET
-    Footer.Font.Color = clWindowText
-    Footer.Font.Height = -11
-    Footer.Font.Name = 'Tahoma'
-    Footer.Font.Style = []
-    DropDownWidth = 200.000000000000000000
-    DropDownHeight = 180.000000000000000000
-    OnDateSelected = TMSFNCDatePicker1DateSelected
-    SelectedDate = 43238.381020868060000000
-    WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
-    WeekNumberAppearance.Font.Color = clWindowText
-    WeekNumberAppearance.Font.Height = -11
-    WeekNumberAppearance.Font.Name = 'Tahoma'
-    WeekNumberAppearance.Font.Style = []
-    WeekNumberAppearance.Fill.Color = -1
-    DateAppearance.Fill.Color = -1
-    DateAppearance.Font.Charset = DEFAULT_CHARSET
-    DateAppearance.Font.Color = clWindowText
-    DateAppearance.Font.Height = -11
-    DateAppearance.Font.Name = 'Tahoma'
-    DateAppearance.Font.Style = []
-    DateAppearance.SelectedFill.Color = 16748574
-    DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
-    DateAppearance.SelectedFont.Height = -11
-    DateAppearance.SelectedFont.Name = 'Tahoma'
-    DateAppearance.SelectedFont.Style = []
-    DateAppearance.SelectedStroke.Color = 16748574
-    DateAppearance.DisabledFill.Color = -1
-    DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DisabledFont.Color = 13882323
-    DateAppearance.DisabledFont.Height = -11
-    DateAppearance.DisabledFont.Name = 'Tahoma'
-    DateAppearance.DisabledFont.Style = []
-    DateAppearance.DateBeforeFill.Color = -1
-    DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateBeforeFont.Color = clMedGray
-    DateAppearance.DateBeforeFont.Height = -11
-    DateAppearance.DateBeforeFont.Name = 'Tahoma'
-    DateAppearance.DateBeforeFont.Style = []
-    DateAppearance.DateAfterFill.Color = -1
-    DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateAFterFont.Color = clMedGray
-    DateAppearance.DateAFterFont.Height = -11
-    DateAppearance.DateAFterFont.Name = 'Tahoma'
-    DateAppearance.DateAFterFont.Style = []
-    DateAppearance.TodayFill.Color = -1
-    DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
-    DateAppearance.TodayFont.Color = clRed
-    DateAppearance.TodayFont.Height = -11
-    DateAppearance.TodayFont.Name = 'Tahoma'
-    DateAppearance.TodayFont.Style = []
-    DateAppearance.BadgeFill.Color = clRed
-    DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.BadgeFont.Height = -9
-    DateAppearance.BadgeFont.Name = 'Tahoma'
-    DateAppearance.BadgeFont.Style = []
-    DateAppearance.BadgeStroke.Color = clRed
-    DayNameAppearance.Fill.Color = -1
-    DayNameAppearance.Font.Charset = DEFAULT_CHARSET
-    DayNameAppearance.Font.Color = clWindowText
-    DayNameAppearance.Font.Height = -11
-    DayNameAppearance.Font.Name = 'Tahoma'
-    DayNameAppearance.Font.Style = []
-    OnYearChanged = TMSFNCDatePicker1YearChanged
-    OnMonthChanged = TMSFNCDatePicker1MonthChanged
-    OnCustomNavigation = TMSFNCDatePicker1CustomNavigation
-  end
-  object TMSFNCDatePicker2: TTMSFNCDatePicker
-    Left = 352
-    Top = 376
-    Width = 160
-    Height = 32
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    ParentShowHint = False
-    ShowHint = True
-    TabOrder = 2
-    BitmapContainer = TMSFNCBitmapContainer1
-    FirstDay = 1
-    Events = <>
-    BadgeSize = 14
-    Header.Arrow.ArrowLeftBitmap = <
-      item
-        BitmapName = 'left_32.png'
-      end>
-    Header.Arrow.ArrowRightBitmap = <
-      item
-        BitmapName = 'right_32.png'
-      end>
-    Header.Arrow.Color = 25600
-    Header.Fill.Color = 5737262
-    Header.Font.Charset = DEFAULT_CHARSET
-    Header.Font.Color = clWhite
-    Header.Font.Height = -11
-    Header.Font.Name = 'Tahoma'
-    Header.Font.Style = []
-    Header.Stroke.Color = 25600
-    Footer.Fill.Color = 5737262
-    Footer.Font.Charset = DEFAULT_CHARSET
-    Footer.Font.Color = clWhite
-    Footer.Font.Height = -11
-    Footer.Font.Name = 'Tahoma'
-    Footer.Font.Style = []
-    Footer.Stroke.Color = 25600
-    DropDownWidth = 200.000000000000000000
-    DropDownHeight = 180.000000000000000000
-    SelectedDate = 43238.381125914360000000
-    WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
-    WeekNumberAppearance.Font.Color = clWindowText
-    WeekNumberAppearance.Font.Height = -11
-    WeekNumberAppearance.Font.Name = 'Tahoma'
-    WeekNumberAppearance.Font.Style = []
-    WeekNumberAppearance.Fill.Color = -1
-    DateAppearance.Fill.Color = -1
-    DateAppearance.Font.Charset = DEFAULT_CHARSET
-    DateAppearance.Font.Color = clWindowText
-    DateAppearance.Font.Height = -11
-    DateAppearance.Font.Name = 'Tahoma'
-    DateAppearance.Font.Style = []
-    DateAppearance.SelectedFill.Color = 3329330
-    DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
-    DateAppearance.SelectedFont.Height = -11
-    DateAppearance.SelectedFont.Name = 'Tahoma'
-    DateAppearance.SelectedFont.Style = []
-    DateAppearance.SelectedStroke.Color = 3329330
-    DateAppearance.DisabledFill.Color = -1
-    DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DisabledFont.Color = 13882323
-    DateAppearance.DisabledFont.Height = -11
-    DateAppearance.DisabledFont.Name = 'Tahoma'
-    DateAppearance.DisabledFont.Style = []
-    DateAppearance.ShowDaysBefore = True
-    DateAppearance.ShowDaysAfter = True
-    DateAppearance.DateBeforeFill.Color = -1
-    DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateBeforeFont.Color = clMedGray
-    DateAppearance.DateBeforeFont.Height = -11
-    DateAppearance.DateBeforeFont.Name = 'Tahoma'
-    DateAppearance.DateBeforeFont.Style = []
-    DateAppearance.DateAfterFill.Color = -1
-    DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateAFterFont.Color = clMedGray
-    DateAppearance.DateAFterFont.Height = -11
-    DateAppearance.DateAFterFont.Name = 'Tahoma'
-    DateAppearance.DateAFterFont.Style = []
-    DateAppearance.TodayFill.Color = -1
-    DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
-    DateAppearance.TodayFont.Color = clRed
-    DateAppearance.TodayFont.Height = -11
-    DateAppearance.TodayFont.Name = 'Tahoma'
-    DateAppearance.TodayFont.Style = []
-    DateAppearance.BadgeFill.Color = clRed
-    DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.BadgeFont.Height = -9
-    DateAppearance.BadgeFont.Name = 'Tahoma'
-    DateAppearance.BadgeFont.Style = []
-    DateAppearance.BadgeStroke.Color = clRed
-    DayNameAppearance.Fill.Color = -1
-    DayNameAppearance.Font.Charset = DEFAULT_CHARSET
-    DayNameAppearance.Font.Color = clWindowText
-    DayNameAppearance.Font.Height = -11
-    DayNameAppearance.Font.Name = 'Tahoma'
-    DayNameAppearance.Font.Style = []
-    CalendarFill.Color = clMoneyGreen
-    CalendarStroke.Color = 25600
-    OnCustomArrowDraw = TMSFNCDatePicker2CustomArrowDraw
-  end
-  object Panel1: TTMSFNCPanel
-    Left = 16
-    Top = 424
-    Width = 320
-    Height = 324
-    TabOrder = 3
-    Header.Visible = False
-    object Label1: TTMSFNCHTMLText
-      Left = 12
-      Top = 52
-      Width = 296
+    object NavigationCombo: TTMSFNCComboBox
+      Align = alTop
+      Left = 14
+      Top = 120
+      Width = 232
+      Height = 30
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 2
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Items.Strings = (
+        'Focused date'
+        'Month'
+        'Year'
+        'Ten years (custom)')
+      ItemIndex = 1
+      OnChange = SettingChange
+    end
+    object LookSettingsCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 164
+      Width = 232
       Height = 20
-      Text = 'Selected dates:'
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      WordWrapping = True
-    end
-    object Label2: TTMSFNCHTMLText
-      Left = 12
-      Top = 8
-      Width = 296
-      Height = 40
-      Text = 'The Calendar and the DatePicker above are in sync via events.'
-      WordWrapping = True
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-    end
-    object CheckBox1: TTMSFNCCheckBox
-      Left = 12
-      Top = 170
-      Width = 296
-      Height = 24
-      Text = 'Swipe on header'
-      TabOrder = 0
-      OnClick = CheckBox1Click
-    end
-    object RadioGroup1: TTMSFNCPanel
-      Left = 12
-      Top = 200
-      Width = 296
-      Height = 112
-      TabOrder = 1
-      Header.Visible = True
-      Header.Text = 'Navigation'
-      Header.Size = 24.000000000000000000
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
       TabStop = False
-    end
-    object ListBox1: TTMSFNCListBox
-      Left = 12
-      Top = 72
-      Width = 296
-      Height = 64
-    end
-    object RadioButton5: TTMSFNCRadioButton
-      Left = 24
-      Top = 228
-      Width = 270
-      Height = 20
-      Text = 'By focused date'
-      TabOrder = 3
-      OnClick = RadioButton5Click
-      GroupName = 'Panel1'
-    end
-    object RadioButton6: TTMSFNCRadioButton
-      Left = 24
-      Top = 248
-      Width = 270
-      Height = 20
-      Text = 'By month'
-      TabOrder = 4
-      OnClick = RadioButton6Click
-      GroupName = 'Panel1'
-    end
-    object RadioButton7: TTMSFNCRadioButton
-      Left = 24
-      Top = 268
-      Width = 270
-      Height = 20
-      Text = 'By year'
-      TabOrder = 5
-      OnClick = RadioButton7Click
-      GroupName = 'Panel1'
-    end
-    object RadioButton8: TTMSFNCRadioButton
-      Left = 24
-      Top = 288
-      Width = 270
-      Height = 20
-      Text = 'By custom (10 years)'
-      TabOrder = 6
-      OnClick = RadioButton8Click
-      GroupName = 'Panel1'
-    end
-    object CheckBox2: TTMSFNCCheckBox
-      Left = 12
-      Top = 144
-      Width = 296
-      Height = 24
-      Text = 'Enable multiselection'
-      TabOrder = 4
-      OnClick = CheckBox2Click
-    end
-  end
-  object Panel2: TTMSFNCPanel
-    Left = 352
-    Top = 424
-    Width = 320
-    Height = 324
-    TabOrder = 5
-    Header.Visible = False
-    object Label3: TTMSFNCHTMLText
-      Left = 12
-      Top = 8
-      Width = 296
-      Height = 40
-      Text = 'Hover any date that has a badge indicator to see the hints.'
-      WordWrapping = True
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
+      Text = '<b>Right calendar</b>'
     end
-    object CheckBox4: TTMSFNCCheckBox
-      Left = 12
-      Top = 82
-      Width = 296
-      Height = 24
-      Text = 'Customize look'
+    object ColorsCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 188
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
       Checked = True
-      TabOrder = 0
-      OnClick = CheckBox4Click
-      Checked = True
+      Text = 'Own colors'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object RadioGroup2: TTMSFNCPanel
-      Left = 12
-      Top = 112
-      Width = 296
-      Height = 112
-      TabOrder = 1
-      Header.Visible = True
-      Header.Text = 'Arrows'
-      Header.Size = 24.000000000000000000
+    object EditableCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 216
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Type a date in the picker'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ArrowLabel: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 252
+      Width = 232
+      Height = 18
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
       TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Header arrows'
     end
-    object CheckBox3: TTMSFNCCheckBox
-      Left = 12
-      Top = 56
-      Width = 296
-      Height = 24
-      Text = 'Editable DatePicker field'
-      TabOrder = 2
-      OnClick = CheckBox3Click
-    end
-    object RadioButton1: TTMSFNCRadioButton
-      Left = 24
-      Top = 140
-      Width = 270
-      Height = 20
-      Text = 'Arrow'
-      TabOrder = 3
-      OnClick = RadioButton1Click
-      GroupName = 'Panel2'
-    end
-    object RadioButton2: TTMSFNCRadioButton
-      Left = 24
-      Top = 160
-      Width = 270
-      Height = 20
-      Text = 'Triangle'
-      TabOrder = 4
-      OnClick = RadioButton2Click
-      GroupName = 'Panel2'
-    end
-    object RadioButton3: TTMSFNCRadioButton
-      Left = 24
-      Top = 180
-      Width = 270
-      Height = 20
-      Text = 'Bitmap'
-      TabOrder = 5
-      OnClick = RadioButton3Click
-      GroupName = 'Panel2'
-    end
-    object RadioButton4: TTMSFNCRadioButton
-      Left = 24
-      Top = 200
-      Width = 270
-      Height = 20
-      Text = 'Custom'
-      TabOrder = 6
-      OnClick = RadioButton4Click
-      GroupName = 'Panel2'
+    object ArrowCombo: TTMSFNCComboBox
+      Align = alTop
+      Left = 14
+      Top = 272
+      Width = 232
+      Height = 30
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 2
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Items.Strings = (
+        'Arrow'
+        'Triangle'
+        'Bitmap'
+        'Custom drawn')
+      ItemIndex = 0
+      OnChange = SettingChange
     end
   end
-  object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
+  inherited DemoContent: TTMSFNCPanel
+    object SyncColumn: TTMSFNCPanel
+      Align = alLeft
+      Left = 16
+      Top = 16
+      Width = 340
+      Height = 568
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 0
+      Margins.Bottom = 16
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object SyncCaption: TTMSFNCHTMLText
+        Top = 0
+        Width = 340
+        Height = 22
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        Font.Height = -13
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Calendar and date picker in sync</b>'
+      end
+      object SyncCalendar: TTMSFNCCalendar
+          ParentDoubleBuffered = False
+          DoubleBuffered = True
+          Header.Arrow.ArrowLeftBitmap = <>
+          Header.Arrow.ArrowRightBitmap = <>
+          Header.Font.Charset = DEFAULT_CHARSET
+          Header.Font.Height = -11
+          Header.Font.Name = 'Tahoma'
+          Header.Font.Style = []
+          Footer.Font.Charset = DEFAULT_CHARSET
+          Footer.Font.Height = -11
+          Footer.Font.Name = 'Tahoma'
+          Footer.Font.Style = []
+          WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
+          WeekNumberAppearance.Font.Height = -11
+          WeekNumberAppearance.Font.Name = 'Tahoma'
+          WeekNumberAppearance.Font.Style = []
+          DayNameAppearance.Font.Charset = DEFAULT_CHARSET
+          DayNameAppearance.Font.Height = -11
+          DayNameAppearance.Font.Name = 'Tahoma'
+          DayNameAppearance.Font.Style = []
+          DateAppearance.Font.Charset = DEFAULT_CHARSET
+          DateAppearance.Font.Height = -11
+          DateAppearance.Font.Name = 'Tahoma'
+          DateAppearance.Font.Style = []
+          DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
+          DateAppearance.SelectedFont.Height = -11
+          DateAppearance.SelectedFont.Name = 'Tahoma'
+          DateAppearance.SelectedFont.Style = []
+          DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DisabledFont.Height = -11
+          DateAppearance.DisabledFont.Name = 'Tahoma'
+          DateAppearance.DisabledFont.Style = []
+          DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateBeforeFont.Height = -11
+          DateAppearance.DateBeforeFont.Name = 'Tahoma'
+          DateAppearance.DateBeforeFont.Style = []
+          DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateAFterFont.Height = -11
+          DateAppearance.DateAFterFont.Name = 'Tahoma'
+          DateAppearance.DateAFterFont.Style = []
+          DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
+          DateAppearance.TodayFont.Height = -11
+          DateAppearance.TodayFont.Name = 'Tahoma'
+          DateAppearance.TodayFont.Style = []
+          DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.BadgeFont.Height = -9
+          DateAppearance.BadgeFont.Name = 'Tahoma'
+          DateAppearance.BadgeFont.Style = []
+        Top = 30
+        Width = 340
+        Height = 280
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 8
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        OnSelectDate = SyncCalendarSelectDate
+        OnSelectMultiDate = SyncCalendarSelectMultiDate
+        OnYearChanged = SyncCalendarYearChanged
+        OnMonthChanged = SyncCalendarMonthChanged
+        OnCustomNavigation = SyncCalendarCustomNavigation
+      end
+      object SyncPicker: TTMSFNCDatePicker
+          ParentDoubleBuffered = False
+          DoubleBuffered = True
+          FirstDay = 1
+          BadgeSize = 14
+          Header.Arrow.ArrowLeftBitmap = <>
+          Header.Arrow.ArrowRightBitmap = <>
+          Header.Font.Charset = DEFAULT_CHARSET
+          Header.Font.Height = -11
+          Header.Font.Name = 'Tahoma'
+          Header.Font.Style = []
+          Footer.Fill.Color = 15000804
+          Footer.Font.Charset = DEFAULT_CHARSET
+          Footer.Font.Color = clWindowText
+          Footer.Font.Height = -11
+          Footer.Font.Name = 'Tahoma'
+          Footer.Font.Style = []
+          DropDownWidth = 200.000000000000000000
+          DropDownHeight = 180.000000000000000000
+          WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
+          WeekNumberAppearance.Font.Color = clWindowText
+          WeekNumberAppearance.Font.Height = -11
+          WeekNumberAppearance.Font.Name = 'Tahoma'
+          WeekNumberAppearance.Font.Style = []
+          WeekNumberAppearance.Fill.Color = -1
+          DateAppearance.Fill.Color = -1
+          DateAppearance.Font.Charset = DEFAULT_CHARSET
+          DateAppearance.Font.Color = clWindowText
+          DateAppearance.Font.Height = -11
+          DateAppearance.Font.Name = 'Tahoma'
+          DateAppearance.Font.Style = []
+          DateAppearance.SelectedFill.Color = 16748574
+          DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
+          DateAppearance.SelectedFont.Height = -11
+          DateAppearance.SelectedFont.Name = 'Tahoma'
+          DateAppearance.SelectedFont.Style = []
+          DateAppearance.SelectedStroke.Color = 16748574
+          DateAppearance.DisabledFill.Color = -1
+          DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DisabledFont.Color = 13882323
+          DateAppearance.DisabledFont.Height = -11
+          DateAppearance.DisabledFont.Name = 'Tahoma'
+          DateAppearance.DisabledFont.Style = []
+          DateAppearance.DateBeforeFill.Color = -1
+          DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateBeforeFont.Color = clMedGray
+          DateAppearance.DateBeforeFont.Height = -11
+          DateAppearance.DateBeforeFont.Name = 'Tahoma'
+          DateAppearance.DateBeforeFont.Style = []
+          DateAppearance.DateAfterFill.Color = -1
+          DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateAFterFont.Color = clMedGray
+          DateAppearance.DateAFterFont.Height = -11
+          DateAppearance.DateAFterFont.Name = 'Tahoma'
+          DateAppearance.DateAFterFont.Style = []
+          DateAppearance.TodayFill.Color = -1
+          DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
+          DateAppearance.TodayFont.Color = clRed
+          DateAppearance.TodayFont.Height = -11
+          DateAppearance.TodayFont.Name = 'Tahoma'
+          DateAppearance.TodayFont.Style = []
+          DateAppearance.BadgeFill.Color = clRed
+          DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.BadgeFont.Height = -9
+          DateAppearance.BadgeFont.Name = 'Tahoma'
+          DateAppearance.BadgeFont.Style = []
+          DateAppearance.BadgeStroke.Color = clRed
+          DayNameAppearance.Fill.Color = -1
+          DayNameAppearance.Font.Charset = DEFAULT_CHARSET
+          DayNameAppearance.Font.Color = clWindowText
+          DayNameAppearance.Font.Height = -11
+          DayNameAppearance.Font.Name = 'Tahoma'
+          DayNameAppearance.Font.Style = []
+        Top = 322
+        Width = 200
+        Height = 32
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 140
+        Margins.Bottom = 0
+        Align = alTop
+        OnDateSelected = SyncPickerDateSelected
+        OnYearChanged = SyncPickerYearChanged
+        OnMonthChanged = SyncPickerMonthChanged
+        OnCustomNavigation = SyncPickerCustomNavigation
+      end
+      object SelectedCaption: TTMSFNCHTMLText
+        Top = 370
+        Width = 340
+        Height = 20
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 16
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        Font.Height = -13
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Selected dates'
+      end
+      object SelectedList: TTMSFNCListBox
+
+        Top = 394
+        Width = 340
+        Height = 140
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 4
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+      end
+    end
+    object LookColumn: TTMSFNCPanel
+      Align = alLeft
+      Left = 24
+      Top = 16
+      Width = 340
+      Height = 568
+      AlignWithMargins = True
+      Margins.Left = 24
+      Margins.Top = 16
+      Margins.Right = 0
+      Margins.Bottom = 16
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object LookCaption: TTMSFNCHTMLText
+        Top = 0
+        Width = 340
+        Height = 22
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        Font.Height = -13
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Badges and an own look</b>'
+      end
+      object LookCalendar: TTMSFNCCalendar
+          ParentDoubleBuffered = False
+          DoubleBuffered = True
+          ParentShowHint = False
+          Header.Arrow.ArrowLeftBitmap = <
+            item
+              BitmapName = 'left_32.png'
+            end>
+          Header.Arrow.ArrowRightBitmap = <
+            item
+              BitmapName = 'right_32.png'
+            end>
+          Header.Font.Charset = DEFAULT_CHARSET
+          Header.Font.Height = -11
+          Header.Font.Name = 'Tahoma'
+          Header.Font.Style = []
+          Footer.Font.Charset = DEFAULT_CHARSET
+          Footer.Font.Height = -11
+          Footer.Font.Name = 'Tahoma'
+          Footer.Font.Style = []
+          WeekNumberAppearance.Visible = True
+          WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
+          WeekNumberAppearance.Font.Height = -11
+          WeekNumberAppearance.Font.Name = 'Tahoma'
+          WeekNumberAppearance.Font.Style = []
+          DayNameAppearance.Font.Charset = DEFAULT_CHARSET
+          DayNameAppearance.Font.Height = -11
+          DayNameAppearance.Font.Name = 'Tahoma'
+          DayNameAppearance.Font.Style = []
+          DateAppearance.Font.Charset = DEFAULT_CHARSET
+          DateAppearance.Font.Height = -11
+          DateAppearance.Font.Name = 'Tahoma'
+          DateAppearance.Font.Style = []
+          DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
+          DateAppearance.SelectedFont.Height = -11
+          DateAppearance.SelectedFont.Name = 'Tahoma'
+          DateAppearance.SelectedFont.Style = []
+          DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DisabledFont.Height = -11
+          DateAppearance.DisabledFont.Name = 'Tahoma'
+          DateAppearance.DisabledFont.Style = []
+          DateAppearance.ShowDaysBefore = True
+          DateAppearance.ShowDaysAfter = True
+          DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateBeforeFont.Height = -11
+          DateAppearance.DateBeforeFont.Name = 'Tahoma'
+          DateAppearance.DateBeforeFont.Style = []
+          DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateAFterFont.Height = -11
+          DateAppearance.DateAFterFont.Name = 'Tahoma'
+          DateAppearance.DateAFterFont.Style = []
+          DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
+          DateAppearance.TodayFont.Height = -11
+          DateAppearance.TodayFont.Name = 'Tahoma'
+          DateAppearance.TodayFont.Style = []
+          DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.BadgeFont.Height = -9
+          DateAppearance.BadgeFont.Name = 'Tahoma'
+          DateAppearance.BadgeFont.Style = []
+        Top = 30
+        Width = 340
+        Height = 280
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 8
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        ShowHint = True
+        BitmapContainer = Images
+        OnCustomArrowDraw = LookArrowDraw
+      end
+      object LookPicker: TTMSFNCDatePicker
+          ParentDoubleBuffered = False
+          DoubleBuffered = True
+          ParentShowHint = False
+          FirstDay = 1
+          BadgeSize = 14
+          Header.Arrow.ArrowLeftBitmap = <
+            item
+              BitmapName = 'left_32.png'
+            end>
+          Header.Arrow.ArrowRightBitmap = <
+            item
+              BitmapName = 'right_32.png'
+            end>
+          Header.Font.Charset = DEFAULT_CHARSET
+          Header.Font.Height = -11
+          Header.Font.Name = 'Tahoma'
+          Header.Font.Style = []
+          Footer.Font.Charset = DEFAULT_CHARSET
+          Footer.Font.Height = -11
+          Footer.Font.Name = 'Tahoma'
+          Footer.Font.Style = []
+          DropDownWidth = 200.000000000000000000
+          DropDownHeight = 180.000000000000000000
+          WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
+          WeekNumberAppearance.Font.Height = -11
+          WeekNumberAppearance.Font.Name = 'Tahoma'
+          WeekNumberAppearance.Font.Style = []
+          DateAppearance.Font.Charset = DEFAULT_CHARSET
+          DateAppearance.Font.Height = -11
+          DateAppearance.Font.Name = 'Tahoma'
+          DateAppearance.Font.Style = []
+          DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
+          DateAppearance.SelectedFont.Height = -11
+          DateAppearance.SelectedFont.Name = 'Tahoma'
+          DateAppearance.SelectedFont.Style = []
+          DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DisabledFont.Height = -11
+          DateAppearance.DisabledFont.Name = 'Tahoma'
+          DateAppearance.DisabledFont.Style = []
+          DateAppearance.ShowDaysBefore = True
+          DateAppearance.ShowDaysAfter = True
+          DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateBeforeFont.Height = -11
+          DateAppearance.DateBeforeFont.Name = 'Tahoma'
+          DateAppearance.DateBeforeFont.Style = []
+          DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
+          DateAppearance.DateAFterFont.Height = -11
+          DateAppearance.DateAFterFont.Name = 'Tahoma'
+          DateAppearance.DateAFterFont.Style = []
+          DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
+          DateAppearance.TodayFont.Height = -11
+          DateAppearance.TodayFont.Name = 'Tahoma'
+          DateAppearance.TodayFont.Style = []
+          DateAppearance.BadgeFill.Color = clRed
+          DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
+          DateAppearance.BadgeFont.Height = -9
+          DateAppearance.BadgeFont.Name = 'Tahoma'
+          DateAppearance.BadgeFont.Style = []
+          DateAppearance.BadgeStroke.Color = clRed
+          DayNameAppearance.Font.Charset = DEFAULT_CHARSET
+          DayNameAppearance.Font.Height = -11
+          DayNameAppearance.Font.Name = 'Tahoma'
+          DayNameAppearance.Font.Style = []
+        Top = 322
+        Width = 200
+        Height = 32
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 140
+        Margins.Bottom = 0
+        Align = alTop
+        ShowHint = True
+        BitmapContainer = Images
+        OnCustomArrowDraw = LookArrowDraw
+      end
+      object BadgeNote: TTMSFNCHTMLText
+        Top = 370
+        Width = 340
+        Height = 40
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 16
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alTop
+        TextRole = gtrSecondary
+        Font.Height = -12
+        WordWrapping = True
+        VerticalTextAlign = gtaLeading
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Hover a badge for its event: birthdays in red, meetings in yellow.'
+      end
+    end
+  end
+  object Images: TTMSFNCBitmapContainer
     Left = 217
     Top = 321
     Width = 26
@@ -788,94 +881,5 @@ object Form130: TForm130
         Name = 'right_32.png'
         Tag = 0
       end>
-  end
-  object TMSFNCCalendar2: TTMSFNCCalendar
-    Left = 352
-    Top = 88
-    Width = 320
-    Height = 280
-    ParentDoubleBuffered = False
-    Color = clMoneyGreen
-    DoubleBuffered = True
-    ParentShowHint = False
-    ShowHint = False
-    TabOrder = 7
-    BitmapContainer = TMSFNCBitmapContainer1
-    Header.Arrow.ArrowLeftBitmap = <
-      item
-        BitmapName = 'left_32.png'
-      end>
-    Header.Arrow.ArrowRightBitmap = <
-      item
-        BitmapName = 'right_32.png'
-      end>
-    Header.Arrow.Color = 25600
-    Header.Fill.Color = 5737262
-    Header.Font.Charset = DEFAULT_CHARSET
-    Header.Font.Color = clWhite
-    Header.Font.Height = -11
-    Header.Font.Name = 'Tahoma'
-    Header.Font.Style = []
-    Header.Stroke.Color = 25600
-    Footer.Fill.Color = 5737262
-    Footer.Font.Charset = DEFAULT_CHARSET
-    Footer.Font.Color = clWhite
-    Footer.Font.Height = -11
-    Footer.Font.Name = 'Tahoma'
-    Footer.Font.Style = []
-    Footer.Stroke.Color = 25600
-    Fill.Color = clMoneyGreen
-    Stroke.Color = 25600
-    Month = 3
-    Year = 2018
-    Events = <>
-    WeekNumberAppearance.Visible = True
-    WeekNumberAppearance.Font.Charset = DEFAULT_CHARSET
-    WeekNumberAppearance.Font.Height = -11
-    WeekNumberAppearance.Font.Name = 'Tahoma'
-    WeekNumberAppearance.Font.Style = []
-    DayNameAppearance.Font.Charset = DEFAULT_CHARSET
-    DayNameAppearance.Font.Height = -11
-    DayNameAppearance.Font.Name = 'Tahoma'
-    DayNameAppearance.Font.Style = []
-    DateAppearance.Font.Charset = DEFAULT_CHARSET
-    DateAppearance.Font.Height = -11
-    DateAppearance.Font.Name = 'Tahoma'
-    DateAppearance.Font.Style = []
-    DateAppearance.SelectedFill.Color = 3329330
-    DateAppearance.SelectedFont.Charset = DEFAULT_CHARSET
-    DateAppearance.SelectedFont.Height = -11
-    DateAppearance.SelectedFont.Name = 'Tahoma'
-    DateAppearance.SelectedFont.Style = []
-    DateAppearance.SelectedStroke.Color = 3329330
-    DateAppearance.DisabledFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DisabledFont.Height = -11
-    DateAppearance.DisabledFont.Name = 'Tahoma'
-    DateAppearance.DisabledFont.Style = []
-    DateAppearance.ShowDaysBefore = True
-    DateAppearance.ShowDaysAfter = True
-    DateAppearance.DateBeforeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateBeforeFont.Height = -11
-    DateAppearance.DateBeforeFont.Name = 'Tahoma'
-    DateAppearance.DateBeforeFont.Style = []
-    DateAppearance.DateAFterFont.Charset = DEFAULT_CHARSET
-    DateAppearance.DateAFterFont.Height = -11
-    DateAppearance.DateAFterFont.Name = 'Tahoma'
-    DateAppearance.DateAFterFont.Style = []
-    DateAppearance.TodayFont.Charset = DEFAULT_CHARSET
-    DateAppearance.TodayFont.Height = -11
-    DateAppearance.TodayFont.Name = 'Tahoma'
-    DateAppearance.TodayFont.Style = []
-    DateAppearance.BadgeFont.Charset = DEFAULT_CHARSET
-    DateAppearance.BadgeFont.Height = -9
-    DateAppearance.BadgeFont.Name = 'Tahoma'
-    DateAppearance.BadgeFont.Style = []
-    LineAppearance.Stroke.Color = 25600
-    OnCustomArrowDraw = TMSFNCCalendar2CustomArrowDraw
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end

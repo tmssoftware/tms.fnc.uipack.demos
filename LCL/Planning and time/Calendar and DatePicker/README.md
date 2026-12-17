@@ -6,7 +6,7 @@ Date selection, navigation modes, badges and a customized look.
 
 ## Controls
 
-`TTMSFNCCalendar`, `TTMSFNCDatePicker`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCListBox`
+`TTMSFNCCalendar`, `TTMSFNCDatePicker`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCListBox`
 
 ## Same family: Planning and time
 
