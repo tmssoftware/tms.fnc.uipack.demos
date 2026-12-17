@@ -21,6 +21,12 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCEdit,
   FMX.TMSFNCComboBox, FMX.TMSFNCWebBrowser, FMX.TMSFNCMemo,
   {$ENDIF}
+
+  {$IFDEF WEBLIB}
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
+  WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCWebBrowser, WEBLib.TMSFNCMemo,
+  {$ENDIF}
   UDemoFrame;
 
 type
@@ -72,6 +78,9 @@ implementation
 {$R *.fmx}
 {$ENDIF}
 {$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
+{$IFDEF WEBLIB}
 {$R *.dfm}
 {$ENDIF}
 
