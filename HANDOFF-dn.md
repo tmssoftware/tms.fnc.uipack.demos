@@ -25,7 +25,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | GroupBox and Expander | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | HeaderControl | done | this commit | ok / ok / ok | 24 windows, 0 clipped (table wider than its window: Orders cut at the edge on purpose) |
 | MenuBar | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| PageSlider | open | | | |
+| PageSlider | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | ScrollBox | open | | | |
 | SplitView | open | | | |
 | StackPanel and FlowPanel | open | | | |
