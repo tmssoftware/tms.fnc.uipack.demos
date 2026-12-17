@@ -1,76 +1,399 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Skeleton'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Messages and feedback'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Skeleton'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Loading placeholders: shape presets, custom shapes, shimmer or pulse and a card that loads'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    inherited LastActionPanel: TTMSFNCPanel
+      Visible = False
+    end
+    object AnimationCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Skeleton'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Placeholders while content loads: text, circle, rectangle, card and list presets with shimmer or pulse'
+      Text = '<b>Animation</b>'
+    end
+    object NoneRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Animation'
+      Text = 'None'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ShimmerRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Animation'
+      Text = 'Shimmer'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PulseRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Animation'
+      Text = 'Pulse'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ActiveCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Active'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MotionCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Respect reduced motion'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MotionNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 184.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 84.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'With reduced motion on, the skeleton stays still when the operating system asks applications to limit animations.'
+    end
+    object CardCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 282.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Loading card</b>'
+    end
+    object LoadedCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 306.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Content loaded'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CardNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 342.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 84.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The card skeleton has the size of the card it stands in for, so nothing moves when the content arrives.'
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object PresetsRowCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Presets</b>'
+    end
+    object PresetsRow: TTMSFNCStackPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Orientation = spnoHorizontal
+      Gap = 24
+      Alignment = lpaStart
+      ContentPadding.Left = 8
+      ContentPadding.Top = 8
+      ContentPadding.Right = 8
+      ContentPadding.Bottom = 8
+      object TextSkeleton: TTMSFNCSkeleton
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 90.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpText
+        Lines = 4
+      end
+      object CircleSkeleton: TTMSFNCSkeleton
+        Position.X = 224.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 90.000000000000000000
+        Size.Height = 90.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpCircle
+      end
+      object RectangleSkeleton: TTMSFNCSkeleton
+        Position.X = 338.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 90.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpRectangle
+      end
+      object ListSkeleton: TTMSFNCSkeleton
+        Position.X = 502.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 90.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpList
+      end
+    end
+    object CustomRowCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Custom shapes</b>'
+    end
+    object CustomRow: TTMSFNCStackPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 182.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      Orientation = spnoHorizontal
+      Gap = 24
+      Alignment = lpaStart
+      ContentPadding.Left = 8
+      ContentPadding.Top = 8
+      ContentPadding.Right = 8
+      ContentPadding.Bottom = 8
+      object CustomSkeleton: TTMSFNCSkeleton
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 320.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpCustom
+        Items = <
+          item
+            Kind = sskCircle
+            Left = 0
+            Top = 4
+            Width = 48
+            Height = 48
+          end
+          item
+            Kind = sskLine
+            Left = 60
+            Top = 10
+            Width = 160
+            Height = 12
+          end
+          item
+            Kind = sskLine
+            Left = 60
+            Top = 32
+            Width = 100
+            Height = 12
+          end
+          item
+            Kind = sskRectangle
+            Left = 240
+            Top = 12
+            Width = 72
+            Height = 32
+          end>
+      end
+    end
+    object CardRowCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 274.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>A card while it loads</b>'
+    end
+    object CardRow: TTMSFNCStackPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 298.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 240.000000000000000000
+      Size.PlatformDefault = False
+      Orientation = spnoHorizontal
+      Gap = 24
+      Alignment = lpaStart
+      ContentPadding.Left = 8
+      ContentPadding.Top = 8
+      ContentPadding.Right = 8
+      ContentPadding.Bottom = 8
+      object LoadingCard: TTMSFNCSkeleton
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        Preset = skpCard
+      end
+      object LoadedCard: TTMSFNCCardPanel
+        Position.X = 324.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        Header.Text = 'Quarterly report'
+        Header.Description = 'Finished a moment ago'
+        Footer.Visible = True
+        Footer.Text = '12 pages, 2.4 MB'
+        Visible = False
+        object LoadedText: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 268.000000000000000000
+          Size.Height = 100.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaLeading
+          WordWrapping = True
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Revenue grew 8% over the previous quarter. The three new regions contributed a third of the growth; support cases went down for the second quarter in a row.'
+        end
+      end
+    end
   end
 end
