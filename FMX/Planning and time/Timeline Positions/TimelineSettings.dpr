@@ -3,12 +3,14 @@ program TimelineSettings;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UTimelineSettings in 'UTimelineSettings.pas' {Form3};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Timeline Positions\UDemo.pas' {Form1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
-  Application.CreateForm(TForm3, Form3);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.

@@ -6,7 +6,7 @@ Design a dialog with the options, or show a ready-made one.
 
 ## Controls
 
-`TTMSFNCTaskDialog`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`, `TTMSFNCEdit`, `TTMSFNCColorWheel`
+`TTMSFNCTaskDialog`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCButton`, `TTMSFNCComboBox`, `TTMSFNCColorWheel`
 
 ## Same family: Messages and feedback
 

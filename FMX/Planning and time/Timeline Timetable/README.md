@@ -6,7 +6,7 @@ Sessions read from a data set with the database adapter, the timetable is drawn 
 
 ## Controls
 
-`TTMSFNCTimeline`, `TTMSFNCTimelineDatabaseAdapter`
+`TTMSFNCTimeline`, `TTMSFNCButton`, `TTMSFNCTimelineDatabaseAdapter`
 
 ## Same family: Planning and time
 

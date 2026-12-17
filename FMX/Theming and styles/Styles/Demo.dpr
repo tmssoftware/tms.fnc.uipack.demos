@@ -7,6 +7,8 @@ uses
   {$IFDEF MSWINDOWS}
   FMX.Platform.Win,
   {$ENDIF}
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Styles\UDemo.pas' {Form1};
 
 {$R *.res}

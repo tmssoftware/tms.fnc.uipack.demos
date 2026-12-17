@@ -2,7 +2,9 @@ program TimelinePositionsDemo;
 
 uses
   Vcl.Forms,
-  UTimelinePositionsDemo in 'UTimelinePositionsDemo.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Timeline Positions\UDemo.pas' {Form1};
 
 {$R *.res}
 

@@ -6,7 +6,7 @@ Type to filter the lists, with a result limit and filtering on the description.
 
 ## Controls
 
-`TTMSFNCSearchList`, `TTMSFNCSearchEdit`, `TTMSFNCEdit`, `TTMSFNCCheckBox`, `TTMSFNCCheckedListBox`, `TTMSFNCSpinEdit`, `TTMSFNCToolBarColorPicker`
+`TTMSFNCSearchList`, `TTMSFNCSearchEdit`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCComboBox`, `TTMSFNCToolBarColorPicker`
 
 ## Same family: Lists, trees and boards
 

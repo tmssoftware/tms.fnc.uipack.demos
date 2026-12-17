@@ -3,7 +3,9 @@ program SLdemo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  USLDemo in 'USLDemo.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\SearchList\UDemo.pas' {Form1};
 
 {$R *.res}
 

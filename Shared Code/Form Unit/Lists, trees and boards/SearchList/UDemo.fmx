@@ -1,0 +1,587 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - SearchList'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'SearchList and SearchEdit'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Type to filter the lists, with a result limit and filtering on the description'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DictionarySettingsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Dictionary</b>'
+    end
+    object LimitCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Limit the results per letter'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LimitLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Results per letter'
+    end
+    object LimitCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '5'
+        '10'
+        '20')
+      ItemIndex = 1
+      OnChange = SettingChange
+    end
+    object CarSettingsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 136.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Cars</b>'
+    end
+    object DescriptionCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 160.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Filter the descriptions too'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object HighlightLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 196.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Color of the matched text'
+    end
+    object HighlightPicker: TTMSFNCToolBarColorPicker
+      Font.Name = 'Segoe UI'
+      AutoOptionsMenuText = 'Color'
+      DropDownKind = ddkDropDownButton
+      DropDownHeight = 125.000000000000000000
+      DropDownWidth = 175.000000000000000000
+      Bitmaps = <>
+      DisabledBitmaps = <>
+      BitmapSize = 24.000000000000000000
+      SelectedColor = claRed
+      SelectedItemIndex = 16
+      Items = <
+        item
+          Color = claBlack
+        end
+        item
+          Color = xFF003399
+        end
+        item
+          Color = xFF003333
+        end
+        item
+          Color = xFF003300
+        end
+        item
+          Color = xFF663300
+        end
+        item
+          Color = claNavy
+        end
+        item
+          Color = xFF353333
+        end
+        item
+          Color = xFF333333
+        end
+        item
+          Color = claMaroon
+        end
+        item
+          Color = xFFFF6600
+        end
+        item
+          Color = claOlive
+        end
+        item
+          Color = claGreen
+        end
+        item
+          Color = claTeal
+        end
+        item
+          Color = claBlue
+        end
+        item
+          Color = xFF666699
+        end
+        item
+          Color = claGray
+        end
+        item
+          Color = claRed
+        end
+        item
+          Color = xFFFF9900
+        end
+        item
+          Color = xFF99CC00
+        end
+        item
+          Color = xFF339966
+        end
+        item
+          Color = xFF33CCCC
+        end
+        item
+          Color = xFF3366FF
+        end
+        item
+          Color = claPurple
+        end
+        item
+          Color = xFF999999
+        end
+        item
+          Color = claFuchsia
+        end
+        item
+          Color = xFFFFCC00
+        end
+        item
+          Color = claYellow
+        end
+        item
+          Color = claLime
+        end
+        item
+          Color = claAqua
+        end
+        item
+          Color = xFF00CCFF
+        end
+        item
+          Color = xFF993366
+        end
+        item
+          Color = claSilver
+        end
+        item
+          Color = xFFFF99CC
+        end
+        item
+          Color = xFFFFCC99
+        end
+        item
+          Color = xFFFFFF99
+        end
+        item
+          Color = xFFCCFFCC
+        end
+        item
+          Color = xFFCCFFFF
+        end
+        item
+          Color = xFF99CCFF
+        end
+        item
+          Color = xFFCC99FF
+        end
+        item
+          Color = claWhite
+        end>
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 174.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 216.000000000000000000
+      Size.Width = 58.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      OnColorSelected = HighlightPickerColorSelected
+    end
+    object SearchNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 94.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The dictionary shows the matches per letter with their count; the car list filters on the model name, or on its description too.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DictionaryColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 0.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object DictionaryCaption: TTMSFNCHTMLText
+        Position.Y = 0.000000000000000000
+        Align = Top
+        Margins.Top = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        Font.Size = 13.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Dictionary</b>'
+      end
+      object DictionarySearchLabel: TTMSFNCHTMLText
+        Position.Y = 30.000000000000000000
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Search edit: the matches drop down as you type'
+      end
+      object DictionarySearch: TTMSFNCSearchEdit
+        Appearance.DescriptionControlFont = False
+        Appearance.FilterCountFormat = '(%d)'
+        Appearance.ItemCategoryFormat = 'in %s'
+        Categories = <>
+        CategoryButton.Appearance.Rounding = 0.000000000000000000
+        CategoryButton.Appearance.NormalFill.Kind = gfkGradient
+        CategoryButton.Appearance.HoverFill.Kind = gfkGradient
+        CategoryButton.Appearance.DownFill.Kind = gfkGradient
+        CategoryButton.Bitmaps = <>
+        CategoryButton.Visible = False
+        Columns = <
+          item
+            Font.Name = 'Segoe UI'
+          end>
+        DropDownWidth = 250.000000000000000000
+        EmptyText = 'Search ...'
+        FilterCondition.AutoSelect = True
+        ItemHeight = 20
+        Items = <
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item A'
+              end>
+          end
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item B'
+              end>
+          end
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item C'
+              end>
+          end>
+        SearchButton.Appearance.Rounding = 0.000000000000000000
+        SearchButton.Appearance.NormalFill.Kind = gfkGradient
+        SearchButton.Appearance.HoverFill.Kind = gfkGradient
+        SearchButton.Appearance.DownFill.Kind = gfkGradient
+        SearchButton.Text = '...'
+        SearchButton.Bitmaps = <>
+        SearchButton.Visible = False
+        Position.Y = 52.000000000000000000
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object DictionaryFilterLabel: TTMSFNCHTMLText
+        Position.Y = 96.000000000000000000
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Filter for the list below'
+      end
+      object DictionaryFilter: TTMSFNCEdit
+
+        Position.Y = 118.000000000000000000
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        OnChangeTracking = DictionaryFilterChangeTracking
+      end
+      object DictionaryList: TTMSFNCSearchList
+        Font.Size = 14.000000000000000000
+        Appearance.DescriptionControlFont = False
+        Appearance.FilterCountFormat = '(%d)'
+        Appearance.ItemCategoryFormat = 'in %s'
+        FilterCondition.AutoSelect = False
+        Categories = <>
+        Columns = <
+          item
+            Font.Name = 'Segoe UI'
+          end>
+        Items = <>
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 300.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+    object CarColumn: TTMSFNCPanel
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 432.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object CarCaption: TTMSFNCHTMLText
+        Position.Y = 0.000000000000000000
+        Align = Top
+        Margins.Top = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        Font.Size = 13.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Cars</b>'
+      end
+      object CarSearchLabel: TTMSFNCHTMLText
+        Position.Y = 30.000000000000000000
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Search edit: the matches drop down as you type'
+      end
+      object CarSearch: TTMSFNCSearchEdit
+        Appearance.DescriptionControlFont = False
+        Appearance.FilterCountFormat = '(%d)'
+        Appearance.ItemCategoryFormat = 'in %s'
+        Categories = <>
+        CategoryButton.Appearance.Rounding = 0.000000000000000000
+        CategoryButton.Appearance.NormalFill.Kind = gfkGradient
+        CategoryButton.Appearance.HoverFill.Kind = gfkGradient
+        CategoryButton.Appearance.DownFill.Kind = gfkGradient
+        CategoryButton.Bitmaps = <>
+        CategoryButton.Visible = False
+        Columns = <
+          item
+            Font.Name = 'Segoe UI'
+          end>
+        DropDownWidth = 250.000000000000000000
+        EmptyText = 'Search ...'
+        FilterCondition.AutoSelect = True
+        ItemHeight = 20
+        Items = <
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item A'
+              end>
+          end
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item B'
+              end>
+          end
+          item
+            CategoryID = 0
+            Columns = <
+              item
+                Caption = 'Item C'
+              end>
+          end>
+        SearchButton.Appearance.Rounding = 0.000000000000000000
+        SearchButton.Appearance.NormalFill.Kind = gfkGradient
+        SearchButton.Appearance.HoverFill.Kind = gfkGradient
+        SearchButton.Appearance.DownFill.Kind = gfkGradient
+        SearchButton.Text = '...'
+        SearchButton.Bitmaps = <>
+        SearchButton.Visible = False
+        Position.Y = 52.000000000000000000
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object CarFilterLabel: TTMSFNCHTMLText
+        Position.Y = 96.000000000000000000
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Filter for the list below'
+      end
+      object CarFilter: TTMSFNCEdit
+
+        Position.Y = 118.000000000000000000
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        OnChangeTracking = CarFilterChangeTracking
+      end
+      object CarList: TTMSFNCSearchList
+        Font.Size = 14.000000000000000000
+        Appearance.DescriptionControlFont = False
+        Appearance.FilterCountFormat = '(%d)'
+        Appearance.ItemCategoryFormat = 'in %s'
+        FilterCondition.AutoSelect = False
+        Categories = <>
+        Columns = <
+          item
+            Font.Name = 'Segoe UI'
+          end>
+        Items = <>
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 300.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+  end
+end

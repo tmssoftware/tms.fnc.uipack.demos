@@ -3,12 +3,14 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UDemo in 'UDemo.pas' {Form3};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Planner Database Adapter\UDemo.pas' {Form1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
-  Application.CreateForm(TForm3, Form3);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.

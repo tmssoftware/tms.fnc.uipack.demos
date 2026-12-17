@@ -6,7 +6,7 @@ Close, insert and reorder tabs, open the tab list; the pages hold a data grid, t
 
 ## Controls
 
-`TTMSFNCPageControl`, `TTMSFNCPageControlContainer`, `TTMSFNCImage`, `TTMSFNCRichEditorFormatToolBar`, `TTMSFNCTreeView`, `TTMSFNCGrid`, `TTMSFNCDataGrid`
+`TTMSFNCPageControl`, `TTMSFNCPageControlContainer`, `TTMSFNCCheckBox`, `TTMSFNCImage`, `TTMSFNCRichEditorFormatToolBar`, `TTMSFNCTreeView`, `TTMSFNCDataGrid`, `TTMSFNCGrid`
 
 ## Same family: Navigation and layout
 

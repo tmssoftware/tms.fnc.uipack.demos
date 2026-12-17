@@ -1,63 +1,85 @@
-unit UDemo;
+﻿unit UDemo;
+
+{ TMS FNC UI Pack - Styles
+
+  Standard controls and TMS FNC controls side by side under a platform style: VCL styles (TStyleManager) on VCL,
+  style books (Windows modern, Windows modern dark, Aqua graphite, loaded from the resources) on FMX. The FNC check
+  box, combo box, tree view and grid (VCL: the button too) use AdaptToStyle. A dark application theme picks a dark
+  style; a light theme picks the light style chosen before.
+
+  --self-check [--output <folder>] [--ppi <n>] (styles_check.py of the harness): shows every style and then a dark
+  and a light application theme, saves a picture of each and ends. }
 
 interface
 
 uses
-  System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math,
+  System.SysUtils, System.Classes, System.Types, System.IOUtils,
   {$IFDEF VCL}
-  Winapi.Windows, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls, Vcl.ExtCtrls,
-  Vcl.Graphics, Vcl.Imaging.pngimage, Vcl.Themes, Vcl.Styles,
-  VCL.TMSFNCStyles, VCL.TMSFNCTheme, VCL.TMSFNCEdit, VCL.TMSFNCButton, VCL.TMSFNCCheckBox,
-  VCL.TMSFNCComboBox, VCL.TMSFNCGrid, VCL.TMSFNCTreeView, VCL.TMSFNCTreeViewData;
-  {$ELSE}
-  System.UITypes, FMX.Forms, FMX.Types, FMX.Controls, FMX.StdCtrls, FMX.Edit,
-  FMX.ListBox, FMX.Graphics,
-  FMX.TMSFNCStyles, FMX.TMSFNCTheme, FMX.TMSFNCEdit, FMX.TMSFNCButton, FMX.TMSFNCCheckBox,
-  FMX.TMSFNCComboBox, FMX.TMSFNCGrid, FMX.TMSFNCTreeView, FMX.TMSFNCTreeViewData;
+  Winapi.Windows, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.Graphics, Vcl.Imaging.pngimage,
+  Vcl.Themes, Vcl.Styles,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCStyles, VCL.TMSFNCTheme, VCL.TMSFNCEdit, VCL.TMSFNCButton, VCL.TMSFNCCheckBox,
+  VCL.TMSFNCCustomPicker, VCL.TMSFNCComboBox, VCL.TMSFNCGrid, VCL.TMSFNCTreeViewBase, VCL.TMSFNCTreeViewData,
+  VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
   {$ENDIF}
+  {$IFDEF FMX}
+  System.UITypes, FMX.Forms, FMX.Types, FMX.Controls, FMX.StdCtrls, FMX.Edit, FMX.ListBox, FMX.Graphics,
+  FMX.Controls.Presentation,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCStyles, FMX.TMSFNCTheme, FMX.TMSFNCEdit, FMX.TMSFNCButton, FMX.TMSFNCCheckBox,
+  FMX.TMSFNCCustomPicker, FMX.TMSFNCComboBox, FMX.TMSFNCGrid, FMX.TMSFNCTreeViewBase, FMX.TMSFNCTreeViewData,
+  FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
+  {$ENDIF}
+  UDemoFrame;
 
 type
-  TForm1 = class(TForm)
+  TForm1 = class(TDemoFrameForm)
+    StyleCaption: TTMSFNCHTMLText;
+    StylePicker: TTMSFNCComboBox;
+    StyleNote: TTMSFNCHTMLText;
+    AdaptCaption: TTMSFNCHTMLText;
+    AdaptNote: TTMSFNCHTMLText;
+    NativeColumn: TTMSFNCPanel;
+    NativeCaption: TTMSFNCHTMLText;
+    NativeEdit: TEdit;
+    NativeButton: TButton;
+    NativeCheck: TCheckBox;
+    NativeCombo: TComboBox;
+    NativeList: TListBox;
+    FNCColumn: TTMSFNCPanel;
+    FNCCaption: TTMSFNCHTMLText;
+    FNCEdit: TTMSFNCEdit;
+    FNCButton: TTMSFNCButton;
+    FNCCheck: TTMSFNCCheckBox;
+    FNCCombo: TTMSFNCComboBox;
+    FNCTree: TTMSFNCTreeView;
+    FNCGrid: TTMSFNCGrid;
     procedure FormCreate(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure StylePickerChange(Sender: TObject);
   private
-    FPicker: TComboBox;
-    FTitle, FDescription, FNativeTitle, FFNCTitle, FNote: TLabel;
-    FEdit: TEdit;
-    FButton: TButton;
-    FCheck: TCheckBox;
-    FCombo: TComboBox;
-    FList: TListBox;
-    FFNCEdit: TTMSFNCEdit;
-    FFNCButton: TTMSFNCButton;
-    FFNCCheck: TTMSFNCCheckBox;
-    FFNCCombo: TTMSFNCComboBox;
-    FGrid: TTMSFNCGrid;
-    FTree: TTMSFNCTreeView;
-    FTimer: TTimer;
-    FStep: Integer;
     FLightIndex: Integer;
     FThemeDark: Boolean; // the application theme was in dark mode at the last change
+    FTimer: TTimer;
+    FStep: Integer;
     FThemeStep: Integer;
+    FOutput: string;
     {$IFDEF VCL}
     FCheckPPI: Integer;
     {$ENDIF}
-    FOutput: string;
     {$IFDEF FMX}
     FBooks: array[0..2] of TStyleBook;
     {$ENDIF}
-    {$IFDEF VCL}
-    function LayoutPPI: Integer;
-    {$ENDIF}
+    procedure FillControls;
+    procedure FillStyles;
     function IsDarkStyle(AIndex: Integer): Boolean;
     procedure PickStyle(AIndex: Integer);
-    procedure StyleChanged(Sender: TObject);
+    procedure StyleChanged;
     procedure ThemeChanged(Sender: TObject);
-    procedure LayoutChanged(Sender: TObject);
+    procedure StartSelfCheck;
     procedure CheckStep(Sender: TObject);
     procedure ApplicationException(Sender: TObject; E: Exception);
     procedure SaveImage(const AFileName: string);
-    procedure Place(AControl: TControl; AX, AY, AWidth, AHeight: Integer);
-    function AddLabel(const AText: string; ASize: Integer): TLabel;
   public
     destructor Destroy; override;
   end;
@@ -69,255 +91,105 @@ implementation
 
 {$IFDEF VCL}
 {$R *.dfm}
-{$ELSE}
+{$ENDIF}
+{$IFDEF FMX}
 {$R *.fmx}
 {$ENDIF}
 
-function TForm1.AddLabel(const AText: string; ASize: Integer): TLabel;
-begin
-  Result := TLabel.Create(Self);
-  Result.Parent := Self;
-  {$IFDEF VCL}
-  Result.Caption := AText;
-  Result.AutoSize := False;
-  Result.Font.Size := ASize;
-  {$ELSE}
-  Result.Text := AText;
-  Result.TextSettings.Font.Size := ASize * 96 / 72;
-  Result.StyledSettings := Result.StyledSettings - [TStyledSetting.Size];
-  {$ENDIF}
-end;
+const
+  Milestones: array[0..4] of string = ('Design system', 'Components', 'Accessibility', 'Style review', 'Release');
+  Pages: array[0..3] of string = ('Overview', 'Design system', 'Components', 'Release checklist');
+  Phases: array[0..2] of string = ('Design', 'Development', 'Delivery');
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.FillControls;
 var
   I: Integer;
-  Root: TTMSFNCTreeViewNode;
-  {$IFDEF VCL}
-  S: string;
-  {$ENDIF}
-  {$IFDEF FMX}
-  Stream: TResourceStream;
-  {$ENDIF}
+  root: TTMSFNCTreeViewNode;
 begin
-  FTitle := AddLabel('Platform styles', 20);
-  FDescription := AddLabel('Choose a style to compare standard and TMS FNC controls side by side.', 10);
-  FNativeTitle := AddLabel('Standard controls', 13);
-  FFNCTitle := AddLabel('TMS FNC controls', 13);
+  { the same content in the standard and the FNC controls }
+  for I := 0 to Length(Phases) - 1 do
+  begin
+    NativeCombo.Items.Add(Phases[I]);
+    FNCCombo.Items.Add(Phases[I]);
+  end;
+  NativeCombo.ItemIndex := 0;
+  FNCCombo.ItemIndex := 0;
+  for I := 0 to Length(Pages) - 1 do
+    NativeList.Items.Add(Pages[I]);
+  NativeList.ItemIndex := 1;
   {$IFDEF VCL}
-  FNote := AddLabel('The FNC button, check box, combo box, tree view, and grid use AdaptToStyle.', 10);
-  {$ELSE}
-  FNote := AddLabel('The FNC check box, combo box, tree view, and grid use AdaptToStyle.', 10);
+  NativeCombo.Style := Vcl.StdCtrls.csDropDownList;
+  FNCButton.AdaptToStyle := True;
   {$ENDIF}
 
-  FPicker := TComboBox.Create(Self);
-  FPicker.Parent := Self;
-  {$IFDEF VCL}
-  FPicker.Style := Vcl.StdCtrls.csDropDownList;
-  for S in TStyleManager.StyleNames do
-    FPicker.Items.Add(S);
-  FPicker.ItemIndex := FPicker.Items.IndexOf(TStyleManager.ActiveStyle.Name);
-  {$ELSE}
-  FPicker.Items.Add('Platform default');
-  FPicker.Items.Add('Windows modern');
-  FPicker.Items.Add('Windows modern dark');
-  FPicker.Items.Add('Aqua graphite');
+  FNCTree.Columns.Clear;
+  FNCTree.Columns.Add.Text := 'Workspace';
+  root := FNCTree.AddNode;
+  root.Text[0] := 'Design workspace';
+  for I := 0 to Length(Pages) - 1 do
+    FNCTree.AddNode(root).Text[0] := Pages[I];
+  FNCTree.ExpandAll;
+
+  { the grid's style-derived appearance for all columns }
+  FNCGrid.UseColumns := False;
+  FNCGrid.ColumnCount := 3;
+  FNCGrid.RowCount := Length(Milestones) + 1;
+  FNCGrid.Cells[0, 0] := 'Milestone';
+  FNCGrid.Cells[1, 0] := 'Owner';
+  FNCGrid.Cells[2, 0] := 'Status';
+  for I := 0 to Length(Milestones) - 1 do
+  begin
+    FNCGrid.Cells[0, I + 1] := Milestones[I];
+    FNCGrid.Cells[1, I + 1] := 'Team ' + IntToStr(I + 1);
+    FNCGrid.Cells[2, I + 1] := 'In progress';
+  end;
+end;
+
+procedure TForm1.FillStyles;
+{$IFDEF VCL}
+var
+  s: string;
+begin
+  for s in TStyleManager.StyleNames do
+    StylePicker.Items.Add(s);
+  StylePicker.ItemIndex := StylePicker.Items.IndexOf(TStyleManager.ActiveStyle.Name);
+end;
+{$ENDIF}
+{$IFDEF FMX}
+const
+  Books: array[0..3] of string = ('Platform default', 'Windows modern', 'Windows modern dark', 'Aqua graphite');
+var
+  I: Integer;
+  stream: TResourceStream;
+begin
+  { the style books are resources STYLE0..STYLE2 of the project (RCDATA) }
+  for I := 0 to Length(Books) - 1 do
+    StylePicker.Items.Add(Books[I]);
   for I := 0 to High(FBooks) do
   begin
     FBooks[I] := TStyleBook.Create(Self);
-    Stream := TResourceStream.Create(HInstance, 'STYLE' + IntToStr(I), PChar(10));
+    stream := TResourceStream.Create(HInstance, 'STYLE' + IntToStr(I), PChar(10));
     try
-      FBooks[I].LoadFromStream(Stream);
+      FBooks[I].LoadFromStream(stream);
     finally
-      Stream.Free;
+      stream.Free;
     end;
   end;
-  FPicker.ItemIndex := 0;
-  {$ENDIF}
-  FPicker.OnChange := StyleChanged;
-  FLightIndex := Max(FPicker.ItemIndex, 0);
-
-  FEdit := TEdit.Create(Self);
-  FEdit.Parent := Self;
-  FEdit.Text := 'Design workspace';
-  FButton := TButton.Create(Self);
-  FButton.Parent := Self;
-  {$IFDEF VCL}
-  FButton.Caption := 'Create workspace';
-  {$ELSE}
-  FButton.Text := 'Create workspace';
-  {$ENDIF}
-  FCheck := TCheckBox.Create(Self);
-  FCheck.Parent := Self;
-  {$IFDEF VCL}
-  FCheck.Caption := 'Keep me updated';
-  FCheck.Checked := True;
-  {$ELSE}
-  FCheck.Text := 'Keep me updated';
-  FCheck.IsChecked := True;
-  {$ENDIF}
-  FCombo := TComboBox.Create(Self);
-  FCombo.Parent := Self;
-  {$IFDEF VCL}
-  FCombo.Style := Vcl.StdCtrls.csDropDownList;
-  {$ENDIF}
-  FCombo.Items.Add('Design');
-  FCombo.Items.Add('Development');
-  FCombo.Items.Add('Delivery');
-  FCombo.ItemIndex := 0;
-  FList := TListBox.Create(Self);
-  FList.Parent := Self;
-  FList.Items.Add('Overview');
-  FList.Items.Add('Design system');
-  FList.Items.Add('Components');
-  FList.Items.Add('Release checklist');
-  FList.ItemIndex := 1;
-
-  FFNCEdit := TTMSFNCEdit.Create(Self);
-  FFNCEdit.Parent := Self;
-  FFNCEdit.Text := FEdit.Text;
-  FFNCButton := TTMSFNCButton.Create(Self);
-  FFNCButton.Parent := Self;
-  {$IFDEF VCL}
-  FFNCButton.AdaptToStyle := True;
-  {$ENDIF}
-  FFNCButton.Text := 'Create workspace';
-  FFNCCheck := TTMSFNCCheckBox.Create(Self);
-  FFNCCheck.Parent := Self;
-  FFNCCheck.Text := 'Keep me updated';
-  FFNCCheck.Checked := True;
-  FFNCCombo := TTMSFNCComboBox.Create(Self);
-  FFNCCombo.Parent := Self;
-  FFNCCombo.Items.Assign(FCombo.Items);
-  FFNCCombo.ItemIndex := 0;
-  FGrid := TTMSFNCGrid.Create(Self);
-  FGrid.Parent := Self;
-  // Use the grid's style-derived appearance for all columns.
-  FGrid.UseColumns := False;
-  FGrid.ColumnCount := 3;
-  FGrid.RowCount := 6;
-  FGrid.FixedColumns := 0;
-  FGrid.Cells[0, 0] := 'Milestone';
-  FGrid.Cells[1, 0] := 'Owner';
-  FGrid.Cells[2, 0] := 'Status';
-  FGrid.Cells[0, 1] := 'Design system';
-  FGrid.Cells[0, 2] := 'Components';
-  FGrid.Cells[0, 3] := 'Accessibility';
-  FGrid.Cells[0, 4] := 'Style review';
-  FGrid.Cells[0, 5] := 'Release';
-  for I := 1 to 5 do
-  begin
-    FGrid.Cells[1, I] := 'Team ' + IntToStr(I);
-    FGrid.Cells[2, I] := 'In progress';
-  end;
-  FTree := TTMSFNCTreeView.Create(Self);
-  FTree.Parent := Self;
-  FTree.Columns.Add.Text := 'Workspace';
-  Root := FTree.AddNode;
-  Root.Text[0] := 'Design workspace';
-  for I := 0 to FList.Items.Count - 1 do
-    FTree.AddNode(Root).Text[0] := FList.Items[I];
-  FTree.ExpandAll;
-
-  FFNCCheck.AdaptToStyle := True;
-  FFNCCombo.AdaptToStyle := True;
-  FGrid.AdaptToStyle := True;
-  FTree.AdaptToStyle := True;
-  OnResize := LayoutChanged;
-  OnShow := LayoutChanged;
-  LayoutChanged(Self);
-  TTMSFNCTheme.AddChangeListener(ThemeChanged);
-  ThemeChanged(Self);
-
-  if FindCmdLineSwitch('self-check') or FindCmdLineSwitch('-self-check') then
-  begin
-    FOutput := TPath.Combine(ExtractFilePath(ParamStr(0)), 'output');
-    for I := 1 to ParamCount - 1 do
-      if ParamStr(I) = '--output' then
-        FOutput := ExpandFileName(ParamStr(I + 1));
-    ForceDirectories(FOutput);
-    Application.OnException := ApplicationException;
-    {$IFDEF VCL}
-    for I := 1 to ParamCount - 1 do
-      if ParamStr(I) = '--ppi' then
-        FCheckPPI := StrToInt(ParamStr(I + 1));
-    {$ENDIF}
-    FStep := -1;
-    FTimer := TTimer.Create(Self);
-    FTimer.Interval := 1200;
-    FTimer.OnTimer := CheckStep;
-    FTimer.Enabled := True;
-  end;
-end;
-
-{$IFDEF VCL}
-function TForm1.LayoutPPI: Integer;
-begin
-  Result := FCheckPPI;
-  if Result = 0 then
-    Result := CurrentPPI;
+  StylePicker.ItemIndex := 0;
 end;
 {$ENDIF}
 
-procedure TForm1.Place(AControl: TControl; AX, AY, AWidth, AHeight: Integer);
+procedure TForm1.FormCreate(Sender: TObject);
 begin
-  {$IFDEF VCL}
-  AControl.SetBounds(MulDiv(AX, LayoutPPI, 96), MulDiv(AY, LayoutPPI, 96),
-    MulDiv(AWidth, LayoutPPI, 96), MulDiv(AHeight, LayoutPPI, 96));
-  {$ELSE}
-  AControl.SetBounds(AX, AY, AWidth, AHeight);
-  {$ENDIF}
-end;
-
-procedure TForm1.LayoutChanged(Sender: TObject);
-var
-  W, H, LeftWidth, RightX, RightWidth, TreeWidth: Integer;
-  GridContentWidth: Single;
-begin
-  if not Assigned(FTree) then
-    Exit;
-  {$IFDEF VCL}
-  W := MulDiv(ClientWidth, 96, LayoutPPI);
-  H := MulDiv(ClientHeight, 96, LayoutPPI);
-  {$ELSE}
-  W := ClientWidth;
-  H := ClientHeight;
-  {$ENDIF}
-  LeftWidth := (W - 72) div 3;
-  RightX := LeftWidth + 48;
-  RightWidth := W - RightX - 24;
-  TreeWidth := RightWidth div 3;
-  Place(FTitle, 24, 16, W - 48, 40);
-  Place(FDescription, 24, 58, W - 48, 26);
-  Place(FPicker, 24, 96, LeftWidth, 32);
-  Place(FNativeTitle, 24, 142, LeftWidth, 32);
-  Place(FFNCTitle, RightX, 142, RightWidth, 32);
-  Place(FEdit, 24, 184, LeftWidth, 32);
-  Place(FButton, 24, 228, LeftWidth, 32);
-  Place(FCheck, 24, 272, LeftWidth, 32);
-  Place(FCombo, 24, 316, LeftWidth, 32);
-  Place(FList, 24, 362, LeftWidth, H - 420);
-  Place(FFNCEdit, RightX, 184, RightWidth, 32);
-  Place(FFNCButton, RightX, 228, RightWidth, 32);
-  Place(FFNCCheck, RightX, 272, RightWidth, 32);
-  Place(FFNCCombo, RightX, 316, RightWidth, 32);
-  {$IFDEF VCL}
-  // The standard combo box takes its height from its font; the FNC combo box follows it.
-  FCombo.HandleNeeded;
-  FFNCCombo.Height := FCombo.Height;
-  {$ENDIF}
-  Place(FTree, RightX, 362, TreeWidth, H - 420);
-  FTree.Columns[0].Width := FTree.Width - 4;
-  FGrid.BeginUpdate;
-  try
-    Place(FGrid, RightX + TreeWidth + 16, 362, RightWidth - TreeWidth - 16, H - 420);
-    GridContentWidth := FGrid.Width - 4;
-    FGrid.ColumnWidths[0] := GridContentWidth * 0.44;
-    FGrid.ColumnWidths[1] := GridContentWidth * 0.23;
-    FGrid.ColumnWidths[2] := GridContentWidth * 0.33;
-  finally
-    FGrid.EndUpdate;
-  end;
-  Place(FNote, 24, H - 46, W - 48, 30);
+  FillControls;
+  FillStyles;
+  if StylePicker.ItemIndex > 0 then
+    FLightIndex := StylePicker.ItemIndex;
+  FormResize(Self);
+  TTMSFNCTheme.AddChangeListener(ThemeChanged);
+  ThemeChanged(Self);
+  if FindCmdLineSwitch('self-check') or FindCmdLineSwitch('-self-check') then
+    StartSelfCheck;
 end;
 
 destructor TForm1.Destroy;
@@ -326,53 +198,72 @@ begin
   inherited;
 end;
 
+procedure TForm1.FormResize(Sender: TObject);
+var
+  w: Single;
+begin
+  { the tree's column and the grid's columns fill their width }
+  if not Assigned(FNCGrid) or (FNCTree.Columns.Count = 0) then
+    Exit;
+  FNCTree.Columns[0].Width := FNCTree.Width - 4;
+  w := FNCGrid.Width - 4;
+  FNCGrid.BeginUpdate;
+  try
+    FNCGrid.ColumnWidths[0] := w * 0.44;
+    FNCGrid.ColumnWidths[1] := w * 0.23;
+    FNCGrid.ColumnWidths[2] := w * 0.33;
+  finally
+    FNCGrid.EndUpdate;
+  end;
+end;
+
 { a style of the list with a dark window: "... Dark", and the FMX Aqua graphite style }
 function TForm1.IsDarkStyle(AIndex: Integer): Boolean;
 begin
-  Result := (AIndex >= 0) and (FPicker.Items[AIndex].ToLower.Contains('dark')
-    or FPicker.Items[AIndex].ToLower.Contains('graphite'));
+  Result := (AIndex >= 0) and (StylePicker.Items[AIndex].ToLower.Contains('dark')
+    or StylePicker.Items[AIndex].ToLower.Contains('graphite'));
 end;
 
 procedure TForm1.PickStyle(AIndex: Integer);
 begin
-  FPicker.OnChange := nil;
+  StylePicker.OnChange := nil;
   try
-    FPicker.ItemIndex := AIndex;
+    StylePicker.ItemIndex := AIndex;
   finally
-    FPicker.OnChange := StyleChanged;
+    StylePicker.OnChange := StylePickerChange;
   end;
-  StyleChanged(Self);
+  StyleChanged;
 end;
 
-{ An application theme (a TTMSFNCThemeManager) in dark mode over a light platform style leaves the standard
-  controls light on a dark form: the demo then picks the dark style of the list, and the light one picked before
-  when the theme turns light again or goes. Only a flip of the theme's mode changes the style: another theme of the
-  same mode, or an accent, keeps the style the user picked. }
+{ An application theme in dark mode over a light platform style leaves the standard controls light on a dark form:
+  the demo then picks the dark style of the list, and the light one picked before when the theme turns light again
+  or goes. Only a flip of the theme's mode changes the style: another theme of the same mode, or an accent, keeps
+  the style the user picked. }
 procedure TForm1.ThemeChanged(Sender: TObject);
 var
-  Theme: TTMSFNCThemeDefinition;
-  Dark: Boolean;
+  theme: TTMSFNCThemeDefinition;
+  dark: Boolean;
   I: Integer;
 begin
-  Dark := False;
+  dark := False;
   if TTMSFNCTheme.Current <> '' then
   begin
-    Theme := TTMSFNCTheme.FindTheme(TTMSFNCTheme.Current);
-    if Assigned(Theme) and (Theme.Mode = tmHighContrast) then
+    theme := TTMSFNCTheme.FindTheme(TTMSFNCTheme.Current);
+    if Assigned(theme) and (theme.Mode = tmHighContrast) then
       Exit;
-    Dark := Assigned(Theme) and (Theme.Mode = tmDark);
+    dark := Assigned(theme) and (theme.Mode = tmDark);
   end;
-  if Dark = FThemeDark then
+  if dark = FThemeDark then
     Exit;
-  FThemeDark := Dark;
-  if Dark = IsDarkStyle(FPicker.ItemIndex) then
+  FThemeDark := dark;
+  if dark = IsDarkStyle(StylePicker.ItemIndex) then
     Exit;
-  if not Dark then
+  if not dark then
   begin
     PickStyle(FLightIndex);
     Exit;
   end;
-  for I := 0 to FPicker.Items.Count - 1 do
+  for I := 0 to StylePicker.Items.Count - 1 do
     if IsDarkStyle(I) then
     begin
       PickStyle(I);
@@ -380,21 +271,54 @@ begin
     end;
 end;
 
-procedure TForm1.StyleChanged(Sender: TObject);
+procedure TForm1.StyleChanged;
 begin
-  if FPicker.ItemIndex < 0 then
+  if StylePicker.ItemIndex < 0 then
     Exit;
-  if not IsDarkStyle(FPicker.ItemIndex) then
-    FLightIndex := FPicker.ItemIndex;
+  if not IsDarkStyle(StylePicker.ItemIndex) then
+    FLightIndex := StylePicker.ItemIndex;
   {$IFDEF VCL}
-  TStyleManager.SetStyle(FPicker.Items[FPicker.ItemIndex]);
-  {$ELSE}
-  if FPicker.ItemIndex = 0 then
+  TStyleManager.SetStyle(StylePicker.Items[StylePicker.ItemIndex]);
+  {$ENDIF}
+  {$IFDEF FMX}
+  if StylePicker.ItemIndex = 0 then
     StyleBook := nil
   else
-    StyleBook := FBooks[FPicker.ItemIndex - 1];
+    StyleBook := FBooks[StylePicker.ItemIndex - 1];
   {$ENDIF}
-  LayoutChanged(Self);
+  FormResize(Self);
+end;
+
+procedure TForm1.StylePickerChange(Sender: TObject);
+begin
+  if csLoading in ComponentState then
+    Exit;
+  StyleChanged;
+  ShowLastAction('Style: ' + StylePicker.Items[StylePicker.ItemIndex]);
+end;
+
+{ the self-check of the harness }
+
+procedure TForm1.StartSelfCheck;
+var
+  I: Integer;
+begin
+  FOutput := TPath.Combine(ExtractFilePath(ParamStr(0)), 'output');
+  for I := 1 to ParamCount - 1 do
+    if ParamStr(I) = '--output' then
+      FOutput := ExpandFileName(ParamStr(I + 1));
+  ForceDirectories(FOutput);
+  Application.OnException := ApplicationException;
+  {$IFDEF VCL}
+  for I := 1 to ParamCount - 1 do
+    if ParamStr(I) = '--ppi' then
+      FCheckPPI := StrToInt(ParamStr(I + 1));
+  {$ENDIF}
+  FStep := -1;
+  FTimer := TTimer.Create(Self);
+  FTimer.Interval := 1200;
+  FTimer.OnTimer := CheckStep;
+  FTimer.Enabled := True;
 end;
 
 procedure TForm1.SaveImage(const AFileName: string);
@@ -454,18 +378,18 @@ begin
     ScaleForPPI(FCheckPPI);
     ClientWidth := MulDiv(1000, FCheckPPI, 96);
     ClientHeight := MulDiv(620, FCheckPPI, 96);
-    LayoutChanged(Self);
+    FormResize(Self);
   end;
   {$ENDIF}
   if (FStep >= 0) and (FThemeStep = 0) then
   begin
-    Name := FPicker.Items[FPicker.ItemIndex];
+    Name := StylePicker.Items[StylePicker.ItemIndex];
     for C in TPath.GetInvalidFileNameChars do
       Name := Name.Replace(C, '_');
     SaveImage(TPath.Combine(FOutput, Format('%.2d-%s.png', [FStep, Name])));
   end;
   Inc(FStep);
-  if FStep = FPicker.Items.Count then
+  if FStep = StylePicker.Items.Count then
   begin
     { then an application theme in dark and in light mode: the demo follows with the dark style and back }
     case FThemeStep of
@@ -488,8 +412,8 @@ begin
     FTimer.Enabled := True;
     Exit;
   end;
-  FPicker.ItemIndex := FStep;
-  StyleChanged(Self);
+  StylePicker.ItemIndex := FStep;
+  StyleChanged;
   FTimer.Enabled := True;
 end;
 
@@ -503,6 +427,3 @@ begin
 end;
 
 end.
-
-
-

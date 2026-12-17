@@ -6,7 +6,7 @@ Swipe an item to the left for options, click it for details.
 
 ## Controls
 
-`TTMSFNCTableView`, `TTMSFNCImage`
+`TTMSFNCTableView`, `TTMSFNCCheckBox`, `TTMSFNCImage`
 
 ## Same family: Lists, trees and boards
 

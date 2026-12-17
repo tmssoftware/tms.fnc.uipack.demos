@@ -2,7 +2,9 @@ program TimelineDatabaseAdapterDemo;
 
 uses
   VCL.Forms, 
-  UTimelineDatabaseAdapterDemo in 'UTimelineDatabaseAdapterDemo.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Timeline Database Adapter\UDemo.pas' {Form1};
 
 {$R *.res}
 

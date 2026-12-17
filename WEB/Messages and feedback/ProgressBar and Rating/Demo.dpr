@@ -3,13 +3,15 @@ program Demo;
 uses
   Vcl.Forms,
   WEBLib.Forms,
-  UDemo in 'UDemo.pas' {Form2: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\Shared Code\Form Unit\Messages and feedback\ProgressBar and Rating\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TForm2, Form2);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.

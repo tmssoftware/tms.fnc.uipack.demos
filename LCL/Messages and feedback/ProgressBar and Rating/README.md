@@ -6,7 +6,7 @@ Every rating moves the progress bar; a full bar enables Submit.
 
 ## Controls
 
-`TTMSFNCRating`, `TTMSFNCProgressBar`, `TTMSFNCWaitingIndicator`, `TTMSFNCButton`
+`TTMSFNCRating`, `TTMSFNCProgressBar`, `TTMSFNCButton`, `TTMSFNCWaitingIndicator`
 
 ## Same family: Messages and feedback
 

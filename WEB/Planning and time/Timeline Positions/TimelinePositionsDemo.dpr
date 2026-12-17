@@ -3,7 +3,9 @@ program TimelinePositionsDemo;
 uses
   Vcl.Forms,
   WEBLib.Forms,
-  UTimelinePositionsDemo in 'UTimelinePositionsDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Timeline Positions\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

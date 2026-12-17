@@ -1,0 +1,667 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Timeline Positions'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Planning and time'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Timeline positions'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'The same settings on a horizontal and a vertical timeline: move the line, the divisions, the annotations and the section texts'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 320.000000000000000000
+    object TimelineCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 292.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Timeline and divisions</b>'
+    end
+    object TimelinePositionRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object TimelinePositionLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Line position'
+      end
+      object TimelinePositionCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Top / left'
+          'Middle'
+          'Bottom / right')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object DivisionPositionRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object DivisionPositionLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Divisions'
+      end
+      object DivisionPositionCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Top / left'
+          'Middle'
+          'Bottom / right')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object DivisionTextRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object DivisionTextLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Division text'
+      end
+      object DivisionTextCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Leading'
+          'Center'
+          'Trailing')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object DivisionAngleRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 160.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object DivisionAngleLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Division angle'
+      end
+      object DivisionAngleCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Horizontal'
+          'Upside down'
+          'Left'
+          'Right')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+    end
+    object AnnotationCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 206.000000000000000000
+      Size.Width = 292.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Annotations and sections</b>'
+    end
+    object AnnotationPositionRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object AnnotationPositionLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Annotations'
+      end
+      object AnnotationPositionCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Top / left'
+          'Middle'
+          'Bottom / right')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+    end
+    object AnnotationAlignRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 274.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object AnnotationAlignLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Alignment'
+      end
+      object AnnotationAlignCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Leading'
+          'Center'
+          'Trailing')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object TextHorizontalRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 314.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object TextHorizontalLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Text horizontal'
+      end
+      object TextHorizontalCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Leading'
+          'Center'
+          'Trailing')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object TextVerticalRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 354.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object TextVerticalLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Text vertical'
+      end
+      object TextVerticalCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Leading'
+          'Center'
+          'Trailing')
+        ItemIndex = 1
+        OnChange = SettingChange
+      end
+    end
+    object TextAngleRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.Y = 394.000000000000000000
+      Size.Width = 288.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object TextAngleLabel: TTMSFNCHTMLText
+        TextRole = gtrSecondary
+        Align = Left
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Text angle'
+      end
+      object TextAngleCombo: TTMSFNCComboBox
+        Align = Client
+        Size.Width = 176.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = csDropDownList
+        Items.Strings = (
+          'Horizontal'
+          'Upside down'
+          'Left'
+          'Right')
+        ItemIndex = 0
+        OnChange = SettingChange
+      end
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object HorizontalTimeline: TTMSFNCTimeline
+      Color = xFFE2A670
+      Appearance.TimelineFill.Kind = gfkNone
+      Appearance.TimelineStroke.Color = claWhite
+      Appearance.DivisionFont.Size = 10.000000000000000000
+      Appearance.DivisionFont.Color = claWhite
+      Appearance.DivisionTickmarkStroke.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.Fill.Color = x70FFFFFF
+      Appearance.DefaultIndicatorAppearance.Stroke.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.Stroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.HoverFill.Color = xFFC2B9B0
+      Appearance.DefaultIndicatorAppearance.HoverStroke.Color = xFFC2B9B0
+      Appearance.DefaultIndicatorAppearance.HoverStroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.SelectedFill.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Color = xFF7E685A
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Width = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.Font.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.HoverFont.Color = xFFC2B9B0
+      Appearance.DefaultAnnotationAppearance.SelectedFont.Color = xFF7E685A
+      Appearance.DefaultAnnotationAppearance.Fill.Kind = gfkNone
+      Appearance.DefaultAnnotationAppearance.Stroke.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.HoverFill.Kind = gfkNone
+      Appearance.DefaultAnnotationAppearance.HoverStroke.Color = xFFC2B9B0
+      Appearance.DefaultAnnotationAppearance.SelectedFill.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.SelectedStroke.Color = xFF7E685A
+      Appearance.DefaultAnnotationAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultAnnotationAppearance.AnnotationLine.Color = claWhite
+      Appearance.DefaultSectionAppearance.Font.Color = claWhite
+      Appearance.DefaultSectionAppearance.HoverFont.Color = claWhite
+      Appearance.DefaultSectionAppearance.SelectedFont.Color = claWhite
+      Appearance.DefaultSectionAppearance.Fill.Color = xFFE7717D
+      Appearance.DefaultSectionAppearance.Stroke.Color = xFFBBB2B5
+      Appearance.DefaultSectionAppearance.HoverFill.Color = xFFDA7B93
+      Appearance.DefaultSectionAppearance.HoverStroke.Color = xFFEDE2DC
+      Appearance.DefaultSectionAppearance.SelectedFill.Color = xFFAB3B61
+      Appearance.DefaultSectionAppearance.SelectedStroke.Color = xFFC2B9B0
+      Appearance.DefaultSectionAppearance.TextMargins.Left = 5.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Right = 5.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultSectionAppearance.Rounding = 4
+      Division.TextWordWrap = True
+      Fill.Kind = gfkGradient
+      Fill.Orientation = gfoHorizontal
+      Fill.Color = xFFE2A670
+      Fill.ColorTo = xFFAC4862
+      Indicators = <
+        item
+          Appearance.Fill.Color = x70FFFFFF
+          Appearance.Stroke.Color = claWhite
+          Appearance.Stroke.Width = 2.000000000000000000
+          Appearance.HoverFill.Color = xFFC2B9B0
+          Appearance.HoverStroke.Color = xFFC2B9B0
+          Appearance.HoverStroke.Width = 2.000000000000000000
+          Appearance.SelectedFill.Color = claWhite
+          Appearance.SelectedStroke.Color = xFF7E685A
+          Appearance.SelectedStroke.Width = 2.000000000000000000
+          Annotation.Appearance.Font.Color = claWhite
+          Annotation.Appearance.HoverFont.Color = xFFC2B9B0
+          Annotation.Appearance.SelectedFont.Color = xFF7E685A
+          Annotation.Appearance.Fill.Kind = gfkNone
+          Annotation.Appearance.Stroke.Color = claWhite
+          Annotation.Appearance.HoverFill.Kind = gfkNone
+          Annotation.Appearance.HoverStroke.Color = xFFC2B9B0
+          Annotation.Appearance.SelectedFill.Color = claWhite
+          Annotation.Appearance.SelectedStroke.Color = xFF7E685A
+          Annotation.Appearance.TextMargins.Left = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Top = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Right = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Bottom = 2.000000000000000000
+          Annotation.Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Annotation.Appearance.AnnotationLine.Color = claWhite
+          Annotation.Text = 'Social Media'
+          TimelineValue = 45446.500000000000000000
+          TimelineDate = 45446.500000000000000000
+        end>
+      Layout.Margins.Left = 10.000000000000000000
+      Layout.Margins.Top = 10.000000000000000000
+      Layout.Margins.Right = 10.000000000000000000
+      Layout.Margins.Bottom = 10.000000000000000000
+      Layout.IndicatorHoverBehavior = tlibBoth
+      Range.MinimumDate = 45437.000000000000000000
+      Range.MaximumDate = 45457.000000000000000000
+      Sections = <
+        item
+          Appearance.Font.Color = claWhite
+          Appearance.HoverFont.Color = claWhite
+          Appearance.SelectedFont.Color = claWhite
+          Appearance.Fill.Color = xFFE7717D
+          Appearance.Stroke.Color = xFFBBB2B5
+          Appearance.HoverFill.Color = xFFDA7B93
+          Appearance.HoverStroke.Color = xFFEDE2DC
+          Appearance.SelectedFill.Color = xFFAB3B61
+          Appearance.SelectedStroke.Color = xFFC2B9B0
+          Appearance.TextMargins.Left = 5.000000000000000000
+          Appearance.TextMargins.Top = 2.000000000000000000
+          Appearance.TextMargins.Right = 5.000000000000000000
+          Appearance.TextMargins.Bottom = 2.000000000000000000
+          Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Appearance.Rounding = 4
+          Text = 'Marketing Phase'
+          StartTimelineValue = 45443.333333333340000000
+          EndTimelineValue = 45449.666666666660000000
+          StartTimelineDate = 45443.333333333340000000
+          EndTimelineDate = 45449.666666666660000000
+        end>
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object VerticalTimeline: TTMSFNCTimeline
+      Color = xFFE2A670
+      Appearance.TimelineFill.Kind = gfkNone
+      Appearance.TimelineStroke.Color = claWhite
+      Appearance.DivisionFont.Size = 10.000000000000000000
+      Appearance.DivisionFont.Color = claWhite
+      Appearance.DivisionTickmarkStroke.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.Fill.Color = x70FFFFFF
+      Appearance.DefaultIndicatorAppearance.Stroke.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.Stroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.HoverFill.Color = xFFC2B9B0
+      Appearance.DefaultIndicatorAppearance.HoverStroke.Color = xFFC2B9B0
+      Appearance.DefaultIndicatorAppearance.HoverStroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.SelectedFill.Color = claWhite
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Color = xFF7E685A
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Width = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.Font.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.HoverFont.Color = xFFC2B9B0
+      Appearance.DefaultAnnotationAppearance.SelectedFont.Color = xFF7E685A
+      Appearance.DefaultAnnotationAppearance.Fill.Kind = gfkNone
+      Appearance.DefaultAnnotationAppearance.Stroke.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.HoverFill.Kind = gfkNone
+      Appearance.DefaultAnnotationAppearance.HoverStroke.Color = xFFC2B9B0
+      Appearance.DefaultAnnotationAppearance.SelectedFill.Color = claWhite
+      Appearance.DefaultAnnotationAppearance.SelectedStroke.Color = xFF7E685A
+      Appearance.DefaultAnnotationAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Top = 5.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Bottom = 5.000000000000000000
+      Appearance.DefaultAnnotationAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultAnnotationAppearance.AnnotationLine.Color = claWhite
+      Appearance.DefaultSectionAppearance.Font.Color = claWhite
+      Appearance.DefaultSectionAppearance.HoverFont.Color = claWhite
+      Appearance.DefaultSectionAppearance.SelectedFont.Color = claWhite
+      Appearance.DefaultSectionAppearance.Fill.Color = xFFE7717D
+      Appearance.DefaultSectionAppearance.Stroke.Color = xFFBBB2B5
+      Appearance.DefaultSectionAppearance.HoverFill.Color = xFFDA7B93
+      Appearance.DefaultSectionAppearance.HoverStroke.Color = xFFEDE2DC
+      Appearance.DefaultSectionAppearance.SelectedFill.Color = xFFAB3B61
+      Appearance.DefaultSectionAppearance.SelectedStroke.Color = xFFC2B9B0
+      Appearance.DefaultSectionAppearance.TextOrientation = tltoRight
+      Appearance.DefaultSectionAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Top = 5.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Bottom = 5.000000000000000000
+      Appearance.DefaultSectionAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultSectionAppearance.Rounding = 4
+      Division.TextWordWrap = True
+      Division.TextOrientation = tltoRight
+      Fill.Kind = gfkGradient
+      Fill.Orientation = gfoHorizontal
+      Fill.Color = xFFE2A670
+      Fill.ColorTo = xFFAC4862
+      Indicators = <
+        item
+          Appearance.Fill.Color = x70FFFFFF
+          Appearance.Stroke.Color = claWhite
+          Appearance.Stroke.Width = 2.000000000000000000
+          Appearance.HoverFill.Color = xFFC2B9B0
+          Appearance.HoverStroke.Color = xFFC2B9B0
+          Appearance.HoverStroke.Width = 2.000000000000000000
+          Appearance.SelectedFill.Color = claWhite
+          Appearance.SelectedStroke.Color = xFF7E685A
+          Appearance.SelectedStroke.Width = 2.000000000000000000
+          Annotation.Appearance.Font.Color = claWhite
+          Annotation.Appearance.HoverFont.Color = xFFC2B9B0
+          Annotation.Appearance.SelectedFont.Color = xFF7E685A
+          Annotation.Appearance.Fill.Kind = gfkNone
+          Annotation.Appearance.Stroke.Color = claWhite
+          Annotation.Appearance.HoverFill.Kind = gfkNone
+          Annotation.Appearance.HoverStroke.Color = xFFC2B9B0
+          Annotation.Appearance.SelectedFill.Color = claWhite
+          Annotation.Appearance.SelectedStroke.Color = xFF7E685A
+          Annotation.Appearance.TextOrientation = tltoRight
+          Annotation.Appearance.TextMargins.Left = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Top = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Right = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Bottom = 2.000000000000000000
+          Annotation.Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Annotation.Appearance.AnnotationLine.Color = claWhite
+          Annotation.Text = 'Social Media'
+          TimelineValue = 45446.500000000000000000
+          TimelineDate = 45446.500000000000000000
+        end>
+      Layout.Orientation = tloVertical
+      Layout.Margins.Left = 10.000000000000000000
+      Layout.Margins.Top = 10.000000000000000000
+      Layout.Margins.Right = 10.000000000000000000
+      Layout.Margins.Bottom = 10.000000000000000000
+      Layout.IndicatorHoverBehavior = tlibBoth
+      Range.MinimumDate = 45437.000000000000000000
+      Range.MaximumDate = 45457.000000000000000000
+      Sections = <
+        item
+          Appearance.Font.Color = claWhite
+          Appearance.HoverFont.Color = claWhite
+          Appearance.SelectedFont.Color = claWhite
+          Appearance.Fill.Color = xFFE7717D
+          Appearance.Stroke.Color = xFFBBB2B5
+          Appearance.HoverFill.Color = xFFDA7B93
+          Appearance.HoverStroke.Color = xFFEDE2DC
+          Appearance.SelectedFill.Color = xFFAB3B61
+          Appearance.SelectedStroke.Color = xFFC2B9B0
+          Appearance.TextOrientation = tltoRight
+          Appearance.TextMargins.Left = 2.000000000000000000
+          Appearance.TextMargins.Top = 5.000000000000000000
+          Appearance.TextMargins.Right = 2.000000000000000000
+          Appearance.TextMargins.Bottom = 5.000000000000000000
+          Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Appearance.Rounding = 4
+          Text = 'Marketing Phase'
+          StartTimelineValue = 45443.333333333340000000
+          EndTimelineValue = 45449.666666666660000000
+          StartTimelineDate = 45443.333333333340000000
+          EndTimelineDate = 45449.666666666660000000
+        end>
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 232.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 360.000000000000000000
+      Size.PlatformDefault = False
+    end
+  end
+end
