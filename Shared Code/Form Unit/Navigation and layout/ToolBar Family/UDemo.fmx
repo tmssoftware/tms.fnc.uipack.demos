@@ -1,76 +1,410 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - ToolBar Family'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ToolBar Family'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Tool bars in a dock above a rich editor: ready-made bars, a bar with pickers and a pop-up bar'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object LookCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ToolBar Family'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Tool bars with buttons, separators and pickers in a dock panel, the pop-up tool bar and the rich editor tool bars'
+      Text = '<b>Look</b>'
+    end
+    object ClassicRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Look'
+      Text = 'Classic'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ModernRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Look'
+      Text = 'Modern'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object BarsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Editor tool bars</b>'
+    end
+    object FontCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Font'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ParagraphCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Paragraph'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClipboardCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Clipboard'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object InsertCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Insert'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FileCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'File'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ButtonsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Buttons</b>'
+    end
+    object TextCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 308.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Title of the View tool bar'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DockNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 350.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'A tool bar that does not fit shows an overflow button; a dragged tool bar docks where it is dropped.'
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object PopupBar: TTMSFNCPanel
+      Align = Bottom
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 568.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object PopupTarget: TTMSFNCButton
+        Align = Left
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Show the pop-up tool bar'
+        OnClick = PopupTargetClick
+      end
+    end
+    object ToolDock: TTMSFNCDockPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 132.000000000000000000
+      Size.PlatformDefault = False
+      object FontBar: TTMSFNCFontToolBar
+        Position.X = 0.000000000000000000
+        Position.Y = 2.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Control = EditorBox
+        Look = lkModern
+      end
+      object ParagraphBar: TTMSFNCParagraphToolBar
+        Position.X = 415.000000000000000000
+        Position.Y = 2.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Control = EditorBox
+        Look = lkModern
+      end
+      object ClipboardBar: TTMSFNCClipboardToolBar
+        Position.X = 633.000000000000000000
+        Position.Y = 2.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Control = EditorBox
+        Look = lkModern
+      end
+      object InsertBar: TTMSFNCInsertToolBar
+        Position.X = 0.000000000000000000
+        Position.Y = 86.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Control = EditorBox
+        Look = lkModern
+        Visible = False
+      end
+      object FileBar: TTMSFNCFileIOToolBar
+        Position.X = 134.000000000000000000
+        Position.Y = 86.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Control = EditorBox
+        Look = lkModern
+        Visible = False
+      end
+      object CustomBar: TTMSFNCToolBar
+        Position.X = 0.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Look = lkModern
+        object ZoomInButton: TTMSFNCToolBarButton
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 56.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Zoom in'
+          OnClick = ButtonClick
+        end
+        object ZoomOutButton: TTMSFNCToolBarButton
+          Position.X = 56.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 64.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Zoom out'
+          OnClick = ButtonClick
+        end
+        object FirstSeparator: TTMSFNCToolBarSeparator
+          Position.X = 120.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 8.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object ZoomPicker: TTMSFNCToolBarItemPicker
+          Position.X = 128.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Items.Strings = (
+            '50%'
+            '75%'
+            '100%'
+            '125%'
+            '150%'
+            '200%')
+          SelectedItemIndex = 2
+          OnItemSelected = ZoomChanged
+        end
+        object SecondSeparator: TTMSFNCToolBarSeparator
+          Position.X = 198.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 8.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object NamePicker: TTMSFNCToolBarFontNamePicker
+          Position.X = 206.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 120.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object SizePicker: TTMSFNCToolBarFontSizePicker
+          Position.X = 326.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 50.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object ThirdSeparator: TTMSFNCToolBarSeparator
+          Position.X = 376.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 8.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object HighlightPicker: TTMSFNCToolBarColorPicker
+          Position.X = 384.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 96.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          OnColorSelected = ColorChanged
+        end
+        object PicturePicker: TTMSFNCToolBarBitmapPicker
+          Position.X = 480.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+        end
+      end
+    end
+    object EditorBox: TTMSFNCRichEditor
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 140.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 420.000000000000000000
+      Size.PlatformDefault = False
+    end
+  end
+  object ReplyPopup: TTMSFNCToolBarPopup
+    Left = 760
+    Top = 560
+    PlacementControl = PopupTarget
+    Placement = ppTop
+    Buttons = <
+      item
+        Text = 'Reply'
+      end
+      item
+        Text = 'Forward'
+      end
+      item
+        Text = 'Archive'
+      end
+      item
+        Text = 'Delete'
+      end>
+    OnButtonClick = PopupButtonClick
   end
 end

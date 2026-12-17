@@ -30,7 +30,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | SplitView | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | StackPanel and FlowPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | Stepper | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| ToolBar Family | open | | | |
+| ToolBar Family | done | this commit | ok / ok / ok | 24 windows, 0 clipped, 0 drawn text that does not fit; FMX and VCL only (no WEB rich editor) |
 
 ## How a demo is made here
 
