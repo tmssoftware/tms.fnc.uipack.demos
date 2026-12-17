@@ -3,12 +3,14 @@ program RendererSource;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  URendererSource in 'URendererSource.pas' {FormRendererSource};
+  UDemoThemes in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Basics\Renderer Source\UDemo.pas' {Form1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
-  Application.CreateForm(TFormRendererSource, FormRendererSource);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.

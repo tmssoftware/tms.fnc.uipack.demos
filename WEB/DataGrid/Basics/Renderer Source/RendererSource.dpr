@@ -3,13 +3,15 @@ program RendererSource;
 uses
   Vcl.Forms,
   WEBLib.Forms,
-  URendererSource in 'URendererSource.pas' {FormRendererSource: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\..\Shared Code\Form Unit\DataGrid\Basics\Renderer Source\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TFormRendererSource, FormRendererSource);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.
