@@ -9,12 +9,13 @@ local -rev head 1f10d05 (UI Pack 84f690b9, Core -rev). Not pushed, not merged. K
 |---|---|---|---|---|
 | Pickers (Input and editing) | done | FMX, VCL, WEB (new) | ok x 5 | 24 windows x 4 pages, 0 clipped |
 | SpreadGrid Functions (Grids and spreadsheets, new) | done, DBV needs the control fix (Findings 1) | FMX, VCL (no WEB: Findings 3) | ok x 4 | 24 windows, 0 clipped (run with the overlay of Findings 1) |
-| Lookup Editor (Input and editing, new) | open | | | |
+| Lookup Editor (Input and editing, new) | done | FMX, VCL, WEB | ok x 5 | 24 windows, 0 clipped |
 
 ## demo_families.json entries (for the coordinator; R-54 runs demo_readmes.py)
 
 Pickers: exists ("input"); about changes to "Time, fill and stroke, colour, date and font pickers and the selectors that
 show the choice inline." and its frameworks become FMX, VCL, LCL, WEB (the LCL project is unchanged).
+New: {"repo": "uipack", "name": "Lookup Editor", "family": "input", "about": "Support tickets with an Assignee lookup: a list of people with a second line and a New link in a grid cell, and a lookup edit that stores the key."}
 New: {"repo": "uipack", "name": "SpreadGrid Functions", "family": "grids", "about": "Database, conversion, finance, misc and string functions in the formulas of a spread grid, and a sheet that reads another."}
 
 ## Findings
