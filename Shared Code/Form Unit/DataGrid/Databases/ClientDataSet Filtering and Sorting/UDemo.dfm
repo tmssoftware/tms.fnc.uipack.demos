@@ -1,696 +1,312 @@
-object Form130: TForm130
-  Left = 0
-  Top = 0
-  ActiveControl = TMSFNCDataGrid1
-  Caption = 'TMS FNC UI Pack - Data Grid ClientDataSet Filtering and Sorting'
-  ClientHeight = 720
-  ClientWidth = 1200
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
-  Position = poScreenCenter
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - DataGrid ClientDataSet Filtering and Sorting'
   OnCreate = FormCreate
-  TextHeight = 15
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 986
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 802
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Databases'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'DataGrid ClientDataSet filtering and sorting'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Filter and sort the data of a ClientDataSet through the grid, for example S* in the category filter'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DataCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
       Top = 12
-      Width = 762
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'DataGrid ClientDataSet filtering and sorting'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 762
+      Width = 232
       Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Filter and sort the data of a ClientDataSet through the grid, for example S* in the category filter'
+      Text = '<b>Data</b>'
     end
-  end
-  object Z: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 10
-    Top = 10
-    Width = 966
-    Height = 56
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 12
-    Align = alTop
-    TabOrder = 1
-    Header.Visible = False
-    object Button2: TTMSFNCButton
-      Left = 117
-      Top = 12
-      Width = 132
-      Height = 22
-      Text = 'Expand / Collapse'
-      TabOrder = 0
-      Visible = False
-    end
-    object BindNavigator1: TBindNavigator
+    object ActiveCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 28
       AlignWithMargins = True
-      Left = 11
-      Top = 11
-      Width = 360
-      Height = 25
-      Margins.Left = 12
-      Margins.Top = 12
-      Margins.Right = 12
-      Margins.Bottom = 12
-      DataSource = BindSourceDB1
-      Align = alLeft
-      Orientation = orHorizontal
-      TabOrder = 1
-    end
-    object Button1: TTMSFNCButton
-      AlignWithMargins = True
-      Left = 875
-      Top = 11
-      Width = 100
-      Height = 25
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 12
-      Margins.Bottom = 12
-      Align = alRight
-      Text = 'Activate'
-      TabOrder = 2
-      OnClick = Button1Click
-    end
-    object CheckBox1: TTMSFNCCheckBox
-      AlignWithMargins = True
-      Left = 571
-      Top = 11
-      Width = 170
-      Height = 25
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 12
-      Margins.Bottom = 12
-      Align = alRight
-      Text = 'Show Picture Fields'
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
       Checked = True
-      TabOrder = 4
-      OnClick = CheckBox1Change
-      Checked = True
+      Text = 'Fish table open'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object CheckBox2: TTMSFNCCheckBox
+    object PictureCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 64
+      Width = 232
+      Height = 28
       AlignWithMargins = True
-      Left = 723
-      Top = 11
-      Width = 150
-      Height = 25
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 12
-      Margins.Bottom = 12
-      Align = alRight
-      Text = 'Show Memo Fields'
-      TabOrder = 3
-      OnClick = CheckBox2Change
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Show picture fields'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MemoCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 92
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Show memo fields'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FilterCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 134
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Filter</b>'
+    end
+    object CategoryLabel: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 158
+      Width = 232
+      Height = 18
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Category'
+    end
+    object CategoryEdit: TTMSFNCEdit
+      Align = alTop
+      Left = 14
+      Top = 178
+      Width = 232
+      Height = 30
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 2
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = ''
+      OnChange = FilterChange
+    end
+    object LengthLabel: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 216
+      Width = 232
+      Height = 18
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Length (cm), for example >= 100'
+    end
+    object LengthEdit: TTMSFNCEdit
+      Align = alTop
+      Left = 14
+      Top = 236
+      Width = 232
+      Height = 30
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 2
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = ''
+      OnChange = FilterChange
+    end
+    object CategorySButton: TTMSFNCButton
+      Align = alTop
+      Left = 14
+      Top = 270
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Categories starting with S'
+      OnClick = CategorySButtonClick
+    end
+    object SortCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 316
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sort</b>'
+    end
+    object SortUpButton: TTMSFNCButton
+      Align = alTop
+      Left = 14
+      Top = 340
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Species name A to Z'
+      OnClick = SortButtonClick
+    end
+    object SortDownButton: TTMSFNCButton
+      Align = alTop
+      Left = 14
+      Top = 380
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Species name Z to A'
+      OnClick = SortButtonClick
     end
   end
-  object TMSFNCDataGrid1: TTMSFNCDataGrid
-    AlignWithMargins = True
-    Left = 10
-    Top = 257
-    Width = 966
-    Height = 518
-    Margins.Left = 16
-    Margins.Right = 16
-    Margins.Bottom = 16
-    Align = alClient
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    TabOrder = 3
-    Adapter = TMSFNCDataGridDatabaseAdapter1
-    CellAppearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.BandLayout.Font.Height = -11
-    CellAppearance.BandLayout.Font.Name = 'Segoe UI'
-    CellAppearance.BandLayout.Font.Style = []
-    CellAppearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FixedLayout.Font.Height = -11
-    CellAppearance.FixedLayout.Font.Name = 'Segoe UI'
-    CellAppearance.FixedLayout.Font.Style = []
-    CellAppearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FixedSelectedLayout.Font.Height = -11
-    CellAppearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-    CellAppearance.FixedSelectedLayout.Font.Style = []
-    CellAppearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.FocusedLayout.Font.Height = -11
-    CellAppearance.FocusedLayout.Font.Name = 'Segoe UI'
-    CellAppearance.FocusedLayout.Font.Style = []
-    CellAppearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.GroupLayout.Font.Height = -11
-    CellAppearance.GroupLayout.Font.Name = 'Segoe UI'
-    CellAppearance.GroupLayout.Font.Style = []
-    CellAppearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.NormalLayout.Font.Height = -11
-    CellAppearance.NormalLayout.Font.Name = 'Segoe UI'
-    CellAppearance.NormalLayout.Font.Style = []
-    CellAppearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.SelectedLayout.Font.Height = -11
-    CellAppearance.SelectedLayout.Font.Name = 'Segoe UI'
-    CellAppearance.SelectedLayout.Font.Style = []
-    CellAppearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-    CellAppearance.SummaryLayout.Font.Height = -11
-    CellAppearance.SummaryLayout.Font.Name = 'Segoe UI'
-    CellAppearance.SummaryLayout.Font.Style = []
-    Icons.FilterIcon.Data = {
-      1054544D53464E435356474269746D6170E30200003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2366
-      61666166613B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F32293B7D2E636C732D347B66696C6C3A2333613361
-      33383B7D3C2F7374796C653E3C7061747465726E2069643D224E65775F506174
-      7465726E5F5377617463685F322220646174612D6E616D653D224E6577205061
-      747465726E205377617463682032222077696474683D22363822206865696768
-      743D22363822207061747465726E556E6974733D227573657253706163654F6E
-      557365222076696577426F783D22302030203638203638223E3C726563742063
-      6C6173733D22636C732D31222077696474683D22363822206865696768743D22
-      3638222F3E3C7265637420636C6173733D22636C732D32222077696474683D22
-      363822206865696768743D223638222F3E3C2F7061747465726E3E3C2F646566
-      733E3C7469746C653E46696C7465723C2F7469746C653E3C672069643D224963
-      6F6E223E3C706F6C79676F6E20636C6173733D22636C732D332220706F696E74
-      733D22312E3520362031322E352031352031322E352033302E352031382E3520
-      33302E352031382E352031352032392E3520362032392E3520312E3520312E35
-      20312E3520312E352036222F3E3C7061746820636C6173733D22636C732D3422
-      20643D224D31392C33314831325631352E32346C2D31312D3956314833305636
-      2E32346C2D31312C395A6D2D362D3168355631342E37366C31312D3956324832
-      56352E37366C31312C395A222F3E3C2F673E3C2F7376673E}
-    Icons.FilterActiveIcon.Data = {
-      1054544D53464E435356474269746D6170E30200003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2334
-      36383242343B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F32293B7D2E636C732D347B66696C6C3A2333613361
-      33383B7D3C2F7374796C653E3C7061747465726E2069643D224E65775F506174
-      7465726E5F5377617463685F322220646174612D6E616D653D224E6577205061
-      747465726E205377617463682032222077696474683D22363822206865696768
-      743D22363822207061747465726E556E6974733D227573657253706163654F6E
-      557365222076696577426F783D22302030203638203638223E3C726563742063
-      6C6173733D22636C732D31222077696474683D22363822206865696768743D22
-      3638222F3E3C7265637420636C6173733D22636C732D32222077696474683D22
-      363822206865696768743D223638222F3E3C2F7061747465726E3E3C2F646566
-      733E3C7469746C653E46696C7465723C2F7469746C653E3C672069643D224963
-      6F6E223E3C706F6C79676F6E20636C6173733D22636C732D332220706F696E74
-      733D22312E3520362031322E352031352031322E352033302E352031382E3520
-      33302E352031382E352031352032392E3520362032392E3520312E3520312E35
-      20312E3520312E352036222F3E3C7061746820636C6173733D22636C732D3422
-      20643D224D31392C33314831325631352E32346C2D31312D3956314833305636
-      2E32346C2D31312C395A6D2D362D3168355631342E37366C31312D3956324832
-      56352E37366C31312C395A222F3E3C2F673E3C2F7376673E}
-    Icons.SortAscendingIcon.Data = {
-      1054544D53464E435356474269746D6170990300003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2361
-      37346162303B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F37293B7D2E636C732D347B66696C6C3A2331653862
-      63643B7D2E636C732D357B66696C6C3A233361336133383B7D3C2F7374796C65
-      3E3C7061747465726E2069643D224E65775F5061747465726E5F537761746368
-      5F372220646174612D6E616D653D224E6577205061747465726E205377617463
-      682037222077696474683D22363822206865696768743D223638222070617474
-      65726E556E6974733D227573657253706163654F6E557365222076696577426F
-      783D22302030203638203638223E3C7265637420636C6173733D22636C732D31
-      222077696474683D22363822206865696768743D223638222F3E3C7265637420
-      636C6173733D22636C732D32222077696474683D22363822206865696768743D
-      223638222F3E3C2F7061747465726E3E3C2F646566733E3C7469746C653E536F
-      72742D415A3C2F7469746C653E3C672069643D2249636F6E223E3C7061746820
-      636C6173733D22636C732D332220643D224D322C32392E36346C372D31305632
-      304833563138683976312E34344C352C32392E33365632396837763248325A22
-      2F3E3C7061746820636C6173733D22636C732D342220643D224D352E372C3131
-      2C342E35322C313548312E39334C362E33332C3148392E35344C31342C313568
-      2D322E376C2D312E32342D345A4D392E36342C392E31312C382E35362C352E36
-      36632D2E32372D2E38352D2E34392D312E382D2E36392D322E36316830632D2E
-      322E38312D2E342C312E37382D2E36352C322E36314C362E31312C392E31315A
-      222F3E3C706F6C79676F6E20636C6173733D22636C732D352220706F696E7473
-      3D2232332032352E3132203233203620323220362032322032352E3132203136
-      2E34342031392E35362031352E35362032302E34342032322E352032372E3338
-      2032392E34342032302E34342032382E35362031392E35362032332032352E31
-      32222F3E3C2F673E3C2F7376673E}
-    Icons.SortDescendingIcon.Data = {
-      1054544D53464E435356474269746D6170990300003C73766720786D6C6E733D
-      22687474703A2F2F7777772E77332E6F72672F323030302F7376672220786D6C
-      6E733A786C696E6B3D22687474703A2F2F7777772E77332E6F72672F31393939
-      2F786C696E6B222077696474683D22333222206865696768743D223332222076
-      696577426F783D22302030203332203332223E3C646566733E3C7374796C653E
-      2E636C732D317B66696C6C3A6E6F6E653B7D2E636C732D327B66696C6C3A2361
-      37346162303B7D2E636C732D337B66696C6C3A75726C28234E65775F50617474
-      65726E5F5377617463685F37293B7D2E636C732D347B66696C6C3A2331653862
-      63643B7D2E636C732D357B66696C6C3A233361336133383B7D3C2F7374796C65
-      3E3C7061747465726E2069643D224E65775F5061747465726E5F537761746368
-      5F372220646174612D6E616D653D224E6577205061747465726E205377617463
-      682037222077696474683D22363822206865696768743D223638222070617474
-      65726E556E6974733D227573657253706163654F6E557365222076696577426F
-      783D22302030203638203638223E3C7265637420636C6173733D22636C732D31
-      222077696474683D22363822206865696768743D223638222F3E3C7265637420
-      636C6173733D22636C732D32222077696474683D22363822206865696768743D
-      223638222F3E3C2F7061747465726E3E3C2F646566733E3C7469746C653E536F
-      72742D5A413C2F7469746C653E3C672069643D2249636F6E223E3C7061746820
-      636C6173733D22636C732D332220643D224D322C31322E36346C372D31305633
-      48335631683956322E34344C352C31322E33365631326837763248325A222F3E
-      3C7061746820636C6173733D22636C732D342220643D224D352E372C32372C34
-      2E35322C333148312E39336C342E342D313448392E35344C31342C3331682D32
-      2E376C2D312E32342D345A6D332E39342D312E39334C382E35362C32312E3636
-      632D2E32372D2E38352D2E34392D312E382D2E36392D322E36316830632D2E32
-      2E38312D2E342C312E37382D2E36352C322E36314C362E31312C32352E31315A
-      222F3E3C706F6C79676F6E20636C6173733D22636C732D352220706F696E7473
-      3D2232332032352E3132203233203620323220362032322032352E3132203136
-      2E34342031392E35362031352E35362032302E34342032322E352032372E3338
-      2032392E34342032302E34342032382E35362031392E35362032332032352E31
-      32222F3E3C2F673E3C2F7376673E}
-    ColumnCount = 8
-    Columns = <
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Species No'
-        Width = 103.500000000000000000
-      end
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Category'
-        Width = 103.500000000000000000
-      end
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Common_Name'
-        Width = 103.500000000000000000
-      end
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Species Name'
-        Width = 103.500000000000000000
-      end
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Length (cm)'
-        Width = 103.500000000000000000
-      end
-      item
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Length_In'
-        Width = 103.500000000000000000
-      end
-      item
-        FilterButton = False
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Notes'
-        Settings = [gcsFilterButton]
-        Width = 103.500000000000000000
-      end
-      item
-        FilterButton = False
-        Appearance.BandLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.BandLayout.Font.Color = clWindowText
-        Appearance.BandLayout.Font.Height = -11
-        Appearance.BandLayout.Font.Name = 'Segoe UI'
-        Appearance.BandLayout.Font.Style = []
-        Appearance.FixedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedLayout.Font.Color = clWindowText
-        Appearance.FixedLayout.Font.Height = -11
-        Appearance.FixedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedLayout.Font.Style = []
-        Appearance.FixedSelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FixedSelectedLayout.Font.Color = clWindowText
-        Appearance.FixedSelectedLayout.Font.Height = -11
-        Appearance.FixedSelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.FixedSelectedLayout.Font.Style = []
-        Appearance.FocusedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.FocusedLayout.Font.Color = clWindowText
-        Appearance.FocusedLayout.Font.Height = -11
-        Appearance.FocusedLayout.Font.Name = 'Segoe UI'
-        Appearance.FocusedLayout.Font.Style = []
-        Appearance.GroupLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.GroupLayout.Font.Color = clWindowText
-        Appearance.GroupLayout.Font.Height = -11
-        Appearance.GroupLayout.Font.Name = 'Segoe UI'
-        Appearance.GroupLayout.Font.Style = []
-        Appearance.NormalLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.NormalLayout.Font.Color = clWindowText
-        Appearance.NormalLayout.Font.Height = -11
-        Appearance.NormalLayout.Font.Name = 'Segoe UI'
-        Appearance.NormalLayout.Font.Style = []
-        Appearance.SelectedLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SelectedLayout.Font.Color = clWindowText
-        Appearance.SelectedLayout.Font.Height = -11
-        Appearance.SelectedLayout.Font.Name = 'Segoe UI'
-        Appearance.SelectedLayout.Font.Style = []
-        Appearance.SummaryLayout.Font.Charset = DEFAULT_CHARSET
-        Appearance.SummaryLayout.Font.Color = clWindowText
-        Appearance.SummaryLayout.Font.Height = -11
-        Appearance.SummaryLayout.Font.Name = 'Segoe UI'
-        Appearance.SummaryLayout.Font.Style = []
-        Header = 'Graphic'
-        Settings = [gcsFilterButton]
-        Width = 103.500000000000000000
-      end>
-    FilterAppearance.Font.Charset = DEFAULT_CHARSET
-    FilterAppearance.Font.Height = -11
-    FilterAppearance.Font.Name = 'Segoe UI'
-    FilterAppearance.Font.Style = []
-    OnBeforeSortColumn = TMSFNCDataGrid1BeforeSortColumn
-    OnGetCellFormatting = TMSFNCDataGrid1GetCellFormatting
-    OnGetInplaceEditorProperties = TMSFNCDataGrid1GetInplaceEditorProperties
-    Options.Mouse.ClickMargin = 0
-    Options.Selection.Mode = gsmSingleRow
-    RowCount = 29
-    Margins.Top = 0
+  inherited DemoContent: TTMSFNCPanel
+    object Navigator: TTMSFNCDataNavigator
+      Align = alTop
+      Left = 16
+      Top = 16
+      Width = 752
+      Height = 40
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 16
+      Margins.Bottom = 0
+      DataSource = FishSource
+    end
+    object Grid: TTMSFNCDataGrid
+      Align = alClient
+      Left = 16
+      Top = 64
+      Width = 752
+      Height = 536
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 8
+      Margins.Right = 16
+      Margins.Bottom = 16
+      Adapter = Adapter
+      ColumnCount = 8
+      Columns = <
+        item
+          Header = 'Species No'
+          Width = 103.500000000000000000
+        end
+        item
+          Header = 'Category'
+          Width = 103.500000000000000000
+        end
+        item
+          Header = 'Common_Name'
+          Width = 103.500000000000000000
+        end
+        item
+          Header = 'Species Name'
+          Width = 103.500000000000000000
+        end
+        item
+          Header = 'Length (cm)'
+          Width = 103.500000000000000000
+        end
+        item
+          Header = 'Length_In'
+          Width = 103.500000000000000000
+        end
+        item
+          FilterButton = False
+          Header = 'Notes'
+          Settings = [gcsFilterButton]
+          Width = 103.500000000000000000
+        end
+        item
+          FilterButton = False
+          Header = 'Graphic'
+          Settings = [gcsFilterButton]
+          Width = 103.500000000000000000
+        end>
+      OnBeforeSortColumn = GridBeforeSortColumn
+      OnGetCellFormatting = GridGetCellFormatting
+      OnGetInplaceEditorProperties = GridGetInplaceEditorProperties
+      Options.Mouse.ClickMargin = 0
+      Options.Selection.Mode = gsmSingleRow
+      RowCount = 29
+    end
   end
-  object TMSFNCDataGridDatabaseAdapter1: TTMSFNCDataGridDatabaseAdapter
+  object Adapter: TTMSFNCDataGridDatabaseAdapter
     Left = 752
     Top = 336
     Width = 26
     Height = 26
-    Visible = True
-    DataSource = DataSource1
+    DataSource = FishSource
     Columns = <
       item
         FieldName = 'Species No'
@@ -717,86 +333,7 @@ object Form130: TForm130
         FieldName = 'Graphic'
       end>
   end
-  object Panel1: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 10
-    Top = 70
-    Width = 966
-    Height = 92
-    Margins.Left = 16
-    Margins.Right = 16
-    Margins.Bottom = 12
-    Align = alTop
-    TabOrder = 0
-    Header.Visible = False
-    Margins.Top = 0
-    object Label1: TTMSFNCHTMLText
-      Left = 16
-      Top = 10
-      Width = 240
-      Height = 20
-      Text = 'Category filter'
-      WordWrapping = False
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-    end
-    object Label2: TTMSFNCHTMLText
-      Left = 272
-      Top = 10
-      Width = 240
-      Height = 20
-      Text = 'Length (cm) filter (ex: >= 100)'
-      WordWrapping = False
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-    end
-    object Button3: TTMSFNCButton
-      Left = 528
-      Top = 34
-      Width = 230
-      Height = 32
-      Text = 'Filter categories starting with S'
-      TabOrder = 2
-      OnClick = Button3Click
-    end
-    object Edit1: TTMSFNCEdit
-      Left = 16
-      Top = 34
-      Width = 240
-      Height = 32
-      TabOrder = 1
-      OnChange = Edit1ChangeTracking
-    end
-    object Edit2: TTMSFNCEdit
-      Left = 272
-      Top = 34
-      Width = 240
-      Height = 32
-      TabOrder = 0
-      OnChange = Edit2ChangeTracking
-    end
-    object Button4: TTMSFNCButton
-      Left = 774
-      Top = 10
-      Width = 230
-      Height = 32
-      Text = 'Sort Species Name Ascending'
-      TabOrder = 4
-      OnClick = Button4Click
-    end
-    object Button5: TTMSFNCButton
-      Left = 774
-      Top = 50
-      Width = 230
-      Height = 32
-      Text = 'Sort Species Name Descending'
-      TabOrder = 3
-      OnClick = Button5Click
-    end
-  end
-  object ClientDataSet1: TClientDataSet
+  object Fish: TClientDataSet
     PersistDataPacket.Data = {
       62D910009619E0BD010000001800000008001C0000000300000042010A537065
       63696573204E6F08000400100000000843617465676F72790100490010000100
@@ -35312,20 +34849,9 @@ object Form130: TForm130
     Left = 754
     Top = 195
   end
-  object DataSource1: TDataSource
-    DataSet = ClientDataSet1
+  object FishSource: TDataSource
+    DataSet = Fish
     Left = 754
     Top = 307
-  end
-  object BindSourceDB1: TBindSourceDB
-    DataSet = ClientDataSet1
-    ScopeMappings = <>
-    Left = 456
-    Top = 256
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end
