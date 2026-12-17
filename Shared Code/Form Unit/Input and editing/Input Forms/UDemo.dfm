@@ -341,7 +341,7 @@ inherited Form1: TForm1
             'Platform'
             'Sales'
             'Support')
-          Lookup.HighlightMatch = True
+          Lookup.Highlight = True
           Lookup.EmptyText = 'No department matches'
           Lookup.RecentCount = 3
         end

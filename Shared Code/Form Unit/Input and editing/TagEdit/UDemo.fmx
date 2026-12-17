@@ -237,7 +237,7 @@ inherited Form1: TForm1
           end>
         Placeholder = 'Add a skill'
         MaxTags = 6
-        ShowCounter = True
+        ShowCount = True
         ShowClearButton = True
         Suggestions.Strings = (
           'Android'
