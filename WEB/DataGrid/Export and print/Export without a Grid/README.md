@@ -6,7 +6,7 @@ Export the data to CSV, HTML, XLS and PDF without the grid being shown.
 
 ## Controls
 
-`TTMSFNCButton`, `TTMSFNCDataGridPDFIO`, `TTMSFNCDataGridExcelIO`
+`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridPDFIO`, `TTMSFNCListBox`, `TTMSFNCDataGridExcelIO`
 
 ## Same family: DataGrid
 
