@@ -198,7 +198,7 @@ object DemoFrameForm: TDemoFrameForm
         Text = '<b>Last action</b>'
       end
       object LastActionText: TTMSFNCHTMLText
-        Align = alClient
+        Align = alTop
         Left = 0
         Top = 28
         Width = 232
@@ -206,6 +206,9 @@ object DemoFrameForm: TDemoFrameForm
         TabOrder = 2
         TabStop = False
         TextRole = gtrSecondary
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
         Font.Height = -12
         HorizontalTextAlign = gtaLeading
         VerticalTextAlign = gtaLeading
@@ -289,7 +292,7 @@ object DemoFrameForm: TDemoFrameForm
         Text = '<b>About this demo</b>'
       end
     end
-    object AboutText: TTMSFNCHTMLText
+    object AboutScroll: TTMSFNCScrollBox
       Align = alClient
       Left = 16
       Top = 56
@@ -298,19 +301,32 @@ object DemoFrameForm: TDemoFrameForm
       AlignWithMargins = True
       Margins.Left = 16
       Margins.Top = 4
-      Margins.Right = 16
+      Margins.Right = 8
       Margins.Bottom = 16
       TabOrder = 1
       TabStop = False
-      AutoOpenURL = False
-      Font.Height = -13
-      HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = ''
-      OnAnchorClick = LinkClick
+      Appearance.Fill.Kind = gfkNone
+      Appearance.Stroke.Kind = gskNone
+      object AboutText: TTMSFNCHTMLText
+        Left = 0
+        Top = 0
+        Width = 284
+        Height = 544
+        TabOrder = 0
+        TabStop = False
+        AutoOpenURL = False
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
+        Font.Height = -13
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+        OnAnchorClick = LinkClick
+      end
     end
   end
   object ThemePanel: TTMSFNCCardPanel
