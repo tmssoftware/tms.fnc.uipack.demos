@@ -238,6 +238,12 @@
   {"name": "group", "answer": "The orders per status, with the amount per status and in total.", "steps": [
    {"kind": "data.group", "why": "one group per status with its amount", "args": {"group": {"columns": ["Status"], "calculations": [{"column": "Amount", "function": "sum"}]}}},
    {"kind": "data.totals", "why": "the amount in total", "args": {"totals": [{"column": "Amount", "function": "sum"}]}}]},
+  {"name": "view", "answer": "The late orders in Europe, the biggest first.", "steps": [
+   {"kind": "data.filter", "why": "late, in Europe", "args": {"conditions": [
+    {"column": "Status", "op": "=", "value": "Late", "value2": ""},
+    {"column": "Region", "op": "=", "value": "Europe", "value2": ""}]}},
+   {"kind": "data.sort", "why": "the biggest first", "args": {"sort": [{"column": "Amount", "descending": true}]}}]},
+  {"name": "explain", "answer": "Fulfilment is the share of an order that has left the warehouse: 0 % when nothing is packed, 100 % when the last item shipped. A late order with a low fulfilment needs a call; a late order near 100 % ships today.", "steps": []},
   {"name": "other", "answer": "The demo model knows the three examples next to Try. Choose a model in AI settings to ask anything.", "steps": []}
  ],
  "owners": ["Ana Ruiz", "Ben Okafor", "Chen Wei", "Dana Kim", "Erik Lund"],
