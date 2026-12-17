@@ -6,7 +6,7 @@ One validated form with every FNC input: edits with a clear button, a lookup tha
 
 ## Controls
 
-`TTMSFNCStackPanel`, `TTMSFNCCheckGroup`, `TTMSFNCDirectoryEdit`, `TTMSFNCEdit`, `TTMSFNCIPEdit`, `TTMSFNCKnob`, `TTMSFNCLabelEdit`, `TTMSFNCMaskEdit`
+`TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCButton`, `TTMSFNCCheckGroup`, `TTMSFNCIPEdit`, `TTMSFNCKnob`, `TTMSFNCLabelEdit`, `TTMSFNCMaskEdit`
 
 ## Same family: Input and editing
 

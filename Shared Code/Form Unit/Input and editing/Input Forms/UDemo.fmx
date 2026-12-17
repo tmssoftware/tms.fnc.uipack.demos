@@ -1,76 +1,702 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Input Forms'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Input Forms'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'One form with every FNC input: edits, lookup, masks, numbers, tags, groups and validation'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object EditsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Input Forms'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Every FNC input in one validated form: number box, mask edit, tag edit, knob, edits with clear and reveal, IP, spin, switch and groups'
+      Text = '<b>Edits</b>'
+    end
+    object ClearCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Clear buttons'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object RevealCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Password reveal button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ContainsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Lookup matches anywhere in the name'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FormCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Form</b>'
+    end
+    object ReadOnlyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 174.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Read only'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ValidateButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Default = True
+      Text = 'Validate'
+      OnClick = ValidateButtonClick
+    end
+    object ResetButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 250.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Reset'
+      OnClick = ResetButtonClick
+    end
+    object ValidateNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 290.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Validate marks the number box and the mask edit with their validation state and lists what is missing here.'
+    end
+    object ResultCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 368.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Result</b>'
+    end
+    object StatusText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 392.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Not validated yet.'
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object FormCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object FormBox: TTMSFNCScrollBox
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 616.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Fill.Kind = gfkNone
+        Appearance.Stroke.Kind = gskNone
+        object LeftColumn: TTMSFNCPanel
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 460.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+        object NameCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Full name (required)'
+        end
+        object NameEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 32.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TextPrompt = 'First and last name'
+        end
+        object MailCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 72.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'E-mail (required, with an @)'
+        end
+        object MailEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 96.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TextPrompt = 'name@example.com'
+        end
+        object DepartmentCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 136.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Department (type two letters)'
+        end
+        object DepartmentEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 160.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TextPrompt = 'Where you work'
+          Lookup.Enabled = True
+          Lookup.DisplayList.Strings = (
+            'Design'
+            'Development'
+            'Documentation'
+            'Finance'
+            'Human resources'
+            'Marketing'
+            'Operations'
+            'Platform'
+            'Sales'
+            'Support')
+          Lookup.HighlightMatch = True
+          Lookup.EmptyText = 'No department matches'
+          Lookup.RecentCount = 3
+        end
+        object PasswordCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 200.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Password (8 characters or more)'
+        end
+        object PasswordEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 224.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Password = True
+          Text = 'secret'
+        end
+        object PhoneCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 264.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Phone (complete the mask)'
+        end
+        object PhoneEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 288.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '!\(999\) 000-0000;1;_'
+          Placeholder = '(555) 123-4567'
+          Required = True
+        end
+        object AddressCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 328.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Workstation address'
+        end
+        object AddressEdit: TTMSFNCIPEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 352.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          IPAddress = '192.168.1.42'
+        end
+        object FolderCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 392.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Home folder (desktop only)'
+        end
+        end
+        object RightColumn: TTMSFNCPanel
+          Position.X = 364.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 600.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+        object SalaryCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Salary (currency, 1,500 to 12,000)'
+        end
+        object SalaryBox: TTMSFNCNumberBox
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 32.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          ValueType = nbvtCurrency
+          CurrencySymbol = 'EUR '
+          MinValue = 1500
+          MaxValue = 12000
+          SmallStep = 100
+          LargeStep = 500
+          Value = 4200
+          Placeholder = 'Type a number or an expression'
+          ShowClearButton = True
+        end
+          object NumbersRow: TTMSFNCPanel
+            Align = Top
+            Margins.Top = 0.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 332.000000000000000000
+            Size.Height = 150.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object HoursCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 8.000000000000000000
+              Size.Width = 140.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabStop = False
+              Font.Size = 13.000000000000000000
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Hours a week'
+            end
+            object HoursSpin: TTMSFNCSpinEdit
+              Position.X = 0.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 130.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              Min = 0
+              Max = 60
+              Value = 38
+            end
+            object RemoteCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 76.000000000000000000
+              Size.Width = 140.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabStop = False
+              Font.Size = 13.000000000000000000
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Remote'
+            end
+            object RemoteSwitch: TTMSFNCSwitch
+              Position.X = 0.000000000000000000
+              Position.Y = 100.000000000000000000
+              Size.Width = 48.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              Checked = True
+            end
+            object WorkloadCaption: TTMSFNCHTMLText
+              Position.X = 164.000000000000000000
+              Position.Y = 8.000000000000000000
+              Size.Width = 130.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabStop = False
+              Font.Size = 13.000000000000000000
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Workload'
+            end
+            object WorkloadKnob: TTMSFNCKnob
+              Position.X = 164.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 100.000000000000000000
+              Size.Height = 100.000000000000000000
+              Size.PlatformDefault = False
+              Min = 0
+              Max = 100
+              Step = 5
+              Value = 80
+              ValueFormat = '%.0f%%'
+              TickCount = 5
+              OnChange = WorkloadChange
+            end
+          end
+        object SkillsCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 222.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Skills (type for suggestions, five at most)'
+        end
+        object SkillsEdit: TTMSFNCTagEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 246.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 68.000000000000000000
+          Size.PlatformDefault = False
+          Tags = <
+            item
+              Text = 'Delphi'
+            end
+            item
+              Text = 'FireMonkey'
+            end>
+          MaxTags = 5
+          Placeholder = 'Add a skill'
+          Suggestions.Strings = (
+            'Android'
+            'Azure'
+            'C++Builder'
+            'Delphi'
+            'FireMonkey'
+            'iOS'
+            'Linux'
+            'macOS'
+            'SQL'
+            'TypeScript'
+            'VCL'
+            'WEB Core'
+            'Windows')
+        end
+        object NicknameCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 322.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Nickname (click the text to edit it)'
+        end
+        object NicknameEdit: TTMSFNCLabelEdit
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 346.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object ContractCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 386.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Contract'
+        end
+        object ContractGroup: TTMSFNCRadioGroup
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 410.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 60.000000000000000000
+          Size.PlatformDefault = False
+          Items.Strings = (
+            'Permanent'
+            'Fixed term'
+            'Freelance')
+          Columns = 3
+          ItemIndex = 0
+        end
+        object ChannelsCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 478.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Reach me by'
+        end
+        object ChannelsGroup: TTMSFNCCheckGroup
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 502.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 60.000000000000000000
+          Size.PlatformDefault = False
+          Items.Strings = (
+            'Mail'
+            'Chat'
+            'Phone')
+          Columns = 3
+        end
+        object FormNote: TTMSFNCHTMLText
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 570.000000000000000000
+          Size.Width = 332.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaLeading
+          WordWrapping = True
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Tab through the form: every field shows the focus colour of the theme.'
+        end
+        end
+      end
+    end
   end
 end

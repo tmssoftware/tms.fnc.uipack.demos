@@ -2,7 +2,8 @@ program TMSWeb_FNCInputForms;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
   UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\Input Forms\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
