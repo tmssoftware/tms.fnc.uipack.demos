@@ -6,7 +6,7 @@ Resize the window: the number of columns follows its width.
 
 ## Controls
 
-`TTMSFNCResponsiveList`
+`TTMSFNCResponsiveList`, `TTMSFNCEdit`
 
 ## Same family: Lists, trees and boards
 
