@@ -187,7 +187,7 @@ object DemoFrameForm: TDemoFrameForm
         Text = '<b>Last action</b>'
       end
       object LastActionText: TTMSFNCHTMLText
-        Align = Client
+        Align = Top
         Position.X = 0.000000000000000000
         Position.Y = 28.000000000000000000
         Size.Width = 232.000000000000000000
@@ -196,6 +196,9 @@ object DemoFrameForm: TDemoFrameForm
         TabOrder = 2
         TabStop = False
         TextRole = gtrSecondary
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
         Font.Size = 12.000000000000000000
         HorizontalTextAlign = gtaLeading
         VerticalTextAlign = gtaLeading
@@ -277,28 +280,40 @@ object DemoFrameForm: TDemoFrameForm
         Text = '<b>About this demo</b>'
       end
     end
-    object AboutText: TTMSFNCHTMLText
+    object AboutScroll: TTMSFNCScrollBox
       Align = Client
       Margins.Left = 16.000000000000000000
       Margins.Top = 4.000000000000000000
-      Margins.Right = 16.000000000000000000
+      Margins.Right = 8.000000000000000000
       Margins.Bottom = 16.000000000000000000
-      Position.X = 16.000000000000000000
-      Position.Y = 56.000000000000000000
-      Size.Width = 308.000000000000000000
+      Size.Width = 316.000000000000000000
       Size.Height = 544.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
       TabStop = False
-      AutoOpenURL = False
-      Font.Size = 13.000000000000000000
-      HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = ''
-      OnAnchorClick = LinkClick
+      Appearance.Fill.Kind = gfkNone
+      Appearance.Stroke.Kind = gskNone
+      object AboutText: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 284.000000000000000000
+        Size.Height = 544.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        AutoOpenURL = False
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+        OnAnchorClick = LinkClick
+      end
     end
   end
   object ThemePanel: TTMSFNCCardPanel

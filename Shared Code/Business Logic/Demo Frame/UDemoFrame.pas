@@ -32,21 +32,21 @@ uses
   System.SysUtils, System.Classes, System.Types, Vcl.Controls, Vcl.Forms,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
   VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCPopup,
-  VCL.TMSFNCCardPanel, VCL.TMSFNCSegmentedControl;
+  VCL.TMSFNCCardPanel, VCL.TMSFNCSegmentedControl, VCL.TMSFNCScrollBox;
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Classes, System.Types, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
   FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup,
-  FMX.TMSFNCCardPanel, FMX.TMSFNCSegmentedControl;
+  FMX.TMSFNCCardPanel, FMX.TMSFNCSegmentedControl, FMX.TMSFNCScrollBox;
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, Types, WEBLib.Controls, WEBLib.Forms, WEBLib.REST,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
   WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
-  WEBLib.TMSFNCPopup, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCSegmentedControl;
+  WEBLib.TMSFNCPopup, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCScrollBox;
   {$ENDIF}
 
   {$IFDEF LCL}
@@ -79,6 +79,9 @@ type
     AboutHeader: TTMSFNCPanel;
     AboutCloseButton: TTMSFNCButton;
     AboutTitle: TTMSFNCHTMLText;
+    {$IFNDEF LCL}
+    AboutScroll: TTMSFNCScrollBox;
+    {$ENDIF}
     AboutText: TTMSFNCHTMLText;
     {$IFNDEF LCL}
     ThemeManager: TTMSFNCThemeManager;
@@ -269,8 +272,13 @@ begin
 end;
 
 procedure TDemoFrameForm.ShowLastAction(const AText: string);
+var
+  heading: Integer;
 begin
+  { the panel is its heading plus the text, which takes as many lines as it needs }
+  heading := Round(LastActionPanel.Height - LastActionText.Height);
   LastActionText.Text := Plain(AText);
+  LastActionPanel.Height := heading + LastActionText.Height;
 end;
 
 {$IFNDEF WEBLIB}
@@ -397,6 +405,12 @@ begin
   AboutPane.Visible := AVisible;
   if not AVisible then
     Exit;
+  {$IFDEF WEBLIB}
+  { the anchors of a page move the pane by the whole size of the page: it takes the right edge of the content }
+  AboutPane.Anchors := [];
+  AboutPane.SetBounds(DemoContent.Left + DemoContent.Width - AboutPane.Width, DemoContent.Top, AboutPane.Width,
+    DemoContent.Height);
+  {$ENDIF}
   AboutPane.BringToFront;
   LoadReadme;
 end;
@@ -441,6 +455,10 @@ begin
     AboutText.Text := Plain(sNoReadme)
   else
     AboutText.Text := ReadmeHTML(AText);
+  {$IFNDEF LCL}
+  { the text is as high as its lines need: the box scrolls to the end of it }
+  AboutScroll.UpdateContent;
+  {$ENDIF}
 end;
 
 { the README as HTML: its description, the controls it uses and the demos of its family (this one among them, the

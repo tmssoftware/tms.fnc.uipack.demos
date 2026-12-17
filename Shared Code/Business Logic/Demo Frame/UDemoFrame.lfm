@@ -144,7 +144,7 @@ object DemoFrameForm: TDemoFrameForm
         Text = '<b>Last action</b>'
       end
       object LastActionText: TTMSFNCHTMLText
-        Align = alClient
+        Align = alTop
         Left = 0
         Top = 28
         Width = 232
@@ -152,6 +152,9 @@ object DemoFrameForm: TDemoFrameForm
         TabOrder = 2
         TabStop = False
         TextRole = gtrSecondary
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
         Font.Height = -12
         HorizontalTextAlign = gtaLeading
         VerticalTextAlign = gtaLeading
