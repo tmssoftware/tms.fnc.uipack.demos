@@ -120,8 +120,8 @@ const
   BoolToChecked: array[Boolean] of string = ('unchecked', 'checked');
   BoolToValid: array[Boolean] of string = ('please correct', 'valid');
 
-{ the directory edit exists on the desktop only, so it is the one control made in code; the check group has
-  no published selection }
+{ the directory edit exists on the desktop only, so it is the one control made in code; the check group and the
+  switch have no published selection }
 procedure TForm1.DoShow;
 begin
   inherited;
@@ -136,6 +136,7 @@ begin
   NicknameEdit.Text := NicknameDefault;
   ChannelsGroup.Checked[0] := True;
   ChannelsGroup.Checked[1] := True;
+  RemoteSwitch.Checked := True;
   ApplySettings;
 end;
 

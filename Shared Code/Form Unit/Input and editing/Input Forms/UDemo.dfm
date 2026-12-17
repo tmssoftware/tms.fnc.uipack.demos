@@ -256,6 +256,7 @@ inherited Form1: TForm1
           Top = 32
           Width = 332
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 4
@@ -288,6 +289,7 @@ inherited Form1: TForm1
           Top = 96
           Width = 332
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 4
@@ -320,6 +322,7 @@ inherited Form1: TForm1
           Top = 160
           Width = 332
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 4
@@ -367,6 +370,7 @@ inherited Form1: TForm1
           Top = 224
           Width = 332
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 4
@@ -565,7 +569,6 @@ inherited Form1: TForm1
               Top = 100
               Width = 48
               Height = 24
-              Checked = True
             end
             object WorkloadCaption: TTMSFNCHTMLText
               Left = 164

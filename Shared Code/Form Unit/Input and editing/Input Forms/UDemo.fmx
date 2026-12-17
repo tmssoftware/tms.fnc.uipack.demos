@@ -512,7 +512,6 @@ inherited Form1: TForm1
               Size.Width = 48.000000000000000000
               Size.Height = 24.000000000000000000
               Size.PlatformDefault = False
-              Checked = True
             end
             object WorkloadCaption: TTMSFNCHTMLText
               Position.X = 164.000000000000000000
