@@ -30,7 +30,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | SplitView | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | StackPanel and FlowPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | Stepper | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| ToolBar Family | done | this commit | ok / ok / ok | 24 windows, 0 clipped, 0 drawn text that does not fit; FMX and VCL only (no WEB rich editor) |
+| ToolBar Family | done | this commit | ok / ok / no WEB project | 24 windows, 0 clipped, 0 drawn text that does not fit; FMX and VCL only (no WEB rich editor) |
 
 ## How a demo is made here
 
@@ -53,9 +53,25 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 - Breadcrumb: the narrow breadcrumb gets its segments as items in the form (`Path` is not published); the keyboard
   note says "F4 or Ctrl+L edits the path" (the old text said F2, which the control does not handle).
 
+- HeaderControl: the wide table is wider than its window on purpose (OffsetX scroll); the clip check names 'Orders' cut at the edge.
+- MenuBar: the four drop-down menus are still built from sample data, now in FormCreate (the form file has `OnCreate = FormCreate`);
+  the bar and its four items are in the form.
+- PageSlider: the pages are containers in the form (`Pages` = four empty items and four `TTMSFNCPageSliderContainer` children with `PageIndex`);
+  page content sits below the 40 px header and above the 40 px footer (stack margins 48), which the old code let overlap.
+- ScrollBox, SplitView, Stepper, StackPanel and FlowPanel: all controls are in the form (16 fields with captions, 24 tiles, 14 chips); only the
+  chips of the Add button are created in code. ScrollBox keeps its 'Position' text in the settings (state, not an event).
+- ToolBar Family: the Highlight and Picture pickers lost their Text (it never fitted, see Findings); the dock is two rows high (editor bars, then
+  the bar with the pickers); the font pickers take their selection in FormCreate (see Findings).
+
 ## Findings
 
-(none yet)
+- TTMSFNCToolBarFontNamePicker / TTMSFNCToolBarFontSizePicker: `SelectedFontName = 'Segoe UI'` / `SelectedFontSize = 11` in the form file make the
+  FMX form hang at load (the demo never shows, no error, 3 minutes). Same values set after the load, in code, work. Repro: add the two lines to the
+  pickers of ToolBar Family's CustomBar in UDemo.fmx.
+- TTMSFNCToolBarColorPicker / TTMSFNCToolBarBitmapPicker with a `Text`: the clip check reports the text with a negative width ('Picture' in -23, ends in
+  an ellipsis, VCL 96 and 144 PPI): the text area is smaller than the picker's own swatch and arrow at any width given. Repro: Text = 'Picture' on the picker.
+- TTMSFNCRichEditor: the sample text of ToolBar Family shows at about 7 px with orange and blue marks on VCL (the font bar says 8 pt); the editor keeps
+  its content outside the form file, so the demo sets it in FormCreate. Not investigated.
 
 ## Lessons
 
@@ -65,8 +81,14 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 - `git show HEAD:<file>` gives LF for a file that is CRLF in the working tree (autocrlf): compare and rewrite with
   the line ends normalised.
 
-## Tools for the next demo (lane DN, scratchpad `.../scratchpad/dn`, not kept)
+- A form that has code in FormCreate needs `OnCreate = FormCreate` in the form file: the compile does not notice a missing hookup (MenuBar went in
+  without it and was caught in the ToolBar Family screenshot, then fixed in its own commit). The generator now has `Form(..., on_create=True)`.
+- Controls that arrange their children (dock panel, tool bars, scroll box, stack panel) need the children's real sizes in the form file; the
+  one clip-check screenshot of a PNG (the tool writes them next to the JSON) is the quickest way to see a dock or a tool bar overflow.
+- `clip.py` waits 180 s for a window that never closes: a form that hangs on load costs three minutes; a 45 s copy (`tools/clip45.py`) finds
+  which property hangs by bisecting the form.
 
-`gl.py` (FMX text helpers), `proj.py <demo>` (dpr + dproj edits, all three frameworks), `readme.py <demo> <extra controls>`,
-`install.sh <demo> <pas>`; clip check needs `probe/DFClip.pas` beside `clip.py` (copy of the DF HANDOFF-tools in `.../scratchpad/clipt`).
+## Tools (lane DN, scratchpad `.../scratchpad/dn/gen`, not kept)
+
+`gen/formlib.py` (form writer), `gen/gen_<demo>.py`, `putpas.py`, `wire.py` (projects), `readme.py`, `check.sh` (compile), `clip2.sh` (clip check), `commit.sh`; clip check needs `probe/DFClip.pas` beside `clip.py` (copy of the DF HANDOFF-tools in `.../scratchpad/clipt`).
 Pattern per demo: generator script -> UDemo.fmx -> `fmx2dfm.py` (dfm and `--floats`) -> install -> compile -> clip -> commit.
