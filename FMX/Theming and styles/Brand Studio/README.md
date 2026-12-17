@@ -6,7 +6,7 @@ Generate a light and a dark theme from brand material with `TTMSFNCThemeGenerato
 
 ## Controls
 
-`TTMSFNCEdit`, `TTMSFNCThemeLogo`, `TTMSFNCListBox`, `TTMSFNCProgressBar`
+`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCThemeLogo`, `TTMSFNCListBox`, `TTMSFNCProgressBar`
 
 ## Same family: Theming and styles
 
