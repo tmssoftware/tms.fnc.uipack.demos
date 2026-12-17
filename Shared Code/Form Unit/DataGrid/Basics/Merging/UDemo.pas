@@ -72,9 +72,9 @@ var
   I: Integer;
 begin
   {$IFDEF WEBLIB}
-  Grid.LoadFromCSVData('CARS.csv', TEncoding.UTF8);
+  Grid.LoadFromCSVData('CARS.CSV', TEncoding.UTF8);
   {$ELSE}
-  Grid.LoadFromCSVData('CARS.csv');
+  Grid.LoadFromCSVData('CARS.CSV');
   {$ENDIF}
   Grid.Sort(1, gsdAscending);
   for I := Low(Headers) to High(Headers) do

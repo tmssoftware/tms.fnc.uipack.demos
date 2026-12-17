@@ -84,9 +84,9 @@ var
 begin
   Grid.BeginUpdate;
   {$IFDEF WEBLIB}
-  Grid.LoadFromCSVData('CARS.csv', TEncoding.UTF8);
+  Grid.LoadFromCSVData('CARS.CSV', TEncoding.UTF8);
   {$ELSE}
-  Grid.LoadFromCSVData('CARS.csv');
+  Grid.LoadFromCSVData('CARS.CSV');
   {$ENDIF}
   for I := Low(Headers) to High(Headers) do
     Grid.Cells[I, 0] := Headers[I];
