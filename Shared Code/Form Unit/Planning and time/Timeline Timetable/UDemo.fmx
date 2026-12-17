@@ -1,0 +1,239 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Timeline Timetable'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Planning and time'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Timeline timetable: conference day'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Sessions read from a dataset with the database adapter; the timetable is drawn in the timelines events'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DataCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Database</b>'
+    end
+    object DataNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 94.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The sessions come from the Timetable dataset: a row per room (Room field), a social event marked by the Type field.'
+    end
+    object LegendCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Legend</b>'
+    end
+    object LegendNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 168.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 76.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Blue: room 1, pink: room 2, yellow: the community event. Click a session to select it.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Timeline: TTMSFNCTimeline
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+      Color = xFF2A2E55
+      OnAfterDraw = TimelineAfterDraw
+      Adapter = Adapter
+      Appearance.TimelineFill.Color = xFF171C45
+      Appearance.TimelineStroke.Color = x70171C45
+      Appearance.DivisionFont.Family = 'Poppins Medium'
+      Appearance.DivisionFont.Size = 10.000000000000000000
+      Appearance.DivisionFont.Color = xFF171C45
+      Appearance.DivisionFont.Name = 'Poppins Medium'
+      Appearance.DivisionTickmarkStroke.Color = xFF2A2E55
+      Appearance.DefaultIndicatorAppearance.Stroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Width = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.Font.Family = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.Font.Color = xFF454545
+      Appearance.DefaultAnnotationAppearance.Font.Name = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.HoverFont.Family = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.HoverFont.Color = xFF454545
+      Appearance.DefaultAnnotationAppearance.HoverFont.Name = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.SelectedFont.Family = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.SelectedFont.Color = xFF454545
+      Appearance.DefaultAnnotationAppearance.SelectedFont.Name = 'Poppins Medium'
+      Appearance.DefaultAnnotationAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultSectionAppearance.Font.Family = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.Font.Color = claWhite
+      Appearance.DefaultSectionAppearance.Font.Name = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.HoverFont.Family = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.HoverFont.Color = claWhite
+      Appearance.DefaultSectionAppearance.HoverFont.Name = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.SelectedFont.Family = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.SelectedFont.Color = xFF454545
+      Appearance.DefaultSectionAppearance.SelectedFont.Name = 'Poppins Medium'
+      Appearance.DefaultSectionAppearance.Fill.Color = x55FFFFFF
+      Appearance.DefaultSectionAppearance.Stroke.Color = xFF171C45
+      Appearance.DefaultSectionAppearance.HoverFill.Color = x77FFFFFF
+      Appearance.DefaultSectionAppearance.HoverStroke.Color = claWhite
+      Appearance.DefaultSectionAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Division.TextWordWrap = True
+      Fill.Color = xFF2A2E55
+      GlobalFont.Name = 'Poppins Medium'
+      Indicators = <
+        item
+          Appearance.Stroke.Width = 2.000000000000000000
+          Appearance.SelectedStroke.Width = 2.000000000000000000
+          Annotation.Appearance.Font.Family = 'Poppins Medium'
+          Annotation.Appearance.Font.Color = xFF454545
+          Annotation.Appearance.Font.Name = 'Poppins Medium'
+          Annotation.Appearance.HoverFont.Family = 'Poppins Medium'
+          Annotation.Appearance.HoverFont.Color = xFF454545
+          Annotation.Appearance.HoverFont.Name = 'Poppins Medium'
+          Annotation.Appearance.SelectedFont.Family = 'Poppins Medium'
+          Annotation.Appearance.SelectedFont.Color = xFF454545
+          Annotation.Appearance.SelectedFont.Name = 'Poppins Medium'
+          Annotation.Appearance.TextMargins.Left = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Top = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Right = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Bottom = 2.000000000000000000
+          Annotation.Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Annotation.Text = 'Social Media'
+          TimelineValue = 45451.250000000000000000
+          TimelineDate = 45451.250000000000000000
+        end>
+      Layout.FullSize = True
+      Layout.Margins.Left = 50.000000000000000000
+      Layout.Margins.Top = 80.000000000000000000
+      Layout.Margins.Right = 20.000000000000000000
+      Layout.Margins.Bottom = 20.000000000000000000
+      Layout.MultiSelect = True
+      Layout.OverlapSections = False
+      Range.RangeType = tlrHour
+      Range.MinimumDate = 45454.333333333340000000
+      Range.MaximumDate = 45454.833333333340000000
+      OnBeforeDrawSection = TimelineBeforeDrawSection
+      OnAfterDrawSection = TimelineAfterDrawSection
+    end
+  end
+  object Adapter: TTMSFNCTimelineDatabaseAdapter
+    Left = 104
+    Top = 24
+    Item.DataSource = TimetableSource
+    Item.AutoIncrementDBKey = False
+    Item.DBKey = 'Id'
+    Item.StartDate = 'Start'
+    Item.EndDate = 'End'
+    Item.Text = 'Title'
+    OnFieldsToSection = AdapterFieldsToSection
+  end
+  object Timetable: TClientDataSet
+    Aggregates = <>
+    FieldDefs = <
+      item
+        Name = 'Id'
+        DataType = ftString
+        Size = 40
+      end
+      item
+        Name = 'Start'
+        DataType = ftDateTime
+      end
+      item
+        Name = 'End'
+        DataType = ftDateTime
+      end
+      item
+        Name = 'Title'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'Room'
+        DataType = ftInteger
+      end
+      item
+        Name = 'Type'
+        DataType = ftInteger
+      end>
+    Params = <>
+    Left = 144
+    Top = 24
+  end
+  object TimetableSource: TDataSource
+    DataSet = Timetable
+    Left = 184
+    Top = 24
+  end
+end
