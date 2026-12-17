@@ -21,7 +21,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 |---|---|---|---|---|
 | Breadcrumb | done | this commit | ok / ok / ok | 24 windows, 0 clipped |
 | CardPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| Divider | open | | | |
+| Divider | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | GroupBox and Expander | open | | | |
 | HeaderControl | open | | | |
 | MenuBar | open | | | |

@@ -6,7 +6,7 @@ Horizontal and vertical dividers with text at the start, centre or end, dashed s
 
 ## Controls
 
-`TTMSFNCDivider`
+`TTMSFNCDivider`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`
 
 ## Same family: Navigation and layout
 
