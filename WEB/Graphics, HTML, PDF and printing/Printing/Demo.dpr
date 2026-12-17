@@ -3,7 +3,9 @@ program Demo;
 uses
   Vcl.Forms,
   WEBLib.Forms,
-  UDemo in 'UDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\Shared Code\Form Unit\Graphics, HTML, PDF and printing\Printing\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 

@@ -6,7 +6,7 @@ Print a grid as a graphic or print the data grid itself, with footer and page nu
 
 ## Controls
 
-`TTMSFNCButton`, `TTMSFNCGraphicsPrintIO`, `TTMSFNCDataGrid`, `TTMSFNCDataGridPrintIO`, `TTMSFNCCheckBox`, `TTMSFNCGrid`, `TTMSFNCGridPrintIO`
+`TTMSFNCButton`, `TTMSFNCGraphicsPrintIO`, `TTMSFNCCheckBox`, `TTMSFNCDataGrid`, `TTMSFNCDataGridPrintIO`, `TTMSFNCGrid`, `TTMSFNCGridPrintIO`
 
 ## Same family: Graphics, HTML, PDF and printing
 
