@@ -6,7 +6,7 @@ Import CSV, JSON, XML or text into the grid through the import dialog with its p
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCDataGridImportDialog`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridImportDialog`
 
 ## Same family: DataGrid
 
