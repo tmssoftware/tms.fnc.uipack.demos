@@ -1,0 +1,331 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - MasterDetailLink'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Master-detail'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'MasterDetailLink'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Two links in the designer: customers drive their orders, the selected order drives its form'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object Link1Caption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>MasterDetailLink1</b>'
+    end
+    object Link1Note: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Master CustomersGrid, Target OrdersGrid, Template Grid'
+    end
+    object Link2Caption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 94.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>MasterDetailLink2</b>'
+    end
+    object Link2Note: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 118.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Master OrderListSource (a TDataSource, no control), Target OrderForm, Template Form'
+    end
+    object PlacementCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 196.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Placement of the orders</b>'
+    end
+    object TargetRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Placement'
+      Text = 'In the target next to the customers'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DrillRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 264.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Placement'
+      Text = 'Drill down: in place of the customers'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object BehaviourCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 322.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Behaviour</b>'
+    end
+    object HideCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 346.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Hide the form without a current order'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object EditCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 390.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Edit the order in the form'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object CustomersPanel: TTMSFNCPanel
+      Align = Left
+      Margins.Right = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object CustomersCaption: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Customers</b>'
+      end
+      object CustomersGrid: TTMSFNCDataGrid
+        Align = Client
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 588.000000000000000000
+        Size.PlatformDefault = False
+        DataSource = ShowcaseData.CustomersSource
+        DataOptions.AllowDelete = False
+        DataOptions.AllowInsert = False
+        DataOptions.NewRowLine = False
+        DataOptions.LoadMode = gdslmAllRecords
+        Options.Selection.Mode = gsmSingleRow
+        Options.Sorting.Enabled = True
+      end
+    end
+    object OrdersPanel: TTMSFNCPanel
+      Align = Client
+      Position.X = 312.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 492.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object OrdersCaption: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 492.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Orders of the customer</b>'
+      end
+      object OrdersGrid: TTMSFNCDataGrid
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 492.000000000000000000
+        Size.Height = 236.000000000000000000
+        Size.PlatformDefault = False
+        DataOptions.AllowDelete = False
+        DataOptions.AllowInsert = False
+        DataOptions.NewRowLine = False
+        DataOptions.LoadMode = gdslmAllRecords
+        Options.Selection.Mode = gsmSingleRow
+        Options.Sorting.Enabled = True
+      end
+      object OrderCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 280.000000000000000000
+        Size.Width = 492.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>The selected order</b>'
+      end
+      object OrderForm: TTMSFNCDetailView
+        Align = Client
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 308.000000000000000000
+        Size.Width = 492.000000000000000000
+        Size.Height = 308.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+  end
+  object MasterDetailLink1: TTMSFNCMasterDetailLink
+    Left = 760
+    Top = 560
+    Master = CustomersGrid
+    MasterDetail.Enabled = True
+    MasterDetail.DataSource = ShowcaseData.OrderListSource
+    MasterDetail.MasterFields = 'Name'
+    MasterDetail.DetailFields = 'Customer'
+    MasterDetail.Placement = mdpTarget
+    MasterDetail.Target = OrdersGrid
+    TextField = 'Name'
+    OnChange = LinkChange
+  end
+  object MasterDetailLink2: TTMSFNCMasterDetailLink
+    Left = 860
+    Top = 560
+    Master = ShowcaseData.OrderListSource
+    MasterDetail.Enabled = True
+    MasterDetail.DataSource = ShowcaseData.OrdersSource
+    MasterDetail.MasterFields = 'Id'
+    MasterDetail.DetailFields = 'Id'
+    MasterDetail.Template = mdtForm
+    MasterDetail.Placement = mdpTarget
+    MasterDetail.Target = OrderForm
+    MasterDetail.HideTarget = True
+    TextField = 'Id'
+    OnChange = LinkChange
+  end
+end
