@@ -185,7 +185,7 @@ inherited Form1: TForm1
       object ContactAvatar: TTMSFNCAvatar
         Left = 14
         Top = 14
-        Size = avzSmall
+        AvatarSize = avzSmall
       end
       object ContactName: TTMSFNCHTMLText
         Left = 62

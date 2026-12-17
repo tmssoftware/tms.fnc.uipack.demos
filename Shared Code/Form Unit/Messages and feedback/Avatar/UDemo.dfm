@@ -180,7 +180,7 @@ inherited Form1: TForm1
       object TeamAvatar: TTMSFNCAvatar
         Left = 204
         Top = 12
-        Size = avzSmall
+        AvatarSize = avzSmall
         MaxVisible = 5
       end
     end
@@ -196,7 +196,7 @@ inherited Form1: TForm1
       object ProfileAvatar: TTMSFNCAvatar
         Left = 80
         Top = 24
-        Size = avzExtraLarge
+        AvatarSize = avzExtraLarge
       end
       object ProfileName: TTMSFNCHTMLText
         Align = alTop
@@ -305,7 +305,7 @@ inherited Form1: TForm1
         object PersonAvatar0: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard1: TTMSFNCCardPanel
@@ -322,7 +322,7 @@ inherited Form1: TForm1
         object PersonAvatar1: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard2: TTMSFNCCardPanel
@@ -339,7 +339,7 @@ inherited Form1: TForm1
         object PersonAvatar2: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard3: TTMSFNCCardPanel
@@ -356,7 +356,7 @@ inherited Form1: TForm1
         object PersonAvatar3: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard4: TTMSFNCCardPanel
@@ -373,7 +373,7 @@ inherited Form1: TForm1
         object PersonAvatar4: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard5: TTMSFNCCardPanel
@@ -390,7 +390,7 @@ inherited Form1: TForm1
         object PersonAvatar5: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard6: TTMSFNCCardPanel
@@ -407,7 +407,7 @@ inherited Form1: TForm1
         object PersonAvatar6: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard7: TTMSFNCCardPanel
@@ -424,7 +424,7 @@ inherited Form1: TForm1
         object PersonAvatar7: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
       object PersonCard8: TTMSFNCCardPanel
@@ -441,7 +441,7 @@ inherited Form1: TForm1
         object PersonAvatar8: TTMSFNCAvatar
           Left = 56
           Top = 68
-          Size = avzLarge
+          AvatarSize = avzLarge
         end
       end
     end

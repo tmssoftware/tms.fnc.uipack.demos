@@ -174,7 +174,7 @@ inherited Form1: TForm1
       object ContactAvatar: TTMSFNCAvatar
         Position.X = 14.000000000000000000
         Position.Y = 14.000000000000000000
-        Size = avzSmall
+        AvatarSize = avzSmall
       end
       object ContactName: TTMSFNCHTMLText
         Position.X = 62.000000000000000000
