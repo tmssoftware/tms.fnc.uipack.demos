@@ -68,7 +68,6 @@ type
     FirstLevelRadio: TTMSFNCRadioButton;
     AllRadio: TTMSFNCRadioButton;
     HeadersCheck: TTMSFNCCheckBox;
-    SettingsNote: TTMSFNCHTMLText;
     ContentTabs: TTMSFNCTabSet;
     CatalogPage: TTMSFNCPanel;
     CatalogNavigator: TTMSFNCDataNavigator;

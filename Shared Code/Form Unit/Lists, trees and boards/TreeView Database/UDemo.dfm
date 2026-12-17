@@ -45,7 +45,9 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Edit in place (taoEdit)'
+      Text = 'Edit in place'
+      Hint = 'taoEdit'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -54,69 +56,77 @@ inherited Form1: TForm1
       Left = 14
       Top = 64
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Check box writes Active (taoCheck)'
+      Text = 'Check box writes Active'
+      Hint = 'taoCheck'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
     object ReparentCheck: TTMSFNCCheckBox
       Align = alTop
       Left = 14
-      Top = 108
+      Top = 92
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Drag onto a node moves it (taoReparent)'
+      Text = 'Drag onto a node moves it'
+      Hint = 'taoReparent'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
     object ReorderCheck: TTMSFNCCheckBox
       Align = alTop
       Left = 14
-      Top = 152
+      Top = 120
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Drag between siblings reorders (taoReorder)'
+      Text = 'Drag between nodes reorders'
+      Hint = 'taoReorder'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
     object SyncCheck: TTMSFNCCheckBox
       Align = alTop
       Left = 14
-      Top = 196
+      Top = 148
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Selection follows the record (taoSyncSelection)'
+      Text = 'Selection follows the record'
+      Hint = 'taoSyncSelection'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
     object LoadingCaption: TTMSFNCHTMLText
       Align = alTop
       Left = 14
-      Top = 254
+      Top = 190
       Width = 232
       Height = 20
       AlignWithMargins = True
@@ -135,22 +145,24 @@ inherited Form1: TForm1
     object OnExpandCheck: TTMSFNCCheckBox
       Align = alTop
       Left = 14
-      Top = 278
+      Top = 214
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      Text = 'Load children when a node expands'
+      Text = 'Load children on expand'
+      Hint = 'Load the children of a node when it expands'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
     end
     object CollapsedRadio: TTMSFNCRadioButton
       Align = alTop
       Left = 14
-      Top = 322
+      Top = 242
       Width = 232
       Height = 28
       AlignWithMargins = True
@@ -166,7 +178,7 @@ inherited Form1: TForm1
     object FirstLevelRadio: TTMSFNCRadioButton
       Align = alTop
       Left = 14
-      Top = 350
+      Top = 270
       Width = 232
       Height = 28
       AlignWithMargins = True
@@ -183,7 +195,7 @@ inherited Form1: TForm1
     object AllRadio: TTMSFNCRadioButton
       Align = alTop
       Left = 14
-      Top = 378
+      Top = 298
       Width = 232
       Height = 28
       AlignWithMargins = True
@@ -199,39 +211,20 @@ inherited Form1: TForm1
     object HeadersCheck: TTMSFNCCheckBox
       Align = alTop
       Left = 14
-      Top = 406
+      Top = 326
       Width = 232
-      Height = 44
+      Height = 28
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Caption row per level (LevelHeaders)'
+      Text = 'Caption row per level'
+      Hint = 'LevelHeaders'
+      ShowHint = True
       WordWrapping = True
       OnChange = SettingChange
-    end
-    object SettingsNote: TTMSFNCHTMLText
-      Align = alTop
-      Left = 14
-      Top = 458
-      Width = 232
-      Height = 80
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      TabStop = False
-      TextRole = gtrSecondary
-      Font.Height = -12
-      HorizontalTextAlign = gtaLeading
-      VerticalTextAlign = gtaLeading
-      WordWrapping = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Deleting a category moves its products to its parent (DeleteChildrenMode of the internal adapter).'
     end
   end
   inherited DemoContent: TTMSFNCPanel
@@ -329,6 +322,8 @@ inherited Form1: TForm1
           Margins.Right = 8
           Margins.Bottom = 4
           Text = 'Delete the selected node'
+      Hint = 'Deleting a category moves its products to its parent (DeleteChildrenMode of the internal adapter).'
+      ShowHint = True
           OnClick = DeleteClick
         end
       end
