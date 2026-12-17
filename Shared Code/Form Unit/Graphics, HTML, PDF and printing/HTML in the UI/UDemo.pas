@@ -12,69 +12,63 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCListBox, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCore,
-  VCL.TMSFNCKanbanBoard, VCL.TMSFNCHTMLEditor, VCL.TMSFNCDataTools,
-  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.UITypes, Winapi.Windows, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCListBox, VCL.TMSFNCDataGrid,
+  VCL.TMSFNCDataGridCore, VCL.TMSFNCKanbanBoard, VCL.TMSFNCHTMLEditor, VCL.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCListBox, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCore,
-  FMX.TMSFNCKanbanBoard, FMX.TMSFNCHTMLEditor, FMX.TMSFNCDataTools,
-  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Forms, FMX.Controls,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCListBox, FMX.TMSFNCDataGrid,
+  FMX.TMSFNCDataGridCore, FMX.TMSFNCKanbanBoard, FMX.TMSFNCHTMLEditor, FMX.TMSFNCDataTools,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCListBox, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCore,
-  WEBLib.TMSFNCKanbanBoard, WEBLib.TMSFNCHTMLEditor, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
+  WEBLib.TMSFNCListBox, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCKanbanBoard,
+  WEBLib.TMSFNCHTMLEditor, WEBLib.TMSFNCDataTools,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FArticleRadio: TTMSFNCRadioButton;
-    FTableRadio: TTMSFNCRadioButton;
-    FListRadio: TTMSFNCRadioButton;
-    FBadgesCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FText: TTMSFNCHTMLText;
-    FList: TTMSFNCListBox;
-    FGrid: TTMSFNCDataGrid;
-    FBoard: TTMSFNCKanbanBoard;
-    FEditor: TTMSFNCHTMLEditor;
-    procedure CreateSettings;
-    procedure FillBoard;
+  TForm1 = class(TDemoFrameForm)
+    TextCaption: TTMSFNCHTMLText;
+    ArticleRadio: TTMSFNCRadioButton;
+    TableRadio: TTMSFNCRadioButton;
+    ListRadio: TTMSFNCRadioButton;
+    ListBoxCaption: TTMSFNCHTMLText;
+    BadgesCheck: TTMSFNCCheckBox;
+    BadgesNote: TTMSFNCHTMLText;
+    EditorCaption: TTMSFNCHTMLText;
+    EditButton: TTMSFNCButton;
+    EditorNote: TTMSFNCHTMLText;
+    LeftColumn: TTMSFNCPanel;
+    HtmlTextCaption: TTMSFNCHTMLText;
+    ArticleText: TTMSFNCHTMLText;
+    ListCaption: TTMSFNCHTMLText;
+    TaskList: TTMSFNCListBox;
+    RightColumn: TTMSFNCPanel;
+    GridCaption: TTMSFNCHTMLText;
+    OrdersGrid: TTMSFNCDataGrid;
+    BoardCaption: TTMSFNCHTMLText;
+    CardBoard: TTMSFNCKanbanBoard;
+    HtmlEditor: TTMSFNCHTMLEditor;
+    procedure SettingChange(Sender: TObject);
     procedure EditClick(Sender: TObject);
-    procedure EditorDone(AResult: TModalResult);
-    procedure CreateContent;
-    procedure FillList;
-    procedure FillGrid;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
     procedure AnchorClick(Sender: TObject; AAnchor: string);
     procedure CellAnchorClick(Sender: TObject; AColumn, ARow: Integer; AAnchor: string);
-  public
+  protected
+    procedure DoShow; override;
+  private
+    procedure FillBoard;
+    procedure FillList;
+    procedure FillGrid;
+    procedure EditorDone(AResult: TModalResult);
+    function PixelsOf(AValue: Integer): Integer;
   end;
 
 var
@@ -132,82 +126,44 @@ const
     '<ol><li>Tag the release</li><li>Publish the packages</li><li>Announce it</li></ol>' +
     '<p class="note">Unordered and ordered lists with the theme''s text colour for the markers.</p>';
 
-procedure TForm1.FormCreate(Sender: TObject);
+{ a size in pixels at the DPI of the form (the FMX and WEB forms scale by themselves) }
+function TForm1.PixelsOf(AValue: Integer): Integer;
 begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
 end;
 
-procedure TForm1.CreateSettings;
+procedure TForm1.DoShow;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'HTML text');
-  FArticleRadio := FLayout.AddRadio(FSettings, 'Article with styles and links', 'Sample', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FTableRadio := FLayout.AddRadio(FSettings, 'Table', 'Sample', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FListRadio := FLayout.AddRadio(FSettings, 'Lists', 'Sample', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'List box');
-  FBadgesCheck := FLayout.AddCheck(FSettings, 'Badges with a status kind', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddText(FSettings, 'Every list box item is HTML; the badge and its kind (success, warning, ...) are ' +
-    'item properties coloured by the theme.', 64);
-
-  FLayout.AddCaption(FSettings, 'HTML editor');
-  FLayout.AddButton(FSettings, 'Edit the HTML text...', {$IFDEF WEBLIB}@{$ENDIF}EditClick);
-  FLayout.AddText(FSettings, 'The editor shows the markup of the text on the right with its tool bar; ' +
-    'ExtendedMarkup allows the CSS of the engine.', 64);
-
-  FLayout.AddCaption(FSettings, 'Last link');
-  FStatus := FLayout.AddText(FSettings, 'Click a link in the text or in the grid.', 60);
-end;
-
-procedure TForm1.CreateContent;
-var
-  left, right: TTMSFNCPanel;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  left := FLayout.AddPanel(FContent, daLeft, 420, 0, 0, 16, 0);
-  left.Fill.Kind := gfkNone;
-  left.Stroke.Kind := gskNone;
-  FLayout.AddCaption(left, 'HTML text', 8);
-  FText := TTMSFNCHTMLText.Create(Self);
-  FText.Parent := left;
-  FLayout.Place(FText, daTop, 260, 0, 0, 0, 16);
-  FText.HorizontalTextAlign := gtaLeading;
-  FText.VerticalTextAlign := gtaLeading;
-  FText.WordWrapping := True;
-  FText.OnAnchorClick := {$IFDEF WEBLIB}@{$ENDIF}AnchorClick;
-
-  FLayout.AddCaption(left, 'List box items', 8);
-  FList := TTMSFNCListBox.Create(Self);
-  FList.Parent := left;
-  FLayout.Place(FList, daClient, 0, 0, 0, 0, 0);
-  FillList;
-
-  { the grid and the board in a column of their own: top aligned controls of the content panel would take its whole
-    width above the left column }
-  right := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-  right.Fill.Kind := gfkNone;
-  right.Stroke.Kind := gskNone;
-  FLayout.AddCaption(right, 'Grid cells', 8);
-  FGrid := TTMSFNCDataGrid.Create(Self);
-  FGrid.Parent := right;
-  FLayout.Place(FGrid, daTop, 230, 0, 0, 0, 0);
-  FGrid.OnCellAnchorClick := {$IFDEF WEBLIB}@{$ENDIF}CellAnchorClick;
-  FillGrid;
-
-  FLayout.AddCaption(right, 'Kanban cards', 8);
-  FBoard := TTMSFNCKanbanBoard.Create(Self);
-  FBoard.Parent := right;
-  FLayout.Place(FBoard, daClient, 0, 0, 0, 0, 0);
+  inherited;
   FillBoard;
+  FillList;
+  FillGrid;
+  SettingChange(nil);
+end;
 
-  { the editor is a component: Execute opens it on the text }
-  FEditor := TTMSFNCHTMLEditor.Create(Self);
-  FEditor.ExtendedMarkup := True;
+{ the text shows the checked sample, the list box items the badges; Sender is nil when the form shows }
+procedure TForm1.SettingChange(Sender: TObject);
+var
+  I: Integer;
+begin
+  if TableRadio.Checked then
+    ArticleText.Text := Table
+  else if ListRadio.Checked then
+    ArticleText.Text := List
+  else
+    ArticleText.Text := Article;
+  TaskList.ItemsAppearance.FixedHeight := PixelsOf(54);
+  TaskList.BeginUpdate;
+  for I := 0 to TaskList.Items.Count - 1 do
+    if BadgesCheck.Checked then
+      TaskList.Items[I].Badge := TTMSFNCSampleData.Tasks[I].Badge
+    else
+      TaskList.Items[I].Badge := '';
+  TaskList.EndUpdate;
 end;
 
 procedure TForm1.FillBoard;
@@ -216,31 +172,31 @@ var
   it: TTMSFNCKanbanBoardItem;
 begin
   { the card text is HTML: a bold title, a secondary line and a theme colour that follows the theme }
-  FBoard.BeginUpdate;
-  FBoard.Columns.Clear;
-  c := FBoard.Columns.Add;
+  CardBoard.BeginUpdate;
+  CardBoard.Columns.Clear;
+  c := CardBoard.Columns.Add;
   c.HeaderText := 'To do';
   it := c.AddItem('<b>Theme the demos</b><br><font color="var(--text-secondary)">22 of 57 done</font>');
   it.StatusKind := tskInfo;
   c.AddItem('<b>Write the release notes</b><br><span style="color:var(--text-secondary)">docs, 2 days</span>');
-  c := FBoard.Columns.Add;
+  c := CardBoard.Columns.Add;
   c.HeaderText := 'Doing';
   it := c.AddItem('<b>HTML engine in the grid</b><br><span style="color:theme:accent">in review</span>');
   it.StatusKind := tskWarning;
-  c := FBoard.Columns.Add;
+  c := CardBoard.Columns.Add;
   c.HeaderText := 'Done';
   it := c.AddItem('<b>Kanban DataSource</b><br><span style="color:var(--success)">merged</span>');
   it.StatusKind := tskSuccess;
-  FBoard.EndUpdate;
+  CardBoard.EndUpdate;
 end;
 
 procedure TForm1.EditClick(Sender: TObject);
 begin
-  FEditor.Text := FText.Text;
+  HtmlEditor.Text := ArticleText.Text;
   {$IFDEF WEBLIB}
-  FEditor.Execute(@EditorDone);
+  HtmlEditor.Execute(@EditorDone);
   {$ELSE}
-  EditorDone(FEditor.Execute);
+  EditorDone(HtmlEditor.Execute);
   {$ENDIF}
 end;
 
@@ -248,8 +204,8 @@ procedure TForm1.EditorDone(AResult: TModalResult);
 begin
   if AResult = mrOk then
   begin
-    FText.Text := FEditor.Text;
-    FStatus.Text := 'The text was edited in the HTML editor.';
+    ArticleText.Text := HtmlEditor.Text;
+    ShowLastAction('The text was edited in the HTML editor');
   end;
 end;
 
@@ -260,17 +216,17 @@ var
   it: TTMSFNCListBoxItem;
 begin
   tasks := TTMSFNCSampleData.Tasks;
-  FList.BeginUpdate;
-  FList.Items.Clear;
+  TaskList.BeginUpdate;
+  TaskList.Items.Clear;
   for I := 0 to High(tasks) do
   begin
-    it := FList.Items.Add;
+    it := TaskList.Items.Add;
     it.Text := '<b>' + tasks[I].Text + '</b><br><span style="color:var(--text-secondary)">Task ' +
       TTMSFNCSampleData.FormatID(I + 1) + '</span>';
     it.Badge := tasks[I].Badge;
     it.BadgeKind := tasks[I].Kind;
   end;
-  FList.EndUpdate;
+  TaskList.EndUpdate;
 end;
 
 procedure TForm1.FillGrid;
@@ -280,25 +236,25 @@ var
   cls: string;
 begin
   orders := TTMSFNCSampleData.Orders;
-  FGrid.BeginUpdate;
-  FGrid.Clear;
-  FGrid.ColumnCount := 3;
-  FGrid.RowCount := Length(orders) + 1;
-  FGrid.FixedRowCount := 1;
-  FGrid.Cells[0, 0] := 'Order';
-  FGrid.Cells[1, 0] := 'Customer';
-  FGrid.Cells[2, 0] := 'Status';
-  FGrid.ColumnWidths[0] := FLayout.Size(72);
-  FGrid.ColumnWidths[2] := FLayout.Size(84);
+  OrdersGrid.BeginUpdate;
+  OrdersGrid.Clear;
+  OrdersGrid.ColumnCount := 3;
+  OrdersGrid.RowCount := Length(orders) + 1;
+  OrdersGrid.FixedRowCount := 1;
+  OrdersGrid.Cells[0, 0] := 'Order';
+  OrdersGrid.Cells[1, 0] := 'Customer';
+  OrdersGrid.Cells[2, 0] := 'Status';
+  OrdersGrid.ColumnWidths[0] := PixelsOf(72);
+  OrdersGrid.ColumnWidths[2] := PixelsOf(84);
   { the customer column takes the rest of the width (with a total column as well it cut every name) }
-  FGrid.Options.Column.Stretching.Enabled := True;
-  FGrid.Options.Column.Stretching.Mode := gstmIndex;
-  FGrid.Options.Column.Stretching.Index := 1;
+  OrdersGrid.Options.Column.Stretching.Enabled := True;
+  OrdersGrid.Options.Column.Stretching.Mode := gstmIndex;
+  OrdersGrid.Options.Column.Stretching.Index := 1;
   for I := 0 to High(orders) do
   begin
     { a link per order, a bold customer and a status in the theme's status colour }
-    FGrid.Cells[0, I + 1] := '<a href="' + orders[I].Number + '">' + orders[I].Number + '</a>';
-    FGrid.Cells[1, I + 1] := '<b>' + orders[I].Customer + '</b>';
+    OrdersGrid.Cells[0, I + 1] := '<a href="' + orders[I].Number + '">' + orders[I].Number + '</a>';
+    OrdersGrid.Cells[1, I + 1] := '<b>' + orders[I].Customer + '</b>';
     case orders[I].Kind of
       tskSuccess: cls := 'var(--success)';
       tskWarning: cls := 'var(--warning)';
@@ -306,43 +262,19 @@ begin
     else
       cls := 'var(--text-secondary)';
     end;
-    FGrid.Cells[2, I + 1] := '<span style="color:' + cls + '">' + orders[I].Status + '</span>';
+    OrdersGrid.Cells[2, I + 1] := '<span style="color:' + cls + '">' + orders[I].Status + '</span>';
   end;
-  FGrid.EndUpdate;
-end;
-
-procedure TForm1.ApplySettings;
-var
-  I: Integer;
-begin
-  if FTableRadio.Checked then
-    FText.Text := Table
-  else if FListRadio.Checked then
-    FText.Text := List
-  else
-    FText.Text := Article;
-  FList.BeginUpdate;
-  for I := 0 to FList.Items.Count - 1 do
-    if FBadgesCheck.Checked then
-      FList.Items[I].Badge := TTMSFNCSampleData.Tasks[I].Badge
-    else
-      FList.Items[I].Badge := '';
-  FList.EndUpdate;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  OrdersGrid.EndUpdate;
 end;
 
 procedure TForm1.AnchorClick(Sender: TObject; AAnchor: string);
 begin
-  FStatus.Text := 'Link <b>' + AAnchor + '</b> clicked';
+  ShowLastAction('Link ' + AAnchor + ' clicked');
 end;
 
 procedure TForm1.CellAnchorClick(Sender: TObject; AColumn, ARow: Integer; AAnchor: string);
 begin
-  FStatus.Text := 'Order <b>' + AAnchor + '</b> in row ' + IntToStr(ARow);
+  ShowLastAction('Order ' + AAnchor + ' in row ' + IntToStr(ARow));
 end;
 
 end.

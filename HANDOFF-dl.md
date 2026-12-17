@@ -18,7 +18,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 | Avatar | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion only) |
 | Skeleton | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion only) |
 | Toast | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion only) |
-| HTML in the UI | open | | |
+| HTML in the UI | done | ok / ok / ok | 24 windows, 0 clipped text, 0 clipped controls |
 
 ## Findings
 
