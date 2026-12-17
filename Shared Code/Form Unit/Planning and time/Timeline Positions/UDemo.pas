@@ -1,28 +1,38 @@
-unit UTimelineSettings;
+﻿unit UDemo;
 
-{ demo-colors: TMSFNCTimeline1, TMSFNCTimeline2 (the gradient timelines, sections and annotations are the subject) }
+{ TMS FNC UI Pack - Timeline positions
+
+  demo-colors: HorizontalTimeline, VerticalTimeline (the coloured timelines, sections and annotations are the subject)
+
+  Two timelines with the same indicators and sections, one horizontal, one vertical. Each setting in the panel applies
+  to both: where the line runs, where the divisions sit and how their text is turned, where the annotations of the
+  indicators go and how the texts of annotations and sections are aligned and turned. }
 
 interface
 
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTimeline, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCCustomScrollControl,
-  FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCComboBox, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector;
+  {$IFDEF VCL}
+  System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCHTMLText, VCL.TMSFNCPanel,
+  VCL.TMSFNCComboBox, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomScrollControl, VCL.TMSFNCTimeline,
+  {$ENDIF}
+
+  {$IFDEF FMX}
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Graphics, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCHTMLText, FMX.TMSFNCPanel,
+  FMX.TMSFNCComboBox, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomScrollControl, FMX.TMSFNCTimeline,
+  {$ENDIF}
+
+  {$IFDEF WEBLIB}
+  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCPanel,
+  WEBLib.TMSFNCComboBox, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomScrollControl, WEBLib.TMSFNCTimeline,
+  {$ENDIF}
+  UDemoFrame;
 
 type
-  TForm3 = class(TForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    TMSFNCTimeline1: TTMSFNCTimeline;
-    TMSFNCTimeline2: TTMSFNCTimeline;
-    TimelinePanel: TTMSFNCPanel;
+  TForm1 = class(TDemoFrameForm)
     TimelineCaption: TTMSFNCHTMLText;
-    AnnotationPanel: TTMSFNCPanel;
     AnnotationCaption: TTMSFNCHTMLText;
     TimelinePositionRow: TTMSFNCPanel;
     TimelinePositionLabel: TTMSFNCHTMLText;
@@ -51,19 +61,27 @@ type
     TextAngleRow: TTMSFNCPanel;
     TextAngleLabel: TTMSFNCHTMLText;
     TextAngleCombo: TTMSFNCComboBox;
+    HorizontalTimeline: TTMSFNCTimeline;
+    VerticalTimeline: TTMSFNCTimeline;
     procedure SettingChange(Sender: TObject);
   private
     procedure ApplySetting(ATimeline: TTMSFNCTimeline; ASetting: TObject);
-  public
-    { Public declarations }
   end;
 
 var
-  Form3: TForm3;
+  Form1: TForm1;
 
 implementation
 
+{$IFDEF FMX}
 {$R *.fmx}
+{$ENDIF}
+{$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
+{$IFDEF WEBLIB}
+{$R *.dfm}
+{$ENDIF}
 
 function TextAlignOf(AIndex: Integer): TTMSFNCGraphicsTextAlign;
 begin
@@ -106,7 +124,7 @@ begin
   end;
 end;
 
-procedure TForm3.ApplySetting(ATimeline: TTMSFNCTimeline; ASetting: TObject);
+procedure TForm1.ApplySetting(ATimeline: TTMSFNCTimeline; ASetting: TObject);
 var
   I: Integer;
 begin
@@ -146,13 +164,18 @@ begin
   end;
 end;
 
-procedure TForm3.SettingChange(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
+var
+  combo: TTMSFNCComboBox;
 begin
-  if (csLoading in ComponentState) or not Assigned(TMSFNCTimeline1) or not Assigned(TMSFNCTimeline2) then
+  if csLoading in ComponentState then
     Exit;
-
-  ApplySetting(TMSFNCTimeline1, Sender);
-  ApplySetting(TMSFNCTimeline2, Sender);
+  ApplySetting(HorizontalTimeline, Sender);
+  ApplySetting(VerticalTimeline, Sender);
+  { each combo box has its label in the same row: TextAngleCombo, TextAngleLabel }
+  combo := Sender as TTMSFNCComboBox;
+  ShowLastAction((FindComponent(StringReplace(combo.Name, 'Combo', 'Label', [])) as TTMSFNCHTMLText).Text + ': ' +
+    combo.Text);
 end;
 
 end.
