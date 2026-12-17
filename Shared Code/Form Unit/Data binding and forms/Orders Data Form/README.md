@@ -6,7 +6,7 @@ A data grid, a record form of data-aware editors, a customer lookup and a naviga
 
 ## Controls
 
-`TTMSFNCEdit`, `TTMSFNCStackPanel`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCDataBinder`, `TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCDatePicker`
+`TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCStackPanel`, `TTMSFNCComboBox`, `TTMSFNCDataBinder`, `TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCDatePicker`
 
 ## Same family: Data binding and forms
 
