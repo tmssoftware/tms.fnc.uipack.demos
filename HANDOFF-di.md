@@ -9,7 +9,7 @@ README: demo_readmes.py rewrites every README of the repository; run it, then re
 | Buttons and Toggles | done | ok |
 | MaskEdit | done | ok |
 | NumberBox | done | ok |
-| TagEdit | open | |
+| TagEdit | done | ok |
 | Input Forms | open | |
 | Label Maker | open | |
 | Touch Keyboard | open | |
