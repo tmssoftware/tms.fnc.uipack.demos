@@ -13,35 +13,26 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCEdit, VCL.TMSFNCSegmentedControl, VCL.TMSFNCBreadcrumb, VCL.TMSFNCDataGrid,
-  VCL.TMSFNCDataGridRenderer, VCL.TMSFNCTreeView, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView,
-  VCL.TMSFNCListBox, VCL.TMSFNCMasterDetail, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Vcl.ExtCtrls, Winapi.Windows,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCLooks, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCTreeViewData,
+  VCL.TMSFNCCustomTreeView, VCL.TMSFNCMasterDetail,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCRadioButton, VCL.TMSFNCCheckBox, VCL.TMSFNCPanel, VCL.TMSFNCSegmentedControl, VCL.TMSFNCDataGrid, VCL.TMSFNCBreadcrumb, VCL.TMSFNCTreeView, VCL.TMSFNCEdit, VCL.TMSFNCListBox,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCEdit, FMX.TMSFNCSegmentedControl, FMX.TMSFNCBreadcrumb, FMX.TMSFNCDataGrid,
-  FMX.TMSFNCDataGridRenderer, FMX.TMSFNCTreeView, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView,
-  FMX.TMSFNCListBox, FMX.TMSFNCMasterDetail, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Types, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCLooks, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCTreeViewData,
+  FMX.TMSFNCCustomTreeView, FMX.TMSFNCMasterDetail,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCRadioButton, FMX.TMSFNCCheckBox, FMX.TMSFNCPanel, FMX.TMSFNCSegmentedControl, FMX.TMSFNCDataGrid, FMX.TMSFNCBreadcrumb, FMX.TMSFNCTreeView, FMX.TMSFNCEdit, FMX.TMSFNCListBox,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCSegmentedControl,
-  WEBLib.TMSFNCBreadcrumb, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCTreeView,
-  WEBLib.TMSFNCTreeViewData, WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCListBox, WEBLib.TMSFNCMasterDetail,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.ExtCtrls,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCLooks, WEBLib.TMSFNCDataGridRenderer,
+  WEBLib.TMSFNCTreeViewData, WEBLib.TMSFNCCustomTreeView, WEBLib.TMSFNCMasterDetail,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCPanel, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCBreadcrumb, WEBLib.TMSFNCTreeView, WEBLib.TMSFNCEdit, WEBLib.TMSFNCListBox,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   TDemoDevice = (ddPhone, ddTablet, ddFull);
@@ -52,56 +43,52 @@ type
     Minutes: Integer;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    DeviceCaption: TTMSFNCHTMLText;
+    PhoneRadio: TTMSFNCRadioButton;
+    TabletRadio: TTMSFNCRadioButton;
+    FullRadio: TTMSFNCRadioButton;
+    TouchCaption: TTMSFNCHTMLText;
+    PresetCheck: TTMSFNCCheckBox;
+    HideCheck: TTMSFNCCheckBox;
+    DrillCheck: TTMSFNCCheckBox;
+    HelpText: TTMSFNCHTMLText;
+    DeviceFrame: TTMSFNCPanel;
+    AppBar: TTMSFNCPanel;
+    AppTitle: TTMSFNCHTMLText;
+    Pages: TTMSFNCSegmentedControl;
+    JobsPage: TTMSFNCPanel;
+    JobsGrid: TTMSFNCDataGrid;
+    CustomersPage: TTMSFNCPanel;
+    Path: TTMSFNCBreadcrumb;
+    Tree: TTMSFNCTreeView;
+    PartsPage: TTMSFNCPanel;
+    Search: TTMSFNCEdit;
+    PartsList: TTMSFNCListBox;
+    PathTimer: TTimer;
     procedure FormCreate(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure PageChange(Sender: TObject);
+    procedure SearchChange(Sender: TObject);
+    procedure TreeSelect(Sender: TObject; ANode: TTMSFNCTreeViewVirtualNode);
+    procedure PathClick(Sender: TObject; AIndex: Integer);
+    procedure PathTimerTimer(Sender: TObject);
+    procedure JobDblClick(Sender: TObject; AColumn, ARow: Integer);
+    procedure GetJobTasks(Sender: TObject; AMaster: TTMSFNCDataGridRenderer; AMasterRow, ATab: Integer;
+      ADetail: TTMSFNCDataGridRenderer; var ANested: Boolean);
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FDeviceRadios: array[TDemoDevice] of TTMSFNCRadioButton;
-    FPresetCheck: TTMSFNCCheckBox;
-    FHideCheck: TTMSFNCCheckBox;
-    FDrillCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FFrame: TTMSFNCPanel;
-    FAppBar: TTMSFNCPanel;
-    FAppTitle: TTMSFNCHTMLText;
-    FPages: TTMSFNCSegmentedControl;
     FPageHosts: array[TAppPage] of TTMSFNCPanel;
-    FJobs: TTMSFNCDataGrid;
-    FPath: TTMSFNCBreadcrumb;
-    FTree: TTMSFNCTreeView;
-    FPathTimer: TTimer;
-    FPathIndex: Integer;
-    FSearch: TTMSFNCEdit;
-    FParts: TTMSFNCListBox;
     FDevice: TDemoDevice;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure CreateJobs;
-    procedure CreateCustomers;
-    procedure CreateParts;
+    FPathIndex: Integer;
+    procedure FillJobs;
+    procedure FillCustomers;
     procedure FillParts;
     procedure ApplySettings;
     procedure LayoutFrame;
     procedure UpdatePath;
     function IsMobilePlatform: Boolean;
-    procedure SettingChanged(Sender: TObject);
-    procedure PageChanged(Sender: TObject);
-    procedure ContentResized(Sender: TObject);
-    procedure SearchChanged(Sender: TObject);
-    procedure TreeSelected(Sender: TObject; ANode: TTMSFNCTreeViewVirtualNode);
-    procedure PathClicked(Sender: TObject; AIndex: Integer);
-    procedure PathTimer(Sender: TObject);
-    procedure JobDblClick(Sender: TObject; AColumn, ARow: Integer);
-    procedure GetJobTasks(Sender: TObject; AMaster: TTMSFNCDataGridRenderer; AMasterRow, ATab: Integer;
-      ADetail: TTMSFNCDataGridRenderer; var ANested: Boolean);
-  public
+    function Px(AValue: Integer): Integer;
   end;
 
 var
@@ -169,13 +156,25 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
+  FPageHosts[apJobs] := JobsPage;
+  FPageHosts[apCustomers] := CustomersPage;
+  FPageHosts[apParts] := PartsPage;
   if IsMobilePlatform then
     FDevice := ddFull
   else
     FDevice := ddPhone;
-  CreateSettings;
-  CreateContent;
+  { on a phone or tablet the app is the whole screen }
+  SettingsPanel.Visible := not IsMobilePlatform;
+  {$IFDEF FMX}
+  Search.TextPrompt := 'Search parts';
+  { FMX: OnChange waits for Enter or the focus leaving, the list follows every key }
+  Search.OnChangeTracking := SearchChange;
+  {$ELSE}
+  Search.TextHint := 'Search parts';
+  {$ENDIF}
+  FillJobs;
+  FillCustomers;
+  FillParts;
   ApplySettings;
 end;
 
@@ -190,125 +189,61 @@ begin
   {$ENDIF}
 end;
 
-procedure TForm1.CreateSettings;
+{ a size in pixels at 96 DPI as the form's DPI shows it: sizes set in code are not scaled by the form }
+function TForm1.Px(AValue: Integer): Integer;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Device');
-  FDeviceRadios[ddPhone] := FLayout.AddRadio(FSettings, 'Phone (390 px)', 'device', FDevice = ddPhone,
-    {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FDeviceRadios[ddTablet] := FLayout.AddRadio(FSettings, 'Tablet (768 px)', 'device', FDevice = ddTablet,
-    {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FDeviceRadios[ddFull] := FLayout.AddRadio(FSettings, 'Full width', 'device', FDevice = ddFull,
-    {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Touch');
-  FPresetCheck := FLayout.AddCheck(FSettings, 'Mobile preset: 44 px rows', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FHideCheck := FLayout.AddCheck(FSettings, 'Hide columns that do not fit', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FDrillCheck := FLayout.AddCheck(FSettings, 'Open a job in place on a phone', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FStatus := FLayout.AddText(FSettings, '', 150);
-
-  { on a phone or tablet the app is the whole screen }
-  FSettings.Visible := not IsMobilePlatform;
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
 end;
 
-procedure TForm1.CreateContent;
-const
-  PageNames: array[TAppPage] of string = ('Jobs', 'Customers', 'Parts');
-var
-  pg: TAppPage;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-  FContent.OnResize := {$IFDEF WEBLIB}@{$ENDIF}ContentResized;
-
-  { the device: a card the width of a phone or tablet, centred in the page }
-  FFrame := TTMSFNCPanel.Create(Self);
-  FFrame.Parent := FContent;
-  FFrame.Header.Visible := False;
-
-  FAppBar := FLayout.AddPanel(FFrame, daTop, 96, 0, 0, 0, 0);
-  FAppBar.Fill.Kind := gfkNone;
-  FAppBar.Stroke.Kind := gskNone;
-  FAppTitle := FLayout.AddText(FAppBar, '<b>Today</b><br><font color="var(--text-secondary)">Friday 14 November, ' +
-    IntToStr(Length(Jobs)) + ' jobs</font>', 44);
-  FLayout.Place(FAppTitle, daTop, 44, 16, 8, 16, 0);
-  FPages := TTMSFNCSegmentedControl.Create(Self);
-  FPages.Parent := FAppBar;
-  FLayout.Place(FPages, daTop, 36, 12, 4, 12, 4);
-  for pg := Low(TAppPage) to High(TAppPage) do
-    FPages.Items.AddItem(PageNames[pg]);
-  FPages.ItemIndex := 0;
-  FPages.OnChange := {$IFDEF WEBLIB}@{$ENDIF}PageChanged;
-
-  for pg := Low(TAppPage) to High(TAppPage) do
-  begin
-    FPageHosts[pg] := FLayout.AddPanel(FFrame, daClient, 0, 0, 0, 0, 0);
-    FPageHosts[pg].Fill.Kind := gfkNone;
-    FPageHosts[pg].Stroke.Kind := gskNone;
-    FPageHosts[pg].Visible := pg = apJobs;
-  end;
-
-  CreateJobs;
-  CreateCustomers;
-  CreateParts;
-end;
-
-procedure TForm1.CreateJobs;
+procedure TForm1.FillJobs;
 const
   Captions: array[0..6] of string = ('Time', 'Job', 'Customer', 'Address', 'Work', 'Technician', 'Status');
   { the first column also holds the arrow of the job: 64 cut the time to '08:'; time, customer and status fill the
     phone. No stretched column: with Options.Column.Stretching the grid measures every column as DefaultColumnWidth
     for HidePriority, and the columns would not leave when they no longer fit }
-  Widths: array[0..6] of Integer = (88, 76, 188, 150, 140, 120, 110);
+  Widths: array[0..6] of Integer = (88, 76, 140, 150, 140, 120, 96);
 var
   I, c: Integer;
 begin
-  FJobs := TTMSFNCDataGrid.Create(Self);
-  FJobs.Parent := FPageHosts[apJobs];
-  FLayout.Place(FJobs, daClient, 0, 0, 0, 0, 0);
-  FJobs.BeginUpdate;
+  JobsGrid.BeginUpdate;
   try
-    FJobs.FixedColumnCount := 0;
-    FJobs.ColumnCount := Length(Captions);
-    FJobs.RowCount := 1 + Length(Jobs);
+    JobsGrid.ColumnCount := Length(Captions);
+    JobsGrid.RowCount := 1 + Length(Jobs);
     for c := 0 to High(Captions) do
     begin
-      FJobs.Cells[c, 0] := Captions[c];
-      FJobs.ColumnWidths[c] := FLayout.Size(Widths[c]);
+      JobsGrid.Cells[c, 0] := Captions[c];
+      JobsGrid.ColumnWidths[c] := Px(Widths[c]);
     end;
     for I := 0 to High(Jobs) do
     begin
-      FJobs.Cells[0, I + 1] := Jobs[I].Slot;
-      FJobs.Cells[1, I + 1] := Jobs[I].Number;
-      FJobs.Cells[2, I + 1] := Jobs[I].Customer;
-      FJobs.Cells[3, I + 1] := Jobs[I].Address;
-      FJobs.Cells[4, I + 1] := Jobs[I].Kind;
-      FJobs.Cells[5, I + 1] := Jobs[I].Technician;
-      FJobs.Cells[6, I + 1] := StatusHTML(Jobs[I].Status);
+      JobsGrid.Cells[0, I + 1] := Jobs[I].Slot;
+      JobsGrid.Cells[1, I + 1] := Jobs[I].Number;
+      JobsGrid.Cells[2, I + 1] := Jobs[I].Customer;
+      JobsGrid.Cells[3, I + 1] := Jobs[I].Address;
+      JobsGrid.Cells[4, I + 1] := Jobs[I].Kind;
+      JobsGrid.Cells[5, I + 1] := Jobs[I].Technician;
+      JobsGrid.Cells[6, I + 1] := StatusHTML(Jobs[I].Status);
     end;
-    { a list to read and tap: a double click opens the job, it does not start an editor }
-    FJobs.Options.Editing.Enabled := False;
   finally
-    FJobs.EndUpdate;
+    JobsGrid.EndUpdate;
   end;
-
   { a job opens its tasks }
-  FJobs.OnGetDetailData := {$IFDEF WEBLIB}@{$ENDIF}GetJobTasks;
-  FJobs.MasterDetail.Template := mdtGrid;
-  FJobs.MasterDetail.DrillDown.RootText := 'Jobs';
-  FJobs.MasterDetail.Summary := '%count% tasks';
-  FJobs.MasterDetail.MultipleExpand := False;
-  FJobs.MasterDetail.Enabled := True;
-  FJobs.MasterDetail.Load;
-  FJobs.OnCellDblClick := {$IFDEF WEBLIB}@{$ENDIF}JobDblClick;
+  JobsGrid.MasterDetail.Enabled := True;
+  JobsGrid.MasterDetail.Load;
 end;
 
 { a double click (a tap twice) on a job opens it: under the row, or on a phone in place of the list }
 procedure TForm1.JobDblClick(Sender: TObject; AColumn, ARow: Integer);
 begin
-  if FJobs.MasterDetail.IsMasterRow(ARow) and not FJobs.MasterDetail.IsExpanded(ARow) then
-    FJobs.MasterDetail.Expand(ARow);
+  if JobsGrid.MasterDetail.IsMasterRow(ARow) and not JobsGrid.MasterDetail.IsExpanded(ARow) then
+  begin
+    JobsGrid.MasterDetail.Expand(ARow);
+    ShowLastAction('Opened job ' + JobsGrid.Strings[1, ARow]);
+  end;
 end;
 
 procedure TForm1.GetJobTasks(Sender: TObject; AMaster: TTMSFNCDataGridRenderer; AMasterRow, ATab: Integer;
@@ -338,76 +273,34 @@ begin
     else
       ADetail.Cells[1, I] := StatusHTML('Planned');
   end;
-  ADetail.ColumnWidths[0] := FLayout.Size(200);
-  ADetail.ColumnWidths[1] := FLayout.Size(110);
+  ADetail.ColumnWidths[0] := Px(200);
+  ADetail.ColumnWidths[1] := Px(110);
 end;
 
-procedure TForm1.CreateCustomers;
+procedure TForm1.FillCustomers;
 var
   r, I: Integer;
   region, n: TTMSFNCTreeViewNode;
 begin
-  FPath := TTMSFNCBreadcrumb.Create(Self);
-  FPath.Parent := FPageHosts[apCustomers];
-  FLayout.Place(FPath, daTop, 36, 8, 4, 8, 4);
-  FPath.OnItemClick := {$IFDEF WEBLIB}@{$ENDIF}PathClicked;
-  { the breadcrumb is rebuilt after its click event, not inside it }
-  FPathTimer := TTimer.Create(Self);
-  FPathTimer.Enabled := False;
-  FPathTimer.Interval := 1;
-  FPathTimer.OnTimer := {$IFDEF WEBLIB}@{$ENDIF}PathTimer;
-
-  FTree := TTMSFNCTreeView.Create(Self);
-  FTree.Parent := FPageHosts[apCustomers];
-  FLayout.Place(FTree, daClient, 0, 0, 0, 0, 0);
-  FTree.BeginUpdate;
+  Tree.BeginUpdate;
   try
-    FTree.Columns.Clear;
-    FTree.Columns.Add.Text := 'Customer';
-    FTree.ColumnsAppearance.Stretch := True;
-    FTree.ColumnsAppearance.TopSize := 0;
     for r := 0 to High(Regions) do
     begin
-      region := FTree.AddNode(nil);
+      region := Tree.AddNode(nil);
       region.Text[0] := '<b>' + Regions[r] + '</b>';
       for I := 0 to High(Jobs) do
         if I mod Length(Regions) = r then
         begin
-          n := FTree.AddNode(region);
+          n := Tree.AddNode(region);
           n.Text[0] := Jobs[I].Customer + '<br><font color="var(--text-secondary)">' + Jobs[I].Address + '</font>';
           n.DataInteger := I;
         end;
       region.Expanded := r = 0;
     end;
   finally
-    FTree.EndUpdate;
+    Tree.EndUpdate;
   end;
-  FTree.OnAfterSelectNode := {$IFDEF WEBLIB}@{$ENDIF}TreeSelected;
   UpdatePath;
-end;
-
-procedure TForm1.CreateParts;
-begin
-  FSearch := TTMSFNCEdit.Create(Self);
-  FSearch.Parent := FPageHosts[apParts];
-  FLayout.Place(FSearch, daTop, 40, 12, 4, 12, 8);
-  {$IFDEF FMX}
-  FSearch.TextPrompt := 'Search parts';
-  {$ELSE}
-  FSearch.TextHint := 'Search parts';
-  {$ENDIF}
-  FSearch.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SearchChanged;
-  {$IFDEF FMX}
-  { FMX: OnChange waits for Enter or the focus leaving, the list follows every key }
-  FSearch.OnChangeTracking := SearchChanged;
-  {$ENDIF}
-
-  FParts := TTMSFNCListBox.Create(Self);
-  FParts.Parent := FPageHosts[apParts];
-  FLayout.Place(FParts, daClient, 0, 0, 0, 0, 0);
-  FParts.Header.Visible := False;
-  FParts.Look := lkModern;
-  FillParts;
 end;
 
 procedure TForm1.FillParts;
@@ -416,14 +309,14 @@ var
   it: TTMSFNCListBoxItem;
   s, q: string;
 begin
-  q := LowerCase(Trim(FSearch.Text));
-  FParts.BeginUpdate;
+  q := LowerCase(Trim(Search.Text));
+  PartsList.BeginUpdate;
   try
-    FParts.Items.Clear;
+    PartsList.Items.Clear;
     for I := 0 to High(Parts) do
       if (q = '') or (Pos(q, LowerCase(Parts[I])) > 0) then
       begin
-        it := FParts.Items.Add;
+        it := PartsList.Items.Add;
         if Stock[I] = 0 then
           s := '<font color="var(--error)">out of stock</font>'
         else if Stock[I] < 5 then
@@ -433,91 +326,82 @@ begin
         it.Text := Parts[I] + '&nbsp;&nbsp;' + s;
       end;
   finally
-    FParts.EndUpdate;
+    PartsList.EndUpdate;
   end;
 end;
 
 procedure TForm1.ApplySettings;
 var
-  d: TDemoDevice;
-  rowH: Integer;
-  c: Integer;
+  rowH, c: Integer;
 begin
-  for d := Low(TDemoDevice) to High(TDemoDevice) do
-    if FDeviceRadios[d].Checked then
-      FDevice := d;
+  if PhoneRadio.Checked then
+    FDevice := ddPhone
+  else if TabletRadio.Checked then
+    FDevice := ddTablet
+  else
+    FDevice := ddFull;
 
   { the Mobile preset of Quick setup, applied in code }
-  if FPresetCheck.Checked then
-    rowH := FLayout.Size(44)
+  if PresetCheck.Checked then
+    rowH := Px(44)
   else
-    rowH := FLayout.Size(30);
-  FJobs.BeginUpdate;
+    rowH := Px(30);
+  JobsGrid.BeginUpdate;
   try
-    FJobs.DefaultRowHeight := rowH;
-    FJobs.Options.Selection.Mode := gsmSingleRow;
-    FJobs.Options.Sorting.Enabled := True;
-    FJobs.Options.Banding.Enabled := not FPresetCheck.Checked;
-    FJobs.Options.Mouse.TouchScrolling := FPresetCheck.Checked;
-    if FPresetCheck.Checked then
+    JobsGrid.DefaultRowHeight := rowH;
+    JobsGrid.Options.Selection.Mode := gsmSingleRow;
+    JobsGrid.Options.Sorting.Enabled := True;
+    JobsGrid.Options.Banding.Enabled := not PresetCheck.Checked;
+    JobsGrid.Options.Mouse.TouchScrolling := PresetCheck.Checked;
+    if PresetCheck.Checked then
     begin
-      FJobs.Options.Mouse.ClickMargin := FLayout.Size(8);
-      FJobs.Options.Mouse.ColumnSizeMargin := FLayout.Size(12);
-      FJobs.Options.Mouse.RowSizeMargin := FLayout.Size(12);
+      JobsGrid.Options.Mouse.ClickMargin := Px(8);
+      JobsGrid.Options.Mouse.ColumnSizeMargin := Px(12);
+      JobsGrid.Options.Mouse.RowSizeMargin := Px(12);
     end
     else
     begin
-      FJobs.Options.Mouse.ClickMargin := FLayout.Size(2);
-      FJobs.Options.Mouse.ColumnSizeMargin := FLayout.Size(6);
-      FJobs.Options.Mouse.RowSizeMargin := FLayout.Size(6);
+      JobsGrid.Options.Mouse.ClickMargin := Px(2);
+      JobsGrid.Options.Mouse.ColumnSizeMargin := Px(6);
+      JobsGrid.Options.Mouse.RowSizeMargin := Px(6);
     end;
     for c := 0 to High(Priorities) do
-      if FHideCheck.Checked then
-        FJobs.Columns[c].HidePriority := Priorities[c]
+      if HideCheck.Checked then
+        JobsGrid.Columns[c].HidePriority := Priorities[c]
       else
-        FJobs.Columns[c].HidePriority := 0;
-    if FDrillCheck.Checked then
-      FJobs.MasterDetail.DrillDown.Width := FLayout.Size(PhoneWidth)
+        JobsGrid.Columns[c].HidePriority := 0;
+    if DrillCheck.Checked then
+      JobsGrid.MasterDetail.DrillDown.Width := Px(PhoneWidth)
     else
-      FJobs.MasterDetail.DrillDown.Width := 0;
+      JobsGrid.MasterDetail.DrillDown.Width := 0;
   finally
-    FJobs.EndUpdate;
+    JobsGrid.EndUpdate;
   end;
 
-  FTree.NodesAppearance.HeightMode := tnhmFixed;
-  FTree.NodesAppearance.FixedHeight := rowH;
-  FTree.NodesAppearance.ShowLines := not FPresetCheck.Checked;
-  FParts.ItemsAppearance.HeightMode := lihmFixed;
-  FParts.ItemsAppearance.FixedHeight := rowH;
+  Tree.NodesAppearance.HeightMode := tnhmFixed;
+  Tree.NodesAppearance.FixedHeight := rowH;
+  Tree.NodesAppearance.ShowLines := not PresetCheck.Checked;
+  PartsList.ItemsAppearance.HeightMode := lihmFixed;
+  PartsList.ItemsAppearance.FixedHeight := rowH;
 
   LayoutFrame;
-
-  FStatus.Text := 'Make the device narrow: the address, technician and work columns leave the grid, the job and ' +
-    'status columns follow. On a phone a job opens in place of the list (tap it twice); the breadcrumb leads back. ' +
-    'Switch the preset off to compare with desktop rows.';
 end;
 
 procedure TForm1.LayoutFrame;
 var
   w, h, maxW: Integer;
 begin
-  if not Assigned(FFrame) then
+  if not Assigned(PartsList) then
     Exit;
-  maxW := Round(FContent.Width);
-  h := Round(FContent.Height);
+  maxW := Round(DemoContent.Width);
+  h := Round(DemoContent.Height);
   if (FDevice = ddFull) or IsMobilePlatform then
     w := maxW
   else
-    w := FLayout.Size(DeviceWidths[FDevice]);
+    w := Px(DeviceWidths[FDevice]);
   if w > maxW then
     w := maxW;
-  {$IFDEF FMX}
-  FFrame.Align := TAlignLayout.None;
-  FFrame.SetBounds((maxW - w) / 2, 0, w, h);
-  {$ELSE}
-  FFrame.Align := alNone;
-  FFrame.SetBounds((maxW - w) div 2, 0, w, h);
-  {$ENDIF}
+  DeviceFrame.SetBounds((maxW - w) div 2, 0, w, h);
 end;
 
 procedure TForm1.UpdatePath;
@@ -527,11 +411,11 @@ var
   I: Integer;
   s: string;
 begin
-  FPath.BeginUpdate;
+  Path.BeginUpdate;
   try
-    FPath.Items.Clear;
-    FPath.Items.AddItem('Customers');
-    n := FTree.SelectedNode;
+    Path.Items.Clear;
+    Path.Items.AddItem('Customers');
+    n := Tree.SelectedNode;
     SetLength(names, 0);
     while Assigned(n) do
     begin
@@ -541,69 +425,77 @@ begin
       s := StringReplace(StringReplace(s, '<b>', '', [rfReplaceAll]), '</b>', '', [rfReplaceAll]);
       SetLength(names, Length(names) + 1);
       names[High(names)] := s;
-      n := FTree.GetParentNode(n);
+      n := Tree.GetParentNode(n);
     end;
     for I := High(names) downto 0 do
-      FPath.Items.AddItem(names[I]);
+      Path.Items.AddItem(names[I]);
   finally
-    FPath.EndUpdate;
+    Path.EndUpdate;
   end;
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  ApplySettings;
+  if Assigned(PartsList) then
+  begin
+    ApplySettings;
+    ShowLastAction('Device and touch settings applied');
+  end;
 end;
 
-procedure TForm1.PageChanged(Sender: TObject);
+procedure TForm1.PageChange(Sender: TObject);
 var
   pg: TAppPage;
 begin
+  if not Assigned(PartsList) then
+    Exit;
   for pg := Low(TAppPage) to High(TAppPage) do
-    FPageHosts[pg].Visible := Ord(pg) = FPages.ItemIndex;
+    FPageHosts[pg].Visible := Ord(pg) = Pages.ItemIndex;
+  ShowLastAction('Opened ' + Pages.Items[Pages.ItemIndex].Text);
 end;
 
-procedure TForm1.ContentResized(Sender: TObject);
+procedure TForm1.FormResize(Sender: TObject);
 begin
   LayoutFrame;
 end;
 
-procedure TForm1.SearchChanged(Sender: TObject);
+procedure TForm1.SearchChange(Sender: TObject);
 begin
-  FillParts;
+  if Assigned(PartsList) then
+    FillParts;
 end;
 
-procedure TForm1.TreeSelected(Sender: TObject; ANode: TTMSFNCTreeViewVirtualNode);
+procedure TForm1.TreeSelect(Sender: TObject; ANode: TTMSFNCTreeViewVirtualNode);
 begin
   UpdatePath;
 end;
 
-procedure TForm1.PathClicked(Sender: TObject; AIndex: Integer);
+procedure TForm1.PathClick(Sender: TObject; AIndex: Integer);
 begin
+  { the breadcrumb is rebuilt after its click event, not inside it }
   FPathIndex := AIndex;
-  FPathTimer.Enabled := True;
+  PathTimer.Enabled := True;
 end;
 
-procedure TForm1.PathTimer(Sender: TObject);
+procedure TForm1.PathTimerTimer(Sender: TObject);
 var
   n: TTMSFNCTreeViewNode;
-  I, depth, AIndex: Integer;
+  I, depth: Integer;
 begin
-  FPathTimer.Enabled := False;
-  AIndex := FPathIndex;
+  PathTimer.Enabled := False;
   { the segment clicked: 0 is the root, then the region, then the customer }
-  n := FTree.SelectedNode;
-  depth := FPath.Items.Count - 1;
-  for I := depth downto AIndex + 1 do
+  n := Tree.SelectedNode;
+  depth := Path.Items.Count - 1;
+  for I := depth downto FPathIndex + 1 do
     if Assigned(n) then
-      n := FTree.GetParentNode(n);
-  if AIndex = 0 then
+      n := Tree.GetParentNode(n);
+  if FPathIndex = 0 then
   begin
-    FTree.UnSelectAllNodes;
-    FTree.CollapseAll;
+    Tree.UnSelectAllNodes;
+    Tree.CollapseAll;
   end
   else if Assigned(n) then
-    FTree.SelectedNode := n;
+    Tree.SelectedNode := n;
   UpdatePath;
 end;
 

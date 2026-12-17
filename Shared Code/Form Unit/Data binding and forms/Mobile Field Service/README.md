@@ -8,7 +8,7 @@ The Mobile preset of Quick setup applied in code (44 px rows, touch scrolling, f
 
 ## Controls
 
-`TTMSFNCBreadcrumb`, `TTMSFNCDataGrid`, `TTMSFNCEdit`, `TTMSFNCListBox`, `TTMSFNCSegmentedControl`, `TTMSFNCTreeView`
+`TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCBreadcrumb`, `TTMSFNCDataGrid`, `TTMSFNCEdit`, `TTMSFNCListBox`, `TTMSFNCSegmentedControl`, `TTMSFNCTreeView`
 
 ## Same family: Data binding and forms
 
