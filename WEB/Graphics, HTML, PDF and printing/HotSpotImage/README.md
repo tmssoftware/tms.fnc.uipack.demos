@@ -6,7 +6,7 @@ Click Start, then click the country that belongs to the capital you are asked fo
 
 ## Controls
 
-`TTMSFNCHotSpotImage`, `TTMSFNCButton`, `TTMSFNCHotSpotImageEditor`
+`TTMSFNCHotSpotImage`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCHotSpotImageEditor`
 
 ## Same family: Graphics, HTML, PDF and printing
 
