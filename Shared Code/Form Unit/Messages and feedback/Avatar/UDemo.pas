@@ -10,32 +10,24 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCAvatar, VCL.TMSFNCDataTools,
-  VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  VCL.TMSFNCRadioButton, VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel, VCL.TMSFNCAvatar,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCAvatar, FMX.TMSFNCDataTools,
-  FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Forms, FMX.Controls,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  FMX.TMSFNCRadioButton, FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel, FMX.TMSFNCAvatar,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
-  WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCAvatar, WEBLib.TMSFNCDataTools,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel,
+  WEBLib.TMSFNCAvatar,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   TPerson = record
@@ -46,43 +38,72 @@ type
     Status: TTMSFNCAvatarStatus;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    PresenceCaption: TTMSFNCHTMLText;
+    StatusRadio0: TTMSFNCRadioButton;
+    StatusRadio1: TTMSFNCRadioButton;
+    StatusRadio2: TTMSFNCRadioButton;
+    StatusRadio3: TTMSFNCRadioButton;
+    StatusRadio4: TTMSFNCRadioButton;
+    PresenceNote: TTMSFNCHTMLText;
+    TeamBar: TTMSFNCPanel;
+    CompanyText: TTMSFNCHTMLText;
+    TeamAvatar: TTMSFNCAvatar;
+    ProfilePanel: TTMSFNCPanel;
+    ProfileAvatar: TTMSFNCAvatar;
+    ProfileName: TTMSFNCHTMLText;
+    ProfileTitle: TTMSFNCHTMLText;
+    ProfileDept: TTMSFNCHTMLText;
+    ProfileEmail: TTMSFNCHTMLText;
+    PeopleFlow: TTMSFNCFlowPanel;
+    PersonCard0: TTMSFNCCardPanel;
+    PersonAvatar0: TTMSFNCAvatar;
+    PersonCard1: TTMSFNCCardPanel;
+    PersonAvatar1: TTMSFNCAvatar;
+    PersonCard2: TTMSFNCCardPanel;
+    PersonAvatar2: TTMSFNCAvatar;
+    PersonCard3: TTMSFNCCardPanel;
+    PersonAvatar3: TTMSFNCAvatar;
+    PersonCard4: TTMSFNCCardPanel;
+    PersonAvatar4: TTMSFNCAvatar;
+    PersonCard5: TTMSFNCCardPanel;
+    PersonAvatar5: TTMSFNCAvatar;
+    PersonCard6: TTMSFNCCardPanel;
+    PersonAvatar6: TTMSFNCAvatar;
+    PersonCard7: TTMSFNCCardPanel;
+    PersonAvatar7: TTMSFNCAvatar;
+    PersonCard8: TTMSFNCCardPanel;
+    PersonAvatar8: TTMSFNCAvatar;
+    procedure CardClick(Sender: TObject);
+    procedure StatusChange(Sender: TObject);
+  protected
+    procedure DoShow; override;
   private
-    FLayout: TDemoLayout;
-    FContent: TTMSFNCPanel;
-    FToolbar: TTMSFNCPanel;
-    FCompanyLabel: TTMSFNCHTMLText;
-    FTeamAvatar: TTMSFNCAvatar;
     FCards: array[0..8] of TTMSFNCCardPanel;
     FAvatars: array[0..8] of TTMSFNCAvatar;
-    FSelected: Integer;
-    FDetailPanel: TTMSFNCPanel;
-    FDetailAvatar: TTMSFNCAvatar;
-    FDetailName: TTMSFNCHTMLText;
-    FDetailTitle: TTMSFNCHTMLText;
-    FDetailDept: TTMSFNCHTMLText;
-    FDetailEmail: TTMSFNCHTMLText;
     FStatusRadios: array[0..4] of TTMSFNCRadioButton;
-    procedure CreateToolbar;
-    procedure CreateCards;
-    procedure CreateDetail;
+    FSelected: Integer;
+    procedure CollectControls;
     procedure SelectPerson(AIndex: Integer);
-    procedure CardClick(Sender: TObject);
-    procedure StatusChanged(Sender: TObject);
-  public
   end;
 
 var
   Form1: TForm1;
 
+implementation
+
+{$IFDEF FMX}
+{$R *.fmx}
+{$ENDIF}
+{$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
+{$IFDEF WEBLIB}
+{$R *.dfm}
+{$ENDIF}
+
 const
-  { accent per department: Design = purple, Engineering = steelblue, Product = darkgreen }
+  { accent per department: Design = purple, Engineering = steelblue, Product = green }
   DeptAccent: array[0..2] of TTMSFNCGraphicsColor = (gcMediumorchid, gcSteelblue, gcMediumseagreen);
 
   People: array[0..8] of TPerson = (
@@ -110,175 +131,51 @@ const
   StatusValues: array[0..4] of TTMSFNCAvatarStatus = (
     avstOnline, avstAway, avstBusy, avstDoNotDisturb, avstOffline);
 
-implementation
-
-{$IFDEF FMX}
-{$R *.fmx}
-{$ENDIF}
-{$IFDEF VCL}
-{$R *.dfm}
-{$ENDIF}
-{$IFDEF WEBLIB}
-{$R *.dfm}
-{$ENDIF}
-
-procedure TForm1.FormCreate(Sender: TObject);
+{ the cards and their avatars of the form file, by index }
+procedure TForm1.CollectControls;
 begin
-  FLayout := TDemoLayout.Create(Self);
+  FCards[0] := PersonCard0;
+  FAvatars[0] := PersonAvatar0;
+  FCards[1] := PersonCard1;
+  FAvatars[1] := PersonAvatar1;
+  FCards[2] := PersonCard2;
+  FAvatars[2] := PersonAvatar2;
+  FCards[3] := PersonCard3;
+  FAvatars[3] := PersonAvatar3;
+  FCards[4] := PersonCard4;
+  FAvatars[4] := PersonAvatar4;
+  FCards[5] := PersonCard5;
+  FAvatars[5] := PersonAvatar5;
+  FCards[6] := PersonCard6;
+  FAvatars[6] := PersonAvatar6;
+  FCards[7] := PersonCard7;
+  FAvatars[7] := PersonAvatar7;
+  FCards[8] := PersonCard8;
+  FAvatars[8] := PersonAvatar8;
+  FStatusRadios[0] := StatusRadio0;
+  FStatusRadios[1] := StatusRadio1;
+  FStatusRadios[2] := StatusRadio2;
+  FStatusRadios[3] := StatusRadio3;
+  FStatusRadios[4] := StatusRadio4;
+end;
+
+procedure TForm1.DoShow;
+var
+  I: Integer;
+begin
+  inherited;
+  CollectControls;
+  for I := 0 to 8 do
+  begin
+    FCards[I].Header.Text := People[I].Name;
+    FCards[I].Header.Description := People[I].Title;
+    FCards[I].Appearance.AccentColor := DeptAccent[I div 3];
+    FAvatars[I].Text := People[I].Name;
+    FAvatars[I].Status := People[I].Status;
+    TeamAvatar.Items.AddAvatar(People[I].Name, People[I].Status);
+  end;
   FSelected := -1;
-  FContent := FLayout.AddContentPanel(Self);
-  CreateToolbar;
-  CreateDetail;
-  CreateCards;
   SelectPerson(0);
-end;
-
-procedure TForm1.CreateToolbar;
-var
-  I: Integer;
-begin
-  FToolbar := FLayout.AddPanel(FContent, daTop, 64, 0, 0, 0, 1);
-  FToolbar.Fill.Kind := gfkSolid;
-  FToolbar.Stroke.Kind := gskNone;
-
-  FCompanyLabel := TTMSFNCHTMLText.Create(Self);
-  FCompanyLabel.Parent := FToolbar;
-  FLayout.Place(FCompanyLabel, daLeft, 180, 16, 0, 0, 0);
-  FCompanyLabel.Text := '<b>Artisan Labs</b>';
-  FCompanyLabel.VerticalTextAlign := gtaCenter;
-  FCompanyLabel.HorizontalTextAlign := gtaLeading;
-  {$IFDEF FMX}
-  FCompanyLabel.Font.Size := 15;
-  {$ELSE}
-  FCompanyLabel.Font.Height := -FLayout.Size(15);
-  {$ENDIF}
-
-  FTeamAvatar := TTMSFNCAvatar.Create(Self);
-  FTeamAvatar.Parent := FToolbar;
-  FLayout.Place(FTeamAvatar, daLeft, 160, 0, 8, 0, 8);
-  FTeamAvatar.Size := avzSmall;
-  FTeamAvatar.MaxVisible := 5;
-  for I := 0 to 8 do
-    FTeamAvatar.Items.AddAvatar(People[I].Name, People[I].Status);
-end;
-
-procedure TForm1.CreateCards;
-var
-  flow: TTMSFNCFlowPanel;
-  card: TTMSFNCCardPanel;
-  av: TTMSFNCAvatar;
-  cards: TTMSFNCPanel;
-  I: Integer;
-begin
-  cards := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-  cards.Fill.Kind := gfkNone;
-  cards.Stroke.Kind := gskNone;
-
-  flow := TTMSFNCFlowPanel.Create(Self);
-  flow.Parent := cards;
-  FLayout.Place(flow, daClient, 0, 0, 0, 0, 0);
-  flow.HorizontalGap := FLayout.Size(16);
-  flow.VerticalGap := FLayout.Size(16);
-  flow.ContentPadding.Rect := RectF(FLayout.Size(16), FLayout.Size(16),
-    FLayout.Size(16), FLayout.Size(16));
-
-  for I := 0 to 8 do
-  begin
-    card := TTMSFNCCardPanel.Create(Self);
-    card.Parent := flow;
-    card.Width := FLayout.Size(160);
-    card.Height := FLayout.Size(140);
-    card.AllowClick := True;
-    card.Header.Text := People[I].Name;
-    card.Header.Description := People[I].Title;
-    card.Header.Height := FLayout.Size(52);
-    card.Header.ShowDivider := True;
-    card.Appearance.AccentPosition := capLeft;
-    card.Appearance.AccentColor := DeptAccent[I div 3];
-    card.Tag := I;
-    card.OnClick := {$IFDEF WEBLIB}@{$ENDIF}CardClick;
-
-    av := TTMSFNCAvatar.Create(Self);
-    av.Parent := card;
-    av.Size := avzLarge;
-    av.Text := People[I].Name;
-    av.Status := People[I].Status;
-    {$IFDEF FMX}
-    av.Position.X := (FLayout.Size(160) - 56) / 2;
-    { in the body of the card, under the header with the name }
-    av.Position.Y := FLayout.Size(52) + (FLayout.Size(88) - 56) / 2;
-    {$ELSE}
-    av.Left := (FLayout.Size(160) - FLayout.Size(56)) div 2;
-    { in the body of the card, under the header with the name }
-    av.Top := FLayout.Size(52) + (FLayout.Size(88) - FLayout.Size(56)) div 2;
-    {$ENDIF}
-    av.Width := FLayout.Size(56);
-    av.Height := FLayout.Size(56);
-
-    FCards[I] := card;
-    FAvatars[I] := av;
-  end;
-end;
-
-procedure TForm1.CreateDetail;
-var
-  I: Integer;
-begin
-  FDetailPanel := FLayout.AddPanel(FContent, daRight, 280, 0, 0, 0, 0);
-  FDetailPanel.Stroke.Kind := gskSolid;
-
-  FDetailAvatar := TTMSFNCAvatar.Create(Self);
-  FDetailAvatar.Parent := FDetailPanel;
-  FDetailAvatar.Size := avzExtraLarge;
-  {$IFDEF FMX}
-  FDetailAvatar.Align := TAlignLayout.None;
-  FDetailAvatar.Position.X := (FLayout.Size(280) - 72) / 2;
-  FDetailAvatar.Position.Y := FLayout.Size(24);
-  {$ELSE}
-  FDetailAvatar.Left := (FLayout.Size(280) - FLayout.Size(72)) div 2;
-  FDetailAvatar.Top := FLayout.Size(24);
-  {$ENDIF}
-  FDetailAvatar.Width := FLayout.Size(72);
-  FDetailAvatar.Height := FLayout.Size(96);
-
-  FDetailName := TTMSFNCHTMLText.Create(Self);
-  FDetailName.Parent := FDetailPanel;
-  FLayout.Place(FDetailName, daTop, 32, 16, 136, 16, 2);
-  FDetailName.HorizontalTextAlign := gtaCenter;
-  FDetailName.VerticalTextAlign := gtaCenter;
-  {$IFDEF FMX}
-  FDetailName.Font.Style := [TFontStyle.fsBold];
-  FDetailName.Font.Size := 14;
-  {$ELSE}
-  FDetailName.Font.Style := [fsBold];
-  FDetailName.Font.Height := -FLayout.Size(14);
-  {$ENDIF}
-
-  FDetailTitle := TTMSFNCHTMLText.Create(Self);
-  FDetailTitle.Parent := FDetailPanel;
-  FLayout.Place(FDetailTitle, daTop, 24, 16, 2, 16, 2);
-  FDetailTitle.HorizontalTextAlign := gtaCenter;
-  FDetailTitle.TextRole := gtrSecondary;
-
-  FDetailDept := TTMSFNCHTMLText.Create(Self);
-  FDetailDept.Parent := FDetailPanel;
-  FLayout.Place(FDetailDept, daTop, 24, 16, 2, 16, 8);
-  FDetailDept.HorizontalTextAlign := gtaCenter;
-  FDetailDept.TextRole := gtrTertiary;
-
-  FDetailEmail := TTMSFNCHTMLText.Create(Self);
-  FDetailEmail.Parent := FDetailPanel;
-  FLayout.Place(FDetailEmail, daTop, 24, 16, 0, 16, 16);
-  FDetailEmail.HorizontalTextAlign := gtaCenter;
-  FDetailEmail.TextRole := gtrSecondary;
-
-  FLayout.AddCaption(FDetailPanel, 'Presence', 4);
-  for I := 0 to 4 do
-  begin
-    FStatusRadios[I] := FLayout.AddRadio(FDetailPanel, StatusNames[I], 'Status', I = 0,
-      {$IFDEF WEBLIB}@{$ENDIF}StatusChanged);
-    FStatusRadios[I].Tag := I;
-  end;
 end;
 
 procedure TForm1.SelectPerson(AIndex: Integer);
@@ -288,18 +185,18 @@ begin
   if (AIndex < 0) or (AIndex > 8) then
     Exit;
 
-  { highlight selected card; remove highlight from others }
+  { highlight the selected card: its accent moves to the top }
   if FSelected >= 0 then
     FCards[FSelected].Appearance.AccentPosition := capLeft;
   FSelected := AIndex;
   FCards[FSelected].Appearance.AccentPosition := capTop;
 
-  FDetailAvatar.Text := People[AIndex].Name;
-  FDetailAvatar.Status := People[AIndex].Status;
-  FDetailName.Text := People[AIndex].Name;
-  FDetailTitle.Text := People[AIndex].Title;
-  FDetailDept.Text := People[AIndex].Dept;
-  FDetailEmail.Text := People[AIndex].Email;
+  ProfileAvatar.Text := People[AIndex].Name;
+  ProfileAvatar.Status := People[AIndex].Status;
+  ProfileName.Text := '<b>' + People[AIndex].Name + '</b>';
+  ProfileTitle.Text := People[AIndex].Title;
+  ProfileDept.Text := People[AIndex].Dept;
+  ProfileEmail.Text := People[AIndex].Email;
 
   for I := 0 to 4 do
     FStatusRadios[I].Checked := StatusValues[I] = People[AIndex].Status;
@@ -308,9 +205,10 @@ end;
 procedure TForm1.CardClick(Sender: TObject);
 begin
   SelectPerson((Sender as TTMSFNCCardPanel).Tag);
+  ShowLastAction('Selected: ' + People[FSelected].Name);
 end;
 
-procedure TForm1.StatusChanged(Sender: TObject);
+procedure TForm1.StatusChange(Sender: TObject);
 var
   newStatus: TTMSFNCAvatarStatus;
   I: Integer;
@@ -321,13 +219,15 @@ begin
     Exit;
 
   newStatus := StatusValues[(Sender as TTMSFNCRadioButton).Tag];
+  { the people list keeps the status, so a later selection shows it again }
   FAvatars[FSelected].Status := newStatus;
-  FDetailAvatar.Status := newStatus;
+  ProfileAvatar.Status := newStatus;
 
   { update the team group avatar member status }
-  for I := 0 to FTeamAvatar.Items.Count - 1 do
-    if FTeamAvatar.Items[I].Text = People[FSelected].Name then
-      FTeamAvatar.Items[I].Status := newStatus;
+  for I := 0 to TeamAvatar.Items.Count - 1 do
+    if TeamAvatar.Items[I].Text = People[FSelected].Name then
+      TeamAvatar.Items[I].Status := newStatus;
+  ShowLastAction(People[FSelected].Name + ': ' + StatusNames[(Sender as TTMSFNCRadioButton).Tag]);
 end;
 
 end.

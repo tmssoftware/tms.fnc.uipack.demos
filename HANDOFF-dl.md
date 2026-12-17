@@ -15,7 +15,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 | ListView | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | Repeater | done | ok / ok / ok | 24 windows, 0 clipped (About-pane "Also see" line only, see Findings) |
 | TreeView Database | done | ok / ok / ok | 24 windows, 0 clipped (VCL ellipsis / tab text see Findings) |
-| Avatar | open | | |
+| Avatar | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion only) |
 | Skeleton | open | | |
 | Toast | open | | |
 | HTML in the UI | open | | |
