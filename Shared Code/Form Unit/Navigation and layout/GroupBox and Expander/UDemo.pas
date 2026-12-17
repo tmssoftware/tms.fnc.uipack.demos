@@ -2,71 +2,82 @@
 
 { TMS FNC UI Pack - GroupBox and Expander
 
-  Settings grouped in group boxes: the card style with a caption and a description, the classic frame and a
-  plain header. A caption check box switches a whole group on or off and disables its content. Collapsible
-  groups fold their content away; groups with the same GroupName form an accordion where opening one closes
-  the others. }
+  Group boxes in three styles (card, frame, header only), with a caption check box that can disable the content, and
+  collapsible groups that work as an accordion: one group open at a time. The settings change every group on the
+  page. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCGroupBox, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCGroupBox,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCGroupBox, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCGroupBox,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCGroupBox, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCGroupBox,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FStyleRadios: array[TTMSFNCGroupBoxStyle] of TTMSFNCRadioButton;
-    FLeftChevronCheck: TTMSFNCCheckBox;
-    FAnimateCheck: TTMSFNCCheckBox;
-    FAccordionCheck: TTMSFNCCheckBox;
-    FDisableCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FGroups: array of TTMSFNCGroupBox;
-    FAccordion: array[0..2] of TTMSFNCGroupBox;
-    function AddGroup(AParent: TDemoParent; const ACaption, ADescription: string; AHeight: Integer): TTMSFNCGroupBox;
-    procedure FillGroup(AGroup: TTMSFNCGroupBox; const AOptions: array of string);
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    StyleCaption: TTMSFNCHTMLText;
+    CardRadio: TTMSFNCRadioButton;
+    FrameRadio: TTMSFNCRadioButton;
+    HeaderRadio: TTMSFNCRadioButton;
+    CheckCaption: TTMSFNCHTMLText;
+    DisableCheck: TTMSFNCCheckBox;
+    ExpanderCaption: TTMSFNCHTMLText;
+    AccordionCheck: TTMSFNCCheckBox;
+    ChevronCheck: TTMSFNCCheckBox;
+    AnimateCheck: TTMSFNCCheckBox;
+    ExpandButton: TTMSFNCButton;
+    CollapseButton: TTMSFNCButton;
+    LeftColumn: TTMSFNCPanel;
+    GroupsCaption: TTMSFNCHTMLText;
+    NotificationsGroup: TTMSFNCGroupBox;
+    MailCheck: TTMSFNCCheckBox;
+    SummaryCheck: TTMSFNCCheckBox;
+    MentionsCheck: TTMSFNCCheckBox;
+    SyncGroup: TTMSFNCGroupBox;
+    PhotosCheck: TTMSFNCCheckBox;
+    DocumentsCheck: TTMSFNCCheckBox;
+    AppearanceGroup: TTMSFNCGroupBox;
+    CompactCheck: TTMSFNCCheckBox;
+    IconsCheck: TTMSFNCCheckBox;
+    RightColumn: TTMSFNCPanel;
+    ExpandersCaption: TTMSFNCHTMLText;
+    AccountGroup: TTMSFNCGroupBox;
+    AccountOne: TTMSFNCCheckBox;
+    AccountTwo: TTMSFNCCheckBox;
+    AccountThree: TTMSFNCCheckBox;
+    PrivacyGroup: TTMSFNCGroupBox;
+    PrivacyOne: TTMSFNCCheckBox;
+    PrivacyTwo: TTMSFNCCheckBox;
+    PrivacyThree: TTMSFNCCheckBox;
+    AdvancedGroup: TTMSFNCGroupBox;
+    AdvancedOne: TTMSFNCCheckBox;
+    AdvancedTwo: TTMSFNCCheckBox;
+    AdvancedThree: TTMSFNCCheckBox;
+    procedure SettingChange(Sender: TObject);
     procedure GroupCheckChanged(Sender: TObject);
     procedure GroupToggled(Sender: TObject);
-    procedure OptionChanged(Sender: TObject);
+    procedure OptionChange(Sender: TObject);
     procedure ExpandAllClick(Sender: TObject);
     procedure CollapseAllClick(Sender: TObject);
-  public
+  private
+    procedure ApplyGroup(AGroup: TTMSFNCGroupBox);
+    procedure ForEachAccordionGroup(AExpand: Boolean);
   end;
 
 var
@@ -84,131 +95,43 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
-begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-end;
-
-procedure TForm1.CreateSettings;
 const
-  StyleNames: array[TTMSFNCGroupBoxStyle] of string = ('Card', 'Frame', 'Header only');
-var
-  st: TTMSFNCGroupBoxStyle;
+  { the group that every accordion group belongs to while the accordion is on }
+  AccordionName = 'Settings';
+
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Style');
-  for st := Low(TTMSFNCGroupBoxStyle) to High(TTMSFNCGroupBoxStyle) do
-    FStyleRadios[st] := FLayout.AddRadio(FSettings, StyleNames[st], 'Style', st = gbsCard, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Check box');
-  FDisableCheck := FLayout.AddCheck(FSettings, 'Unchecked disables the content', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Expander');
-  FAccordionCheck := FLayout.AddCheck(FSettings, 'Accordion: one group open at a time', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLeftChevronCheck := FLayout.AddCheck(FSettings, 'Chevron on the left', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FAnimateCheck := FLayout.AddCheck(FSettings, 'Animate', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Expand all', {$IFDEF WEBLIB}@{$ENDIF}ExpandAllClick);
-  FLayout.AddButton(FSettings, 'Collapse all', {$IFDEF WEBLIB}@{$ENDIF}CollapseAllClick);
-
-  FLayout.AddCaption(FSettings, 'State');
-  FStatus := FLayout.AddText(FSettings, 'Click a header or a caption check box.', 100);
+  if csLoading in ComponentState then
+    Exit;
+  ApplyGroup(NotificationsGroup);
+  ApplyGroup(SyncGroup);
+  ApplyGroup(AppearanceGroup);
+  ApplyGroup(AccountGroup);
+  ApplyGroup(PrivacyGroup);
+  ApplyGroup(AdvancedGroup);
 end;
 
-function TForm1.AddGroup(AParent: TDemoParent; const ACaption, ADescription: string; AHeight: Integer): TTMSFNCGroupBox;
+procedure TForm1.ApplyGroup(AGroup: TTMSFNCGroupBox);
 begin
-  Result := TTMSFNCGroupBox.Create(Self);
-  Result.Parent := AParent;
-  FLayout.Place(Result, daTop, AHeight, 0, 0, 0, 12);
-  Result.Text := ACaption;
-  Result.Description := ADescription;
-  Result.OnCheckChanged := {$IFDEF WEBLIB}@{$ENDIF}GroupCheckChanged;
-  Result.OnAfterCollapse := {$IFDEF WEBLIB}@{$ENDIF}GroupToggled;
-  Result.OnAfterExpand := {$IFDEF WEBLIB}@{$ENDIF}GroupToggled;
-  SetLength(FGroups, Length(FGroups) + 1);
-  FGroups[High(FGroups)] := Result;
-end;
-
-procedure TForm1.FillGroup(AGroup: TTMSFNCGroupBox; const AOptions: array of string);
-var
-  I: Integer;
-begin
-  for I := 0 to High(AOptions) do
-    FLayout.AddCheck(AGroup, AOptions[I], I mod 2 = 0, {$IFDEF WEBLIB}@{$ENDIF}OptionChanged);
-end;
-
-procedure TForm1.CreateContent;
-var
-  left, right: TTMSFNCPanel;
-  g: TTMSFNCGroupBox;
-  I: Integer;
-const
-  Sections: array[0..2] of string = ('Account', 'Privacy', 'Advanced');
-  Details: array[0..2] of string = ('Name, e-mail and password', 'What others can see', 'For experienced users');
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  { the left column: group boxes with a caption check box }
-  left := FLayout.AddPanel(FContent, daLeft, 360, 0, 0, 16, 0);
-  left.Fill.Kind := gfkNone;
-  left.Stroke.Kind := gskNone;
-  FLayout.AddCaption(left, 'Group boxes', 8);
-  g := AddGroup(left, 'Notifications', 'How you want to be told about activity', 180);
-  g.ShowCheckBox := True;
-  FillGroup(g, ['Mail on every comment', 'Daily summary', 'Mentions only']);
-  g := AddGroup(left, 'Synchronisation', 'Keep this device up to date', 148);
-  g.ShowCheckBox := True;
-  g.Checked := False;
-  FillGroup(g, ['Photos', 'Documents']);
-  g := AddGroup(left, 'Appearance', '', 112);
-  FillGroup(g, ['Compact rows', 'Show icons']);
-
-  { the right column: an accordion of collapsible groups }
-  right := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-  right.Fill.Kind := gfkNone;
-  right.Stroke.Kind := gskNone;
-  FLayout.AddCaption(right, 'Expanders', 8);
-  for I := 0 to 2 do
-  begin
-    FAccordion[I] := AddGroup(right, Sections[I], Details[I], 150);
-    FAccordion[I].Collapsible := True;
-    FAccordion[I].Collapsed := I > 0;
-    FillGroup(FAccordion[I], ['Option one of ' + Sections[I], 'Option two', 'Option three']);
-  end;
-end;
-
-procedure TForm1.ApplySettings;
-var
-  I: Integer;
-  st: TTMSFNCGroupBoxStyle;
-begin
-  for I := 0 to High(FGroups) do
-  begin
-    FGroups[I].BeginUpdate;
-    for st := Low(TTMSFNCGroupBoxStyle) to High(TTMSFNCGroupBoxStyle) do
-      if FStyleRadios[st].Checked then
-        FGroups[I].Style := st;
-    FGroups[I].CheckBoxDisablesContent := FDisableCheck.Checked;
-    FGroups[I].Animate := FAnimateCheck.Checked;
-    if FLeftChevronCheck.Checked then
-      FGroups[I].ChevronPosition := gbcpLeft
+  AGroup.BeginUpdate;
+  if FrameRadio.Checked then
+    AGroup.Style := gbsFrame
+  else if HeaderRadio.Checked then
+    AGroup.Style := gbsHeader
+  else
+    AGroup.Style := gbsCard;
+  AGroup.CheckBoxDisablesContent := DisableCheck.Checked;
+  AGroup.Animate := AnimateCheck.Checked;
+  if ChevronCheck.Checked then
+    AGroup.ChevronPosition := gbcpLeft
+  else
+    AGroup.ChevronPosition := gbcpRight;
+  if AGroup.Collapsible then
+    if AccordionCheck.Checked then
+      AGroup.GroupName := AccordionName
     else
-      FGroups[I].ChevronPosition := gbcpRight;
-    FGroups[I].EndUpdate;
-  end;
-  for I := 0 to 2 do
-    if FAccordionCheck.Checked then
-      FAccordion[I].GroupName := 'Settings'
-    else
-      FAccordion[I].GroupName := '';
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+      AGroup.GroupName := '';
+  AGroup.EndUpdate;
 end;
 
 procedure TForm1.GroupCheckChanged(Sender: TObject);
@@ -217,9 +140,9 @@ var
 begin
   g := TTMSFNCGroupBox(Sender);
   if g.Checked then
-    FStatus.Text := '<b>' + g.Text + '</b> switched on'
+    ShowLastAction(g.Text + ' switched on')
   else
-    FStatus.Text := '<b>' + g.Text + '</b> switched off';
+    ShowLastAction(g.Text + ' switched off');
 end;
 
 procedure TForm1.GroupToggled(Sender: TObject);
@@ -228,32 +151,41 @@ var
 begin
   g := TTMSFNCGroupBox(Sender);
   if g.Collapsed then
-    FStatus.Text := '<b>' + g.Text + '</b> collapsed'
+    ShowLastAction(g.Text + ' collapsed')
   else
-    FStatus.Text := '<b>' + g.Text + '</b> expanded';
+    ShowLastAction(g.Text + ' expanded');
 end;
 
-procedure TForm1.OptionChanged(Sender: TObject);
+procedure TForm1.OptionChange(Sender: TObject);
 begin
-  FStatus.Text := '<b>' + TTMSFNCCheckBox(Sender).Text + '</b> changed';
+  ShowLastAction(TTMSFNCCheckBox(Sender).Text + ' changed');
+end;
+
+procedure TForm1.ForEachAccordionGroup(AExpand: Boolean);
+var
+  groups: array[0..2] of TTMSFNCGroupBox;
+  I: Integer;
+begin
+  groups[0] := AccountGroup;
+  groups[1] := PrivacyGroup;
+  groups[2] := AdvancedGroup;
+  for I := 0 to High(groups) do
+    if AExpand then
+      groups[I].Expand(AnimateCheck.Checked)
+    else
+      groups[I].Collapse(AnimateCheck.Checked);
 end;
 
 procedure TForm1.ExpandAllClick(Sender: TObject);
-var
-  I: Integer;
 begin
   { an accordion keeps one group open: switch it off to open every group }
-  FAccordionCheck.Checked := False;
-  for I := 0 to 2 do
-    FAccordion[I].Expand(FAnimateCheck.Checked);
+  AccordionCheck.Checked := False;
+  ForEachAccordionGroup(True);
 end;
 
 procedure TForm1.CollapseAllClick(Sender: TObject);
-var
-  I: Integer;
 begin
-  for I := 0 to 2 do
-    FAccordion[I].Collapse(FAnimateCheck.Checked);
+  ForEachAccordionGroup(False);
 end;
 
 end.

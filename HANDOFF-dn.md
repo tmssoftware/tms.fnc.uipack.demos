@@ -22,7 +22,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | Breadcrumb | done | this commit | ok / ok / ok | 24 windows, 0 clipped |
 | CardPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | Divider | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| GroupBox and Expander | open | | | |
+| GroupBox and Expander | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | HeaderControl | open | | | |
 | MenuBar | open | | | |
 | PageSlider | open | | | |
@@ -64,3 +64,9 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
   the harness).
 - `git show HEAD:<file>` gives LF for a file that is CRLF in the working tree (autocrlf): compare and rewrite with
   the line ends normalised.
+
+## Tools for the next demo (lane DN, scratchpad `.../scratchpad/dn`, not kept)
+
+`gl.py` (FMX text helpers), `proj.py <demo>` (dpr + dproj edits, all three frameworks), `readme.py <demo> <extra controls>`,
+`install.sh <demo> <pas>`; clip check needs `probe/DFClip.pas` beside `clip.py` (copy of the DF HANDOFF-tools in `.../scratchpad/clipt`).
+Pattern per demo: generator script -> UDemo.fmx -> `fmx2dfm.py` (dfm and `--floats`) -> install -> compile -> clip -> commit.

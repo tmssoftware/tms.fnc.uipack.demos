@@ -6,7 +6,7 @@ Card, frame and header styles, a caption check box that disables the content, an
 
 ## Controls
 
-`TTMSFNCGroupBox`
+`TTMSFNCGroupBox`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 
