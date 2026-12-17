@@ -1,72 +1,164 @@
-object Form130: TForm130
-  Left = 0
-  Top = 0
-  Caption = 'TMS FNC UI Pack - ObjectInspector'
-  ClientHeight = 720
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Object Inspector'
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1000.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Object Inspector'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Pick a control: the inspector shows its properties and edits them live'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object InspectCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 776.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ObjectInspector'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 776.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Pick a control: the inspector shows its properties and edits them live'
+      Text = '<b>Inspect</b>'
+    end
+    object ControlCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Button'
+        'HTML text'
+        'List box'
+        'Image'
+        'Tree view'
+        'Planner')
+      ItemIndex = 4
+      OnChange = ControlComboChange
+    end
+    object InspectNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 70.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 94.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Change a value in the inspector: the control on the left follows at once. The image shows a random picture each time it is picked.'
     end
   end
-  object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
+  inherited DemoContent: TTMSFNCPanel
+    object Inspector: TTMSFNCObjectInspector
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 408.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 600.000000000000000000
+      Size.PlatformDefault = False
+      Interaction.MouseEditMode = tmemSingleClick
+      Interaction.ColumnSizing = True
+      Interaction.ColumnAutoSizeOnDblClick = True
+    end
+    object Preview: TTMSFNCPanel
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 384.000000000000000000
+      Size.Height = 600.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object PreviewButton: TTMSFNCButton
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Hello World'
+      end
+      object PreviewText: TTMSFNCHTMLText
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Hello <b>World</b>'
+      end
+      object PreviewList: TTMSFNCListBox
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 240.000000000000000000
+        Size.PlatformDefault = False
+        Items = <
+          item
+            Text = 'BMW'
+          end
+          item
+            Text = 'Audi'
+          end
+          item
+            Text = 'Mercedes'
+          end>
+      end
+      object PreviewImage: TTMSFNCImage
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 320.000000000000000000
+        Size.Height = 240.000000000000000000
+        Size.PlatformDefault = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+      end
+      object PreviewTree: TTMSFNCTreeView
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 360.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object PreviewPlanner: TTMSFNCPlanner
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 340.000000000000000000
+        Size.Height = 400.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+  end
+  object Pictures: TTMSFNCBitmapContainer
     Size.Width = 26.000000000000000000
     Size.Height = 26.000000000000000000
     Size.PlatformDefault = False
@@ -1024,135 +1116,5 @@ object Form130: TForm130
         Name = 'Apple Pie'
         Tag = 0
       end>
-  end
-  object TMSFNCObjectInspector1: TTMSFNCObjectInspector
-    Align = Left
-    Margins.Left = 16.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 0.000000000000000000
-    Margins.Bottom = 16.000000000000000000
-    Position.X = 5.000000000000000000
-    Position.Y = 32.000000000000000000
-    Size.Width = 360.000000000000000000
-    Size.Height = 602.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 1
-    Groups = <>
-    GroupsAppearance.TopSize = 50.000000000000000000
-    GroupsAppearance.BottomSize = 50.000000000000000000
-    Columns = <
-      item
-        Name = 'Column0'
-        Text = 'Name'
-        Width = 150.000000000000000000
-        Fill.Color = claNull
-        Stroke.Color = claDarkgray
-        Font.Name = 'Segoe UI'
-        TopFill.Kind = gfkNone
-        TopStroke.Color = claDarkgray
-        TopFont.Name = 'Segoe UI'
-        BottomFill.Kind = gfkNone
-        BottomStroke.Color = claDarkgray
-        BottomFont.Name = 'Segoe UI'
-      end
-      item
-        CustomEditor = True
-        Name = 'Column1'
-        Text = 'Value'
-        Width = 150.000000000000000000
-        Fill.Color = claNull
-        Stroke.Color = claDarkgray
-        Font.Name = 'Segoe UI'
-        TopFill.Kind = gfkNone
-        TopStroke.Color = claDarkgray
-        TopFont.Name = 'Segoe UI'
-        BottomFill.Kind = gfkNone
-        BottomStroke.Color = claDarkgray
-        BottomFont.Name = 'Segoe UI'
-      end>
-    Nodes = <>
-    ColumnsAppearance.StretchColumn = 1
-    ColumnsAppearance.StretchAll = False
-    ColumnsAppearance.TopSize = 25.000000000000000000
-    ColumnsAppearance.BottomSize = 25.000000000000000000
-    NodesAppearance.ExpandWidth = 15.000000000000000000
-    NodesAppearance.ExpandHeight = 15.000000000000000000
-    NodesAppearance.LevelIndent = 20.000000000000000000
-    NodesAppearance.FixedHeight = 25.000000000000000000
-    NodesAppearance.VariableMinimumHeight = 25.000000000000000000
-    NodesAppearance.Stroke.Kind = gskNone
-    NodesAppearance.LineStroke.Kind = gskDot
-    NodesAppearance.DisabledStroke.Kind = gskNone
-    NodesAppearance.ExtendedSelectedStroke.Kind = gskNone
-    NodesAppearance.ExtendedDisabledStroke.Kind = gskNone
-    NodesAppearance.ExpandNodeIcon.PNG = {
-      89504E470D0A1A0A0000000D494844520000000B0000000B0806000000A9AC77
-      26000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
-      004B49444154285363ACAEADFECF402C0029260680D43141F5A0006F3F6F280B
-      1560558C0B90A498054A63588DCCDFBA692B98862B860980004821321F0668E7
-      66AC8AB1390104488841060600EED939BB858B0ECD0000000049454E44AE4260
-      82}
-    NodesAppearance.CollapseNodeIcon.PNG = {
-      89504E470D0A1A0A0000000D494844520000000B0000000B0806000000A9AC77
-      26000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
-      003A49444154285363ACAEADFECF402C0029260680D43141F5100568A798054A
-      8381B79F379485005B376D85B2D014234B600383C48324C420030300D49232D7
-      2010A6750000000049454E44AE426082}
-    NodesAppearance.ExpandNodeIconLarge.PNG = {
-      89504E470D0A1A0A0000000D4948445200000016000000160806000000C4B46C
-      3B000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
-      006849444154484B63ACAEADFECF4003C004A5A90EE02E6E696A010B500A6AEA
-      6AC034CD5C4CB4C1DE7EDE604C2C187817930A460D860316280D0784621E97FC
-      D64D5BA12C08A09F8BD16D8601984B71C9A383D1540107C3D860506A20364580
-      00CD5C3CD4EA3C060600D2401984154F98460000000049454E44AE426082}
-    NodesAppearance.CollapseNodeIconLarge.PNG = {
-      89504E470D0A1A0A0000000D4948445200000016000000160806000000C4B46C
-      3B000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
-      005149444154484B63ACAEADFECF4003C004A5A90EE02E6E696A010B500A6AEA
-      6AC034CD5C3C6A301C8C1A0C072C501A0378FB794359F8C1D64D5BA12C544033
-      178FE63C381835180E869EC143ADCE636000009C2E12F3AF5420C80000000049
-      454E44AE426082}
-    Interaction.MouseEditMode = tmemSingleClick
-    Interaction.ColumnSizing = True
-    Interaction.ColumnAutoSizeOnDblClick = True
-  end
-  object Panel1: TTMSFNCPanel
-    Align = Client
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 16.000000000000000000
-    Margins.Bottom = 16.000000000000000000
-    Size.Width = 685.000000000000000000
-    Size.Height = 602.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 2
-    Header.Visible = False
-    Margins.Left = 16.000000000000000000
-  end
-  object ComboBox1: TTMSFNCComboBox
-    Align = Top
-    Items.Strings = (
-      'TTMSFNCButton'
-      'TTMSFNCHTMLText'
-      'TTMSFNCListBox'
-      'TTMSFNCImage'
-      'TTMSFNCTreeView'
-      'TTMSFNCPlanner')
-    Margins.Left = 16.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 16.000000000000000000
-    Position.X = 5.000000000000000000
-    Position.Y = 5.000000000000000000
-    Size.Width = 990.000000000000000000
-    Size.Height = 32.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 3
-    OnChange = ComboBox1Change
-    Style = csDropDownList
-    Margins.Bottom = 8.000000000000000000
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end

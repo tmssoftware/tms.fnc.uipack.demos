@@ -1,78 +1,164 @@
-object Form130: TForm130
-  Left = 0
-  Top = 0
-  Caption = 'TMS FNC UI Pack - ObjectInspector'
-  ClientHeight = 720
-  ClientWidth = 1100
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -11
-  Font.Name = 'Tahoma'
-  Font.Style = []
-  OldCreateOrder = True
-  Position = poScreenCenter
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Object Inspector'
   OnCreate = FormCreate
-  PixelsPerInch = 96
-  TextHeight = 13
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 1002
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 818
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 778
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ObjectInspector'
-      Font.Name = 'Segoe UI Semibold'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 778
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Pick a control: the inspector shows its properties and edits them live'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Object Inspector'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Pick a control: the inspector shows its properties and edits them live'
+      end
     end
   end
-  object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
+  inherited SettingsPanel: TTMSFNCPanel
+    object InspectCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 12
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Inspect</b>'
+    end
+    object ControlCombo: TTMSFNCComboBox
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 30
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Items.Strings = (
+        'Button'
+        'HTML text'
+        'List box'
+        'Image'
+        'Tree view'
+        'Planner')
+      ItemIndex = 4
+      OnChange = ControlComboChange
+    end
+    object InspectNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 70
+      Width = 232
+      Height = 94
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Change a value in the inspector: the control on the left follows at once. The image shows a random picture each time it is picked.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Inspector: TTMSFNCObjectInspector
+      Align = alRight
+      Left = 408
+      Top = 0
+      Width = 360
+      Height = 600
+      AlignWithMargins = True
+      Margins.Left = 8
+      Margins.Top = 0
+      Margins.Right = 16
+      Margins.Bottom = 16
+      Interaction.MouseEditMode = tmemSingleClick
+      Interaction.ColumnSizing = True
+      Interaction.ColumnAutoSizeOnDblClick = True
+    end
+    object Preview: TTMSFNCPanel
+      Align = alClient
+      Left = 16
+      Top = 0
+      Width = 384
+      Height = 600
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 0
+      Margins.Right = 0
+      Margins.Bottom = 16
+      TabStop = False
+      Header.Visible = False
+      object PreviewButton: TTMSFNCButton
+        Left = 24
+        Top = 24
+        Width = 120
+        Height = 32
+        Text = 'Hello World'
+      end
+      object PreviewText: TTMSFNCHTMLText
+        Left = 24
+        Top = 24
+        Width = 200
+        Height = 32
+        Text = 'Hello <b>World</b>'
+      end
+      object PreviewList: TTMSFNCListBox
+        Left = 24
+        Top = 24
+        Width = 240
+        Height = 240
+        Items = <
+          item
+            Text = 'BMW'
+          end
+          item
+            Text = 'Audi'
+          end
+          item
+            Text = 'Mercedes'
+          end>
+      end
+      object PreviewImage: TTMSFNCImage
+        Left = 24
+        Top = 24
+        Width = 320
+        Height = 240
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+      end
+      object PreviewTree: TTMSFNCTreeView
+        Left = 24
+        Top = 24
+        Width = 300
+        Height = 360
+      end
+      object PreviewPlanner: TTMSFNCPlanner
+        Left = 24
+        Top = 24
+        Width = 340
+        Height = 400
+      end
+    end
+  end
+  object Pictures: TTMSFNCBitmapContainer
     Left = 609
     Top = 431
     Width = 26
@@ -955,192 +1041,5 @@ object Form130: TForm130
         Name = 'Apple pie'
         Tag = 0
       end>
-  end
-  object TMSFNCObjectInspector1: TTMSFNCObjectInspector
-    AlignWithMargins = True
-    Left = 5
-    Top = 31
-    Width = 360
-    Height = 611
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 16
-    Align = alLeft
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    TabOrder = 1
-    Groups = <>
-    GroupsAppearance.TopSize = 50.000000000000000000
-    GroupsAppearance.BottomSize = 50.000000000000000000
-    GroupsAppearance.TopFont.Charset = DEFAULT_CHARSET
-    GroupsAppearance.TopFont.Height = -11
-    GroupsAppearance.TopFont.Style = []
-    GroupsAppearance.BottomFont.Charset = DEFAULT_CHARSET
-    GroupsAppearance.BottomFont.Height = -11
-    GroupsAppearance.BottomFont.Style = []
-    Columns = <
-      item
-        Name = 'Column0'
-        Text = 'Name'
-        Width = 150.000000000000000000
-        Fill.Color = -1
-        Stroke.Color = 11119017
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = []
-        TopFill.Kind = gfkNone
-        TopStroke.Color = 11119017
-        TopFont.Charset = DEFAULT_CHARSET
-        TopFont.Color = clWindowText
-        TopFont.Height = -11
-        TopFont.Name = 'Tahoma'
-        TopFont.Style = []
-        BottomFill.Kind = gfkNone
-        BottomStroke.Color = 11119017
-        BottomFont.Charset = DEFAULT_CHARSET
-        BottomFont.Color = clWindowText
-        BottomFont.Height = -11
-        BottomFont.Name = 'Tahoma'
-        BottomFont.Style = []
-      end
-      item
-        CustomEditor = True
-        Name = 'Column1'
-        Text = 'Value'
-        Width = 150.000000000000000000
-        Fill.Color = -1
-        Stroke.Color = 11119017
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = []
-        TopFill.Kind = gfkNone
-        TopStroke.Color = 11119017
-        TopFont.Charset = DEFAULT_CHARSET
-        TopFont.Color = clWindowText
-        TopFont.Height = -11
-        TopFont.Name = 'Tahoma'
-        TopFont.Style = []
-        BottomFill.Kind = gfkNone
-        BottomStroke.Color = 11119017
-        BottomFont.Charset = DEFAULT_CHARSET
-        BottomFont.Color = clWindowText
-        BottomFont.Height = -11
-        BottomFont.Name = 'Tahoma'
-        BottomFont.Style = []
-      end>
-    Nodes = <>
-    ColumnsAppearance.StretchColumn = 1
-    ColumnsAppearance.StretchAll = False
-    ColumnsAppearance.TopSize = 25.000000000000000000
-    ColumnsAppearance.BottomSize = 25.000000000000000000
-    ColumnsAppearance.TopFont.Charset = DEFAULT_CHARSET
-    ColumnsAppearance.TopFont.Height = -11
-    ColumnsAppearance.TopFont.Style = []
-    ColumnsAppearance.BottomFont.Charset = DEFAULT_CHARSET
-    ColumnsAppearance.BottomFont.Height = -11
-    ColumnsAppearance.BottomFont.Style = []
-    NodesAppearance.ExpandWidth = 15.000000000000000000
-    NodesAppearance.ExpandHeight = 15.000000000000000000
-    NodesAppearance.LevelIndent = 20.000000000000000000
-    NodesAppearance.FixedHeight = 25.000000000000000000
-    NodesAppearance.VariableMinimumHeight = 25.000000000000000000
-    NodesAppearance.Stroke.Kind = gskNone
-    NodesAppearance.LineStroke.Kind = gskDot
-    NodesAppearance.Font.Charset = DEFAULT_CHARSET
-    NodesAppearance.Font.Height = -11
-    NodesAppearance.Font.Style = []
-    NodesAppearance.TitleFont.Charset = DEFAULT_CHARSET
-    NodesAppearance.TitleFont.Height = -11
-    NodesAppearance.TitleFont.Style = []
-    NodesAppearance.DisabledStroke.Kind = gskNone
-    NodesAppearance.ExtendedFont.Charset = DEFAULT_CHARSET
-    NodesAppearance.ExtendedFont.Height = -11
-    NodesAppearance.ExtendedFont.Style = []
-    NodesAppearance.ExtendedSelectedStroke.Kind = gskNone
-    NodesAppearance.ExtendedDisabledStroke.Kind = gskNone
-    NodesAppearance.ExpandNodeIcon.Data = {
-      0954506E67496D61676589504E470D0A1A0A0000000D494844520000000B0000
-      000B080200000026CEE071000000017352474200AECE1CE90000000467414D41
-      0000B18F0BFC6105000000097048597300000EC300000EC301C76FA864000000
-      1874455874536F667477617265007061696E742E6E657420342E302E36FC8C63
-      DF000000334944415478DA63ACAEAD66C00B18812A5A9A5A7049D7D4D5A0ABF0
-      F6F3DEBA692B8D540025301D01544A6F7710080FFC610A005ADF3FFDA83755DB
-      0000000049454E44AE426082}
-    NodesAppearance.CollapseNodeIcon.Data = {
-      0954506E67496D61676589504E470D0A1A0A0000000D494844520000000B0000
-      000B080200000026CEE071000000017352474200AECE1CE90000000467414D41
-      0000B18F0BFC6105000000097048597300000EC300000EC301C76FA864000000
-      1874455874536F667477617265007061696E742E6E657420342E302E36FC8C63
-      DF0000002C4944415478DA63ACAEAD66C00B18812A5A9A5A7049D7D4D5D05B85
-      B79F37B2DCD64D5B07C61DF854E00F53005DBC2DFDD89D52A70000000049454E
-      44AE426082}
-    NodesAppearance.ExpandNodeIconLarge.Data = {
-      0954506E67496D61676589504E470D0A1A0A0000000D49484452000000160000
-      001608020000004BD6FB6C000000017352474200AECE1CE90000000467414D41
-      0000B18F0BFC6105000000097048597300000EC300000EC301C76FA864000000
-      1874455874536F667477617265007061696E742E6E657420342E302E36FC8C63
-      DF000000404944415478DA63ACAEAD66A00C3052CD8896A6163234D7D4D5D0C5
-      086F3F6F20B975D3D6512306C40888066200C450DA183138C262D488C1535E50
-      02A8600400AA8F7FF987EC13380000000049454E44AE426082}
-    NodesAppearance.CollapseNodeIconLarge.Data = {
-      0954506E67496D61676589504E470D0A1A0A0000000D49484452000000160000
-      001608020000004BD6FB6C0000000467414D410000B18F0BFC61050000000970
-      48597300000EC200000EC20115284A800000001874455874536F667477617265
-      007061696E742E6E657420342E302E36FC8C63DF000000384944415478DA63AC
-      AEAD66A00C3052CD8896A6163234D7D4D58C1A31628CF0F6F3C6A36DEBA6AD74
-      31627084C5A81183C1084A00158C000071065BF9A44132100000000049454E44
-      AE426082}
-    Interaction.MouseEditMode = tmemSingleClick
-    Interaction.ColumnSizing = True
-    Interaction.ColumnAutoSizeOnDblClick = True
-    ExplicitLeft = 8
-    ExplicitTop = 8
-    ExplicitHeight = 400
-  end
-  object Panel1: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 310
-    Top = 31
-    Width = 687
-    Height = 611
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 16
-    Align = alClient
-    TabOrder = 2
-    Header.Visible = False
-  end
-  object ComboBox1: TTMSFNCComboBox
-    AlignWithMargins = True
-    Left = 5
-    Top = 5
-    Width = 992
-    Height = 32
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 8
-    Align = alTop
-    TabOrder = 3
-    OnChange = ComboBox1Change
-    Items.Strings = (
-      'TTMSFNCButton'
-      'TTMSFNCHTMLText'
-      'TTMSFNCListBox'
-      'TTMSFNCImage'
-      'TTMSFNCTreeView'
-      'TTMSFNCPlanner')
-    Style = csDropDownList
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end
