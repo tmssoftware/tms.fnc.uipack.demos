@@ -3,7 +3,9 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  Unit1 in 'Unit1.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\Memo Language and Theme\UDemo.pas' {Form1};
 
 {$R *.res}
 

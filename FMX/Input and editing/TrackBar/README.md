@@ -6,7 +6,7 @@ Drag the thumbs and try the options of both sliders.
 
 ## Controls
 
-`TTMSFNCTrackBar`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCRangeSlider`
+`TTMSFNCTrackBar`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCRangeSlider`
 
 ## Same family: Input and editing
 

@@ -6,7 +6,7 @@ Syntax highlighting, code completion and breakpoints in TTMSFNCMemo.
 
 ## Controls
 
-`TTMSFNCMemo`, `TTMSFNCToolBarButton`, `TTMSFNCPageControlContainer`, `TTMSFNCEdit`, `TTMSFNCToolBar`, `TTMSFNCComboBox`, `TTMSFNCFontSizePicker`, `TTMSFNCPageControl`
+`TTMSFNCMemo`, `TTMSFNCButton`, `TTMSFNCComboBox`, `TTMSFNCToolBarButton`, `TTMSFNCEdit`, `TTMSFNCPageControlContainer`, `TTMSFNCToolBar`, `TTMSFNCFontSizePicker`
 
 ## Same family: Input and editing
 

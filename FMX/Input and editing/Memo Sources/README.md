@@ -6,7 +6,7 @@ Open source files in tabs, load a file and save it back.
 
 ## Controls
 
-`TTMSFNCMemo`, `TTMSFNCToolBarButton`, `TTMSFNCTabSet`, `TTMSFNCToolBar`
+`TTMSFNCMemo`, `TTMSFNCButton`, `TTMSFNCTabSet`
 
 ## Same family: Input and editing
 

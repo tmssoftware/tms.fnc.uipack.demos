@@ -6,7 +6,7 @@ Filter and sort the data of a ClientDataSet through the grid, for example S* in 
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCDataGridDatabaseAdapter`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataNavigator`
 
 ## Same family: DataGrid
 

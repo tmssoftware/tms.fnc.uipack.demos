@@ -6,7 +6,7 @@ Browse and edit a SQLite table through FireDAC and the database adapter.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataNavigator`, `TTMSFNCSegmentedControl`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCComboBox`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataNavigator`
 
 ## Same family: DataGrid
 
