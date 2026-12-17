@@ -1,149 +1,103 @@
-unit UDemo;
+﻿unit UDemo;
+
+{ TMS FNC UI Pack - TreeView
+
+  demo-colors: Tree (the Price column's own look and the stock bars drawn in OnAfterDrawNodeText are the subject)
+
+  A birthday shopping list in a tree view with six columns: HTML descriptions, check boxes and radio buttons on the
+  nodes, images from a bitmap container, an amount edited inline and a delivery method picked from a combo box. The
+  stock column draws a bar per node in OnAfterDrawNodeText; OnNodeCompare sorts the prices and the stock as numbers.
+  The settings expand the nodes, show the description column and switch the Price column's own look, sorting,
+  filtering and clipboard support. }
 
 interface
 
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCTreeViewBase, FMX.TMSFNCTreeViewData,
-  FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView, FMX.StdCtrls, FMX.Types,
-  FMX.Controls, FMX.Forms, FMX.TMSFNCBitmapContainer, FMX.TMSFNCCustomComponent,
-  FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
-  FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
-  FMX.TMSFNCCheckBox, FMX.TMSFNCHTMLText, FMX.TMSFNCPanel, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector;
+  {$IFDEF VCL}
+  System.SysUtils, System.Classes, System.Types, System.Math, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCHTMLText, VCL.TMSFNCCheckBox,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCBitmapContainer, VCL.TMSFNCTreeViewBase,
+  VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCTreeView,
+  {$ENDIF}
+
+  {$IFDEF FMX}
+  System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCHTMLText, FMX.TMSFNCCheckBox,
+  FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCBitmapContainer, FMX.TMSFNCTreeViewBase,
+  FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCTreeView,
+  {$ENDIF}
+  UDemoFrame;
 
 type
-  TForm130 = class(TForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    Panel1: TTMSFNCPanel;
-    CheckBox1: TTMSFNCCheckBox;
-    Label2: TTMSFNCHTMLText;
-    CheckBox2: TTMSFNCCheckBox;
-    CheckBox3: TTMSFNCCheckBox;
-    TMSFNCTreeView1: TTMSFNCTreeView;
-    TMSFNCBitmapContainer1: TTMSFNCBitmapContainer;
-    CheckBox4: TTMSFNCCheckBox;
-    CheckBox5: TTMSFNCCheckBox;
-    CheckBox6: TTMSFNCCheckBox;
+  TForm1 = class(TDemoFrameForm)
+    NodesCaption: TTMSFNCHTMLText;
+    ExpandCheck: TTMSFNCCheckBox;
+    ColumnsCaption: TTMSFNCHTMLText;
+    DescriptionCheck: TTMSFNCCheckBox;
+    PriceCheck: TTMSFNCCheckBox;
+    SortCheck: TTMSFNCCheckBox;
+    FilterCheck: TTMSFNCCheckBox;
+    EditCaption: TTMSFNCHTMLText;
+    ClipboardCheck: TTMSFNCCheckBox;
+    EditNote: TTMSFNCHTMLText;
+    Tree: TTMSFNCTreeView;
+    Images: TTMSFNCBitmapContainer;
     procedure FormCreate(Sender: TObject);
-    procedure CheckBox1Change(Sender: TObject);
-    procedure CheckBox3Change(Sender: TObject);
-    procedure CheckBox2Change(Sender: TObject);
-    procedure CheckBox4Change(Sender: TObject);
-    procedure CheckBox5Change(Sender: TObject);
-    procedure CheckBox6Change(Sender: TObject);
-    procedure TMSFNCTreeView1NodeCompare(Sender: TObject; Node1,
-      Node2: TTMSFNCTreeViewNode; AColumn: Integer;
+    procedure SettingChange(Sender: TObject);
+    procedure TreeNodeCompare(Sender: TObject; Node1, Node2: TTMSFNCTreeViewNode; AColumn: Integer;
       var ACompareResult: Integer);
-    procedure TMSFNCTreeView1AfterDrawNodeText(Sender: TObject;
-      AGraphics: TTMSFNCGraphics; ARect: TRectF; AColumn: Integer;
+    procedure TreeAfterDrawNodeText(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF; AColumn: Integer;
       ANode: TTMSFNCTreeViewVirtualNode; AText: string);
   private
-    { Private declarations }
-  public
-    { Public declarations }
+    procedure ApplySettings;
   end;
 
 var
-  Form130: TForm130;
+  Form1: TForm1;
 
 implementation
 
+{$IFDEF FMX}
 {$R *.fmx}
+{$ENDIF}
+{$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
 
-uses
-  Math;
+const
+  OnOff: array[Boolean] of string = ('off', 'on');
 
-procedure TForm130.CheckBox1Change(Sender: TObject);
-begin
-  if CheckBox1.Checked then
-    TMSFNCTreeView1.ExpandAll
-  else
-    TMSFNCTreeView1.CollapseAll;
-end;
-
-procedure TForm130.CheckBox2Change(Sender: TObject);
-begin
-  TMSFNCTreeView1.Columns[2].UseDefaultAppearance := not CheckBox2.Checked;
-end;
-
-procedure TForm130.CheckBox3Change(Sender: TObject);
-begin
-  TMSFNCTreeView1.Columns[1].Visible := CheckBox3.Checked;
-  TMSFNCTreeView1.ColumnsAppearance.StretchAll := not TMSFNCTreeView1.Columns[1].Visible;
-end;
-
-procedure TForm130.CheckBox4Change(Sender: TObject);
-begin
-  if CheckBox4.Checked then
-    TMSFNCTreeView1.Interaction.ClipboardMode := tcmFull
-  else
-    TMSFNCTreeView1.Interaction.ClipboardMode := tcmNone;
-end;
-
-procedure TForm130.CheckBox5Change(Sender: TObject);
-var
-  I: Integer;
-begin
-  if CheckBox5.Checked then
-  begin
-    for I := 0 to TMSFNCTreeView1.Columns.Count - 1 do
-      TMSFNCTreeView1.Columns[I].Sorting := tcsRecursive;
-  end
-  else
-  begin
-    for I := 0 to TMSFNCTreeView1.Columns.Count - 1 do
-      TMSFNCTreeView1.Columns[I].Sorting := tcsNone;
-  end;
-end;
-
-procedure TForm130.CheckBox6Change(Sender: TObject);
-var
-  I: Integer;
-begin
-  for I := 0 to TMSFNCTreeView1.Columns.Count - 1 do
-    TMSFNCTreeView1.Columns[I].Filtering.Enabled := CheckBox6.Checked;
-
-  if CheckBox6.Checked then
-    TMSFNCTreeView1.Columns[2].HorizontalTextAlign := gtaLeading
-  else
-    TMSFNCTreeView1.Columns[2].HorizontalTextAlign := gtaTrailing
-end;
-
-procedure TForm130.FormCreate(Sender: TObject);
+procedure TForm1.FormCreate(Sender: TObject);
 var
   pn, n, subn: TTMSFNCTreeViewNode;
   c: TTMSFNCTreeViewColumn;
   I: Integer;
 begin
-  TMSFNCTreeView1.BeginUpdate;
-  TMSFNCTreeView1.ClearNodeList;
-  TMSFNCTreeView1.BitmapContainer := TMSFNCBitmapContainer1;
-  TMSFNCTreeView1.ClearColumns;
-  TMSFNCTreeView1.ClearNodes;
+  Tree.BeginUpdate;
+  Tree.ClearNodeList;
+  Tree.ClearColumns;
+  Tree.ClearNodes;
 
-  TMSFNCTreeView1.NodesAppearance.HeightMode := tnhmVariable;
-  TMSFNCTreeView1.NodesAppearance.SelectionArea := tsaFromText;
-  TMSFNCTreeView1.ColumnsAppearance.Stretch := True;
-  TMSFNCTreeView1.ColumnsAppearance.StretchAll := False;
-  TMSFNCTreeView1.ColumnsAppearance.StretchColumn := 1;
+  Tree.NodesAppearance.HeightMode := tnhmVariable;
 
-  c := TMSFNCTreeView1.Columns.Add;
+  Tree.NodesAppearance.SelectionArea := tsaFromText;
+  Tree.ColumnsAppearance.Stretch := True;
+  Tree.ColumnsAppearance.StretchAll := False;
+  Tree.ColumnsAppearance.StretchColumn := 1;
+
+  c := Tree.Columns.Add;
   c.Text := 'Item';
-  c.Width := 120;
+  c.Width := Tree.ScalePaintValue(110);
 
-  c := TMSFNCTreeView1.Columns.Add;
+  c := Tree.Columns.Add;
   c.Text := 'Description';
   c.WordWrapping := True;
-  c.Width := 275;
+  c.Width := Tree.ScalePaintValue(275);
 
-  c := TMSFNCTreeView1.Columns.Add;
+  c := Tree.Columns.Add;
   c.Text := 'Price';
   c.HorizontalTextAlign := gtaTrailing;
-  c.Width := 60;
+  c.Width := Tree.ScalePaintValue(60);
   c.Fill.Color := gcSlategray;
   c.Font.Color := gcWhite;
   c.TopFill.Color := gcSlateGray;
@@ -152,55 +106,54 @@ begin
   c.TopFont.Size := 14;
   c.Font.Size := 14;
 
-  c := TMSFNCTreeView1.Columns.Add;
+  c := Tree.Columns.Add;
   c.Text := 'Stock';
-  c.Width := 150;
+  c.Width := Tree.ScalePaintValue(100);
 
-  c := TMSFNCTreeView1.Columns.Add;
+  c := Tree.Columns.Add;
   c.Text := 'Amount';
   c.EditorType := tcetEdit;
-  c.Width := 100;
+  c.Width := Tree.ScalePaintValue(70);
 
-  c := TMSFNCTreeView1.Columns.Add;
+  c := Tree.Columns.Add;
   c.Text := 'Delivery method';
   c.EditorType := tcetComboBox;
   c.EditorItems.Add('Standard (5-10 business days)');
   c.EditorItems.Add('Pro (2-3 business days, + $5)');
   c.EditorItems.Add('Exclusive (1 business day, + $10)');
-  c.Width := 200;
+  c.Width := Tree.ScalePaintValue(150);
 
-  pn := TMSFNCTreeView1.AddNode;
+  pn := Tree.AddNode;
   pn.Text[0] := 'Cakes';
   pn.Extended := True;
 
 
-  n := TMSFNCTreeView1.AddNode(pn);
+  n := Tree.AddNode(pn);
   n.Text[0] := 'Decoration';
   n.DataBoolean := True;
 
-  subn := TMSFNCTreeView1.AddNode(n);
+  subn := Tree.AddNode(n);
   subn.CollapsedIconNames[0, False] := 'deco1.png';
   subn.ExpandedIconNames[0, False] := 'deco1.png';
   subn.Text[2] := Format('%m', [RandomRange(100, 1000) / RandomRange(1, 250)]);
   subn.Text[1] := 'A candle is wax with an <font color="#FF6700"><u>ignitable wick</ul></font> embedded that provides <ul><li>light<li>fragrance</ul> <br/>It can also be used to provide heat, or as a method of keeping time.';
   subn.Text[4] := IntToStr(RandomRange(5, 1000));
-  subn.Text[5] := TMSFNCTreeView1.Columns[5].EditorItems[Random(TMSFNCTreeView1.Columns[5].EditorItems.Count)];
+  subn.Text[5] := Tree.Columns[5].EditorItems[Random(Tree.Columns[5].EditorItems.Count)];
 
-  subn := TMSFNCTreeView1.AddNode(n);
+  subn := Tree.AddNode(n);
   subn.CollapsedIconNames[0, False] := 'balloon.png';
   subn.ExpandedIconNames[0, False] := 'balloon.png';
   subn.Text[2] := Format('%m', [RandomRange(100, 1000) / RandomRange(1, 250)]);
   subn.Text[1] := 'A balloon is a <font bgcolor"#67FF00">flexible</font> <font bgcolor"#67FF00">bag</font> that can be inflated with a gas, such as helium, hydrogen, nitrous oxide, oxygen, or air.';
 
 
-  n := TMSFNCTreeView1.AddNode(pn);
+  n := Tree.AddNode(pn);
   n.Text[0] := 'Types';
   n.DataBoolean := True;
 
   for I := 1 to 8 do
   begin
-    Randomize;
-    subn := TMSFNCTreeView1.AddNode(n);
+    subn := Tree.AddNode(n);
     subn.CheckTypes[0] := tvntCheckBox;
     subn.Checked[0] := Boolean(Random(2));
     subn.CollapsedIconNames[0, False] := 'cake'+inttostr(I)+'.png';
@@ -208,7 +161,7 @@ begin
     subn.Text[2] := Format('%m', [RandomRange(100, 1000) / RandomRange(1, 250)]);
     if Odd(I) then
     begin
-      subn.Text[5] := TMSFNCTreeView1.Columns[5].EditorItems[Random(TMSFNCTreeView1.Columns[5].EditorItems.Count)];
+      subn.Text[5] := Tree.Columns[5].EditorItems[Random(Tree.Columns[5].EditorItems.Count)];
       subn.Text[4] := IntToStr(RandomRange(5, 1000));
     end;
 
@@ -221,25 +174,25 @@ begin
     end;
   end;
 
-  pn := TMSFNCTreeView1.AddNode;
+  pn := Tree.AddNode;
   pn.Text[0] := 'Biscuits';
   pn.Extended := True;
 
   for I := 1 to 1 do
   begin
-    subn := TMSFNCTreeView1.AddNode(pn);
+    subn := Tree.AddNode(pn);
     subn.CollapsedIconNames[0, False] := 'biscuit'+inttostr(I)+'.png';
     subn.ExpandedIconNames[0, False] := 'biscuit'+inttostr(I)+'.png';
     subn.Text[2] := Format('%m', [RandomRange(100, 1000) / RandomRange(1, 250)]);
   end;
 
-  pn := TMSFNCTreeView1.AddNode;
+  pn := Tree.AddNode;
   pn.Text[0] := 'Pastries';
   pn.Extended := True;
 
   for I := 1 to 6 do
   begin
-    subn := TMSFNCTreeView1.AddNode(pn);
+    subn := Tree.AddNode(pn);
     subn.CheckTypes[0] := tvntRadioButton;
     subn.CollapsedIconNames[0, False] := 'pastry'+inttostr(I)+'.png';
     subn.ExpandedIconNames[0, False] := 'pastry'+inttostr(I)+'.png';
@@ -253,12 +206,11 @@ begin
     end;
   end;
 
-  TMSFNCTreeView1.ExpandAll;
-  TMSFNCTreeView1.EndUpdate;
-  TMSFNCTreeView1.SetFocus;
+  Tree.EndUpdate;
+  ApplySettings;
 end;
 
-procedure TForm130.TMSFNCTreeView1AfterDrawNodeText(Sender: TObject;
+procedure TForm1.TreeAfterDrawNodeText(Sender: TObject;
   AGraphics: TTMSFNCGraphics; ARect: TRectF; AColumn: Integer;
   ANode: TTMSFNCTreeViewVirtualNode; AText: string);
 var
@@ -289,7 +241,7 @@ begin
       AGraphics.Fill.Color := gcSteelblue;
       AGraphics.DrawRectangle(rs);
       AGraphics.Fill.Color := gcNull;
-      if TMSFNCTreeView1.IsNodeSelected(ANode.Node) then
+      if Tree.IsNodeSelected(ANode.Node) then
         AGraphics.Stroke.Color := gcWhite
       else
         AGraphics.Stroke.Color := gcDarkgray;
@@ -298,7 +250,7 @@ begin
   end;
 end;
 
-procedure TForm130.TMSFNCTreeView1NodeCompare(Sender: TObject; Node1,
+procedure TForm1.TreeNodeCompare(Sender: TObject; Node1,
   Node2: TTMSFNCTreeViewNode; AColumn: Integer; var ACompareResult: Integer);
 var
   i1, i2: Integer;
@@ -315,7 +267,7 @@ begin
     TryStrToFloat(n1, v1);
     TryStrToFloat(n2, v2);
     ACompareResult := CompareValue(v1, v2);
-    case TMSFNCTreeView1.SortMode of
+    case Tree.SortMode of
       nsmDescending: ACompareResult := ACompareResult * -1;
     end;
   end
@@ -329,10 +281,54 @@ begin
     TryStrToInt(n1, i1);
     TryStrToInt(n2, i2);
     ACompareResult := CompareValue(i1, i2);
-    case TMSFNCTreeView1.SortMode of
+    case Tree.SortMode of
       nsmDescending: ACompareResult := ACompareResult * -1;
     end;
   end;
+end;
+
+{ the settings panel into the tree view }
+procedure TForm1.ApplySettings;
+var
+  I: Integer;
+begin
+  Tree.BeginUpdate;
+  try
+    if ExpandCheck.Checked then
+      Tree.ExpandAll
+    else
+      Tree.CollapseAll;
+    Tree.Columns[1].Visible := DescriptionCheck.Checked;
+    Tree.ColumnsAppearance.StretchAll := not DescriptionCheck.Checked;
+    Tree.Columns[2].UseDefaultAppearance := not PriceCheck.Checked;
+    for I := 0 to Tree.Columns.Count - 1 do
+    begin
+      if SortCheck.Checked then
+        Tree.Columns[I].Sorting := tcsRecursive
+      else
+        Tree.Columns[I].Sorting := tcsNone;
+      Tree.Columns[I].Filtering.Enabled := FilterCheck.Checked;
+    end;
+    { the filter button takes the room of right-aligned text }
+    if FilterCheck.Checked then
+      Tree.Columns[2].HorizontalTextAlign := gtaLeading
+    else
+      Tree.Columns[2].HorizontalTextAlign := gtaTrailing;
+    if ClipboardCheck.Checked then
+      Tree.Interaction.ClipboardMode := tcmFull
+    else
+      Tree.Interaction.ClipboardMode := tcmNone;
+  finally
+    Tree.EndUpdate;
+  end;
+end;
+
+procedure TForm1.SettingChange(Sender: TObject);
+begin
+  if csLoading in ComponentState then
+    Exit;
+  ApplySettings;
+  ShowLastAction((Sender as TTMSFNCCheckBox).Text + ': ' + OnOff[(Sender as TTMSFNCCheckBox).Checked]);
 end;
 
 end.
