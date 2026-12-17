@@ -1,76 +1,314 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Theme Pickers'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Theme Pickers'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Theme, accent, palette and density pickers and the theme logo, on one theme manager'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 300.000000000000000000
+    object ThemeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Theme Pickers'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 272.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'The theme, swatch and accent selectors, a segmented control and the theme logo, all linked to the theme manager of the form'
+      Text = '<b>Theme</b>'
+    end
+    object AllThemesSelector: TTMSFNCThemeSelector
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      ThemeManager = ThemeManager
+      AllThemes = True
+      ShowFollowSystem = True
+      OnAfterApplyTheme = ThemeApplied
+    end
+    object ThemeNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The header switch offers the theme family and Light / Dark / Auto; this selector lists every registered theme.'
+    end
+    object AccentCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Accent</b>'
+    end
+    object AccentSelector: TTMSFNCAccentSelector
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 174.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      ThemeManager = ThemeManager
+      OnAfterApplyAccent = AccentApplied
+    end
+    object PaletteCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 228.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Accent palette</b>'
+    end
+    object PaletteSelector: TTMSFNCSwatchSelector
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Color = xFF0F6CBD
+          Text = 'Ocean'
+        end
+        item
+          Color = xFF13A10E
+          Text = 'Leaf'
+        end
+        item
+          Color = xFFCA5010
+          Text = 'Clay'
+        end
+        item
+          Color = xFF8764B8
+          Text = 'Plum'
+        end
+        item
+          Color = xFF038387
+          Text = 'Teal'
+        end>
+      Shape = sssRounded
+      TextPosition = sstpBottom
+      OnChange = PaletteChange
+    end
+    object DensityCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 330.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Density</b>'
+    end
+    object DensitySegmented: TTMSFNCSegmentedControl
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 354.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'Compact'
+        end
+        item
+          Text = 'Normal'
+          Selected = True
+        end
+        item
+          Text = 'Roomy'
+        end>
+      StretchItems = True
+      OnChange = DensityChange
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object LogoCaption: TTMSFNCHTMLText
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>The logo of the theme in effect</b>'
+    end
+    object ThemeLogo: TTMSFNCThemeLogo
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object LogoNote: TTMSFNCHTMLText
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The built-in themes have no logo: pick Brightvale Light or Dark in the Theme list to see one (the dark logo in dark mode).'
+    end
+    object PreviewCard: TTMSFNCCardPanel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 300.000000000000000000
+      Size.PlatformDefault = False
+      Header.Text = 'Preview'
+      Header.Description = 'Every control follows the pickers on the left'
+      Header.Height = 56
+      object PreviewStack: TTMSFNCStackPanel
+        Align = Client
+        Position.X = 16.000000000000000000
+        Position.Y = 60.000000000000000000
+        Size.Width = 732.000000000000000000
+        Size.Height = 224.000000000000000000
+        Size.PlatformDefault = False
+        Alignment = lpaStart
+        object SampleEdit: TTMSFNCEdit
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'An edit with the accent as its focus colour'
+        end
+        object PrimaryButton: TTMSFNCButton
+          Position.X = 0.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'A primary button in the accent colour'
+          Default = True
+        end
+        object StandardButton: TTMSFNCButton
+          Position.X = 0.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'A standard button'
+        end
+        object SampleCheck: TTMSFNCCheckBox
+          Position.X = 0.000000000000000000
+          Position.Y = 120.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'A checked check box'
+        end
+        object SampleSwitch: TTMSFNCSwitch
+          Position.X = 0.000000000000000000
+          Position.Y = 156.000000000000000000
+          Size.Width = 48.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          State = ssOn
+        end
+        object SampleProgress: TTMSFNCProgressBar
+          Position.X = 0.000000000000000000
+          Position.Y = 188.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          Value = 66
+        end
+      end
+    end
   end
 end
