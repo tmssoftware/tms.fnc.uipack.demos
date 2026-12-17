@@ -11,59 +11,63 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCStackPanel, VCL.TMSFNCNumberBox, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCNumberBox,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCStackPanel, FMX.TMSFNCNumberBox, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCNumberBox,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCNumberBox,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
+  WEBLib.TMSFNCNumberBox,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FSpinRadios: array[TTMSFNCNumberBoxSpinButtons] of TTMSFNCRadioButton;
-    FClearCheck: TTMSFNCCheckBox;
-    FValues: TTMSFNCHTMLText;
-    FBoxes: array of TTMSFNCNumberBox;
-    FQuantity: TTMSFNCNumberBox;
-    FPrice: TTMSFNCNumberBox;
-    FDiscount: TTMSFNCNumberBox;
-    FTotal: TTMSFNCNumberBox;
-    function AddBox(AParent: TTMSFNCStackPanel; const ALabel: string): TTMSFNCNumberBox;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    SpinCaption: TTMSFNCHTMLText;
+    NoneRadio: TTMSFNCRadioButton;
+    InlineRadio: TTMSFNCRadioButton;
+    StackedRadio: TTMSFNCRadioButton;
+    SidesRadio: TTMSFNCRadioButton;
+    ClearCheck: TTMSFNCCheckBox;
+    SpinNote: TTMSFNCHTMLText;
+    OrderCaption: TTMSFNCHTMLText;
+    OrderText: TTMSFNCHTMLText;
+    BoxesCard: TTMSFNCPanel;
+    OrderColumn: TTMSFNCPanel;
+    QuantityCaption: TTMSFNCHTMLText;
+    QuantityBox: TTMSFNCNumberBox;
+    PriceCaption: TTMSFNCHTMLText;
+    PriceBox: TTMSFNCNumberBox;
+    DiscountCaption: TTMSFNCHTMLText;
+    DiscountBox: TTMSFNCNumberBox;
+    TotalCaption: TTMSFNCHTMLText;
+    TotalBox: TTMSFNCNumberBox;
+    UnitColumn: TTMSFNCPanel;
+    WeightCaption: TTMSFNCHTMLText;
+    WeightBox: TTMSFNCNumberBox;
+    TemperatureCaption: TTMSFNCHTMLText;
+    TemperatureBox: TTMSFNCNumberBox;
+    OptionalCaption: TTMSFNCHTMLText;
+    OptionalBox: TTMSFNCNumberBox;
+    DisabledCaption: TTMSFNCHTMLText;
+    DisabledBox: TTMSFNCNumberBox;
+    procedure SettingChange(Sender: TObject);
     procedure BoxChange(Sender: TObject);
     procedure TemperatureValidate(Sender: TObject; AValue: Double; var AState: TTMSFNCValidationState);
+  private
+    FShown: Boolean;
     procedure UpdateTotal;
-  public
+  protected
+    procedure DoShow; override;
   end;
 
 var
@@ -81,135 +85,53 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
-begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-  UpdateTotal;
-end;
-
-procedure TForm1.CreateSettings;
 const
-  SpinNames: array[TTMSFNCNumberBoxSpinButtons] of string = ('No spin buttons', 'Inline, at the right edge',
-    'Stacked up and down', 'One on each side');
-var
-  sb: TTMSFNCNumberBoxSpinButtons;
+  OnOff: array[Boolean] of string = ('off', 'on');
+
+{ Empty is not a published property; the last action only reports what the user does }
+procedure TForm1.DoShow;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Spin buttons');
-  for sb := Low(TTMSFNCNumberBoxSpinButtons) to High(TTMSFNCNumberBoxSpinButtons) do
-    FSpinRadios[sb] := FLayout.AddRadio(FSettings, SpinNames[sb], 'Spin', sb = nbsbInline, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FClearCheck := FLayout.AddCheck(FSettings, 'Clear button', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddText(FSettings, 'Spin with the buttons, the arrow keys or the mouse wheel; Shift steps by the ' +
-    'large step. Enter confirms an expression, Escape restores the value.', 84);
-
-  FLayout.AddCaption(FSettings, 'Order');
-  FValues := FLayout.AddText(FSettings, '', 80);
+  inherited;
+  OptionalBox.Empty := True;
+  UpdateTotal;
+  FShown := True;
 end;
 
-function TForm1.AddBox(AParent: TTMSFNCStackPanel; const ALabel: string): TTMSFNCNumberBox;
-begin
-  FLayout.AddCaption(AParent, ALabel, 8);
-  Result := TTMSFNCNumberBox.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(260);
-  Result.Height := FLayout.Size(32);
-  Result.OnChange := {$IFDEF WEBLIB}@{$ENDIF}BoxChange;
-  SetLength(FBoxes, Length(FBoxes) + 1);
-  FBoxes[High(FBoxes)] := Result;
-end;
-
-procedure TForm1.CreateContent;
-var
-  left, right: TTMSFNCStackPanel;
-  nb: TTMSFNCNumberBox;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  left := TTMSFNCStackPanel.Create(Self);
-  left.Parent := FContent;
-  FLayout.Place(left, daLeft, 300, 0, 0, 16, 0);
-  left.Appearance.Stroke.Kind := gskNone;
-  left.Gap := 4;
-  right := TTMSFNCStackPanel.Create(Self);
-  right.Parent := FContent;
-  FLayout.Place(right, daLeft, 300, 0, 0, 16, 0);
-  right.Appearance.Stroke.Kind := gskNone;
-  right.Gap := 4;
-
-  { an order line: quantity, price and discount make the total }
-  FQuantity := AddBox(left, 'Quantity (1 to 99)');
-  FQuantity.ValueType := nbvtInteger;
-  FQuantity.MinValue := 1;
-  FQuantity.MaxValue := 99;
-  FQuantity.Value := 3;
-  FPrice := AddBox(left, 'Unit price');
-  FPrice.ValueType := nbvtCurrency;
-  FPrice.CurrencySymbol := 'EUR';
-  FPrice.Value := 249.5;
-  FDiscount := AddBox(left, 'Discount');
-  FDiscount.ValueType := nbvtPercentage;
-  FDiscount.Decimals := 1;
-  FDiscount.SmallStep := 0.5;
-  FDiscount.MaxValue := 50;
-  FDiscount.Value := 12.5;
-  FTotal := AddBox(left, 'Total (read only)');
-  FTotal.ValueType := nbvtCurrency;
-  FTotal.CurrencySymbol := 'EUR';
-  FTotal.ReadOnly := True;
-  FTotal.SpinButtons := nbsbNone;
-
-  { units, limits and states }
-  nb := AddBox(right, 'Weight (up to 200 kg)');
-  nb.Suffix := 'kg';
-  nb.Decimals := 1;
-  nb.MaxValue := 200;
-  nb.Value := 72.5;
-  nb := AddBox(right, 'Temperature (OnValidate warns above 38)');
-  nb.Prefix := 'Body';
-  nb.Suffix := #$B0'C';
-  nb.Decimals := 1;
-  nb.SmallStep := 0.1;
-  nb.MinValue := 30;
-  nb.MaxValue := 45;
-  nb.Value := 36.6;
-  nb.OnValidate := {$IFDEF WEBLIB}@{$ENDIF}TemperatureValidate;
-  nb := AddBox(right, 'Optional (empty allowed)');
-  nb.AllowEmpty := True;
-  nb.Placeholder := 'Type a number or 12*3';
-  nb.Empty := True;
-  nb := AddBox(right, 'Disabled');
-  nb.Value := 7.5;
-  nb.Enabled := False;
-end;
-
-procedure TForm1.ApplySettings;
+{ every box takes the settings except the read only total, which has no spin buttons }
+procedure TForm1.SettingChange(Sender: TObject);
 var
   I: Integer;
+  b: TTMSFNCNumberBox;
   sb: TTMSFNCNumberBoxSpinButtons;
 begin
-  for I := 0 to High(FBoxes) do
+  if csLoading in ComponentState then
+    Exit;
+  sb := nbsbInline;
+  if NoneRadio.Checked then
+    sb := nbsbNone
+  else if StackedRadio.Checked then
+    sb := nbsbStacked
+  else if SidesRadio.Checked then
+    sb := nbsbSides;
+  for I := 0 to ComponentCount - 1 do
   begin
-    if FBoxes[I] = FTotal then
+    if not (Components[I] is TTMSFNCNumberBox) or (Components[I] = TotalBox) then
       Continue;
-    for sb := Low(TTMSFNCNumberBoxSpinButtons) to High(TTMSFNCNumberBoxSpinButtons) do
-      if FSpinRadios[sb].Checked then
-        FBoxes[I].SpinButtons := sb;
-    FBoxes[I].ShowClearButton := FClearCheck.Checked;
+    b := TTMSFNCNumberBox(Components[I]);
+    b.SpinButtons := sb;
+    b.ShowClearButton := ClearCheck.Checked;
   end;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  if Sender = ClearCheck then
+    ShowLastAction('Clear button: ' + OnOff[ClearCheck.Checked])
+  else if (Sender as TTMSFNCRadioButton).Checked then
+    ShowLastAction('Spin buttons: ' + (Sender as TTMSFNCRadioButton).Text);
 end;
 
 procedure TForm1.BoxChange(Sender: TObject);
 begin
   UpdateTotal;
+  if FShown and (Sender <> TotalBox) then
+    ShowLastAction('Value changed: ' + FormatFloat('0.##', (Sender as TTMSFNCNumberBox).Value));
 end;
 
 procedure TForm1.TemperatureValidate(Sender: TObject; AValue: Double; var AState: TTMSFNCValidationState);
@@ -226,14 +148,14 @@ procedure TForm1.UpdateTotal;
 var
   t: Double;
 begin
-  { OnChange also fires for a value set in code, so the first boxes report before the last one exists }
-  if not Assigned(FTotal) then
+  { OnChange also fires while the form loads, before the last box exists }
+  if (csLoading in ComponentState) or not Assigned(TotalBox) then
     Exit;
 
-  t := FQuantity.Value * FPrice.Value * (1 - FDiscount.Value / 100);
-  FTotal.Value := t;
-  FValues.Text := FormatFloat('0', FQuantity.Value) + ' x ' + FormatFloat('0.00', FPrice.Value) + ' EUR, ' +
-    FormatFloat('0.0', FDiscount.Value) + '% off<br><b>' + FormatFloat('#,##0.00', t) + ' EUR</b>';
+  t := QuantityBox.Value * PriceBox.Value * (1 - DiscountBox.Value / 100);
+  TotalBox.Value := t;
+  OrderText.Text := FormatFloat('0', QuantityBox.Value) + ' x ' + FormatFloat('0.00', PriceBox.Value) + ' EUR, ' +
+    FormatFloat('0.0', DiscountBox.Value) + '% off<br><b>' + FormatFloat('#,##0.00', t) + ' EUR</b>';
 end;
 
 end.
