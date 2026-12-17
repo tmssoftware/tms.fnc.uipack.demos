@@ -11,57 +11,57 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCStackPanel, VCL.TMSFNCCardPanel, VCL.TMSFNCProgressBar, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCCardPanel, VCL.TMSFNCStackPanel,
+  VCL.TMSFNCProgressBar,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCStackPanel, FMX.TMSFNCCardPanel, FMX.TMSFNCProgressBar, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCCardPanel, FMX.TMSFNCStackPanel,
+  FMX.TMSFNCProgressBar,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCCardPanel,
-  WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
+  WEBLib.TMSFNCCardPanel, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCProgressBar,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FAccentRadios: array[TTMSFNCCardPanelAccentPosition] of TTMSFNCRadioButton;
-    FFlatRadio: TTMSFNCRadioButton;
-    FRaisedRadio: TTMSFNCRadioButton;
-    FClickableCheck: TTMSFNCCheckBox;
-    FDividerCheck: TTMSFNCCheckBox;
-    FFooterCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FCards: array of TTMSFNCCardPanel;
-    function AddCard(AParent: TDemoParent; const ATitle, ADescription, AFooter: string): TTMSFNCCardPanel;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    AccentCaption: TTMSFNCHTMLText;
+    NoAccentRadio: TTMSFNCRadioButton;
+    LeftAccentRadio: TTMSFNCRadioButton;
+    TopAccentRadio: TTMSFNCRadioButton;
+    ElevationCaption: TTMSFNCHTMLText;
+    FlatRadio: TTMSFNCRadioButton;
+    RaisedRadio: TTMSFNCRadioButton;
+    PartsCaption: TTMSFNCHTMLText;
+    DividerCheck: TTMSFNCCheckBox;
+    FooterCheck: TTMSFNCCheckBox;
+    ClickableCheck: TTMSFNCCheckBox;
+    CardsRow: TTMSFNCStackPanel;
+    StorageCard: TTMSFNCCardPanel;
+    StorageStack: TTMSFNCStackPanel;
+    PhotosCheck: TTMSFNCCheckBox;
+    DocumentsCheck: TTMSFNCCheckBox;
+    MusicCheck: TTMSFNCCheckBox;
+    BuildCard: TTMSFNCCardPanel;
+    BuildStack: TTMSFNCStackPanel;
+    BuildText: TTMSFNCHTMLText;
+    BuildProgress: TTMSFNCProgressBar;
+    ReportCard: TTMSFNCCardPanel;
+    ReportText: TTMSFNCHTMLText;
+    CardsNote: TTMSFNCHTMLText;
+    procedure SettingChange(Sender: TObject);
     procedure CardPartClick(Sender: TObject; APart: TTMSFNCCardPanelPart);
-  public
+  private
+    procedure ApplySettings(ACard: TTMSFNCCardPanel);
   end;
 
 var
@@ -79,134 +79,43 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
-begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-end;
-
-procedure TForm1.CreateSettings;
 const
-  AccentNames: array[TTMSFNCCardPanelAccentPosition] of string = ('No accent bar', 'Accent bar on the left', 'Accent bar at the top');
-var
-  ap: TTMSFNCCardPanelAccentPosition;
+  { the shadow of a raised card, at rest and under the mouse }
+  RaisedElevation = 2;
+  RaisedHoverElevation = 4;
+
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Accent');
-  for ap := Low(TTMSFNCCardPanelAccentPosition) to High(TTMSFNCCardPanelAccentPosition) do
-    FAccentRadios[ap] := FLayout.AddRadio(FSettings, AccentNames[ap], 'Accent', ap = capNone, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Elevation');
-  FFlatRadio := FLayout.AddRadio(FSettings, 'Flat with a border', 'Elevation', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FRaisedRadio := FLayout.AddRadio(FSettings, 'Raised, higher on hover', 'Elevation', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Parts');
-  FDividerCheck := FLayout.AddCheck(FSettings, 'Divider under the header', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FFooterCheck := FLayout.AddCheck(FSettings, 'Footer', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FClickableCheck := FLayout.AddCheck(FSettings, 'Clickable (hand cursor, hover)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Last click');
-  FStatus := FLayout.AddText(FSettings, 'Click a card.', 60);
+  if csLoading in ComponentState then
+    Exit;
+  ApplySettings(StorageCard);
+  ApplySettings(BuildCard);
+  ApplySettings(ReportCard);
 end;
 
-function TForm1.AddCard(AParent: TDemoParent; const ATitle, ADescription, AFooter: string): TTMSFNCCardPanel;
+procedure TForm1.ApplySettings(ACard: TTMSFNCCardPanel);
 begin
-  Result := TTMSFNCCardPanel.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(250);
-  Result.Height := FLayout.Size(230);
-  Result.Header.Text := ATitle;
-  Result.Header.Description := ADescription;
-  Result.Footer.Text := AFooter;
-  Result.OnPartClick := {$IFDEF WEBLIB}@{$ENDIF}CardPartClick;
-  SetLength(FCards, Length(FCards) + 1);
-  FCards[High(FCards)] := Result;
-end;
-
-procedure TForm1.CreateContent;
-var
-  row: TTMSFNCStackPanel;
-  c: TTMSFNCCardPanel;
-  body: TTMSFNCStackPanel;
-  t: TTMSFNCHTMLText;
-  p: TTMSFNCProgressBar;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  row := TTMSFNCStackPanel.Create(Self);
-  row.Parent := FContent;
-  FLayout.Place(row, daTop, 250, 0, 8, 0, 0);
-  row.Orientation := spnoHorizontal;
-  row.Alignment := lpaStart;
-  row.Gap := 16;
-
-  { a card with options in its body }
-  c := AddCard(row, 'Storage', 'Last synced 5 minutes ago', '12.4 GB of 15 GB used');
-  body := TTMSFNCStackPanel.Create(Self);
-  body.Parent := c;
-  FLayout.Place(body, daClient, 0, 0, 0, 0, 0);
-  body.Gap := 2;
-  FLayout.AddCheck(body, 'Photos', True, nil);
-  FLayout.AddCheck(body, 'Documents', True, nil);
-  FLayout.AddCheck(body, 'Music', False, nil);
-
-  { a card with a progress bar and a text }
-  c := AddCard(row, 'Build 1284', 'main branch', 'Started 10:42');
-  body := TTMSFNCStackPanel.Create(Self);
-  body.Parent := c;
-  FLayout.Place(body, daClient, 0, 0, 0, 0, 0);
-  body.Gap := 8;
-  t := FLayout.AddText(body, '312 of 340 tests passed, 2 skipped', 24);
-  t.TextRole := gtrPrimary;
-  p := TTMSFNCProgressBar.Create(Self);
-  p.Parent := body;
-  FLayout.Place(p, daTop, 20, 16, 0, 16, 0);
-  p.Value := 92;
-
-  { a card that is a button }
-  c := AddCard(row, 'Quarterly report', 'PDF, 2.4 MB', 'Click to open');
-  c.Footer.TextAlign := gtaTrailing;
-  t := FLayout.AddText(c, 'Revenue, costs and headcount per region with the comparison to last year.', 60);
-  t.TextRole := gtrPrimary;
-
-  FLayout.AddText(FContent, 'The cards keep their size; the row is a stack panel with a gap of 16. The header ' +
-    'description and the footer use the secondary text colour of the theme.', 44);
-end;
-
-procedure TForm1.ApplySettings;
-var
-  I: Integer;
-  ap: TTMSFNCCardPanelAccentPosition;
-begin
-  for I := 0 to High(FCards) do
+  ACard.BeginUpdate;
+  if LeftAccentRadio.Checked then
+    ACard.Appearance.AccentPosition := capLeft
+  else if TopAccentRadio.Checked then
+    ACard.Appearance.AccentPosition := capTop
+  else
+    ACard.Appearance.AccentPosition := capNone;
+  if RaisedRadio.Checked then
   begin
-    FCards[I].BeginUpdate;
-    for ap := Low(TTMSFNCCardPanelAccentPosition) to High(TTMSFNCCardPanelAccentPosition) do
-      if FAccentRadios[ap].Checked then
-        FCards[I].Appearance.AccentPosition := ap;
-    if FRaisedRadio.Checked then
-    begin
-      FCards[I].Appearance.Elevation := 2;
-      FCards[I].Appearance.HoverElevation := 4;
-    end
-    else
-    begin
-      FCards[I].Appearance.Elevation := 0;
-      FCards[I].Appearance.HoverElevation := 0;
-    end;
-    FCards[I].Header.ShowDivider := FDividerCheck.Checked;
-    FCards[I].Footer.Visible := FFooterCheck.Checked;
-    FCards[I].AllowClick := FClickableCheck.Checked;
-    FCards[I].EndUpdate;
+    ACard.Appearance.Elevation := RaisedElevation;
+    ACard.Appearance.HoverElevation := RaisedHoverElevation;
+  end
+  else
+  begin
+    ACard.Appearance.Elevation := 0;
+    ACard.Appearance.HoverElevation := 0;
   end;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  ACard.Header.ShowDivider := DividerCheck.Checked;
+  ACard.Footer.Visible := FooterCheck.Checked;
+  ACard.AllowClick := ClickableCheck.Checked;
+  ACard.EndUpdate;
 end;
 
 procedure TForm1.CardPartClick(Sender: TObject; APart: TTMSFNCCardPanelPart);
@@ -214,7 +123,7 @@ const
   PartNames: array[TTMSFNCCardPanelPart] of string = ('nowhere', 'the header', 'the body', 'the footer',
     'the accent bar', 'the picture');
 begin
-  FStatus.Text := '<b>' + TTMSFNCCardPanel(Sender).Header.Text + '</b>: ' + PartNames[APart];
+  ShowLastAction(TTMSFNCCardPanel(Sender).Header.Text + ': ' + PartNames[APart]);
 end;
 
 end.

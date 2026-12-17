@@ -6,7 +6,7 @@ A menu bar with drop-down menus, accelerator keys, keyboard navigation and theme
 
 ## Controls
 
-`TTMSFNCMenuBar`, `TTMSFNCMenuBarPopupMenu`
+`TTMSFNCMenuBar`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCMenuBarPopupMenu`
 
 ## Same family: Navigation and layout
 

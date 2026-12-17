@@ -6,7 +6,7 @@ Overlay scroll bars that appear while scrolling, scrolling by dragging the conte
 
 ## Controls
 
-`TTMSFNCScrollBox`, `TTMSFNCCardPanel`, `TTMSFNCEdit`, `TTMSFNCFlowPanel`, `TTMSFNCHeaderControl`, `TTMSFNCStackPanel`
+`TTMSFNCScrollBox`, `TTMSFNCCardPanel`, `TTMSFNCEdit`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`, `TTMSFNCFlowPanel`, `TTMSFNCHeaderControl`
 
 ## Same family: Navigation and layout
 

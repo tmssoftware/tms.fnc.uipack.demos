@@ -6,7 +6,7 @@ Tool bars in a dock panel above a rich editor: the ready-made font, paragraph, c
 
 ## Controls
 
-`TTMSFNCToolBar`, `TTMSFNCButton`, `TTMSFNCClipboardToolBar`, `TTMSFNCDockPanel`, `TTMSFNCFileIOToolBar`, `TTMSFNCFontToolBar`, `TTMSFNCInsertToolBar`, `TTMSFNCParagraphToolBar`
+`TTMSFNCToolBar`, `TTMSFNCCheckBox`, `TTMSFNCToolBarSeparator`, `TTMSFNCRadioButton`, `TTMSFNCToolBarButton`, `TTMSFNCButton`, `TTMSFNCClipboardToolBar`, `TTMSFNCDockPanel`
 
 ## Same family: Navigation and layout
 

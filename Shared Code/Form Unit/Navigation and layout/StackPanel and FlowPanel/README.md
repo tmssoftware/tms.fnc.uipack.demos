@@ -6,7 +6,7 @@ Controls stacked in a row or a column with a gap, alignment and justification, o
 
 ## Controls
 
-`TTMSFNCStackPanel`, `TTMSFNCFlowPanel`, `TTMSFNCEdit`, `TTMSFNCToolBarButton`
+`TTMSFNCStackPanel`, `TTMSFNCFlowPanel`, `TTMSFNCToolBarButton`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCEdit`
 
 ## Same family: Navigation and layout
 

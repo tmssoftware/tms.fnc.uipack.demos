@@ -10,62 +10,53 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCStepper, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCStepper,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCStepper, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCStepper,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStepper, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStepper,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FMarkerRadios: array[TTMSFNCStepperMarkerStyle] of TTMSFNCRadioButton;
-    FBelowRadio: TTMSFNCRadioButton;
-    FRightRadio: TTMSFNCRadioButton;
-    FClickCheck: TTMSFNCCheckBox;
-    FAnimateCheck: TTMSFNCCheckBox;
-    FErrorCheck: TTMSFNCCheckBox;
-    FStepper: TTMSFNCStepper;
-    FSideStepper: TTMSFNCStepper;
-    FPage: TTMSFNCHTMLText;
-    FBackButton: TTMSFNCButton;
-    FNextButton: TTMSFNCButton;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    MarkerCaption: TTMSFNCHTMLText;
+    NumberRadio: TTMSFNCRadioButton;
+    IconRadio: TTMSFNCRadioButton;
+    DotRadio: TTMSFNCRadioButton;
+    LabelCaption: TTMSFNCHTMLText;
+    BelowRadio: TTMSFNCRadioButton;
+    RightRadio: TTMSFNCRadioButton;
+    BehaviourCaption: TTMSFNCHTMLText;
+    ClickCheck: TTMSFNCCheckBox;
+    AnimateCheck: TTMSFNCCheckBox;
+    ErrorCheck: TTMSFNCCheckBox;
+    SideNote: TTMSFNCHTMLText;
+    SidePanel: TTMSFNCPanel;
+    ProgressCaption: TTMSFNCHTMLText;
+    SideStepper: TTMSFNCStepper;
+    CheckoutStepper: TTMSFNCStepper;
+    NavBar: TTMSFNCPanel;
+    NextButton: TTMSFNCButton;
+    BackButton: TTMSFNCButton;
+    PageText: TTMSFNCHTMLText;
+    procedure SettingChange(Sender: TObject);
     procedure StepChanged(Sender: TObject);
     procedure BackClick(Sender: TObject);
     procedure NextClick(Sender: TObject);
+  private
     procedure ShowPage;
-  public
   end;
 
 var
@@ -84,142 +75,56 @@ implementation
 {$ENDIF}
 
 const
+  { the page of each step }
   Pages: array[0..4] of string = (
     '<b>Cart</b><br><br>3 items, 247.00 EUR. Change quantities or remove items before you continue.',
     '<b>Account</b><br><br>You are signed in as ada@example.com. The order confirmation goes to this address.',
     '<b>Shipping</b><br><br>Delivery to the address on file in 2 to 3 working days; express delivery is available.',
     '<b>Payment</b><br><br>Card, bank transfer or invoice. Nothing is charged before the order is reviewed.',
     '<b>Review</b><br><br>Everything is in place. Place the order with the button below the stepper.');
+  { the step the error setting marks }
+  PaymentStep = 3;
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-  ShowPage;
-end;
-
-procedure TForm1.CreateSettings;
-const
-  MarkerNames: array[TTMSFNCStepperMarkerStyle] of string = ('Numbers', 'Icons', 'Dots');
-var
-  ms: TTMSFNCStepperMarkerStyle;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Markers');
-  for ms := Low(TTMSFNCStepperMarkerStyle) to High(TTMSFNCStepperMarkerStyle) do
-    FMarkerRadios[ms] := FLayout.AddRadio(FSettings, MarkerNames[ms], 'Marker', ms = smsNumber, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Labels');
-  FBelowRadio := FLayout.AddRadio(FSettings, 'Below the markers', 'Labels', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FRightRadio := FLayout.AddRadio(FSettings, 'Next to the markers', 'Labels', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Behaviour');
-  FClickCheck := FLayout.AddCheck(FSettings, 'Click a finished step to go back', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FAnimateCheck := FLayout.AddCheck(FSettings, 'Animate the progress line', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FErrorCheck := FLayout.AddCheck(FSettings, 'Payment step in error', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddText(FSettings, 'The stepper on the right is vertical and shows the same steps with their ' +
-    'descriptions; its last step is disabled.', 64);
-end;
-
-procedure TForm1.CreateContent;
-var
-  buttons: TTMSFNCPanel;
-  side: TTMSFNCPanel;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  { the vertical stepper in a side panel }
-  side := FLayout.AddPanel(FContent, daRight, 240, 16, 0, 0, 0);
-  FLayout.AddCaption(side, 'Progress', 12);
-  FSideStepper := TTMSFNCStepper.Create(Self);
-  FSideStepper.Parent := side;
-  FLayout.Place(FSideStepper, daClient, 0, 16, 0, 16, 16);
-  FSideStepper.Orientation := stoVertical;
-  FSideStepper.Steps.AddStep('Cart', '3 items');
-  FSideStepper.Steps.AddStep('Account', 'Signed in');
-  FSideStepper.Steps.AddStep('Shipping', 'Where to deliver');
-  FSideStepper.Steps.AddStep('Payment', 'How to pay');
-  FSideStepper.Steps.AddStep('Review', 'Not available yet').State := sstDisabled;
-  FSideStepper.ClickMode := stcmNone;
-
-  { the horizontal stepper above the page it drives }
-  FStepper := TTMSFNCStepper.Create(Self);
-  FStepper.Parent := FContent;
-  FLayout.Place(FStepper, daTop, 84, 0, 8, 0, 8);
-  FStepper.Steps.AddStep('Cart', '3 items', 'Folder');
-  FStepper.Steps.AddStep('Account', 'Signed in', 'People');
-  FStepper.Steps.AddStep('Shipping', 'Where to deliver', 'Send');
-  FStepper.Steps.AddStep('Payment', 'How to pay', 'Document');
-  FStepper.Steps.AddStep('Review', 'Check and order', 'Star');
-  FStepper.ActiveStep := 1;
-  FStepper.OnActiveStepChanged := {$IFDEF WEBLIB}@{$ENDIF}StepChanged;
-
-  buttons := FLayout.AddPanel(FContent, daBottom, 48, 0, 8, 0, 0);
-  buttons.Fill.Kind := gfkNone;
-  buttons.Stroke.Kind := gskNone;
-  FNextButton := TTMSFNCButton.Create(Self);
-  FNextButton.Parent := buttons;
-  FLayout.Place(FNextButton, daRight, 120, 8, 8, 0, 8);
-  FNextButton.Text := 'Next';
-  FNextButton.Default := True;
-  FNextButton.OnClick := {$IFDEF WEBLIB}@{$ENDIF}NextClick;
-  FBackButton := TTMSFNCButton.Create(Self);
-  FBackButton.Parent := buttons;
-  FLayout.Place(FBackButton, daRight, 120, 8, 8, 0, 8);
-  FBackButton.Text := 'Back';
-  FBackButton.OnClick := {$IFDEF WEBLIB}@{$ENDIF}BackClick;
-
-  FPage := TTMSFNCHTMLText.Create(Self);
-  FPage.Parent := FContent;
-  FLayout.Place(FPage, daClient, 0, 0, 0, 0, 0);
-  FPage.HorizontalTextAlign := gtaLeading;
-  FPage.VerticalTextAlign := gtaLeading;
-  FPage.WordWrapping := True;
-end;
-
-procedure TForm1.ApplySettings;
-var
-  ms: TTMSFNCStepperMarkerStyle;
-begin
-  FStepper.BeginUpdate;
-  for ms := Low(TTMSFNCStepperMarkerStyle) to High(TTMSFNCStepperMarkerStyle) do
-    if FMarkerRadios[ms].Checked then
-      FStepper.MarkerStyle := ms;
-  if FRightRadio.Checked then
-    FStepper.LabelPlacement := slpRight
+  if csLoading in ComponentState then
+    Exit;
+  CheckoutStepper.BeginUpdate;
+  if IconRadio.Checked then
+    CheckoutStepper.MarkerStyle := smsIcon
+  else if DotRadio.Checked then
+    CheckoutStepper.MarkerStyle := smsDot
   else
-    FStepper.LabelPlacement := slpBelow;
-  if FClickCheck.Checked then
-    FStepper.ClickMode := stcmDone
+    CheckoutStepper.MarkerStyle := smsNumber;
+  if RightRadio.Checked then
+    CheckoutStepper.LabelPlacement := slpRight
   else
-    FStepper.ClickMode := stcmNone;
-  FStepper.Animate := FAnimateCheck.Checked;
-  if FErrorCheck.Checked then
-    FStepper.Steps[3].State := sstError
+    CheckoutStepper.LabelPlacement := slpBelow;
+  if ClickCheck.Checked then
+    CheckoutStepper.ClickMode := stcmDone
   else
-    FStepper.Steps[3].State := sstAuto;
-  FStepper.EndUpdate;
-  FSideStepper.Animate := FAnimateCheck.Checked;
-  FSideStepper.Steps[3].State := FStepper.Steps[3].State;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+    CheckoutStepper.ClickMode := stcmNone;
+  CheckoutStepper.Animate := AnimateCheck.Checked;
+  if ErrorCheck.Checked then
+    CheckoutStepper.Steps[PaymentStep].State := sstError
+  else
+    CheckoutStepper.Steps[PaymentStep].State := sstAuto;
+  CheckoutStepper.EndUpdate;
+  SideStepper.Animate := AnimateCheck.Checked;
+  SideStepper.Steps[PaymentStep].State := CheckoutStepper.Steps[PaymentStep].State;
 end;
 
 procedure TForm1.ShowPage;
 begin
-  FPage.Text := Pages[FStepper.ActiveStep];
-  FSideStepper.ActiveStep := FStepper.ActiveStep;
-  FBackButton.Enabled := FStepper.ActiveStep > 0;
-  if FStepper.ActiveStep = High(Pages) then
-    FNextButton.Text := 'Place order'
+  PageText.Text := Pages[CheckoutStepper.ActiveStep];
+  SideStepper.ActiveStep := CheckoutStepper.ActiveStep;
+  BackButton.Enabled := CheckoutStepper.ActiveStep > 0;
+  if CheckoutStepper.ActiveStep = High(Pages) then
+    NextButton.Text := 'Place order'
   else
-    FNextButton.Text := 'Next';
+    NextButton.Text := 'Next';
+  ShowLastAction('Step ' + IntToStr(CheckoutStepper.ActiveStep + 1) + ' of ' + IntToStr(Length(Pages)) + ': ' +
+    CheckoutStepper.Steps[CheckoutStepper.ActiveStep].Text);
 end;
 
 procedure TForm1.StepChanged(Sender: TObject);
@@ -229,16 +134,19 @@ end;
 
 procedure TForm1.BackClick(Sender: TObject);
 begin
-  if FStepper.ActiveStep > 0 then
-    FStepper.ActiveStep := FStepper.ActiveStep - 1;
+  if CheckoutStepper.ActiveStep > 0 then
+    CheckoutStepper.ActiveStep := CheckoutStepper.ActiveStep - 1;
 end;
 
 procedure TForm1.NextClick(Sender: TObject);
 begin
-  if FStepper.ActiveStep < High(Pages) then
-    FStepper.ActiveStep := FStepper.ActiveStep + 1
+  if CheckoutStepper.ActiveStep < High(Pages) then
+    CheckoutStepper.ActiveStep := CheckoutStepper.ActiveStep + 1
   else
-    FPage.Text := '<b>Thank you</b><br><br>The order is placed. Every step shows as done.';
+  begin
+    PageText.Text := '<b>Thank you</b><br><br>The order is placed. Every step shows as done.';
+    ShowLastAction('Order placed');
+  end;
 end;
 
 end.

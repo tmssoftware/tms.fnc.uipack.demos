@@ -6,7 +6,7 @@ A navigation pane that docks or overlays the content, collapses to a compact ico
 
 ## Controls
 
-`TTMSFNCSplitView`
+`TTMSFNCSplitView`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 

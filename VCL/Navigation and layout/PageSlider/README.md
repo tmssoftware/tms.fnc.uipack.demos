@@ -6,7 +6,7 @@ Pages that slide into view with headers and footers: a four-page tour moved by b
 
 ## Controls
 
-`TTMSFNCPageSlider`, `TTMSFNCButton`, `TTMSFNCEdit`, `TTMSFNCProgressBar`, `TTMSFNCStackPanel`
+`TTMSFNCPageSlider`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCPageSliderContainer`, `TTMSFNCStackPanel`, `TTMSFNCEdit`, `TTMSFNCProgressBar`
 
 ## Same family: Navigation and layout
 

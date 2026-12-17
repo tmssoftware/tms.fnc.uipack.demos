@@ -6,7 +6,7 @@ Cards with a header, a body and a footer, an accent, elevation that rises on hov
 
 ## Controls
 
-`TTMSFNCCardPanel`, `TTMSFNCStackPanel`, `TTMSFNCProgressBar`
+`TTMSFNCCardPanel`, `TTMSFNCStackPanel`, `TTMSFNCProgressBar`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`
 
 ## Same family: Navigation and layout
 
