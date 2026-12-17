@@ -328,6 +328,8 @@ begin
   CatalogTree.DataOptions.ExpandLevel := 1;
   CatalogTree.DataSource := FCatalogSource;
   CatalogTree.Columns[0].Width := CatalogNameWidth;
+  CatalogTree.ColumnsAppearance.StretchAll := False;
+  CatalogTree.ColumnsAppearance.StretchColumn := 1;
   CatalogTree.DataAdapter.DeleteChildrenMode := tdcReparent;
 
   OrdersTree.DataOptions.KeyField := 'CustNo';

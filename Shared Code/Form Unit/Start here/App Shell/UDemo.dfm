@@ -482,7 +482,7 @@ inherited Form1: TForm1
                   object TeamAvatar: TTMSFNCAvatar
                     Left = 14
                     Top = 14
-                    Size = avzSmall
+                    AvatarSize = avzSmall
                     TabOrder = 0
                     Visible = False
                     Text = 'Lucas Novak'
@@ -719,7 +719,7 @@ inherited Form1: TForm1
                   Hint = 'Olivia Bennett'
                   ShowHint = True
                   Top = 13
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 0
                   Text = 'Olivia Bennett'
                   Status = avstOnline
@@ -729,7 +729,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 76
                   Top = 13
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 1
                   Text = 'Liam Carter'
                   Status = avstAway
@@ -739,7 +739,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 152
                   Top = 13
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 2
                   Text = 'Sofia Martins'
                   Status = avstBusy
@@ -773,7 +773,7 @@ inherited Form1: TForm1
                   Hint = 'Emma Laurent'
                   ShowHint = True
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 0
                   Text = 'Emma Laurent'
                   Status = avstAway
@@ -783,7 +783,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 76
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 1
                   Text = 'Lucas Novak'
                   Status = avstBusy
@@ -793,7 +793,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 152
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 2
                   Text = 'Ava Thompson'
                   Status = avstDoNotDisturb
@@ -803,7 +803,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 228
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 3
                   Text = 'Mateo Rossi'
                   Status = avstOffline
@@ -837,7 +837,7 @@ inherited Form1: TForm1
                   Hint = 'Olivia Bennett'
                   ShowHint = True
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 0
                   Text = 'Olivia Bennett'
                   Status = avstBusy
@@ -847,7 +847,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 76
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 1
                   Text = 'Liam Carter'
                   Status = avstDoNotDisturb
@@ -857,7 +857,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 152
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 2
                   Text = 'Sofia Martins'
                   Status = avstOffline
@@ -867,7 +867,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 228
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 3
                   Text = 'Noah Fischer'
                   Status = avstOnline
@@ -877,7 +877,7 @@ inherited Form1: TForm1
                   ShowHint = True
                   Left = 304
                   Top = 70
-                  Size = avzLarge
+                  AvatarSize = avzLarge
                   TabOrder = 4
                   Text = 'Emma Laurent'
                   Status = avstAway
