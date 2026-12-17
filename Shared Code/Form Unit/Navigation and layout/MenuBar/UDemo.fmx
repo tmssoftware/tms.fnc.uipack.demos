@@ -1,5 +1,6 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - MenuBar'
+  OnCreate = FormCreate
   inherited DemoHeader: TTMSFNCPanel
     inherited DemoTexts: TTMSFNCPanel
       inherited DemoCrumb: TTMSFNCHTMLText
