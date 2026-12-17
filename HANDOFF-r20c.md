@@ -21,6 +21,14 @@ Compile = D13 FMX win32 + win64 / VCL win32 + win64 / WEB. Click = democheck at 
 | Timeline Positions | ok / ok / ok | 0 errors, 0 warnings | ok | 4e462f5 |
 | NavigationPanel | ok / ok / n/a | 0 errors; warn: the code-built section panels lie outside the collapsed container in compact mode (the walk switches compact mode on), Tab stays in the grid | n/a (no WEB) | 1cfd852 |
 | Database Adapter Detail | ok / ok / n/a | 0 errors, 0 warnings (info: shell execute Export.pdf, the export button) | n/a (no WEB) | cbc93da |
+| TreeView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 31d628a |
+| TableView | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | 31975dc |
+| Planner | ok / ok / n/a | 0 errors, 0 warnings (info: the hint text lies outside the settings panel in the small window) | n/a (no WEB) | 1ff8e72 |
+| Calendar and DatePicker | ok / ok / n/a | 0 errors, 0 warnings | n/a (no WEB) | cd54ce1 |
+| TabSet and PageControl | ok / ok / n/a | 0 errors; warn: Tab stays in the data grid | n/a (no WEB) | 22ab437 |
+| TaskDialog | ok / ok / n/a | 0 errors; VCL 0 warnings, FMX warn: the walk cannot close the FMX task dialog window (a form of its own) | n/a (no WEB) | 491027c |
+| SearchList | ok / ok / n/a | 0 errors; VCL warn: Tab stays in the car list | n/a (no WEB) | 99a3669 |
+| Timeline Custom Drawing | ok / ok / ok | 0 errors, 0 warnings | ok (0 exceptions, 0 console errors) | 8581be5 |
 
 LCL twins keep their own LCL form, as in part 1.
 
@@ -35,18 +43,24 @@ LCL twins keep their own LCL form, as in part 1.
 
 ## Left (my groups), with notes
 
-Not started: SearchList (M; two lists side by side, data files in the project folder, VCL code uses TColor), TableView
-(L), TreeView (L), TreeView Database Adapter (L), Chat Client and Chat Server (M; Indy TCP
-on FMX / VCL and a VCL WebSocket server under WEB: the click walk would open listening ports, firewall prompt risk:
-run with the server off and the Connect button not clicked, or exclude from the walk), TaskDialog (L), Ribbon (L),
-TabSet and PageControl (L), Calendar and DatePicker (L), Planner (L), Planner Database Adapter (L), Planner TV Guide
-(L), Timeline Database Adapter (M), Timeline Timetable (M, FMX only), Styles (L), Theming in Code (S, needs the
-decision part 1 named: its own theme manager vs the frame's switch).
-Timeline Custom Drawing (M): the FMX demo and the VCL / WEB demo are two different demos (other data, other drawing
-code: FMX draws coloured circles with images, VCL / WEB rectangles with years and long texts); one shared form needs a
-choice of one design first (recommended: the FMX design, it is the newer one).
+Not started: Ribbon (L; a TTMSFNCRibbonForm: the ribbon is the window's own title bar and caption, so on the frame it
+would sit inside the content area; recommended: keep it its own window like the Showcase, decision for the
+coordinator), TreeView Database Adapter (L), Chat Client and Chat Server (M; Indy TCP on FMX / VCL and a VCL
+WebSocket server under WEB: run the click with the network actions left out), Planner Database Adapter (L), Planner TV
+Guide (L), Timeline Database Adapter (M), Timeline Timetable (M, FMX only), Styles (L), Theming in Code (S, its own
+theme manager vs the frame's switch).
+Decided by the coordinator: FNC Showcase and Theming Dashboard stay their own windows; the LCL-only rows stay; Timeline
+Custom Drawing uses the FMX design on every framework (done).
 
 ## Findings
+
+TableView: the "Check boxes on the items" setting was dropped (Edit already shows the check boxes); the bitmap
+container is linked in the form so the car logos show. Calendar and DatePicker: the right calendar's "Own colors" off
+copies the left calendar's themed look (TTMSFNCTheme.ApplyTo does not undo colours set in code); the Look* colours are
+no longer streamed. TaskDialog: the designer's memos became one-line edits (lists typed as "a;b;c"); the results show
+as the last action. SearchList: the VCL category check list and colour dialog gave way to the FMX design (a colour
+picker); the brand caption typo "Ferarri" stays in carlist.txt (data, not touched). Timeline Custom Drawing: the FMX
+pictures were converted for the DFM (TPngImage stream), so VCL and WEB show the same milestones.
 
 Database Adapter Detail: the unused LiveBindings navigator (TBindNavigator + TBindSourceDB) and the hidden
 "Expand / Collapse" button were left out; the tables now open at start (they started closed before).
@@ -54,6 +68,14 @@ NavigationPanel: the Appearance / Settings sections and the walk's warnings are 
 section panels hide with the container in compact mode).
 
 ## Lessons
+
+- rewire.py stages the removal of the old form unit (git rm): commit a demo with its paths only after all its files
+  are added, or a later `git commit` takes the staged removals of the next demos along (redone here with a soft
+  reset, one commit per demo).
+- fmx2dfm does not take collections (`<` items with colours) or binary data (`.PNG = {`); util.fmx_props_to_dfm
+  converts those lines (xFF colours to BGR, cla to cl, PNG to a TPngImage Data stream).
+- A VCL TTMSFNCEdit is a TCustomEdit: AutoSize sizes it to the font; `AutoSize = False` keeps the form's height
+  (seen in SearchList's column edits).
 
 - A shared .dfm that WEB also compiles needs WEBLib.Graphics in the WEB uses as soon as it holds a `cl...` colour
   (pas2js turns the form into code).
