@@ -6,7 +6,7 @@ Drop-downs per segment, a home icon, an editable path and segments that collapse
 
 ## Controls
 
-`TTMSFNCBreadcrumb`
+`TTMSFNCBreadcrumb`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: Navigation and layout
 
