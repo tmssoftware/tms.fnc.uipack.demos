@@ -3,7 +3,9 @@ program TVGuideDemoFMX;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UTVGuideDemoFMX in 'UTVGuideDemoFMX.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Planning and time\Planner TV Guide\UDemo.pas' {Form1};
 
 {$R *.res}
 
