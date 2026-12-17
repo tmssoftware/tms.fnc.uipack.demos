@@ -138,10 +138,17 @@
 		<DelphiCompile Include="$(MainSource)">
 			<MainSource>MainSource</MainSource>
 		</DelphiCompile>
-		<DCCReference Include="Unit1.pas">
-			<Form>Form1</Form>
-			<FormType>fmx</FormType>
-			<DesignClass>TWebForm</DesignClass></DCCReference>
+		<DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas">
+            <Form>DemoFrameForm</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TWebForm</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Input and editing\Memo Language and Theme\UDemo.pas">
+            <Form>Form1</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TWebForm</DesignClass>
+        </DCCReference>
 		<BuildConfiguration Include="Base">
 			<Key>Base</Key>
 		</BuildConfiguration>
@@ -153,7 +160,8 @@
 			<Key>Cfg_2</Key>
 			<CfgParent>Base</CfgParent>
 		</BuildConfiguration>
-		<None Include="index.html"/></ItemGroup>
+		<None Include="index.html"/>
+        <None Include="README.md"/></ItemGroup>
 	<ProjectExtensions>
 		<Borland.Personality>Delphi.Personality.12</Borland.Personality>
 		<Borland.ProjectType>Application</Borland.ProjectType>
