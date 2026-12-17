@@ -172,8 +172,10 @@ end;
 
 procedure TfrmConditionalFormatting.AddRules;
 begin
-  // Sales: 3-colour scale (low=red .. high=green), lowest priority so highlights overlay it.
-  FGrid.ConditionalFormatting.AddColorScale(COL_SALES, gcRed, gcYellow, gcLimegreen).Priority := 100;
+  // Sales: 3-colour scale (low=red .. high=green) in soft tones that dark text reads on in every theme, lowest
+  // priority so highlights overlay it.
+  FGrid.ConditionalFormatting.AddColorScale(COL_SALES, TTMSFNCGraphics.HTMLToColor('#F8696B'),
+    TTMSFNCGraphics.HTMLToColor('#FFEB84'), TTMSFNCGraphics.HTMLToColor('#63BE7B')).Priority := 100;
 
   // Sales: top 5 performers -> tint the whole row + bold.
   with FGrid.ConditionalFormatting.AddTopBottomRule(COL_SALES, rkTop, 5) do
@@ -209,18 +211,18 @@ begin
   // CSAT: 5-level icon set.
   FGrid.ConditionalFormatting.AddIconSet(COL_CSAT, gisStars5);
 
-  // Status: text rules.
+  // Status: text rules; a fixed light fill with a dark text colour, readable in Dark too.
   with FGrid.ConditionalFormatting.AddTextRule(COL_STATUS, gfcEqual, 'Active') do
     Appearance.Font.Color := gcSeagreen;
   with FGrid.ConditionalFormatting.AddTextRule(COL_STATUS, gfcEqual, 'At Risk') do
   begin
     Appearance.Fill.Color := gcOldlace;
-    Appearance.Font.Color := gcDarkorange;
+    Appearance.Font.Color := TTMSFNCGraphics.HTMLToColor('#9A4D00');
   end;
   with FGrid.ConditionalFormatting.AddTextRule(COL_STATUS, gfcEqual, 'Churned') do
   begin
     Appearance.Fill.Color := gcMistyrose;
-    Appearance.Font.Color := gcRed;
+    Appearance.Font.Color := TTMSFNCGraphics.HTMLToColor('#B42318');
   end;
 end;
 
