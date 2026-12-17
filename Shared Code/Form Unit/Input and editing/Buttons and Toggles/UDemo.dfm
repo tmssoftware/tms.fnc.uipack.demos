@@ -54,7 +54,7 @@ inherited Form1: TForm1
       Left = 14
       Top = 64
       Width = 232
-      Height = 40
+      Height = 58
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 0
