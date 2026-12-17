@@ -1,76 +1,391 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Touch Keyboard'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Touch Keyboard'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Six on-screen keyboard layouts typing into the focused control, plus a pop-up keyboard'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object LayoutCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Touch Keyboard'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'An on-screen keyboard in every layout that types into the focused edit, and a pop-up keyboard that appears under a field'
+      Text = '<b>Layout</b>'
+    end
+    object QwertyRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Type'
+      Tag = 0
+      Text = 'QWERTY'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AzertyRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Type'
+      Tag = 1
+      Text = 'AZERTY'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object QwertzRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Type'
+      Tag = 2
+      Text = 'QWERTZ'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DvorakRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Type'
+      Tag = 3
+      Text = 'DVORAK'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object NumericRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Type'
+      Tag = 4
+      Text = 'Numeric pad'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PhoneRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Type'
+      Tag = 5
+      Text = 'Phone'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object OptionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 218.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Options</b>'
+    end
+    object CapsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Highlight Caps Lock and AltGr'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ZoomCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Keys scale with the control'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PopupCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Pop-up keyboard</b>'
+    end
+    object PopupButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show the pop-up keyboard'
+      OnClick = PopupButtonClick
+    end
+    object PopupNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The amount field opens the numeric pop-up by itself when it gets the focus.'
+    end
+    object KeyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 434.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Last key</b>'
+    end
+    object KeyText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 458.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Click a key on the keyboard.'
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object KeysCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object FieldsColumn: TTMSFNCPanel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 300.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object NameCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Name'
+        end
+        object NameEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Click here, then type on the keyboard'
+        end
+        object AmountCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Amount (numeric pop-up)'
+        end
+        object AmountEdit: TTMSFNCEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 104.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          OnEnter = AmountEnter
+        end
+        object NotesCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 144.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Notes'
+        end
+        object NotesMemo: TTMSFNCMemo
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 168.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 96.000000000000000000
+          Size.PlatformDefault = False
+          Lines.Strings = (
+            'Enter, Backspace and the arrow keys work as on a real keyboard.')
+        end
+      end
+      object Keyboard: TTMSFNCTouchKeyboard
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 300.000000000000000000
+        Size.Width = 600.000000000000000000
+        Size.Height = 210.000000000000000000
+        Size.PlatformDefault = False
+        OnKeyClick = KeyClick
+      end
+    end
+  end
+  object KeyboardPopup: TTMSFNCPopupTouchKeyboard
+    KeyboardType = ktNUMERIC
+    OnClose = PopupClosed
   end
 end

@@ -12,81 +12,92 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCStackPanel,
-  VCL.TMSFNCScrollBox, VCL.TMSFNCEdit, VCL.TMSFNCMaskEdit, VCL.TMSFNCNumberBox, VCL.TMSFNCTagEdit, VCL.TMSFNCKnob,
-  VCL.TMSFNCIPEdit, VCL.TMSFNCLabelEdit, VCL.TMSFNCSpinEdit, VCL.TMSFNCSwitch, VCL.TMSFNCDirectoryEdit,
-  VCL.TMSFNCCheckGroup, VCL.TMSFNCRadioGroup, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCScrollBox, VCL.TMSFNCEdit,
+  VCL.TMSFNCMaskEdit, VCL.TMSFNCNumberBox, VCL.TMSFNCTagEdit, VCL.TMSFNCKnob, VCL.TMSFNCIPEdit,
+  VCL.TMSFNCLabelEdit, VCL.TMSFNCSpinEdit, VCL.TMSFNCSwitch, VCL.TMSFNCDirectoryEdit, VCL.TMSFNCCheckGroup,
+  VCL.TMSFNCRadioGroup,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCStackPanel,
-  FMX.TMSFNCScrollBox, FMX.TMSFNCEdit, FMX.TMSFNCMaskEdit, FMX.TMSFNCNumberBox, FMX.TMSFNCTagEdit, FMX.TMSFNCKnob,
-  FMX.TMSFNCIPEdit, FMX.TMSFNCLabelEdit, FMX.TMSFNCSpinEdit, FMX.TMSFNCSwitch, FMX.TMSFNCDirectoryEdit,
-  FMX.TMSFNCCheckGroup, FMX.TMSFNCRadioGroup, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCScrollBox, FMX.TMSFNCEdit,
+  FMX.TMSFNCMaskEdit, FMX.TMSFNCNumberBox, FMX.TMSFNCTagEdit, FMX.TMSFNCKnob, FMX.TMSFNCIPEdit,
+  FMX.TMSFNCLabelEdit, FMX.TMSFNCSpinEdit, FMX.TMSFNCSwitch, FMX.TMSFNCDirectoryEdit, FMX.TMSFNCCheckGroup,
+  FMX.TMSFNCRadioGroup,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCEdit,
-  WEBLib.TMSFNCMaskEdit, WEBLib.TMSFNCNumberBox, WEBLib.TMSFNCTagEdit, WEBLib.TMSFNCKnob, WEBLib.TMSFNCIPEdit,
-  WEBLib.TMSFNCLabelEdit, WEBLib.TMSFNCSpinEdit, WEBLib.TMSFNCSwitch, WEBLib.TMSFNCCheckGroup,
-  WEBLib.TMSFNCRadioGroup, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCEdit, WEBLib.TMSFNCMaskEdit, WEBLib.TMSFNCNumberBox,
+  WEBLib.TMSFNCTagEdit, WEBLib.TMSFNCKnob, WEBLib.TMSFNCIPEdit, WEBLib.TMSFNCLabelEdit, WEBLib.TMSFNCSpinEdit,
+  WEBLib.TMSFNCSwitch, WEBLib.TMSFNCCheckGroup, WEBLib.TMSFNCRadioGroup,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FClearCheck: TTMSFNCCheckBox;
-    FRevealCheck: TTMSFNCCheckBox;
-    FContainsCheck: TTMSFNCCheckBox;
-    FReadOnlyCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FBox: TTMSFNCScrollBox;
-    FName: TTMSFNCEdit;
-    FMail: TTMSFNCEdit;
-    FDepartment: TTMSFNCEdit;
-    FPassword: TTMSFNCEdit;
-    FPhone: TTMSFNCMaskEdit;
-    FAddress: TTMSFNCIPEdit;
-    {$IFNDEF WEBLIB}
-    FFolder: TTMSFNCDirectoryEdit;
-    {$ENDIF}
-    FSalary: TTMSFNCNumberBox;
-    FHours: TTMSFNCSpinEdit;
-    FWorkload: TTMSFNCKnob;
-    FSkills: TTMSFNCTagEdit;
-    FNickname: TTMSFNCLabelEdit;
-    FRemote: TTMSFNCSwitch;
-    FContract: TTMSFNCRadioGroup;
-    FChannels: TTMSFNCCheckGroup;
-    procedure CreateSettings;
-    procedure CreateContent;
-    function AddColumn(AParent: TDemoParent): TTMSFNCStackPanel;
-    function AddEdit(AParent: TTMSFNCStackPanel; const ALabel, AEmptyText: string): TTMSFNCEdit;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure ValidateClick(Sender: TObject);
-    procedure ResetClick(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    EditsCaption: TTMSFNCHTMLText;
+    ClearCheck: TTMSFNCCheckBox;
+    RevealCheck: TTMSFNCCheckBox;
+    ContainsCheck: TTMSFNCCheckBox;
+    FormCaption: TTMSFNCHTMLText;
+    ReadOnlyCheck: TTMSFNCCheckBox;
+    ValidateButton: TTMSFNCButton;
+    ResetButton: TTMSFNCButton;
+    ValidateNote: TTMSFNCHTMLText;
+    ResultCaption: TTMSFNCHTMLText;
+    StatusText: TTMSFNCHTMLText;
+    FormCard: TTMSFNCPanel;
+    FormBox: TTMSFNCScrollBox;
+    LeftColumn: TTMSFNCPanel;
+    NameCaption: TTMSFNCHTMLText;
+    NameEdit: TTMSFNCEdit;
+    MailCaption: TTMSFNCHTMLText;
+    MailEdit: TTMSFNCEdit;
+    DepartmentCaption: TTMSFNCHTMLText;
+    DepartmentEdit: TTMSFNCEdit;
+    PasswordCaption: TTMSFNCHTMLText;
+    PasswordEdit: TTMSFNCEdit;
+    PhoneCaption: TTMSFNCHTMLText;
+    PhoneEdit: TTMSFNCMaskEdit;
+    AddressCaption: TTMSFNCHTMLText;
+    AddressEdit: TTMSFNCIPEdit;
+    FolderCaption: TTMSFNCHTMLText;
+    RightColumn: TTMSFNCPanel;
+    SalaryCaption: TTMSFNCHTMLText;
+    SalaryBox: TTMSFNCNumberBox;
+    NumbersRow: TTMSFNCPanel;
+    HoursCaption: TTMSFNCHTMLText;
+    HoursSpin: TTMSFNCSpinEdit;
+    RemoteCaption: TTMSFNCHTMLText;
+    RemoteSwitch: TTMSFNCSwitch;
+    WorkloadCaption: TTMSFNCHTMLText;
+    WorkloadKnob: TTMSFNCKnob;
+    SkillsCaption: TTMSFNCHTMLText;
+    SkillsEdit: TTMSFNCTagEdit;
+    NicknameCaption: TTMSFNCHTMLText;
+    NicknameEdit: TTMSFNCLabelEdit;
+    ContractCaption: TTMSFNCHTMLText;
+    ContractGroup: TTMSFNCRadioGroup;
+    ChannelsCaption: TTMSFNCHTMLText;
+    ChannelsGroup: TTMSFNCCheckGroup;
+    FormNote: TTMSFNCHTMLText;
+    procedure SettingChange(Sender: TObject);
+    procedure ValidateButtonClick(Sender: TObject);
+    procedure ResetButtonClick(Sender: TObject);
     procedure WorkloadChange(Sender: TObject);
-  public
+  private
+    {$IFNDEF WEBLIB}
+    FolderEdit: TTMSFNCDirectoryEdit;
+    {$ENDIF}
+    procedure ApplySettings;
+  protected
+    procedure DoShow; override;
   end;
 
 var
@@ -104,330 +115,150 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
+const
+  NicknameDefault = 'The new one';
+  BoolToChecked: array[Boolean] of string = ('unchecked', 'checked');
+  BoolToValid: array[Boolean] of string = ('please correct', 'valid');
+
+{ the directory edit exists on the desktop only, so it is the one control made in code; the check group and the
+  switch have no published selection }
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-end;
-
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Edits');
-  FClearCheck := FLayout.AddCheck(FSettings, 'Clear buttons', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FRevealCheck := FLayout.AddCheck(FSettings, 'Password reveal button', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FContainsCheck := FLayout.AddCheck(FSettings, 'Lookup matches anywhere in the name', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Form');
-  FReadOnlyCheck := FLayout.AddCheck(FSettings, 'Read only', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Validate', {$IFDEF WEBLIB}@{$ENDIF}ValidateClick).Default := True;
-  FLayout.AddButton(FSettings, 'Reset', {$IFDEF WEBLIB}@{$ENDIF}ResetClick);
-  FLayout.AddText(FSettings, 'Validate marks the number box and the mask edit with their validation state ' +
-    'and lists what is missing here.', 64);
-
-  FLayout.AddCaption(FSettings, 'Result');
-  FStatus := FLayout.AddText(FSettings, 'Not validated yet.', 120);
-end;
-
-function TForm1.AddColumn(AParent: TDemoParent): TTMSFNCStackPanel;
-begin
-  Result := TTMSFNCStackPanel.Create(Self);
-  Result.Parent := AParent;
-  Result.Appearance.Stroke.Kind := gskNone;
-  Result.Gap := 4;
-  Result.SizeToContent := True;
-  Result.ContentPadding.Rect := RectF(0, 0, 16, 16);
-end;
-
-function TForm1.AddEdit(AParent: TTMSFNCStackPanel; const ALabel, AEmptyText: string): TTMSFNCEdit;
-begin
-  FLayout.AddCaption(AParent, ALabel, 8);
-  Result := TTMSFNCEdit.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(300);
-  Result.Height := FLayout.Size(32);
-  Result.{$IFDEF FMX}TextPrompt{$ELSE}TextHint{$ENDIF} := AEmptyText;
-end;
-
-procedure TForm1.CreateContent;
-var
-  left, right: TTMSFNCStackPanel;
-  row: TTMSFNCStackPanel;
-  t: TTMSFNCHTMLText;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  { the form scrolls when the window is small: two columns of fields in a scroll box }
-  FBox := TTMSFNCScrollBox.Create(Self);
-  FBox.Parent := FContent;
-  FLayout.Place(FBox, daClient, 0, 0, 0, 0, 0);
-  FBox.Appearance.Fill.Kind := gfkNone;
-  FBox.Appearance.Stroke.Kind := gskNone;
-  left := AddColumn(FBox);
-  left.SetBounds(0, 0, FLayout.Size(332), FLayout.Size(100));
-  right := AddColumn(FBox);
-  right.SetBounds(FLayout.Size(348), 0, FLayout.Size(332), FLayout.Size(100));
-
-  { text: a required name, an address, a department completed from a list, a password }
-  FName := AddEdit(left, 'Full name (required)', 'First and last name');
-  FMail := AddEdit(left, 'E-mail (required, with an @)', 'name@example.com');
-  FDepartment := AddEdit(left, 'Department (type two letters)', 'Where you work');
-  FDepartment.Lookup.Enabled := True;
-  FDepartment.Lookup.DisplayList.CommaText := 'Design,Development,Documentation,Finance,"Human resources",' +
-    'Marketing,Operations,Platform,Sales,Support';
-  FDepartment.Lookup.HighlightMatch := True;
-  FDepartment.Lookup.EmptyText := 'No department matches';
-  FDepartment.Lookup.RecentCount := 3;
-  FPassword := AddEdit(left, 'Password (8 characters or more)', '');
-  {$IFDEF FMX}
-  FPassword.Password := True;
-  {$ELSE}
-  FPassword.PasswordChar := '*';
-  {$ENDIF}
-  FPassword.Text := 'secret';
-
-  { a phone number with a mask: the state shows while typing }
-  FLayout.AddCaption(left, 'Phone (complete the mask)', 8);
-  FPhone := TTMSFNCMaskEdit.Create(Self);
-  FPhone.Parent := left;
-  FPhone.Width := FLayout.Size(300);
-  FPhone.Height := FLayout.Size(32);
-  FPhone.EditMask := '!\(999\) 000-0000;1;_';
-  FPhone.Placeholder := '(555) 123-4567';
-  FPhone.Required := True;
-
-  FLayout.AddCaption(left, 'Workstation address', 8);
-  FAddress := TTMSFNCIPEdit.Create(Self);
-  FAddress.Parent := left;
-  FAddress.Width := FLayout.Size(300);
-  FAddress.Height := FLayout.Size(32);
-  FAddress.IPAddress := '192.168.1.42';
-
+  inherited;
   {$IFNDEF WEBLIB}
-  FLayout.AddCaption(left, 'Home folder (desktop only)', 8);
-  FFolder := TTMSFNCDirectoryEdit.Create(Self);
-  FFolder.Parent := left;
-  FFolder.Width := FLayout.Size(300);
-  FFolder.Height := FLayout.Size(32);
-  FFolder.EmptyText := 'Pick a folder';
+  FolderEdit := TTMSFNCDirectoryEdit.Create(Self);
+  FolderEdit.Parent := LeftColumn;
+  FolderEdit.SetBounds(FolderCaption.Left, FolderCaption.Top + FolderCaption.Height + 4, FolderCaption.Width, 32);
+  FolderEdit.EmptyText := 'Pick a folder';
+  {$ELSE}
+  FolderCaption.Visible := False;
   {$ENDIF}
-
-  { numbers: a currency with limits, a spin edit, a knob }
-  FLayout.AddCaption(right, 'Salary (currency, 1,500 to 12,000)', 8);
-  FSalary := TTMSFNCNumberBox.Create(Self);
-  FSalary.Parent := right;
-  FSalary.Width := FLayout.Size(300);
-  FSalary.Height := FLayout.Size(32);
-  FSalary.ValueType := nbvtCurrency;
-  FSalary.CurrencySymbol := 'EUR ';
-  FSalary.MinValue := 1500;
-  FSalary.MaxValue := 12000;
-  FSalary.SmallStep := 100;
-  FSalary.LargeStep := 500;
-  FSalary.Value := 4200;
-  FSalary.Placeholder := 'Type a number or an expression';
-
-  row := TTMSFNCStackPanel.Create(Self);
-  row.Parent := right;
-  row.Width := FLayout.Size(300);
-  row.Height := FLayout.Size(150);
-  row.Orientation := spnoHorizontal;
-  row.Alignment := lpaStart;
-  row.Gap := 24;
-  row.Appearance.Stroke.Kind := gskNone;
-  left := AddColumn(row);
-  left.Width := FLayout.Size(140);
-  left.ContentPadding.Rect := RectF(0, 0, 0, 0);
-  FLayout.AddCaption(left, 'Hours a week', 8);
-  FHours := TTMSFNCSpinEdit.Create(Self);
-  FHours.Parent := left;
-  FHours.Width := FLayout.Size(130);
-  FHours.Height := FLayout.Size(32);
-  FHours.Min := 0;
-  FHours.Max := 60;
-  FHours.Value := 38;
-  FLayout.AddCaption(left, 'Remote', 8);
-  FRemote := TTMSFNCSwitch.Create(Self);
-  FRemote.Parent := left;
-  FRemote.Width := FLayout.Size(48);
-  FRemote.Height := FLayout.Size(24);
-  FRemote.Checked := True;
-  left := AddColumn(row);
-  left.Width := FLayout.Size(130);
-  left.ContentPadding.Rect := RectF(0, 0, 0, 0);
-  FLayout.AddCaption(left, 'Workload', 8);
-  FWorkload := TTMSFNCKnob.Create(Self);
-  FWorkload.Parent := left;
-  FWorkload.Width := FLayout.Size(100);
-  FWorkload.Height := FLayout.Size(100);
-  FWorkload.Min := 0;
-  FWorkload.Max := 100;
-  FWorkload.Step := 5;
-  FWorkload.Value := 80;
-  FWorkload.ValueFormat := '%.0f%%';
-  FWorkload.TickCount := 5;
-  FWorkload.OnChange := {$IFDEF WEBLIB}@{$ENDIF}WorkloadChange;
-
-  { tags with suggestions, a label that edits in place }
-  FLayout.AddCaption(right, 'Skills (type for suggestions, five at most)', 8);
-  FSkills := TTMSFNCTagEdit.Create(Self);
-  FSkills.Parent := right;
-  FSkills.Width := FLayout.Size(300);
-  FSkills.Height := FLayout.Size(68);
-  FSkills.AddTag('Delphi');
-  FSkills.AddTag('FireMonkey');
-  FSkills.Suggestions.CommaText := 'Android,Azure,C++Builder,Delphi,FireMonkey,iOS,Linux,macOS,SQL,TypeScript,VCL,' +
-    '"WEB Core",Windows';
-  FSkills.MaxTags := 5;
-  FSkills.Placeholder := 'Add a skill';
-
-  FLayout.AddCaption(right, 'Nickname (click the text to edit it)', 8);
-  FNickname := TTMSFNCLabelEdit.Create(Self);
-  FNickname.Parent := right;
-  FNickname.Width := FLayout.Size(300);
-  FNickname.Height := FLayout.Size(32);
-  FNickname.Text := 'The new one';
-
-  { groups: one of three contracts, any of three channels }
-  FLayout.AddCaption(right, 'Contract', 8);
-  FContract := TTMSFNCRadioGroup.Create(Self);
-  FContract.Parent := right;
-  FContract.Width := FLayout.Size(300);
-  FContract.Height := FLayout.Size(60);
-  FContract.Items.CommaText := 'Permanent,"Fixed term",Freelance';
-  FContract.Columns := 3;
-  FContract.ItemIndex := 0;
-  FLayout.AddCaption(right, 'Reach me by', 8);
-  FChannels := TTMSFNCCheckGroup.Create(Self);
-  FChannels.Parent := right;
-  FChannels.Width := FLayout.Size(300);
-  FChannels.Height := FLayout.Size(60);
-  FChannels.Items.CommaText := 'Mail,Chat,Phone';
-  FChannels.Columns := 3;
-  FChannels.Checked[0] := True;
-  FChannels.Checked[1] := True;
-
-  t := FLayout.AddText(right, 'Tab through the form: every field shows the focus colour of the theme.', 40);
-  t.Width := FLayout.Size(300);
-  FBox.UpdateContent;
+  NicknameEdit.Text := NicknameDefault;
+  ChannelsGroup.Checked[0] := True;
+  ChannelsGroup.Checked[1] := True;
+  RemoteSwitch.Checked := True;
+  ApplySettings;
 end;
 
 procedure TForm1.ApplySettings;
 begin
   { the clear and reveal buttons of the edit are desktop only; the mask edit and number box have them everywhere }
   {$IFNDEF WEBLIB}
-  FName.ShowClearButton := FClearCheck.Checked;
-  FMail.ShowClearButton := FClearCheck.Checked;
-  FDepartment.ShowClearButton := FClearCheck.Checked;
-  FPassword.PasswordReveal := FRevealCheck.Checked;
+  NameEdit.ShowClearButton := ClearCheck.Checked;
+  MailEdit.ShowClearButton := ClearCheck.Checked;
+  DepartmentEdit.ShowClearButton := ClearCheck.Checked;
+  PasswordEdit.PasswordReveal := RevealCheck.Checked;
   {$ENDIF}
-  FPhone.ShowClearButton := FClearCheck.Checked;
-  FSalary.ShowClearButton := FClearCheck.Checked;
-  if FContainsCheck.Checked then
-    FDepartment.Lookup.MatchMode := elmContains
+  PhoneEdit.ShowClearButton := ClearCheck.Checked;
+  SalaryBox.ShowClearButton := ClearCheck.Checked;
+  if ContainsCheck.Checked then
+    DepartmentEdit.Lookup.MatchMode := elmContains
   else
-    FDepartment.Lookup.MatchMode := elmStartsWith;
-  FName.ReadOnly := FReadOnlyCheck.Checked;
-  FMail.ReadOnly := FReadOnlyCheck.Checked;
-  FDepartment.ReadOnly := FReadOnlyCheck.Checked;
-  FPassword.ReadOnly := FReadOnlyCheck.Checked;
-  FPhone.ReadOnly := FReadOnlyCheck.Checked;
-  FSalary.ReadOnly := FReadOnlyCheck.Checked;
-  FSkills.ReadOnly := FReadOnlyCheck.Checked;
-  FNickname.Editable := not FReadOnlyCheck.Checked;
-  FHours.Enabled := not FReadOnlyCheck.Checked;
-  FWorkload.Enabled := not FReadOnlyCheck.Checked;
-  FRemote.Enabled := not FReadOnlyCheck.Checked;
-  FAddress.Enabled := not FReadOnlyCheck.Checked;
-  FContract.Enabled := not FReadOnlyCheck.Checked;
-  FChannels.Enabled := not FReadOnlyCheck.Checked;
+    DepartmentEdit.Lookup.MatchMode := elmStartsWith;
+  NameEdit.ReadOnly := ReadOnlyCheck.Checked;
+  MailEdit.ReadOnly := ReadOnlyCheck.Checked;
+  DepartmentEdit.ReadOnly := ReadOnlyCheck.Checked;
+  PasswordEdit.ReadOnly := ReadOnlyCheck.Checked;
+  PhoneEdit.ReadOnly := ReadOnlyCheck.Checked;
+  SalaryBox.ReadOnly := ReadOnlyCheck.Checked;
+  SkillsEdit.ReadOnly := ReadOnlyCheck.Checked;
+  NicknameEdit.Editable := not ReadOnlyCheck.Checked;
+  HoursSpin.Enabled := not ReadOnlyCheck.Checked;
+  WorkloadKnob.Enabled := not ReadOnlyCheck.Checked;
+  RemoteSwitch.Enabled := not ReadOnlyCheck.Checked;
+  AddressEdit.Enabled := not ReadOnlyCheck.Checked;
+  ContractGroup.Enabled := not ReadOnlyCheck.Checked;
+  ChannelsGroup.Enabled := not ReadOnlyCheck.Checked;
   {$IFNDEF WEBLIB}
-  FFolder.Enabled := not FReadOnlyCheck.Checked;
+  FolderEdit.Enabled := not ReadOnlyCheck.Checked;
   {$ENDIF}
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
+  if csLoading in ComponentState then
+    Exit;
   ApplySettings;
+  ShowLastAction((Sender as TTMSFNCCheckBox).Text + ': ' + BoolToChecked[(Sender as TTMSFNCCheckBox).Checked]);
 end;
 
-procedure TForm1.ValidateClick(Sender: TObject);
+procedure TForm1.ValidateButtonClick(Sender: TObject);
 var
   errors: string;
   I, n: Integer;
 begin
   errors := '';
-  if Trim(FName.Text) = '' then
+  if Trim(NameEdit.Text) = '' then
     errors := errors + '<li>The name is required</li>';
-  if Pos('@', FMail.Text) <= 1 then
+  if Pos('@', MailEdit.Text) <= 1 then
     errors := errors + '<li>The e-mail needs an @</li>';
-  if Length(FPassword.Text) < 8 then
+  if Length(PasswordEdit.Text) < 8 then
     errors := errors + '<li>The password is shorter than 8 characters</li>';
-  if FDepartment.Lookup.DisplayList.IndexOf(FDepartment.Text) < 0 then
+  if DepartmentEdit.Lookup.DisplayList.IndexOf(DepartmentEdit.Text) < 0 then
     errors := errors + '<li>The department is not in the list</li>';
 
   { the mask edit and the number box show their state themselves }
-  if FPhone.ValidateEdit then
-    FPhone.ValidationState := vlsValid
+  if PhoneEdit.ValidateEdit then
+    PhoneEdit.ValidationState := vlsValid
   else
   begin
-    FPhone.ValidationState := vlsError;
+    PhoneEdit.ValidationState := vlsError;
     errors := errors + '<li>The phone number is incomplete</li>';
   end;
-  if (FSalary.Value < FSalary.MinValue) or (FSalary.Value > FSalary.MaxValue) then
+  if (SalaryBox.Value < SalaryBox.MinValue) or (SalaryBox.Value > SalaryBox.MaxValue) then
   begin
-    FSalary.ValidationState := vlsError;
+    SalaryBox.ValidationState := vlsError;
     errors := errors + '<li>The salary is outside 1,500 to 12,000</li>';
   end
-  else if FSalary.Value > 10000 then
-    FSalary.ValidationState := vlsWarning
+  else if SalaryBox.Value > 10000 then
+    SalaryBox.ValidationState := vlsWarning
   else
-    FSalary.ValidationState := vlsValid;
+    SalaryBox.ValidationState := vlsValid;
 
-  if FSkills.Tags.Count = 0 then
+  if SkillsEdit.Tags.Count = 0 then
     errors := errors + '<li>Add at least one skill</li>';
   n := 0;
-  for I := 0 to FChannels.Items.Count - 1 do
-    if FChannels.Checked[I] then
+  for I := 0 to ChannelsGroup.Items.Count - 1 do
+    if ChannelsGroup.Checked[I] then
       Inc(n);
   if n = 0 then
     errors := errors + '<li>Pick a way to reach you</li>';
 
   if errors = '' then
-    FStatus.Text := '<b>Valid.</b> ' + FName.Text + ' works ' + IntToStr(Round(FHours.Value)) + ' hours a week at ' +
-      IntToStr(Round(FWorkload.Value)) + '% on a ' + LowerCase(FContract.Items[FContract.ItemIndex]) +
-      ' contract; ' + IntToStr(FSkills.Tags.Count) + ' skills, address ' + FAddress.IPAddress + '.'
+    StatusText.Text := '<b>Valid.</b> ' + NameEdit.Text + ' works ' + IntToStr(Round(HoursSpin.Value)) +
+      ' hours a week at ' + IntToStr(Round(WorkloadKnob.Value)) + '% on a ' +
+      LowerCase(ContractGroup.Items[ContractGroup.ItemIndex]) + ' contract; ' + IntToStr(SkillsEdit.Tags.Count) +
+      ' skills, address ' + AddressEdit.IPAddress + '.'
   else
-    FStatus.Text := '<b>Please correct:</b><ul>' + errors + '</ul>';
+    StatusText.Text := '<b>Please correct:</b><ul>' + errors + '</ul>';
+  ShowLastAction('Validate: ' + IntToStr(n) + ' channels, ' + BoolToValid[errors = '']);
 end;
 
-procedure TForm1.ResetClick(Sender: TObject);
+procedure TForm1.ResetButtonClick(Sender: TObject);
 begin
-  FName.Text := '';
-  FMail.Text := '';
-  FDepartment.Text := '';
-  FPassword.Text := '';
-  FPhone.Text := '';
-  FPhone.ValidationState := vlsNone;
-  FSalary.Value := 4200;
-  FSalary.ValidationState := vlsNone;
-  FHours.Value := 38;
-  FWorkload.Value := 80;
-  FSkills.Tags.Clear;
-  FNickname.Text := 'The new one';
-  FRemote.Checked := True;
-  FContract.ItemIndex := 0;
-  FStatus.Text := 'Not validated yet.';
+  NameEdit.Text := '';
+  MailEdit.Text := '';
+  DepartmentEdit.Text := '';
+  PasswordEdit.Text := '';
+  PhoneEdit.Text := '';
+  PhoneEdit.ValidationState := vlsNone;
+  SalaryBox.Value := 4200;
+  SalaryBox.ValidationState := vlsNone;
+  HoursSpin.Value := 38;
+  WorkloadKnob.Value := 80;
+  SkillsEdit.Tags.Clear;
+  NicknameEdit.Text := NicknameDefault;
+  RemoteSwitch.Checked := True;
+  ContractGroup.ItemIndex := 0;
+  StatusText.Text := 'Not validated yet.';
+  ShowLastAction('Form reset');
 end;
 
 procedure TForm1.WorkloadChange(Sender: TObject);
 begin
   { the hours follow the workload of a full week }
-  if Assigned(FHours) then
-    FHours.Value := Round(38 * FWorkload.Value / 100);
+  if not (csLoading in ComponentState) then
+    HoursSpin.Value := Round(38 * WorkloadKnob.Value / 100);
 end;
 
 end.

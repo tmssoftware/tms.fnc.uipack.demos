@@ -1,77 +1,766 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Buttons and Toggles'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Font.Charset = DEFAULT_CHARSET
-  Font.Height = -11
-  Font.Name = 'Tahoma'
-  Font.Style = []
-  Position = poScreenCenter
-  OnCreate = FormCreate
-  PixelsPerInch = 96
-  TextHeight = 13
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 1100
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 916
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 876
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Buttons and Toggles'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 876
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Buttons in every look with a primary default, switches, check boxes and radio buttons under the theme, enabled and disabled'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Buttons and Toggles'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Buttons, switches, check boxes and radio buttons, themed or in their own look, also disabled'
+      end
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited SettingsPanel: TTMSFNCPanel
+    object ThemeCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 12
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Theme</b>'
+    end
+    object ThemedCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Checked = True
+      Text = 'Theme manager active'
+      WordWrapping = True
+      OnChange = ThemedCheckChange
+    end
+    object ThemedNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 64
+      Width = 232
+      Height = 58
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Off: the manager''s Theme is cleared and every control shows its own Look.'
+    end
+    object LookCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 118
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Look without a theme</b>'
+    end
+    object ModernRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 142
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Checked = True
+      GroupName = 'Look'
+      Text = 'Modern'
+      WordWrapping = True
+      OnChange = LookRadioChange
+    end
+    object ClassicRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 170
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Look'
+      Text = 'Classic'
+      WordWrapping = True
+      OnChange = LookRadioChange
+    end
+    object StateCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 212
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>State</b>'
+    end
+    object EnabledCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 236
+      Width = 232
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Checked = True
+      Text = 'Controls enabled'
+      WordWrapping = True
+      OnChange = EnabledCheckChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object CardPanel: TTMSFNCPanel
+      Align = alClient
+      Left = 0
+      Top = 0
+      Width = 804
+      Height = 616
+      TabStop = False
+      Header.Visible = False
+      object CardHeader: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 4
+        Width = 772
+        Height = 40
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 4
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object CardOwner: TTMSFNCHTMLText
+          Align = alRight
+          Left = 512
+          Top = 0
+          Width = 260
+          Height = 40
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Height = -13
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Design team workspace'
+        end
+        object CardCaption: TTMSFNCHTMLText
+          Align = alClient
+          Left = 0
+          Top = 0
+          Width = 512
+          Height = 40
+          TabStop = False
+          Font.Height = -14
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Notifications</b>'
+        end
+      end
+      object ChannelsHeader: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 56
+        Width = 772
+        Height = 28
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ChannelsClass: TTMSFNCHTMLText
+          Align = alRight
+          Left = 512
+          Top = 0
+          Width = 260
+          Height = 28
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Height = -13
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCSwitch'
+        end
+        object ChannelsCaption: TTMSFNCHTMLText
+          Align = alClient
+          Left = 0
+          Top = 0
+          Width = 512
+          Height = 28
+          TabStop = False
+          Font.Height = -13
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Channels</b>'
+        end
+      end
+      object ChannelsRow: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 84
+        Width = 772
+        Height = 48
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 0
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object EmailGroup: TTMSFNCPanel
+          Align = alLeft
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 48
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object EmailSwitch: TTMSFNCSwitch
+            Align = alLeft
+            Left = 0
+            Top = 12
+            Width = 48
+            Height = 24
+            AlignWithMargins = True
+            Margins.Left = 0
+            Margins.Top = 12
+            Margins.Right = 0
+            Margins.Bottom = 12
+            Hint = 'Email'
+            State = ssOn
+            OnChange = ToggleChange
+          end
+          object EmailLabel: TTMSFNCHTMLText
+            Align = alClient
+            Left = 58
+            Top = 0
+            Width = 182
+            Height = 48
+            AlignWithMargins = True
+            Margins.Left = 10
+            Margins.Top = 0
+            Margins.Right = 0
+            Margins.Bottom = 0
+            TabStop = False
+            Font.Height = -13
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Email'
+          end
+        end
+        object PushGroup: TTMSFNCPanel
+          Align = alLeft
+          Left = 240
+          Top = 0
+          Width = 240
+          Height = 48
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object PushSwitch: TTMSFNCSwitch
+            Align = alLeft
+            Left = 0
+            Top = 12
+            Width = 48
+            Height = 24
+            AlignWithMargins = True
+            Margins.Left = 0
+            Margins.Top = 12
+            Margins.Right = 0
+            Margins.Bottom = 12
+            Hint = 'Push messages'
+            OnChange = ToggleChange
+          end
+          object PushLabel: TTMSFNCHTMLText
+            Align = alClient
+            Left = 58
+            Top = 0
+            Width = 182
+            Height = 48
+            AlignWithMargins = True
+            Margins.Left = 10
+            Margins.Top = 0
+            Margins.Right = 0
+            Margins.Bottom = 0
+            TabStop = False
+            Font.Height = -13
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Push messages'
+          end
+        end
+        object TextGroup: TTMSFNCPanel
+          Align = alLeft
+          Left = 480
+          Top = 0
+          Width = 240
+          Height = 48
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object TextSwitch: TTMSFNCSwitch
+            Align = alLeft
+            Left = 0
+            Top = 12
+            Width = 48
+            Height = 24
+            AlignWithMargins = True
+            Margins.Left = 0
+            Margins.Top = 12
+            Margins.Right = 0
+            Margins.Bottom = 12
+            Enabled = False
+            Hint = 'Text messages (not in this plan)'
+            State = ssOn
+            OnChange = ToggleChange
+          end
+          object TextLabel: TTMSFNCHTMLText
+            Align = alClient
+            Left = 58
+            Top = 0
+            Width = 182
+            Height = 48
+            AlignWithMargins = True
+            Margins.Left = 10
+            Margins.Top = 0
+            Margins.Right = 0
+            Margins.Bottom = 0
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Height = -13
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Text messages (not in this plan)'
+          end
+        end
+      end
+      object TopicsHeader: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 144
+        Width = 772
+        Height = 28
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object TopicsClass: TTMSFNCHTMLText
+          Align = alRight
+          Left = 512
+          Top = 0
+          Width = 260
+          Height = 28
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Height = -13
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCCheckBox'
+        end
+        object TopicsCaption: TTMSFNCHTMLText
+          Align = alClient
+          Left = 0
+          Top = 0
+          Width = 512
+          Height = 28
+          TabStop = False
+          Font.Height = -13
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Topics</b>'
+        end
+      end
+      object TopicsRow: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 172
+        Width = 772
+        Height = 48
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 0
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object AlertsCheck: TTMSFNCCheckBox
+          Align = alLeft
+          Left = 0
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          Checked = True
+          Text = 'Security alerts'
+          OnChange = ToggleChange
+        end
+        object NewsCheck: TTMSFNCCheckBox
+          Align = alLeft
+          Left = 240
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          Text = 'Product news'
+          OnChange = ToggleChange
+        end
+        object SummaryCheck: TTMSFNCCheckBox
+          Align = alLeft
+          Left = 480
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          Checked = True
+          Text = 'Activity summary'
+          OnChange = ToggleChange
+        end
+      end
+      object DigestHeader: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 232
+        Width = 772
+        Height = 28
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object DigestClass: TTMSFNCHTMLText
+          Align = alRight
+          Left = 512
+          Top = 0
+          Width = 260
+          Height = 28
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Height = -13
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCRadioButton'
+        end
+        object DigestCaption: TTMSFNCHTMLText
+          Align = alClient
+          Left = 0
+          Top = 0
+          Width = 512
+          Height = 28
+          TabStop = False
+          Font.Height = -13
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Digest</b>'
+        end
+      end
+      object DigestRow: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 260
+        Width = 772
+        Height = 48
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 0
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object DailyRadio: TTMSFNCRadioButton
+          Align = alLeft
+          Left = 0
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          GroupName = 'Digest'
+          Text = 'Daily'
+          OnChange = ToggleChange
+        end
+        object WeeklyRadio: TTMSFNCRadioButton
+          Align = alLeft
+          Left = 240
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          Checked = True
+          GroupName = 'Digest'
+          Text = 'Weekly'
+          OnChange = ToggleChange
+        end
+        object MonthlyRadio: TTMSFNCRadioButton
+          Align = alLeft
+          Left = 480
+          Top = 8
+          Width = 240
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 0
+          Margins.Bottom = 8
+          GroupName = 'Digest'
+          Text = 'Monthly'
+          OnChange = ToggleChange
+        end
+      end
+      object ActionsHeader: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 320
+        Width = 772
+        Height = 28
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ActionsClass: TTMSFNCHTMLText
+          Align = alRight
+          Left = 512
+          Top = 0
+          Width = 260
+          Height = 28
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Height = -13
+          HorizontalTextAlign = gtaTrailing
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'TTMSFNCButton'
+        end
+        object ActionsCaption: TTMSFNCHTMLText
+          Align = alClient
+          Left = 0
+          Top = 0
+          Width = 512
+          Height = 28
+          TabStop = False
+          Font.Height = -13
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Actions</b>'
+        end
+      end
+      object ActionsRow: TTMSFNCPanel
+        Align = alTop
+        Left = 16
+        Top = 348
+        Width = 772
+        Height = 48
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 0
+        Margins.Right = 16
+        Margins.Bottom = 0
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object SaveButton: TTMSFNCButton
+          Align = alLeft
+          Left = 0
+          Top = 8
+          Width = 140
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 16
+          Margins.Bottom = 8
+          Text = 'Save'
+          Default = True
+          OnClick = ButtonClick
+        end
+        object CancelButton: TTMSFNCButton
+          Align = alLeft
+          Left = 156
+          Top = 8
+          Width = 140
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 16
+          Margins.Bottom = 8
+          Text = 'Cancel'
+          OnClick = ButtonClick
+        end
+        object OptionsButton: TTMSFNCButton
+          Align = alLeft
+          Left = 312
+          Top = 8
+          Width = 140
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 16
+          Margins.Bottom = 8
+          Text = 'Options...'
+          OnClick = ButtonClick
+        end
+        object TestButton: TTMSFNCButton
+          Align = alLeft
+          Left = 468
+          Top = 8
+          Width = 140
+          Height = 32
+          AlignWithMargins = True
+          Margins.Left = 0
+          Margins.Top = 8
+          Margins.Right = 16
+          Margins.Bottom = 8
+          Text = 'Send a test'
+          Enabled = False
+          OnClick = ButtonClick
+        end
+      end
+      object HintText: TTMSFNCHTMLText
+        Align = alBottom
+        Left = 16
+        Top = 570
+        Width = 772
+        Height = 40
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 0
+        Margins.Right = 16
+        Margins.Bottom = 6
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Height = -12
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Enter activates the default button; Space toggles the focused switch, check box or radio button; the arrow keys move within a radio group.'
+      end
+    end
   end
 end

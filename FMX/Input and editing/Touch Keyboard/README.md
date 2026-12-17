@@ -6,7 +6,7 @@ An on-screen keyboard in QWERTY, AZERTY, QWERTZ, DVORAK, numeric and phone layou
 
 ## Controls
 
-`TTMSFNCTouchKeyboard`, `TTMSFNCEdit`, `TTMSFNCMemo`, `TTMSFNCPopupTouchKeyboard`, `TTMSFNCStackPanel`
+`TTMSFNCTouchKeyboard`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCButton`, `TTMSFNCMemo`, `TTMSFNCPopupTouchKeyboard`
 
 ## Same family: Input and editing
 

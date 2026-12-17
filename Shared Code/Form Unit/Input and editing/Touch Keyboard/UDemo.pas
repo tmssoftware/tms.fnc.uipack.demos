@@ -11,63 +11,61 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCEdit, VCL.TMSFNCMemo, VCL.TMSFNCStackPanel, VCL.TMSFNCTouchKeyboard, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCEdit,
+  VCL.TMSFNCMemo, VCL.TMSFNCTouchKeyboard,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCEdit, FMX.TMSFNCMemo, FMX.TMSFNCStackPanel, FMX.TMSFNCTouchKeyboard, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCEdit,
+  FMX.TMSFNCMemo, FMX.TMSFNCTouchKeyboard,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCMemo, WEBLib.TMSFNCStackPanel,
-  WEBLib.TMSFNCTouchKeyboard, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCMemo, WEBLib.TMSFNCTouchKeyboard,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FTypeRadios: array[0..5] of TTMSFNCRadioButton;
-    FCapsCheck: TTMSFNCCheckBox;
-    FZoomCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FKeyboard: TTMSFNCTouchKeyboard;
-    FPopup: TTMSFNCPopupTouchKeyboard;
-    FName: TTMSFNCEdit;
-    FAmount: TTMSFNCEdit;
-    FNotes: TTMSFNCMemo;
-    procedure CreateSettings;
-    procedure CreateContent;
-    function AddField(AParent: TTMSFNCStackPanel; const ALabel: string): TTMSFNCEdit;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    LayoutCaption: TTMSFNCHTMLText;
+    QwertyRadio: TTMSFNCRadioButton;
+    AzertyRadio: TTMSFNCRadioButton;
+    QwertzRadio: TTMSFNCRadioButton;
+    DvorakRadio: TTMSFNCRadioButton;
+    NumericRadio: TTMSFNCRadioButton;
+    PhoneRadio: TTMSFNCRadioButton;
+    OptionsCaption: TTMSFNCHTMLText;
+    CapsCheck: TTMSFNCCheckBox;
+    ZoomCheck: TTMSFNCCheckBox;
+    PopupCaption: TTMSFNCHTMLText;
+    PopupButton: TTMSFNCButton;
+    PopupNote: TTMSFNCHTMLText;
+    KeyCaption: TTMSFNCHTMLText;
+    KeyText: TTMSFNCHTMLText;
+    KeysCard: TTMSFNCPanel;
+    FieldsColumn: TTMSFNCPanel;
+    NameCaption: TTMSFNCHTMLText;
+    NameEdit: TTMSFNCEdit;
+    AmountCaption: TTMSFNCHTMLText;
+    AmountEdit: TTMSFNCEdit;
+    NotesCaption: TTMSFNCHTMLText;
+    NotesMemo: TTMSFNCMemo;
+    Keyboard: TTMSFNCTouchKeyboard;
+    KeyboardPopup: TTMSFNCPopupTouchKeyboard;
+    procedure SettingChange(Sender: TObject);
     procedure KeyClick(Sender: TObject; AIndex: Integer);
-    procedure PopupClick(Sender: TObject);
+    procedure PopupButtonClick(Sender: TObject);
     procedure PopupClosed(Sender: TObject);
     procedure AmountEnter(Sender: TObject);
-  public
+  protected
+    procedure DoShow; override;
   end;
 
 var
@@ -86,140 +84,81 @@ implementation
 {$ENDIF}
 
 const
-  TypeNames: array[0..5] of string = ('QWERTY', 'AZERTY', 'QWERTZ', 'DVORAK', 'Numeric pad', 'Phone');
+  CheckedText: array[Boolean] of string = ('unchecked', 'checked');
+  { the Tag of a layout radio button is its index here }
   Types: array[0..5] of TTMSFNCKeyboardType = (ktQWERTY, ktAZERTY, ktQWERTZ, ktDVORAK, ktNUMERIC, ktCELLPHONE);
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
+  inherited;
+  SettingChange(nil);
 end;
 
-procedure TForm1.CreateSettings;
+{ the keyboard takes the checked layout and the options; Sender is nil when the form shows }
+procedure TForm1.SettingChange(Sender: TObject);
 var
   I: Integer;
 begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Layout');
-  for I := 0 to High(TypeNames) do
-    FTypeRadios[I] := FLayout.AddRadio(FSettings, TypeNames[I], 'Type', I = 0, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Options');
-  FCapsCheck := FLayout.AddCheck(FSettings, 'Highlight Caps Lock and AltGr', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FZoomCheck := FLayout.AddCheck(FSettings, 'Keys scale with the control', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Pop-up keyboard');
-  FLayout.AddButton(FSettings, 'Show the pop-up keyboard', {$IFDEF WEBLIB}@{$ENDIF}PopupClick);
-  FLayout.AddText(FSettings, 'The amount field opens the numeric pop-up by itself when it gets the focus.', 44);
-
-  FLayout.AddCaption(FSettings, 'Last key');
-  FStatus := FLayout.AddText(FSettings, 'Click a key on the keyboard.', 44);
-end;
-
-function TForm1.AddField(AParent: TTMSFNCStackPanel; const ALabel: string): TTMSFNCEdit;
-begin
-  FLayout.AddCaption(AParent, ALabel, 8);
-  Result := TTMSFNCEdit.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(260);
-  Result.Height := FLayout.Size(32);
-end;
-
-procedure TForm1.CreateContent;
-var
-  form: TTMSFNCStackPanel;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  { the fields the keyboard types into: the one with the focus receives the keys }
-  form := TTMSFNCStackPanel.Create(Self);
-  form.Parent := FContent;
-  FLayout.Place(form, daLeft, 292, 0, 0, 16, 0);
-  form.Appearance.Stroke.Kind := gskNone;
-  form.Gap := 4;
-  FName := AddField(form, 'Name');
-  FName.Text := 'Click here, then type on the keyboard';
-  FAmount := AddField(form, 'Amount (numeric pop-up)');
-  FAmount.OnEnter := {$IFDEF WEBLIB}@{$ENDIF}AmountEnter;
-  FLayout.AddCaption(form, 'Notes', 8);
-  FNotes := TTMSFNCMemo.Create(Self);
-  FNotes.Parent := form;
-  FNotes.Width := FLayout.Size(260);
-  FNotes.Height := FLayout.Size(160);
-  FNotes.Text := 'Enter, Backspace and the arrow keys work as on a real keyboard.';
-
-  { the keyboard itself, filling the rest }
-  FKeyboard := TTMSFNCTouchKeyboard.Create(Self);
-  FKeyboard.Parent := FContent;
-  FLayout.Place(FKeyboard, daClient, 0, 0, 0, 0, 0);
-  FKeyboard.OnKeyClick := {$IFDEF WEBLIB}@{$ENDIF}KeyClick;
-
-  { the pop-up keyboard: numeric, for the amount }
-  FPopup := TTMSFNCPopupTouchKeyboard.Create(Self);
-  FPopup.KeyboardType := ktNUMERIC;
-  FPopup.OnClose := {$IFDEF WEBLIB}@{$ENDIF}PopupClosed;
-end;
-
-procedure TForm1.ApplySettings;
-var
-  I: Integer;
-begin
-  FKeyboard.BeginUpdate;
-  for I := 0 to High(Types) do
-    if FTypeRadios[I].Checked then
-      FKeyboard.KeyboardType := Types[I];
-  if FCapsCheck.Checked then
+  if csLoading in ComponentState then
+    Exit;
+  Keyboard.BeginUpdate;
+  for I := 0 to ComponentCount - 1 do
+    if (Components[I] is TTMSFNCRadioButton) and TTMSFNCRadioButton(Components[I]).Checked then
+      Keyboard.KeyboardType := Types[TTMSFNCRadioButton(Components[I]).Tag];
+  if CapsCheck.Checked then
   begin
-    FKeyboard.HighlightCaps := gcNull;
-    FKeyboard.HighlightAltGr := gcNull;
+    Keyboard.HighlightCaps := gcNull;
+    Keyboard.HighlightAltGr := gcNull;
   end
   else
   begin
     { demo-colors: the highlight off is the key colour itself (gcNull means the theme's accent) }
-    FKeyboard.HighlightCaps := FKeyboard.Fill.Color;
-    FKeyboard.HighlightAltGr := FKeyboard.Fill.Color;
+    Keyboard.HighlightCaps := Keyboard.Fill.Color;
+    Keyboard.HighlightAltGr := Keyboard.Fill.Color;
   end;
-  FKeyboard.AllowAutoZoom := FZoomCheck.Checked;
-  FKeyboard.EndUpdate;
-  if FZoomCheck.Checked then
-    FKeyboard.AutoZoom;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  Keyboard.AllowAutoZoom := ZoomCheck.Checked;
+  Keyboard.EndUpdate;
+  if ZoomCheck.Checked then
+    Keyboard.AutoZoom;
+  if Sender is TTMSFNCRadioButton then
+  begin
+    if TTMSFNCRadioButton(Sender).Checked then
+      ShowLastAction('Layout: ' + TTMSFNCRadioButton(Sender).Text);
+  end
+  else if Sender is TTMSFNCCheckBox then
+    ShowLastAction(TTMSFNCCheckBox(Sender).Text + ': ' + CheckedText[TTMSFNCCheckBox(Sender).Checked]);
 end;
 
 procedure TForm1.KeyClick(Sender: TObject; AIndex: Integer);
 var
   k: TTMSFNCTouchKeyItem;
 begin
-  k := FKeyboard.Keys[AIndex];
+  k := Keyboard.Keys[AIndex];
   if k.Caption <> '' then
-    FStatus.Text := 'Key <b>' + k.Caption + '</b> (index ' + IntToStr(AIndex) + ')'
+    KeyText.Text := 'Key <b>' + k.Caption + '</b> (index ' + IntToStr(AIndex) + ')'
   else
-    FStatus.Text := 'Key index ' + IntToStr(AIndex);
+    KeyText.Text := 'Key index ' + IntToStr(AIndex);
+  ShowLastAction(KeyText.Text);
 end;
 
-procedure TForm1.PopupClick(Sender: TObject);
+procedure TForm1.PopupButtonClick(Sender: TObject);
 begin
-  FName.SetFocus;
-  FPopup.KeyboardType := ktQWERTY;
-  FPopup.ShowKeyboard;
+  NameEdit.SetFocus;
+  KeyboardPopup.KeyboardType := ktQWERTY;
+  KeyboardPopup.ShowKeyboard;
+  ShowLastAction('Pop-up keyboard shown');
 end;
 
 procedure TForm1.PopupClosed(Sender: TObject);
 begin
-  FStatus.Text := 'The pop-up keyboard closed.';
+  KeyText.Text := 'The pop-up keyboard closed.';
+  ShowLastAction(KeyText.Text);
 end;
 
 procedure TForm1.AmountEnter(Sender: TObject);
 begin
-  FPopup.KeyboardType := ktNUMERIC;
-  FPopup.ShowKeyboard;
+  KeyboardPopup.KeyboardType := ktNUMERIC;
+  KeyboardPopup.ShowKeyboard;
 end;
 
 end.

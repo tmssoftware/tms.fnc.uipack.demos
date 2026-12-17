@@ -6,7 +6,7 @@ Numbers with spin buttons, units, currency and percentages; type an expression s
 
 ## Controls
 
-`TTMSFNCNumberBox`, `TTMSFNCStackPanel`
+`TTMSFNCNumberBox`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`
 
 ## Same family: Input and editing
 

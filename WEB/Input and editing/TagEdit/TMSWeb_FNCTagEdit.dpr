@@ -2,7 +2,8 @@ program TMSWeb_FNCTagEdit;
 
 uses
   WEBLib.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
   UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\TagEdit\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}

@@ -6,7 +6,7 @@ Tags as chips: type and press Enter or a comma, pick from suggestions, remove wi
 
 ## Controls
 
-`TTMSFNCTagEdit`, `TTMSFNCStackPanel`
+`TTMSFNCTagEdit`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCButton`
 
 ## Same family: Input and editing
 

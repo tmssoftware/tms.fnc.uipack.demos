@@ -6,7 +6,7 @@ Buttons in every look with a primary default, switches, check boxes and radio bu
 
 ## Controls
 
-`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCStackPanel`, `TTMSFNCSwitch`
+`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCSwitch`
 
 ## Same family: Input and editing
 
