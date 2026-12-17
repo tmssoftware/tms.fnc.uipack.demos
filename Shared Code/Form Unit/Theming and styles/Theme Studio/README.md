@@ -6,7 +6,7 @@ Pick a theme, accent, density and title bar, keep a control Classic or on its ow
 
 ## Controls
 
-`TTMSFNCEdit`, `TTMSFNCSegmentedControl`, `TTMSFNCAccentSelector`, `TTMSFNCComboBox`, `TTMSFNCListBox`, `TTMSFNCProgressBar`, `TTMSFNCSwitch`, `TTMSFNCThemeEditor`
+`TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCRadioButton`, `TTMSFNCSegmentedControl`, `TTMSFNCAccentSelector`, `TTMSFNCComboBox`, `TTMSFNCProgressBar`
 
 ## Same family: Theming and styles
 

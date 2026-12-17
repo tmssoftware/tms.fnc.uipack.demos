@@ -2,94 +2,107 @@
 
 { TMS FNC UI Pack - Theme Studio
 
-  Everything the theme manager decides for an application, on one page. Pick any built-in theme, the accent (the
-  last swatch follows the accent of Windows), the density, light or dark from the system, the title bar and the
-  focus ring; the sample form follows at once. The middle column shows what a single control can do under a theme:
-  keep the classic look (TTMSFNCTheme.KeepValues), use another theme than the application (ThemeName) or stay out
-  of theming (ThemingEnabled False). The right column holds standard FireMonkey / VCL controls: the theme manager
-  recolors their platform style with every theme. Edit the theme opens the theme editor at run time; the result is
-  the CustomTheme of the manager and can be saved as JSON. WEB: the themes, light or dark
-  as the browser asks, accent, density, focus ring and the per control column; the title bar, the standard controls
-  and the theme editor are desktop features. }
+  Everything the theme manager decides for an application, on one page. Pick any built-in theme, the accent (with
+  the accent of Windows), the density, light or dark from the system, the title bar and the focus ring; the sample
+  form follows at once. The middle column shows what a single control can do under a theme: keep the classic look
+  (TTMSFNCTheme.KeepValues), use another theme than the application (ThemeName) or stay out of theming
+  (ThemingEnabled False). The right column holds standard FireMonkey / VCL controls: the theme manager recolors their
+  platform style with every theme. Edit the theme opens the theme editor at run time; the result is the CustomTheme
+  of the manager and can be saved as JSON. WEB: the themes, light or dark as the browser asks, accent, density, focus
+  ring and the per control column; the title bar, the standard controls and the theme editor are desktop features. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, System.IOUtils,
-  Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCLooks,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCEdit,
-  VCL.TMSFNCComboBox, VCL.TMSFNCSwitch, VCL.TMSFNCProgressBar, VCL.TMSFNCTrackBar, VCL.TMSFNCListBox, VCL.TMSFNCCustomTreeView,
-  VCL.TMSFNCSegmentedControl, VCL.TMSFNCAccentSelector, VCL.TMSFNCThemeEditor, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
-  { links the recoloring of the VCL Style: the standard controls follow every theme }
-  VCL.TMSFNCThemeStyles,
+  System.SysUtils, System.Classes, System.IOUtils, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCEdit,
+  VCL.TMSFNCComboBox, VCL.TMSFNCSwitch, VCL.TMSFNCProgressBar, VCL.TMSFNCTrackBar, VCL.TMSFNCAccentSelector,
+  VCL.TMSFNCSegmentedControl, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector, VCL.TMSFNCThemeEditor, VCL.TMSFNCLooks,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.IOUtils,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls, FMX.Edit, FMX.ListBox,
-  FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCLooks,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCEdit,
-  FMX.TMSFNCComboBox, FMX.TMSFNCSwitch, FMX.TMSFNCProgressBar, FMX.TMSFNCTrackBar, FMX.TMSFNCListBox, FMX.TMSFNCCustomTreeView,
-  FMX.TMSFNCSegmentedControl, FMX.TMSFNCAccentSelector, FMX.TMSFNCThemeEditor, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Edit,
+  FMX.ListBox,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCEdit,
+  FMX.TMSFNCComboBox, FMX.TMSFNCSwitch, FMX.TMSFNCProgressBar, FMX.TMSFNCTrackBar, FMX.TMSFNCAccentSelector,
+  FMX.TMSFNCSegmentedControl, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCThemeEditor, FMX.TMSFNCLooks,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCLooks, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCSwitch,
-  WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCTrackBar, WEBLib.TMSFNCListBox, WEBLib.TMSFNCCustomTreeView,
-  WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton,
+  WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCSwitch, WEBLib.TMSFNCProgressBar, WEBLib.TMSFNCTrackBar,
+  WEBLib.TMSFNCAccentSelector, WEBLib.TMSFNCSegmentedControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    ThemeCaption: TTMSFNCHTMLText;
+    ThemeList: TTMSFNCThemeSelector;
+    FollowCheck: TTMSFNCCheckBox;
+    AccentCaption: TTMSFNCHTMLText;
+    AccentPicker: TTMSFNCAccentSelector;
+    DensityCaption: TTMSFNCHTMLText;
+    DensitySegmented: TTMSFNCSegmentedControl;
+    TitleBarSegmented: TTMSFNCSegmentedControl;
+    FocusCheck: TTMSFNCCheckBox;
+    EditRow: TTMSFNCPanel;
+    EditButton: TTMSFNCButton;
+    SaveButton: TTMSFNCButton;
+    AppColumn: TTMSFNCPanel;
+    AppCaption: TTMSFNCHTMLText;
+    CustomerCard: TTMSFNCPanel;
+    CustomerCaption: TTMSFNCHTMLText;
+    NameEdit: TTMSFNCEdit;
+    MailEdit: TTMSFNCEdit;
+    KindCombo: TTMSFNCComboBox;
+    NewsletterCheck: TTMSFNCCheckBox;
+    InvoiceRadio: TTMSFNCRadioButton;
+    CardRadio: TTMSFNCRadioButton;
+    ActiveRow: TTMSFNCPanel;
+    ActiveSwitch: TTMSFNCSwitch;
+    ActiveText: TTMSFNCHTMLText;
+    ScoreProgress: TTMSFNCProgressBar;
+    LimitTrackBar: TTMSFNCTrackBar;
+    SaveRow: TTMSFNCPanel;
+    SaveCustomerButton: TTMSFNCButton;
+    CancelCustomerButton: TTMSFNCButton;
+    OwnColumn: TTMSFNCPanel;
+    OwnCaption: TTMSFNCHTMLText;
+    ThemedCard: TTMSFNCPanel;
+    ThemedCaption: TTMSFNCHTMLText;
+    ThemedButton: TTMSFNCButton;
+    ClassicCard: TTMSFNCPanel;
+    ClassicCaption: TTMSFNCHTMLText;
+    ClassicButton: TTMSFNCButton;
+    DarkCard: TTMSFNCPanel;
+    DarkCaption: TTMSFNCHTMLText;
+    DarkEdit: TTMSFNCEdit;
+    DarkButton: TTMSFNCButton;
+    OwnColoursCard: TTMSFNCPanel;
+    OwnColoursCaption: TTMSFNCHTMLText;
+    OwnColoursText: TTMSFNCHTMLText;
+    PlatformColumn: TTMSFNCPanel;
+    PlatformCaption: TTMSFNCHTMLText;
+    PlatformCard: TTMSFNCPanel;
+    PlatformNote: TTMSFNCHTMLText;
     procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FThemes: TTMSFNCListBox;
-    FAccent: TTMSFNCAccentSelector;
-    FFollowCheck: TTMSFNCCheckBox;
-    FDensity: TTMSFNCSegmentedControl;
-    FTitleBar: TTMSFNCSegmentedControl;
-    FFocusCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    {$IFNDEF WEBLIB}
-    FEditor: TTMSFNCThemeEditor;
-    {$ENDIF}
-    FClassicButton: TTMSFNCButton;
-    FOwnThemePanel: TTMSFNCPanel;
-    FUpdating: Boolean;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure CreateSampleForm(AParent: TTMSFNCPanel);
-    procedure CreatePerControl(AParent: TTMSFNCPanel);
-    procedure CreatePlatform(AParent: TTMSFNCPanel);
-    function AddColumn(const ATitle: string; AWidth: Integer): TTMSFNCPanel;
-    function AddCard(AParent: TTMSFNCPanel; const ATitle, AText: string; AHeight: Integer): TTMSFNCPanel;
-    procedure FillThemes;
-    procedure ApplySettings;
-    procedure UpdateStatus;
-    procedure ThemeSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
-    procedure SettingChanged(Sender: TObject);
+    procedure ThemeApplied(Sender: TObject; const AThemeName: string);
+    procedure AccentApplied(Sender: TObject; AItemIndex: Integer; AColor: TTMSFNCGraphicsColor);
+    procedure SettingChange(Sender: TObject);
     procedure EditClick(Sender: TObject);
     procedure SaveClick(Sender: TObject);
-    procedure ThemeChanged(Sender: TObject);
-  public
+  private
+    {$IFNDEF WEBLIB}
+    FEditor: TTMSFNCThemeEditor;
+    procedure AddPlatformControls;
+    {$ENDIF}
+    function ThemeState: string;
   end;
 
 var
@@ -109,341 +122,116 @@ implementation
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
   {$IFDEF WEBLIB}
-  DemoDescription.Text := 'Pick a theme, accent and density, light or dark as the browser asks, keep a control ' +
-    'Classic or on its own theme';
+  { WEB: no title bar, theme editor or framework controls, the button is the browser's own (no Look); the browser
+    decides light or dark }
+  FollowCheck.Text := 'Light or dark as the browser asks';
+  DensityCaption.Text := '<b>Density</b>';
+  TitleBarSegmented.Visible := False;
+  EditRow.Visible := False;
+  ClassicCard.Visible := False;
+  PlatformColumn.Visible := False;
   {$ELSE}
+  { the classic button keeps its look: the developer owns this value, a theme leaves it alone }
+  TTMSFNCTheme.KeepValues(ClassicButton, ['Look']);
+  ClassicButton.Look := lkClassic;
   FEditor := TTMSFNCThemeEditor.Create(Self);
   FEditor.ThemeManager := ThemeManager;
+  AddPlatformControls;
   {$ENDIF}
-  CreateSettings;
-  CreateContent;
-  FillThemes;
-  TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
-  { the manager starts as the check boxes say }
-  ApplySettings;
-end;
-
-procedure TForm1.FormDestroy(Sender: TObject);
-begin
-  TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
-end;
-
-procedure TForm1.CreateSettings;
-var
-  b: TTMSFNCButton;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self, 280);
-
-  FLayout.AddCaption(FSettings, 'Theme', 8);
-  FThemes := TTMSFNCListBox.Create(Self);
-  FThemes.Parent := FSettings;
-  FLayout.Place(FThemes, daTop, 150, 16, 0, 16, 0);
-  FThemes.Header.Visible := False;
-  FThemes.Look := lkModern;
-  FThemes.ItemsAppearance.HeightMode := lihmFixed;
-  FThemes.ItemsAppearance.FixedHeight := FLayout.Size(26);
-  FThemes.OnItemSelected := {$IFDEF WEBLIB}@{$ENDIF}ThemeSelected;
-  {$IFDEF WEBLIB}
-  FFollowCheck := FLayout.AddCheck(FSettings, 'Light or dark as the browser asks', False, @SettingChanged);
-  {$ELSE}
-  FFollowCheck := FLayout.AddCheck(FSettings, 'Light or dark as Windows is', False, SettingChanged);
-  {$ENDIF}
-
-  FLayout.AddCaption(FSettings, 'Accent', 8);
-  FAccent := TTMSFNCAccentSelector.Create(Self);
-  FAccent.Parent := FSettings;
-  FLayout.Place(FAccent, daTop, 36, 16, 0, 16, 0);
-  FAccent.ThemeManager := ThemeManager;
-  {$IFNDEF WEBLIB}
-  FAccent.ShowSystemAccentItem := True;
-  FLayout.AddCaption(FSettings, 'Density and title bar', 8);
-  {$ELSE}
-  FLayout.AddCaption(FSettings, 'Density', 8);
-  {$ENDIF}
-  FDensity := TTMSFNCSegmentedControl.Create(Self);
-  FDensity.Parent := FSettings;
-  FLayout.Place(FDensity, daTop, 32, 16, 0, 16, 6);
-  FDensity.Items.AddItem('Compact');
-  FDensity.Items.AddItem('Normal');
-  FDensity.Items.AddItem('Roomy');
-  FDensity.ItemIndex := 1;
-  FDensity.OnChange := {$IFDEF WEBLIB}@{$ENDIF}SettingChanged;
-  {$IFDEF WEBLIB}
-  FFocusCheck := FLayout.AddCheck(FSettings, 'Focus ring of the theme', True, @SettingChanged);
-  {$ELSE}
-  FTitleBar := TTMSFNCSegmentedControl.Create(Self);
-  FTitleBar.Parent := FSettings;
-  FLayout.Place(FTitleBar, daTop, 32, 16, 0, 16, 0);
-  FTitleBar.Items.AddItem('System bar');
-  FTitleBar.Items.AddItem('Theme bar');
-  FTitleBar.ItemIndex := 0;
-  FTitleBar.OnChange := SettingChanged;
-  FFocusCheck := FLayout.AddCheck(FSettings, 'Focus ring of the theme', True, SettingChanged);
-
-  b := FLayout.AddButton(FSettings, 'Edit the theme...', EditClick);
-  b.Default := True;
-  FLayout.AddButton(FSettings, 'Save the custom theme...', SaveClick);
-  {$ENDIF}
-end;
-
-function TForm1.AddColumn(const ATitle: string; AWidth: Integer): TTMSFNCPanel;
-begin
-  if AWidth > 0 then
-    Result := FLayout.AddPanel(FContent, daLeft, AWidth, 0, 0, 16, 0)
-  else
-    Result := FLayout.AddPanel(FContent, daClient, 0, 0, 0, 0, 0);
-  Result.Fill.Kind := gfkNone;
-  Result.Stroke.Kind := gskNone;
-  FLayout.AddCaption(Result, ATitle, 0);
-end;
-
-function TForm1.AddCard(AParent: TTMSFNCPanel; const ATitle, AText: string; AHeight: Integer): TTMSFNCPanel;
-begin
-  Result := FLayout.AddPanel(AParent, daTop, AHeight, 0, 4, 0, 8);
-  FLayout.AddCaption(Result, ATitle, 8);
-  if AText <> '' then
-    FLayout.AddText(Result, AText, 0);
-end;
-
-procedure TForm1.CreateContent;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-  CreateSampleForm(AddColumn('Your application', 300));
-  {$IFDEF WEBLIB}
-  CreatePerControl(AddColumn('One control, its own way', 0));
-  {$ELSE}
-  CreatePerControl(AddColumn('One control, its own way', 250));
-  CreatePlatform(AddColumn('Standard controls', 0));
-  {$ENDIF}
-  FStatus := FLayout.AddText(FContent, '', 40);
-  FLayout.Place(FStatus, daBottom, 40, 0, 8, 0, 0);
-end;
-
-procedure TForm1.CreateSampleForm(AParent: TTMSFNCPanel);
-var
-  card: TTMSFNCPanel;
-  e: TTMSFNCEdit;
-  cb: TTMSFNCComboBox;
-  row: TTMSFNCPanel;
-  b: TTMSFNCButton;
-  sw: TTMSFNCSwitch;
-  pb: TTMSFNCProgressBar;
-  tb: TTMSFNCTrackBar;
-begin
-  card := FLayout.AddPanel(AParent, daClient, 0, 0, 4, 0, 0);
-  FLayout.AddCaption(card, 'New customer', 12);
-  e := TTMSFNCEdit.Create(Self);
-  e.Parent := card;
-  FLayout.Place(e, daTop, 32, 16, 4, 16, 4);
-  e.Text := 'Larkhaven Traders';
-  e := TTMSFNCEdit.Create(Self);
-  e.Parent := card;
-  FLayout.Place(e, daTop, 32, 16, 4, 16, 4);
-  {$IFDEF FMX}
-  e.TextPrompt := 'E-mail address';
-  {$ELSE}
-  e.TextHint := 'E-mail address';
-  {$ENDIF}
-  cb := TTMSFNCComboBox.Create(Self);
-  cb.Parent := card;
-  FLayout.Place(cb, daTop, 32, 16, 4, 16, 4);
-  cb.Items.Add('Retail');
-  cb.Items.Add('Wholesale');
-  cb.Items.Add('Government');
-  cb.ItemIndex := 1;
-  FLayout.AddCheck(card, 'Send the newsletter', True, nil);
-  FLayout.AddRadio(card, 'Pay by invoice', 'pay', True, nil);
-  FLayout.AddRadio(card, 'Pay by card', 'pay', False, nil);
-  row := FLayout.AddPanel(card, daTop, 32, 16, 4, 16, 4);
-  row.Fill.Kind := gfkNone;
-  row.Stroke.Kind := gskNone;
-  sw := TTMSFNCSwitch.Create(Self);
-  sw.Parent := row;
-  FLayout.Place(sw, daLeft, 56, 0, 4, 8, 4);
-  sw.Checked := True;
-  FLayout.Place(FLayout.AddText(row, 'Active account', 0), daClient, 0, 0, 6, 0, 0);
-  pb := TTMSFNCProgressBar.Create(Self);
-  pb.Parent := card;
-  FLayout.Place(pb, daTop, 20, 16, 8, 16, 4);
-  pb.Value := 65;
-  tb := TTMSFNCTrackBar.Create(Self);
-  tb.Parent := card;
-  FLayout.Place(tb, daTop, 32, 16, 4, 16, 4);
-  tb.Value := 40;
-  row := FLayout.AddPanel(card, daBottom, 36, 16, 8, 16, 12);
-  row.Fill.Kind := gfkNone;
-  row.Stroke.Kind := gskNone;
-  b := FLayout.AddButton(row, 'Save', nil);
-  FLayout.Place(b, daRight, 90, 8, 0, 0, 0);
-  b.Default := True;
-  b := FLayout.AddButton(row, 'Cancel', nil);
-  FLayout.Place(b, daRight, 90, 8, 0, 0, 0);
-end;
-
-procedure TForm1.CreatePerControl(AParent: TTMSFNCPanel);
-var
-  card: TTMSFNCPanel;
-  own: TTMSFNCHTMLText;
-  e: TTMSFNCEdit;
-begin
-  card := AddCard(AParent, 'Follows the theme', '', 92);
-  FLayout.AddButton(card, 'A themed button', nil);
-
-  { WEB: the button is the browser's own, its look comes from a companion component }
-  {$IFNDEF WEBLIB}
-  card := AddCard(AParent, 'Keeps the classic look', '', 92);
-  FClassicButton := FLayout.AddButton(card, 'A classic button', nil);
-  { the developer owns this value: a theme leaves it alone }
-  TTMSFNCTheme.KeepValues(FClassicButton, ['Look']);
-  FClassicButton.Look := lkClassic;
-  {$ENDIF}
-
-  FOwnThemePanel := AddCard(AParent, 'Always Fluent Dark', '', 132);
-  FOwnThemePanel.ThemeName := 'Fluent Dark';
-  e := TTMSFNCEdit.Create(Self);
-  e.Parent := FOwnThemePanel;
-  FLayout.Place(e, daTop, 32, 16, 4, 16, 4);
-  e.Text := 'ThemeName on the card';
-  FLayout.AddButton(FOwnThemePanel, 'Inside the card', nil);
-
-  card := AddCard(AParent, 'Out of theming', '', 92);
-  own := TTMSFNCHTMLText.Create(Self);
-  own.Parent := card;
-  FLayout.Place(own, daTop, 32, 16, 4, 16, 4);
-  own.ThemingEnabled := False;
-  { demo-colors: this label keeps the colours it was given under every theme }
-  own.Fill.Kind := gfkSolid;
-  own.Fill.Color := MakeGraphicsColor(255, 214, 102);
-  own.Font.Color := MakeGraphicsColor(51, 51, 51);
-  own.HorizontalTextAlign := gtaCenter;
-  own.Text := 'My own colours';
+  ShowLastAction(ThemeState);
 end;
 
 {$IFNDEF WEBLIB}
-procedure TForm1.CreatePlatform(AParent: TTMSFNCPanel);
+{ TEdit, TButton, TCheckBox and TListBox of the framework; made here because the form file is shared with WEB,
+  which has none of them }
+procedure TForm1.AddPlatformControls;
+
+  procedure Place(AControl: TControl; AHeight: Integer);
+  begin
+    AControl.Parent := PlatformCard;
+    AControl.Align := {$IFDEF FMX}TAlignLayout.Top{$ELSE}alTop{$ENDIF};
+    {$IFDEF VCL}
+    AControl.AlignWithMargins := True;
+    {$ENDIF}
+    AControl.Margins.Left := 16;
+    AControl.Margins.Top := 4;
+    AControl.Margins.Right := 16;
+    AControl.Margins.Bottom := 4;
+    AControl.Height := AHeight;
+    { below the controls placed before it }
+    AControl.{$IFDEF FMX}Position.Y{$ELSE}Top{$ENDIF} := 10000;
+  end;
+
 var
-  card: TTMSFNCPanel;
   e: TEdit;
   b: TButton;
   c: TCheckBox;
   l: TListBox;
 begin
-  card := FLayout.AddPanel(AParent, daClient, 0, 0, 4, 0, 0);
-  FLayout.AddText(card, 'TEdit, TButton, TCheckBox and TListBox of the framework, no FNC controls.', 0);
   e := TEdit.Create(Self);
-  e.Parent := card;
-  FLayout.Place(e, daTop, 30, 16, 8, 16, 4);
+  Place(e, 30);
   e.Text := 'An edit';
   b := TButton.Create(Self);
-  b.Parent := card;
-  FLayout.Place(b, daTop, 32, 16, 4, 16, 4);
+  Place(b, 32);
+  c := TCheckBox.Create(Self);
+  Place(c, 28);
   {$IFDEF FMX}
   b.Text := 'A button';
-  {$ELSE}
-  b.Caption := 'A button';
-  {$ENDIF}
-  c := TCheckBox.Create(Self);
-  c.Parent := card;
-  FLayout.Place(c, daTop, 28, 16, 4, 16, 4);
-  {$IFDEF FMX}
   c.Text := 'A check box';
   c.IsChecked := True;
   {$ELSE}
+  b.Caption := 'A button';
   c.Caption := 'A check box';
   c.Checked := True;
   {$ENDIF}
   l := TListBox.Create(Self);
-  l.Parent := card;
-  FLayout.Place(l, daClient, 0, 16, 4, 16, 16);
+  Place(l, 120);
   l.Items.Add('Brussels');
   l.Items.Add('Ghent');
   l.Items.Add('Lyon');
   l.Items.Add('Porto');
   l.ItemIndex := 1;
 end;
-
-{$ELSE}
-procedure TForm1.CreatePlatform(AParent: TTMSFNCPanel);
-begin
-end;
 {$ENDIF}
 
-procedure TForm1.FillThemes;
-var
-  names: TStringList;
-  I: Integer;
-  it: TTMSFNCListBoxItem;
+function TForm1.ThemeState: string;
 begin
-  FUpdating := True;
-  names := TTMSFNCTheme.ThemeNames;
-  FThemes.BeginUpdate;
-  try
-    FThemes.Items.Clear;
-    for I := 0 to names.Count - 1 do
-    begin
-      { names with a tilde are internal (the preview of an open theme editor) }
-      if Copy(names[I], 1, 1) = '~' then
-        Continue;
-      it := FThemes.Items.Add;
-      it.Text := names[I];
-      if SameText(names[I], ThemeManager.Theme) then
-        FThemes.ItemIndex := FThemes.Items.Count - 1;
-    end;
-  finally
-    FThemes.EndUpdate;
-    names.Free;
-    FUpdating := False;
-  end;
+  Result := ThemeManager.Theme;
+  if ThemeManager.FollowSystem then
+    Result := Result + ' (system)';
+  if ThemeManager.CustomTheme.Count > 0 then
+    Result := Result + ', custom theme';
 end;
 
-procedure TForm1.ApplySettings;
+procedure TForm1.ThemeApplied(Sender: TObject; const AThemeName: string);
 begin
-  if FUpdating then
-    Exit;
-  ThemeManager.FollowSystem := FFollowCheck.Checked;
-  case FDensity.ItemIndex of
+  FollowCheck.Checked := ThemeManager.FollowSystem;
+  ShowLastAction(ThemeState);
+end;
+
+procedure TForm1.AccentApplied(Sender: TObject; AItemIndex: Integer; AColor: TTMSFNCGraphicsColor);
+begin
+  ShowLastAction('Accent ' + TTMSFNCGraphics.ColorToHTML(AColor));
+end;
+
+procedure TForm1.SettingChange(Sender: TObject);
+begin
+  ThemeManager.FollowSystem := FollowCheck.Checked;
+  case DensitySegmented.ItemIndex of
     0: ThemeManager.Density := tdCompact;
     2: ThemeManager.Density := tdComfortable;
   else
     ThemeManager.Density := tdStandard;
   end;
-  ThemeManager.FocusRing := FFocusCheck.Checked;
+  ThemeManager.FocusRing := FocusCheck.Checked;
   {$IFNDEF WEBLIB}
-  if FTitleBar.ItemIndex = 1 then
+  if TitleBarSegmented.ItemIndex = 1 then
     ThemeManager.TitleBar := tbTheme
   else
     ThemeManager.TitleBar := tbSystem;
   {$ENDIF}
-  UpdateStatus;
-end;
-
-procedure TForm1.UpdateStatus;
-var
-  s: string;
-begin
-  s := 'Theme <b>' + ThemeManager.Theme + '</b>';
-  if ThemeManager.CustomTheme.Count > 0 then
-    s := s + ', with a custom theme of ' + IntToStr(ThemeManager.CustomTheme.Count) + ' lines';
-  if ThemeManager.FollowSystem then
-    s := s + {$IFDEF WEBLIB}', light or dark as the browser asks'{$ELSE}', light or dark as Windows is'{$ENDIF};
-  FStatus.Text := s + '. The card in the middle stays dark under every theme; the yellow label keeps its own colours.';
-end;
-
-procedure TForm1.ThemeSelected(Sender: TObject; AItem: TTMSFNCListBoxItem);
-begin
-  if FUpdating or not Assigned(AItem) then
-    Exit;
-  FFollowCheck.Checked := False;
-  ThemeManager.FollowSystem := False;
-  ThemeManager.Theme := AItem.Text;
-  UpdateStatus;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  ShowLastAction(ThemeState);
 end;
 
 procedure TForm1.EditClick(Sender: TObject);
@@ -451,7 +239,7 @@ begin
   {$IFNDEF WEBLIB}
   FEditor.Execute;
   {$ENDIF}
-  UpdateStatus;
+  ShowLastAction(ThemeState);
 end;
 
 procedure TForm1.SaveClick(Sender: TObject);
@@ -463,32 +251,13 @@ begin
   {$IFNDEF WEBLIB}
   if ThemeManager.CustomTheme.Count = 0 then
   begin
-    FStatus.Text := 'There is no custom theme yet: choose <b>Edit the theme...</b>, change a colour and apply it.';
+    ShowLastAction('No custom theme: edit the theme first');
     Exit;
   end;
   f := TPath.Combine(TPath.GetDocumentsPath, 'MyTheme.json');
   ThemeManager.CustomTheme.SaveToFile(f, TEncoding.UTF8);
-  FStatus.Text := 'Saved as <b>' + f + '</b>. Load it in another application with the theme editor or ' +
-    'ThemeManager.CustomTheme.LoadFromFile.';
+  ShowLastAction('Saved as ' + ExtractFileName(f) + ' in Documents');
   {$ENDIF}
-end;
-
-procedure TForm1.ThemeChanged(Sender: TObject);
-var
-  I: Integer;
-begin
-  { the theme may also change from the header selector or the editor }
-  if not Assigned(FThemes) then
-    Exit;
-  FUpdating := True;
-  try
-    for I := 0 to FThemes.Items.Count - 1 do
-      if SameText(FThemes.Items[I].Text, ThemeManager.Theme) and (FThemes.ItemIndex <> I) then
-        FThemes.ItemIndex := I;
-  finally
-    FUpdating := False;
-  end;
-  UpdateStatus;
 end;
 
 end.
