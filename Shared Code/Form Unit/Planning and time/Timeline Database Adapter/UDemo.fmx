@@ -1,0 +1,204 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Timeline Database Adapter'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Planning and time'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Timeline Database Adapter'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Periods and events of history from a dataset, as fixed sections and indicators on a timeline'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DataCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Database</b>'
+    end
+    object ConnectButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Disconnect'
+      OnClick = ConnectButtonClick
+    end
+    object DataNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 130.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The sections (periods) and indicators (events) come from the HistoryData dataset; their colours come from its Color field. Disconnect and connect again to reload them.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Timeline: TTMSFNCTimeline
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+      Appearance.DivisionFont.Size = 10.000000000000000000
+      Appearance.DefaultIndicatorAppearance.Stroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.SelectedStroke.Width = 2.000000000000000000
+      Appearance.DefaultIndicatorAppearance.Size = 20
+      Appearance.DefaultAnnotationAppearance.Font.Size = 14.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultAnnotationAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Appearance.DefaultSectionAppearance.Font.Color = xFF454545
+      Appearance.DefaultSectionAppearance.HoverFont.Color = xFF454545
+      Appearance.DefaultSectionAppearance.SelectedFont.Color = xFF454545
+      Appearance.DefaultSectionAppearance.Fill.Color = claSeashell
+      Appearance.DefaultSectionAppearance.TextMargins.Left = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Top = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Right = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.TextMargins.Bottom = 2.000000000000000000
+      Appearance.DefaultSectionAppearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+      Division.Position = tlpBottomRight
+      Division.TextFormat.ValueFormat = '%.0f'
+      Division.TextWordWrap = True
+      Indicators = <
+        item
+          Appearance.Stroke.Width = 2.000000000000000000
+          Appearance.SelectedStroke.Width = 2.000000000000000000
+          Appearance.Size = 20
+          Annotation.Appearance.TextMargins.Left = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Top = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Right = 2.000000000000000000
+          Annotation.Appearance.TextMargins.Bottom = 2.000000000000000000
+          Annotation.Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Annotation.Text = 'Social Media'
+          TimelineValue = 45524.250000000000000000
+          TimelineDate = 45524.250000000000000000
+        end>
+      Layout.Margins.Left = 10.000000000000000000
+      Layout.Margins.Top = 10.000000000000000000
+      Layout.Margins.Right = 10.000000000000000000
+      Layout.Margins.Bottom = 10.000000000000000000
+      Layout.Size = 90
+      Layout.IndicatorAnnotationSpacing = 20.000000000000000000
+      Layout.IndicatorHoverBehavior = tlibBoth
+      Layout.DrawSectionsBeneathDivisions = True
+      Layout.OverlapSections = False
+      Range.RangeType = tlrValue
+      Range.DivisionSpan = 50.000000000000000000
+      Range.MinimumValue = 450
+      Range.MaximumValue = 2050
+      Range.MinimumDate = -520103.000000000000000000
+      Range.MaximumDate = 36526.000000000000000000
+      Sections = <
+        item
+          Appearance.Font.Color = xFF454545
+          Appearance.HoverFont.Color = xFF454545
+          Appearance.SelectedFont.Color = xFF454545
+          Appearance.Fill.Color = claSeashell
+          Appearance.TextMargins.Left = 2.000000000000000000
+          Appearance.TextMargins.Top = 2.000000000000000000
+          Appearance.TextMargins.Right = 2.000000000000000000
+          Appearance.TextMargins.Bottom = 2.000000000000000000
+          Appearance.RoundedCorners = [gcTopLeft, gcTopRight, gcBottomLeft, gcBottomRight]
+          Text = 'Marketing Phase'
+          StartTimelineValue = 45521.833333333340000000
+          EndTimelineValue = 45526.666666666660000000
+          StartTimelineDate = 45521.833333333340000000
+          EndTimelineDate = 45526.666666666660000000
+        end>
+      OnBeforeDrawIndicator = TimelineBeforeDrawIndicator
+    end
+  end
+  object Adapter: TTMSFNCTimelineDatabaseAdapter
+    Left = 104
+    Top = 24
+    Item.DataSource = HistorySource
+    Item.AutoIncrementDBKey = False
+    Item.DBKey = 'Id'
+    Item.StartValue = 'Start'
+    Item.EndValue = 'End'
+    Item.Text = 'Text'
+    OnFieldsToSection = AdapterFieldsToSection
+    OnIndicatorRead = AdapterIndicatorRead
+    OnSectionRead = AdapterSectionRead
+  end
+  object HistoryData: TClientDataSet
+    Aggregates = <>
+    FieldDefs = <
+      item
+        Name = 'Id'
+        DataType = ftString
+        Size = 40
+      end
+      item
+        Name = 'Start'
+        DataType = ftInteger
+      end
+      item
+        Name = 'End'
+        DataType = ftInteger
+      end
+      item
+        Name = 'Text'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'Selectable'
+        DataType = ftBoolean
+      end
+      item
+        Name = 'Color'
+        DataType = ftLongWord
+      end>
+    Params = <>
+    Left = 144
+    Top = 24
+  end
+  object HistorySource: TDataSource
+    DataSet = HistoryData
+    Left = 184
+    Top = 24
+  end
+end
