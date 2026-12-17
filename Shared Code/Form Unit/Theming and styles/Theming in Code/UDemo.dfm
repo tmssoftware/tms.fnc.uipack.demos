@@ -1,180 +1,165 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Theming in Code'
-  ClientHeight = 720
-  ClientWidth = 1200
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
-  Position = poScreenCenter
-  PixelsPerInch = 96
-  TextHeight = 15
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 1200
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object SwitchButton: TTMSFNCButton
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Theming in Code'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Acme Light and Acme Dark are registered in code; everything else is set up in the designer'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object CodeCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 12
+      Width = 232
+      Height = 20
       AlignWithMargins = True
-      Left = 1008
-      Top = 18
-      Width = 168
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Themes registered in code</b>'
+    end
+    object SwitchButton: TTMSFNCButton
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
       Text = 'Switch to Acme'
       OnClick = SwitchButtonClick
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Left = 24
-      Top = 12
-      Width = 968
-      Height = 30
-      TabOrder = 1
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Theming in Code'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Left = 24
-      Top = 42
-      Width = 968
-      Height = 20
-      TabOrder = 2
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Acme Light and Acme Dark are registered in code; everything else is set up in the designer.'
-    end
-  end
-  object SettingsPanel: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 16
-    Top = 72
-    Width = 260
-    Height = 632
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 16
-    Align = alLeft
-    TabOrder = 1
-    Header.Visible = False
-    object StandardCaption: TTMSFNCHTMLText
-      AlignWithMargins = True
-      Left = 16
-      Top = 16
-      Width = 228
-      Height = 24
-      Margins.Left = 16
-      Margins.Top = 16
-      Margins.Right = 16
-      Margins.Bottom = 0
+    object CodeNote: TTMSFNCHTMLText
       Align = alTop
-      TabOrder = 0
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Standard controls'
-    end
-    object StandardNote: TTMSFNCHTMLText
-      TextRole = gtrSecondary
+      Left = 14
+      Top = 72
+      Width = 232
+      Height = 94
       AlignWithMargins = True
-      Left = 16
-      Top = 48
-      Width = 228
-      Height = 96
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
       Margins.Bottom = 0
-      Align = alTop
-      TabOrder = 1
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
       VerticalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Delphi''s own controls: the theme manager recolors their platform style with every theme.'
+      Text = 'Acme extends the Fluent themes with a red accent, a 6 px control radius and accent column headers in the grid.'
+    end
+    object StandardCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 180
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Standard controls</b>'
+    end
+    object StandardNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 204
+      Width = 232
+      Height = 58
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Delphis own controls: the theme manager recolors their platform style with every theme.'
     end
     object SaveButton: TButton
-      AlignWithMargins = True
-      Left = 16
-      Top = 144
-      Width = 228
-      Height = 32
-      Margins.Left = 16
-      Margins.Top = 16
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      TabOrder = 2
+      Left = 14
+      Top = 268
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 6
+      Margins.Right = 14
+      Margins.Bottom = 0
       Caption = 'Save changes'
     end
     object NotifyCheck: TCheckBox
-      AlignWithMargins = True
-      Left = 16
-      Top = 184
-      Width = 228
-      Height = 24
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
+      Left = 14
+      Top = 306
+      Width = 232
+      Height = 24
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 6
+      Margins.Right = 14
+      Margins.Bottom = 0
       Caption = 'Notify the team'
       Checked = True
       State = cbChecked
-      TabOrder = 3
     end
     object CompanyEdit: TEdit
-      AlignWithMargins = True
-      Left = 16
-      Top = 216
-      Width = 228
-      Height = 23
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 0
       Align = alTop
-      TabOrder = 4
+      Left = 14
+      Top = 336
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 6
+      Margins.Right = 14
+      Margins.Bottom = 0
       Text = 'Acme Corporation'
     end
     object FoldersList: TListBox
+      Align = alTop
+      Left = 14
+      Top = 374
+      Width = 232
+      Height = 96
       AlignWithMargins = True
-      Left = 16
-      Top = 256
-      Width = 228
-      Height = 360
-      Margins.Left = 16
-      Margins.Top = 8
-      Margins.Right = 16
-      Margins.Bottom = 16
-      Align = alClient
-      TabOrder = 5
+      Margins.Left = 14
+      Margins.Top = 6
+      Margins.Right = 14
+      Margins.Bottom = 0
       ItemHeight = 15
       Items.Strings = (
         'Inbox'
@@ -184,193 +169,186 @@ object Form1: TForm1
         'Reports')
     end
   end
-  object ProjectsGrid: TTMSFNCDataGrid
-    AlignWithMargins = True
-    Left = 292
-    Top = 472
-    Width = 892
-    Height = 232
-    Margins.Left = 16
-    Margins.Top = 16
-    Margins.Right = 16
-    Margins.Bottom = 16
-    Align = alBottom
-    TabOrder = 2
-    DataSource = ProjectsSource
-  end
-  object FilesTree: TTMSFNCTreeView
-    AlignWithMargins = True
-    Left = 292
-    Top = 72
-    Width = 380
-    Height = 384
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 0
-    Align = alLeft
-    TabOrder = 3
-    Columns = <
-      item
-        Text = 'Name'
-        Width = 190.000000000000000000
-      end
-      item
-        Text = 'Size'
-        Width = 70.000000000000000000
-      end
-      item
-        Text = 'Modified'
-        Width = 90.000000000000000000
-      end>
-    Nodes = <
-      item
-        Values = <
-          item
-            Text = 'Documents'
-          end
-          item
-            Text = ''
-          end
-          item
-            Text = '2026-11-02'
-          end>
-        Nodes = <
-          item
-            Values = <
-              item
-                Text = 'Budget 2026.xlsx'
-              end
-              item
-                Text = '48 KB'
-              end
-              item
-                Text = '2026-10-28'
-              end>
-          end
-          item
-            Values = <
-              item
-                Text = 'Roadmap.docx'
-              end
-              item
-                Text = '212 KB'
-              end
-              item
-                Text = '2026-11-05'
-              end>
-          end>
-      end
-      item
-        Values = <
-          item
-            Text = 'Images'
-          end
-          item
-            Text = ''
-          end
-          item
-            Text = '2026-10-14'
-          end>
-        Nodes = <
-          item
-            Values = <
-              item
-                Text = 'Logo.png'
-              end
-              item
-                Text = '126 KB'
-              end
-              item
-                Text = '2026-10-14'
-              end>
-          end
-          item
-            Values = <
-              item
-                Text = 'Banner.png'
-              end
-              item
-                Text = '340 KB'
-              end
-              item
-                Text = '2026-10-21'
-              end>
-          end>
-      end
-      item
-        Values = <
-          item
-            Text = 'Notes.txt'
-          end
-          item
-            Text = '2 KB'
-          end
-          item
-            Text = '2026-11-06'
-          end>
-      end>
-  end
-  object WeekPlanner: TTMSFNCPlanner
-    AlignWithMargins = True
-    Left = 648
-    Top = 72
-    Width = 536
-    Height = 384
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 0
-    Align = alClient
-    TabOrder = 4
-    Items = <
-      item
-        Text = 'Room 2.14'
-        Title = 'Planning'
-        StartTime = 46363.375000000000000000
-        EndTime = 46363.437500000000000000
-      end
-      item
-        Text = 'Ferrowick'
-        Title = 'Call'
-        StartTime = 46364.458333333335758653
-        EndTime = 46364.500000000000000000
-      end
-      item
-        Text = 'Website'
-        Title = 'Review'
-        StartTime = 46365.416666666664241347
-        EndTime = 46365.500000000000000000
-      end
-      item
-        Text = 'Board room'
-        Title = 'Q4 review'
-        StartTime = 46366.541666666664241347
-        EndTime = 46366.604166666664241347
-      end
-      item
-        Text = 'Cafeteria'
-        Title = 'Lunch talk'
-        StartTime = 46367.500000000000000000
-        EndTime = 46367.541666666664241347
-      end
-      item
-        Text = ''
-        Title = '1:1 Olivia'
-        StartTime = 46364.583333333335758653
-        EndTime = 46364.604166666664241347
-      end>
-    Mode = pmMultiDay
-    ModeSettings.StartTime = 46363.000000000000000000
-    Positions.Count = 5
-    TimeLine.DisplayStart = 16
-    TimeLine.DisplayEnd = 35
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    FollowSystem = True
-    Left = 96
-    Top = 640
+  inherited DemoContent: TTMSFNCPanel
+    object ProjectsGrid: TTMSFNCDataGrid
+      Align = alBottom
+      Left = 16
+      Top = 400
+      Width = 752
+      Height = 220
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 16
+      Margins.Bottom = 16
+      DataSource = ProjectsSource
+    end
+    object FilesTree: TTMSFNCTreeView
+      Align = alLeft
+      Left = 16
+      Top = 16
+      Width = 340
+      Height = 352
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 0
+      Margins.Bottom = 0
+      Columns = <
+        item
+          Text = 'Name'
+          Width = 190.000000000000000000
+        end
+        item
+          Text = 'Size'
+          Width = 70.000000000000000000
+        end
+        item
+          Text = 'Modified'
+          Width = 90.000000000000000000
+        end>
+      Nodes = <
+        item
+          Values = <
+            item
+              Text = 'Documents'
+            end
+            item
+              Text = ''
+            end
+            item
+              Text = '2026-11-02'
+            end>
+          Nodes = <
+            item
+              Values = <
+                item
+                  Text = 'Budget 2026.xlsx'
+                end
+                item
+                  Text = '48 KB'
+                end
+                item
+                  Text = '2026-10-28'
+                end>
+            end
+            item
+              Values = <
+                item
+                  Text = 'Roadmap.docx'
+                end
+                item
+                  Text = '212 KB'
+                end
+                item
+                  Text = '2026-11-05'
+                end>
+            end>
+        end
+        item
+          Values = <
+            item
+              Text = 'Images'
+            end
+            item
+              Text = ''
+            end
+            item
+              Text = '2026-10-14'
+            end>
+          Nodes = <
+            item
+              Values = <
+                item
+                  Text = 'Logo.png'
+                end
+                item
+                  Text = '126 KB'
+                end
+                item
+                  Text = '2026-10-14'
+                end>
+            end
+            item
+              Values = <
+                item
+                  Text = 'Banner.png'
+                end
+                item
+                  Text = '340 KB'
+                end
+                item
+                  Text = '2026-10-21'
+                end>
+            end>
+        end
+        item
+          Values = <
+            item
+              Text = 'Notes.txt'
+            end
+            item
+              Text = '2 KB'
+            end
+            item
+              Text = '2026-11-06'
+            end>
+        end>
+    end
+    object WeekPlanner: TTMSFNCPlanner
+      Align = alClient
+      Left = 16
+      Top = 17
+      Width = 380
+      Height = 352
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 16
+      Margins.Bottom = 0
+      Items = <
+        item
+          Text = 'Room 2.14'
+          Title = 'Planning'
+          StartTime = 46363.375000000000000000
+          EndTime = 46363.437500000000000000
+        end
+        item
+          Text = 'Ferrowick'
+          Title = 'Call'
+          StartTime = 46364.458333333335758653
+          EndTime = 46364.500000000000000000
+        end
+        item
+          Text = 'Website'
+          Title = 'Review'
+          StartTime = 46365.416666666664241347
+          EndTime = 46365.500000000000000000
+        end
+        item
+          Text = 'Board room'
+          Title = 'Q4 review'
+          StartTime = 46366.541666666664241347
+          EndTime = 46366.604166666664241347
+        end
+        item
+          Text = 'Cafeteria'
+          Title = 'Lunch talk'
+          StartTime = 46367.500000000000000000
+          EndTime = 46367.541666666664241347
+        end
+        item
+          Text = ''
+          Title = '1:1 Olivia'
+          StartTime = 46364.583333333335758653
+          EndTime = 46364.604166666664241347
+        end>
+      Mode = pmMultiDay
+      ModeSettings.StartTime = 46363.000000000000000000
+      Positions.Count = 5
+      TimeLine.DisplayStart = 16
+      TimeLine.DisplayEnd = 35
+    end
   end
   object Projects: TFDMemTable
     Active = True

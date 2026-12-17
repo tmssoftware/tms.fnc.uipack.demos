@@ -4,10 +4,9 @@
 
   Two themes registered in code, Acme Light and Acme Dark (each other's counterpart), extend the Modern themes with
   the Acme red accent, a 6 px control radius and a class override for the data grid. Everything else is set up in
-  the designer: the theme manager (Scope tsApplication, FollowSystem; it recolors the platform style with every
-  theme), the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
-  TEdit and TListBox, which follow the theme through the recolored platform style. The button in the header
-  switches between Acme and Modern; FollowSystem picks the light or dark one with Windows. }
+  the designer: the FNC tree view, planner and data grid with their data, and Delphi's own TButton, TCheckBox,
+  TEdit and TListBox, which follow the theme through the platform style the frame's theme manager recolors. The
+  button in the settings switches between Acme and Fluent; the light or dark one follows the frame's mode. }
 
 interface
 
@@ -19,7 +18,7 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCTreeView, VCL.TMSFNCPlanner,
-  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemeStyles;
+  VCL.TMSFNCDataGrid, VCL.TMSFNCTheme, VCL.TMSFNCThemeStyles,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -29,16 +28,15 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCTreeView, FMX.TMSFNCPlanner,
-  FMX.TMSFNCDataGrid, FMX.TMSFNCTheme;
+  FMX.TMSFNCDataGrid, FMX.TMSFNCTheme,
   {$ENDIF}
+  UDemoFrame;
 
 type
-  TForm1 = class(TForm)
-    DemoHeader: TTMSFNCPanel;
+  TForm1 = class(TDemoFrameForm)
+    CodeCaption: TTMSFNCHTMLText;
     SwitchButton: TTMSFNCButton;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    SettingsPanel: TTMSFNCPanel;
+    CodeNote: TTMSFNCHTMLText;
     StandardCaption: TTMSFNCHTMLText;
     StandardNote: TTMSFNCHTMLText;
     SaveButton: TButton;
@@ -55,7 +53,6 @@ type
     ProjectsGrid: TTMSFNCDataGrid;
     FilesTree: TTMSFNCTreeView;
     WeekPlanner: TTMSFNCPlanner;
-    ThemeManager: TTMSFNCThemeManager;
     Projects: TFDMemTable;
     ProjectsSource: TDataSource;
     procedure SwitchButtonClick(Sender: TObject);
@@ -76,7 +73,8 @@ implementation
 const
   AcmeLight = 'Acme Light';
   AcmeDark = 'Acme Dark';
-  ModernLight = 'Fluent Light';
+  FluentLight = 'Fluent Light';
+  FluentDark = 'Fluent Dark';
 
 { the Acme themes: Modern with the Acme red, a 6 px control radius and the grid's column headers in the accent }
 procedure RegisterAcmeThemes;
@@ -84,7 +82,7 @@ var
   d: TTMSFNCThemeDefinition;
 begin
   d := TTMSFNCThemeDefinition.Create(AcmeLight);
-  d.Extends := ModernLight;
+  d.Extends := FluentLight;
   d.Mode := tmLight;
   d.Counterpart := AcmeDark;
   d.WithToken(ttAccent, '#C8102E').WithMetric(tmxRadiusControl, 6)
@@ -93,7 +91,7 @@ begin
   TTMSFNCTheme.RegisterTheme(d);
 
   d := TTMSFNCThemeDefinition.Create(AcmeDark);
-  d.Extends := 'Fluent Dark';
+  d.Extends := FluentDark;
   d.Mode := tmDark;
   d.Counterpart := AcmeLight;
   d.WithToken(ttAccent, '#FF5A6E').WithMetric(tmxRadiusControl, 6)
@@ -103,17 +101,28 @@ begin
 end;
 
 procedure TForm1.SwitchButtonClick(Sender: TObject);
+var
+  dark: Boolean;
 begin
-  if ThemeManager.Theme = AcmeLight then
+  { the same mode (light or dark) in the other family }
+  dark := (ThemeManager.Theme = AcmeDark) or (ThemeManager.Theme = FluentDark);
+  if (ThemeManager.Theme = AcmeLight) or (ThemeManager.Theme = AcmeDark) then
   begin
-    ThemeManager.Theme := ModernLight;
+    if dark then
+      ThemeManager.Theme := FluentDark
+    else
+      ThemeManager.Theme := FluentLight;
     SwitchButton.Text := 'Switch to Acme';
   end
   else
   begin
-    ThemeManager.Theme := AcmeLight;
-    SwitchButton.Text := 'Switch to Modern';
+    if dark then
+      ThemeManager.Theme := AcmeDark
+    else
+      ThemeManager.Theme := AcmeLight;
+    SwitchButton.Text := 'Switch to Fluent';
   end;
+  ShowLastAction('Theme: ' + ThemeManager.Theme);
 end;
 
 initialization

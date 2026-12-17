@@ -3,6 +3,8 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Theming in Code\UDemo.pas' {Form1};
 
 {$R *.res}
