@@ -20,6 +20,10 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 | Toast | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion only) |
 | HTML in the UI | done | ok / ok / ok | 24 windows, 0 clipped text, 0 clipped controls |
 
+Zero warnings / hints (user 2026-12-17): the compiler logs of all 9 demos (FMX win32/win64, VCL win32/win64, WEB) hold no
+hint or warning for UDemo.pas, the projects or the frame; the only ones are inside the control sources (Core / UI Pack
+`Source`), not mine.
+
 ## Findings
 
 - Demo frame (not mine): the About pane does not wrap the "Also see" line of a README that has one (Lists family:
