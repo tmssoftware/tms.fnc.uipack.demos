@@ -1,76 +1,988 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - App Shell'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'App Shell'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 20.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 2
-      Font.Size = 13.000000000000000000
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'The new 8.0 controls together in one application: rail, menu, breadcrumb, cards, lists, accordion, onboarding and toasts'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Start here'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'App Shell'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'The 8.0 controls in one application: rail, menu, breadcrumb, cards, lists and toasts'
+      end
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
+  inherited SettingsPanel: TTMSFNCPanel
+    object GroupsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      TabOrder = 0
+      Font.Size = 13.000000000000000000
+      Font.StyleExt = {00070000000000000004000000}
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Groups'
+    end
+    object GroupsText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 4.000000000000000000
+      Size.Width = 1002.000000000000000000
+      Size.Height = 21.000000000000000000
+      TabOrder = 3
+      AutoSize = True
+      AutoWidth = False
+      AutoSizeSpacing = 2.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      TextRole = gtrSecondary
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Open one group and the others close: the expanders are an accordion. Hover an avatar for the name; the dot is the presence.'
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+    end
+    object RailCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      TabOrder = 0
+      Font.Size = 13.000000000000000000
+      Font.StyleExt = {00070000000000000004000000}
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Rail'
+    end
+    object CompactCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 69.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 48.000000000000000000
+      TabOrder = 1
+      Checked = True
+      WordWrapping = True
+      Text = 'Compact rail of icons when closed'
+      OnChange = RailOptionChanged
+    end
+    object OverlayCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 117.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 32.000000000000000000
+      TabOrder = 2
+      WordWrapping = True
+      Text = 'Overlay over the pages'
+      OnChange = RailOptionChanged
+    end
+    object AccentCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 165.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 24.000000000000000000
+      TabOrder = 3
+      Font.Size = 13.000000000000000000
+      Font.StyleExt = {00070000000000000004000000}
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Accent'
+    end
+    object Accent: TTMSFNCAccentSelector
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 193.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 40.000000000000000000
+      TabOrder = 4
+      ThemeManager = ThemeManager
+    end
+    object AccentText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 237.000000000000000000
+      Size.Width = 228.000000000000000000
+      Size.Height = 53.000000000000000000
+      TabOrder = 5
+      AutoSize = True
+      AutoWidth = False
+      AutoSizeSpacing = 2.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      TextRole = gtrSecondary
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The accent colours the rail selection, the badges, the stepper and the primary button; Light and Dark are in the header.'
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Shell: TTMSFNCPanel
+      Align = Client
+      Size.Width = 1068.000000000000000000
+      Size.Height = 612.000000000000000000
+      TabOrder = 1
+      Header.Visible = False
+      object TopBar: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 1066.000000000000000000
+        Size.Height = 36.000000000000000000
+        TabOrder = 0
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Header.Visible = False
+        object Logo: TTMSFNCThemeLogo
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 2.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 2.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 2.000000000000000000
+          Size.Width = 180.000000000000000000
+          Size.Height = 32.000000000000000000
+          TabOrder = 0
+        end
+        object MenuBar: TTMSFNCMenuBar
+          Align = Client
+          Margins.Top = 2.000000000000000000
+          Margins.Bottom = 2.000000000000000000
+          Size.Width = 870.000000000000000000
+          Size.Height = 32.000000000000000000
+          TabOrder = 1
+          Items = <
+            item
+              Text = '&File'
+            end
+            item
+              Text = '&View'
+            end
+            item
+              Text = '&Help'
+            end>
+        end
+      end
+      object ShellBody: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Margins.Bottom = 1.000000000000000000
+        Size.Width = 1066.000000000000000000
+        Size.Height = 574.000000000000000000
+        TabOrder = 1
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Header.Visible = False
+        object PageArea: TTMSFNCPanel
+          Align = Client
+          Size.Width = 866.000000000000000000
+          Size.Height = 574.000000000000000000
+          TabOrder = 0
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Header.Visible = False
+          object Breadcrumb: TTMSFNCBreadcrumb
+            Align = Top
+            Margins.Left = 16.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 16.000000000000000000
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 834.000000000000000000
+            Size.Height = 36.000000000000000000
+            TabOrder = 0
+            Items = <
+              item
+                Text = 'Home'
+              end
+              item
+                Text = 'Dashboard'
+              end>
+            OnItemClick = BreadcrumbClick
+          end
+          object DashboardPage: TTMSFNCPanel
+            Align = Client
+            Margins.Left = 16.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Size.Width = 834.000000000000000000
+            Size.Height = 506.000000000000000000
+            TabOrder = 1
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Header.Visible = False
+            object Dashboard: TTMSFNCScrollBox
+              Align = Client
+              Size.Width = 834.000000000000000000
+              Size.Height = 506.000000000000000000
+              TabOrder = 0
+              object DashboardStack: TTMSFNCStackPanel
+                Size.Width = 552.000000000000000000
+                Size.Height = 600.000000000000000000
+                TabOrder = 0
+                SizeToContent = True
+                object ThisWeekDivider: TTMSFNCDivider
+                  Size.Width = 552.000000000000000000
+                  Size.Height = 28.000000000000000000
+                  TabOrder = 0
+                  Text = 'This week'
+                  TextPosition = dtpStart
+                end
+                object CardFlow: TTMSFNCFlowPanel
+                  Position.Y = 36.000000000000000000
+                  Size.Width = 552.000000000000000000
+                  Size.Height = 272.000000000000000000
+                  TabOrder = 1
+                  SizeToContent = True
+                  HorizontalGap = 12.000000000000000000
+                  VerticalGap = 12.000000000000000000
+                  object OrdersCard: TTMSFNCCardPanel
+                    Size.Width = 270.000000000000000000
+                    Size.Height = 130.000000000000000000
+                    TabOrder = 0
+                    Header.Text = 'Open orders'
+                    Footer.Text = '14 due today'
+                    OnPartClick = CardClick
+                    Position.X = 0.000000000000000000
+                    Position.Y = 0.000000000000000000
+                    object OrdersValue: TTMSFNCHTMLText
+                      Align = Left
+                      Position.X = 19.000000000000000000
+                      Position.Y = 54.000000000000000000
+                      Size.Width = 110.000000000000000000
+                      Size.Height = 56.000000000000000000
+                      TabOrder = 0
+                      Font.Size = 22.000000000000000000
+                      HorizontalTextAlign = gtaLeading
+                      Fill.Kind = gfkNone
+                      Stroke.Kind = gskNone
+                      Text = '128'
+                    end
+                    object AttentionBadge: TTMSFNCBadge
+                      Align = Left
+                      Margins.Left = 4.000000000000000000
+                      Margins.Top = 12.000000000000000000
+                      Margins.Bottom = 12.000000000000000000
+                      Position.X = 133.000000000000000000
+                      Position.Y = 66.000000000000000000
+                      Size.Width = 80.000000000000000000
+                      Size.Height = 32.000000000000000000
+                      TabOrder = 1
+                      Text = 'Attention'
+                      BadgeKind = tskWarning
+                      ShowDot = True
+                    end
+                  end
+                  object RevenueCard: TTMSFNCCardPanel
+                    Position.X = 282.000000000000000000
+                    Size.Width = 270.000000000000000000
+                    Size.Height = 130.000000000000000000
+                    TabOrder = 1
+                    Header.Text = 'Revenue'
+                    Footer.Text = 'plus 5.1% on last quarter'
+                    OnPartClick = CardClick
+                    Position.Y = 0.000000000000000000
+                    object RevenueValue: TTMSFNCHTMLText
+                      Align = Left
+                      Position.X = 19.000000000000000000
+                      Position.Y = 54.000000000000000000
+                      Size.Width = 110.000000000000000000
+                      Size.Height = 56.000000000000000000
+                      TabOrder = 0
+                      Font.Size = 22.000000000000000000
+                      HorizontalTextAlign = gtaLeading
+                      Fill.Kind = gfkNone
+                      Stroke.Kind = gskNone
+                      Text = '348,300'
+                    end
+                    object OnTrackBadge: TTMSFNCBadge
+                      Align = Left
+                      Margins.Left = 4.000000000000000000
+                      Margins.Top = 12.000000000000000000
+                      Margins.Bottom = 12.000000000000000000
+                      Position.X = 133.000000000000000000
+                      Position.Y = 66.000000000000000000
+                      Size.Width = 80.000000000000000000
+                      Size.Height = 32.000000000000000000
+                      TabOrder = 1
+                      Text = 'On track'
+                      BadgeKind = tskSuccess
+                      ShowDot = True
+                    end
+                  end
+                  object CasesCard: TTMSFNCCardPanel
+                    Position.X = 0.000000000000000000
+                    Size.Width = 270.000000000000000000
+                    Size.Height = 130.000000000000000000
+                    TabOrder = 2
+                    Header.Text = 'Support cases'
+                    Footer.Text = '2 waiting for an answer'
+                    OnPartClick = CardClick
+                    Position.Y = 142.000000000000000000
+                    object CasesValue: TTMSFNCHTMLText
+                      Align = Left
+                      Position.X = 19.000000000000000000
+                      Position.Y = 54.000000000000000000
+                      Size.Width = 110.000000000000000000
+                      Size.Height = 56.000000000000000000
+                      TabOrder = 0
+                      Font.Size = 22.000000000000000000
+                      HorizontalTextAlign = gtaLeading
+                      Fill.Kind = gfkNone
+                      Stroke.Kind = gskNone
+                      Text = '7'
+                    end
+                    object OverdueBadge: TTMSFNCBadge
+                      Align = Left
+                      Margins.Left = 4.000000000000000000
+                      Margins.Top = 12.000000000000000000
+                      Margins.Bottom = 12.000000000000000000
+                      Position.X = 133.000000000000000000
+                      Position.Y = 66.000000000000000000
+                      Size.Width = 80.000000000000000000
+                      Size.Height = 32.000000000000000000
+                      TabOrder = 1
+                      Text = 'Overdue'
+                      BadgeKind = tskError
+                      ShowDot = True
+                    end
+                  end
+                  object BuildsCard: TTMSFNCCardPanel
+                    Position.Y = 142.000000000000000000
+                    Size.Width = 270.000000000000000000
+                    Size.Height = 130.000000000000000000
+                    TabOrder = 3
+                    Header.Text = 'Builds'
+                    Footer.Text = 'all green since Monday'
+                    OnPartClick = CardClick
+                    Position.X = 282.000000000000000000
+                    object BuildsValue: TTMSFNCHTMLText
+                      Align = Left
+                      Position.X = 19.000000000000000000
+                      Position.Y = 54.000000000000000000
+                      Size.Width = 110.000000000000000000
+                      Size.Height = 56.000000000000000000
+                      TabOrder = 0
+                      Font.Size = 22.000000000000000000
+                      HorizontalTextAlign = gtaLeading
+                      Fill.Kind = gfkNone
+                      Stroke.Kind = gskNone
+                      Text = '42'
+                    end
+                    object StableBadge: TTMSFNCBadge
+                      Align = Left
+                      Margins.Left = 4.000000000000000000
+                      Margins.Top = 12.000000000000000000
+                      Margins.Bottom = 12.000000000000000000
+                      Position.X = 133.000000000000000000
+                      Position.Y = 66.000000000000000000
+                      Size.Width = 80.000000000000000000
+                      Size.Height = 32.000000000000000000
+                      TabOrder = 1
+                      Text = 'Stable'
+                      BadgeKind = tskInfo
+                      ShowDot = True
+                    end
+                  end
+                end
+                object TeamActivityDivider: TTMSFNCDivider
+                  Position.Y = 316.000000000000000000
+                  Size.Width = 552.000000000000000000
+                  Size.Height = 28.000000000000000000
+                  TabOrder = 2
+                  Text = 'Team activity'
+                  TextPosition = dtpStart
+                end
+                object Team: TTMSFNCRepeater
+                  Position.Y = 352.000000000000000000
+                  Size.Width = 552.000000000000000000
+                  Size.Height = 248.000000000000000000
+                  TabOrder = 3
+                  Appearance.ItemStroke.Kind = gskSolid
+                  Appearance.ItemRounding = 8.000000000000000000
+                  Appearance.ItemMargin = 4.000000000000000000
+                  ItemHeight = 60.000000000000000000
+                  OnBeforeDrawItem = TeamDraw
+                  OnItemClick = TeamClick
+                  object TeamAvatar: TTMSFNCAvatar
+                    Position.X = 14.000000000000000000
+                    Position.Y = 14.000000000000000000
+                    Size = avzSmall
+                    TabOrder = 0
+                    Visible = False
+                    Text = 'Lucas Novak'
+                  end
+                  object TeamName: TTMSFNCHTMLText
+                    Position.X = 62.000000000000000000
+                    Position.Y = 9.000000000000000000
+                    Size.Width = 260.000000000000000000
+                    Size.Height = 22.000000000000000000
+                    TabOrder = 1
+                    Visible = False
+                    HorizontalTextAlign = gtaLeading
+                    Fill.Kind = gfkNone
+                    Stroke.Kind = gskNone
+                    Text = '<b>Lucas Novak</b>'
+                  end
+                  object TeamTask: TTMSFNCHTMLText
+                    Position.X = 62.000000000000000000
+                    Position.Y = 30.000000000000000000
+                    Size.Width = 370.000000000000000000
+                    Size.Height = 20.000000000000000000
+                    TabOrder = 2
+                    Visible = False
+                    HorizontalTextAlign = gtaLeading
+                    TextRole = gtrSecondary
+                    Fill.Kind = gfkNone
+                    Stroke.Kind = gskNone
+                    Text = 'Mobile app 2.0: Beta release, 0% done'
+                  end
+                  object TeamBadge: TTMSFNCBadge
+                    Position.X = 440.000000000000000000
+                    Position.Y = 18.000000000000000000
+                    Size.Width = 100.000000000000000000
+                    Size.Height = 24.000000000000000000
+                    TabOrder = 3
+                    Visible = False
+                    Text = 'Not started'
+                    BadgeKind = tskNeutral
+                    ShowDot = True
+                  end
+                end
+              end
+            end
+            object Skeleton: TTMSFNCSkeleton
+              Align = Client
+              Size.Width = 834.000000000000000000
+              Size.Height = 506.000000000000000000
+              TabOrder = 1
+              Visible = False
+              Preset = skpList
+              Active = False
+            end
+          end
+          object ProjectsPage: TTMSFNCPanel
+            Align = Client
+            Margins.Left = 16.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Size.Width = 1034.000000000000000000
+            Size.Height = 506.000000000000000000
+            TabOrder = 2
+            Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Header.Visible = False
+            object ProjectHeader: TTMSFNCHeaderControl
+              Align = Top
+              Size.Width = 1034.000000000000000000
+              Size.Height = 34.000000000000000000
+              TabOrder = 0
+              Sections = <
+                item
+                  Text = 'Task'
+                  Width = 230.000000000000000000
+                end
+                item
+                  Text = 'Owner'
+                  Width = 120.000000000000000000
+                end
+                item
+                  Text = 'Status'
+                  Width = 110.000000000000000000
+                end
+                item
+                  Text = 'Progress'
+                  Width = 90.000000000000000000
+                  Alignment = gtaTrailing
+                end>
+              StretchLastSection = True
+              OnSectionResized = HeaderResized
+              OnSortChanged = ProjectSorted
+            end
+            object Projects: TTMSFNCListView
+              Align = Client
+              Size.Width = 1034.000000000000000000
+              Size.Height = 472.000000000000000000
+              TabOrder = 1
+              Items = <
+                item
+                  Text = 'Wireframes'
+                  SubItems.Strings = (
+                    'Olivia Bennett'
+                    'Done'
+                    '100%')
+                  IconName = 'Document'
+                  Checked = True
+                  Group = 0
+                end
+                item
+                  Text = 'Visual design'
+                  SubItems.Strings = (
+                    'Sofia Martins'
+                    'In progress'
+                    '60%')
+                  IconName = 'Document'
+                  Group = 0
+                end
+                item
+                  Text = 'Content migration'
+                  SubItems.Strings = (
+                    'Noah Fischer'
+                    'Planned'
+                    '0%')
+                  IconName = 'Document'
+                  Group = 0
+                end
+                item
+                  Text = 'API integration'
+                  SubItems.Strings = (
+                    'Liam Carter'
+                    'At risk'
+                    '35%')
+                  IconName = 'Document'
+                  Group = 1
+                end
+                item
+                  Text = 'Beta release'
+                  SubItems.Strings = (
+                    'Lucas Novak'
+                    'Not started'
+                    '0%')
+                  IconName = 'Document'
+                  Group = 1
+                end
+                item
+                  Text = 'Launch webinar'
+                  SubItems.Strings = (
+                    'Emma Laurent'
+                    'In progress'
+                    '45%')
+                  IconName = 'Document'
+                  Group = 2
+                end
+                item
+                  Text = 'Partner newsletter'
+                  SubItems.Strings = (
+                    'Ava Thompson'
+                    'Planned'
+                    '10%')
+                  IconName = 'Document'
+                  Group = 2
+                end>
+              Columns = <
+                item
+                  Text = 'Task'
+                  Width = 300.000000000000000000
+                end
+                item
+                  Text = 'Owner'
+                  Width = 140.000000000000000000
+                end
+                item
+                  Text = 'Status'
+                  Width = 120.000000000000000000
+                end
+                item
+                  Text = 'Progress'
+                  Width = 100.000000000000000000
+                  Alignment = gtaTrailing
+                end>
+              Groups = <
+                item
+                  Text = 'Website redesign'
+                end
+                item
+                  Text = 'Mobile app 2.0'
+                end
+                item
+                  Text = 'Q4 marketing campaign'
+                end>
+              ShowColumnHeaders = False
+              OnSelectionChanged = ProjectSelected
+            end
+          end
+          object TeamPage: TTMSFNCPanel
+            Align = Client
+            Margins.Left = 16.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Size.Width = 1034.000000000000000000
+            Size.Height = 506.000000000000000000
+            TabOrder = 3
+            Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Header.Visible = False
+            object DesignGroupBox: TTMSFNCGroupBox
+              Align = Top
+              Margins.Bottom = 12.000000000000000000
+              Size.Width = 1034.000000000000000000
+              Size.Height = 150.000000000000000000
+              TabOrder = 0
+              Text = 'Design'
+              Description = 'Three people, two open positions'
+              Collapsible = True
+              OnAfterExpand = GroupToggled
+              object DesignRow: TTMSFNCStackPanel
+                Align = Client
+                Size.Width = 1010.000000000000000000
+                Size.Height = 87.408203125000000000
+                TabOrder = 0
+                Orientation = spnoHorizontal
+                Gap = 16.000000000000000000
+                Alignment = lpaCenter
+                object OliviaBennettAvatar: TTMSFNCAvatar
+                  Hint = 'Olivia Bennett'
+                  ShowHint = True
+                  Position.Y = 13.704101562500000000
+                  Size = avzLarge
+                  TabOrder = 0
+                  Text = 'Olivia Bennett'
+                  Status = avstOnline
+                end
+                object LiamCarterAvatar: TTMSFNCAvatar
+                  Hint = 'Liam Carter'
+                  ShowHint = True
+                  Position.X = 76.000000000000000000
+                  Position.Y = 13.704101562500000000
+                  Size = avzLarge
+                  TabOrder = 1
+                  Text = 'Liam Carter'
+                  Status = avstAway
+                end
+                object SofiaMartinsAvatar: TTMSFNCAvatar
+                  Hint = 'Sofia Martins'
+                  ShowHint = True
+                  Position.X = 152.000000000000000000
+                  Position.Y = 13.704101562500000000
+                  Size = avzLarge
+                  TabOrder = 2
+                  Text = 'Sofia Martins'
+                  Status = avstBusy
+                end
+              end
+            end
+            object MobileGroupBox: TTMSFNCGroupBox
+              Align = Top
+              Margins.Bottom = 12.000000000000000000
+              Position.Y = 162.000000000000000000
+              Size.Width = 1034.000000000000000000
+              Size.Height = 51.000000000000000000
+              TabOrder = 1
+              Text = 'Mobile'
+              Description = 'Four people'
+              Collapsible = True
+              Collapsed = True
+              ExpandedHeight = 150.000000000000000000
+              OnAfterExpand = GroupToggled
+              object MobileRow: TTMSFNCStackPanel
+                Align = Client
+                TabOrder = 0
+                Orientation = spnoHorizontal
+                Gap = 16.000000000000000000
+                Alignment = lpaCenter
+                object EmmaLaurentAvatar: TTMSFNCAvatar
+                  Hint = 'Emma Laurent'
+                  ShowHint = True
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 0
+                  Text = 'Emma Laurent'
+                  Status = avstAway
+                end
+                object LucasNovakAvatar: TTMSFNCAvatar
+                  Hint = 'Lucas Novak'
+                  ShowHint = True
+                  Position.X = 76.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 1
+                  Text = 'Lucas Novak'
+                  Status = avstBusy
+                end
+                object AvaThompsonAvatar: TTMSFNCAvatar
+                  Hint = 'Ava Thompson'
+                  ShowHint = True
+                  Position.X = 152.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 2
+                  Text = 'Ava Thompson'
+                  Status = avstDoNotDisturb
+                end
+                object MateoRossiAvatar: TTMSFNCAvatar
+                  Hint = 'Mateo Rossi'
+                  ShowHint = True
+                  Position.X = 228.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 3
+                  Text = 'Mateo Rossi'
+                  Status = avstOffline
+                end
+              end
+            end
+            object PlatformGroupBox: TTMSFNCGroupBox
+              Align = Top
+              Margins.Bottom = 12.000000000000000000
+              Position.Y = 225.000000000000000000
+              Size.Width = 1034.000000000000000000
+              Size.Height = 51.000000000000000000
+              TabOrder = 2
+              Text = 'Platform'
+              Description = 'Five people'
+              Collapsible = True
+              Collapsed = True
+              ExpandedHeight = 150.000000000000000000
+              OnAfterExpand = GroupToggled
+              object PlatformRow: TTMSFNCStackPanel
+                Align = Client
+                TabOrder = 0
+                Orientation = spnoHorizontal
+                Gap = 16.000000000000000000
+                Alignment = lpaCenter
+                object OliviaBennettAvatar2: TTMSFNCAvatar
+                  Hint = 'Olivia Bennett'
+                  ShowHint = True
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 0
+                  Text = 'Olivia Bennett'
+                  Status = avstBusy
+                end
+                object LiamCarterAvatar2: TTMSFNCAvatar
+                  Hint = 'Liam Carter'
+                  ShowHint = True
+                  Position.X = 76.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 1
+                  Text = 'Liam Carter'
+                  Status = avstDoNotDisturb
+                end
+                object SofiaMartinsAvatar2: TTMSFNCAvatar
+                  Hint = 'Sofia Martins'
+                  ShowHint = True
+                  Position.X = 152.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 2
+                  Text = 'Sofia Martins'
+                  Status = avstOffline
+                end
+                object NoahFischerAvatar: TTMSFNCAvatar
+                  Hint = 'Noah Fischer'
+                  ShowHint = True
+                  Position.X = 228.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 3
+                  Text = 'Noah Fischer'
+                  Status = avstOnline
+                end
+                object EmmaLaurentAvatar2: TTMSFNCAvatar
+                  Hint = 'Emma Laurent'
+                  ShowHint = True
+                  Position.X = 304.000000000000000000
+                  Position.Y = 70.000000000000000000
+                  Size = avzLarge
+                  TabOrder = 4
+                  Text = 'Emma Laurent'
+                  Status = avstAway
+                end
+              end
+            end
+          end
+          object SettingsPage: TTMSFNCPanel
+            Align = Client
+            Margins.Left = 16.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Size.Width = 1034.000000000000000000
+            Size.Height = 506.000000000000000000
+            TabOrder = 4
+            Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Header.Visible = False
+            object Stepper: TTMSFNCStepper
+              Align = Top
+              Margins.Bottom = 8.000000000000000000
+              Size.Width = 1034.000000000000000000
+              Size.Height = 84.000000000000000000
+              TabOrder = 1
+              Steps = <
+                item
+                  Text = 'Profile'
+                  Description = 'Who you are'
+                  IconName = 'People'
+                end
+                item
+                  Text = 'Workspace'
+                  Description = 'What you see'
+                  IconName = 'Folder'
+                end
+                item
+                  Text = 'Notifications'
+                  Description = 'What you hear'
+                  IconName = 'Info'
+                end
+                item
+                  Text = 'Done'
+                  Description = 'Start working'
+                  IconName = 'Checkmark'
+                end>
+              OnActiveStepChanged = StepChanged
+            end
+            object StepButtons: TTMSFNCPanel
+              Align = Bottom
+              Margins.Top = 8.000000000000000000
+              Position.Y = 458.000000000000000000
+              Size.Width = 1034.000000000000000000
+              Size.Height = 48.000000000000000000
+              TabOrder = 2
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Header.Visible = False
+              object NextButton: TTMSFNCButton
+                Default = True
+                Size.Width = 120.000000000000000000
+                Size.Height = 32.000000000000000000
+                Align = Right
+                Margins.Left = 8.000000000000000000
+                Margins.Top = 8.000000000000000000
+                Margins.Bottom = 8.000000000000000000
+                Position.X = 914.000000000000000000
+                Position.Y = 8.000000000000000000
+                TabOrder = 0
+                Text = 'Next'
+                OnClick = NextClick
+              end
+              object BackButton: TTMSFNCButton
+                Size.Width = 120.000000000000000000
+                Size.Height = 32.000000000000000000
+                Align = Right
+                Margins.Left = 8.000000000000000000
+                Margins.Top = 8.000000000000000000
+                Margins.Bottom = 8.000000000000000000
+                Position.X = 786.000000000000000000
+                Position.Y = 8.000000000000000000
+                TabOrder = 1
+                Text = 'Back'
+                OnClick = BackClick
+              end
+            end
+            object StepText: TTMSFNCHTMLText
+              Align = Client
+              Size.Width = 758.000000000000000000
+              Size.Height = 358.000000000000000000
+              TabOrder = 3
+              HorizontalTextAlign = gtaLeading
+              Text = '<b>Welcome</b><br><br>Tell the workspace who you are: the name on the avatar and the e-mail the toasts mention.'
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+            end
+          end
+        end
+        object Split: TTMSFNCSplitView
+          Size.Width = 200.000000000000000000
+          Size.Height = 574.000000000000000000
+          TabOrder = 1
+          Items = <
+            item
+              Text = 'Dashboard'
+              IconName = 'Star'
+            end
+            item
+              Text = 'Projects'
+              IconName = 'Folder'
+              Badge = '3'
+            end
+            item
+              Text = 'Team'
+              IconName = 'People'
+            end
+            item
+              Text = 'Recent'
+              Kind = svikHeader
+            end
+            item
+              Text = 'Website redesign'
+              IconName = 'Document'
+            end
+            item
+              Text = 'Mobile app'
+              IconName = 'Document'
+            end
+            item
+              Text = 'Settings'
+              IconName = 'Settings'
+              InFooter = True
+            end>
+          OpenedWidth = 200.000000000000000000
+          Title = 'Workspace'
+          ItemIndex = 0
+          OnItemIndexChanged = RailChanged
+        end
+      end
+    end
+  end
+  object Toast: TTMSFNCToast
+    Host = Shell
+    Left = 280
+    Top = 24
+  end
+  object LoadTimer: TTimer
+    Enabled = False
+    Interval = 1500
+    OnTimer = LoadTimerTimer
+    Left = 344
     Top = 24
   end
 end

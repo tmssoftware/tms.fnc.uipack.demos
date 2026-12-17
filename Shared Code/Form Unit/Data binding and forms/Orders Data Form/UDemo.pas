@@ -2,98 +2,101 @@
 
 { TMS FNC UI Pack - Orders Data Form
 
-  Orders and their customers on one data source: the grid takes its columns from the fields (labels, widths,
-  formats, a lookup to the customer, a check box for a boolean), the form on the right edits the current order
-  with data-aware FNC editors (edit, lookup edit that searches the customers while typing, combo box, date
-  picker, track bar, switch, check box and a read-only HTML text) and the navigator moves and posts. The grid
-  can show the record indicator, aggregates in the footer and find a record by typing in it. Select several rows
-  (Ctrl+click) and SelectedRecords sums them; the KPI tiles are bound to a one-record dataset by a DataBinder. }
+  A data grid, a record form and a data navigator on one TDataSource: the grid and the editors share the current
+  record, the lookup edit searches the customers while you type and writes the key to the order, the KPI tiles
+  are bound by the data binder. The fields carry the labels, widths and formats the grid columns take over. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCEdit, VCL.TMSFNCComboBox, VCL.TMSFNCDatePicker, VCL.TMSFNCTrackBar, VCL.TMSFNCSwitch,
-  VCL.TMSFNCStackPanel, VCL.TMSFNCScrollBox, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataNavigator,
-  VCL.TMSFNCDataBinding, VCL.TMSFNCDataTools, VCL.TMSFNCTheme,
-  VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Data.DB,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataTools, VCL.TMSFNCDataBinding, VCL.TMSFNCDataGridCore,
+  VCL.TMSFNCDataGridRenderer,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCCheckBox, VCL.TMSFNCPanel, VCL.TMSFNCScrollBox, VCL.TMSFNCStackPanel, VCL.TMSFNCEdit, VCL.TMSFNCDatePicker, VCL.TMSFNCComboBox, VCL.TMSFNCTrackBar, VCL.TMSFNCSwitch, VCL.TMSFNCDataNavigator, VCL.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, Data.DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCEdit, FMX.TMSFNCComboBox, FMX.TMSFNCDatePicker, FMX.TMSFNCTrackBar, FMX.TMSFNCSwitch,
-  FMX.TMSFNCStackPanel, FMX.TMSFNCScrollBox, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataNavigator,
-  FMX.TMSFNCDataBinding, FMX.TMSFNCDataTools, FMX.TMSFNCTheme,
-  FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCDataTools, FMX.TMSFNCDataBinding, FMX.TMSFNCDataGridCore,
+  FMX.TMSFNCDataGridRenderer,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCCheckBox, FMX.TMSFNCPanel, FMX.TMSFNCScrollBox, FMX.TMSFNCStackPanel, FMX.TMSFNCEdit, FMX.TMSFNCDatePicker, FMX.TMSFNCComboBox, FMX.TMSFNCTrackBar, FMX.TMSFNCSwitch, FMX.TMSFNCDataNavigator, FMX.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs, DB, WEBLib.DB, WEBLib.CDS,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCEdit, WEBLib.TMSFNCComboBox,
-  WEBLib.TMSFNCDatePicker, WEBLib.TMSFNCTrackBar, WEBLib.TMSFNCSwitch, WEBLib.TMSFNCStackPanel,
-  WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataNavigator, WEBLib.TMSFNCDataBinding,
-  WEBLib.TMSFNCDataTools, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCDataTools, WEBLib.TMSFNCDataBinding,
+  WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer,
+  WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCPanel, WEBLib.TMSFNCScrollBox, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCEdit, WEBLib.TMSFNCDatePicker, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCTrackBar, WEBLib.TMSFNCSwitch, WEBLib.TMSFNCDataNavigator, WEBLib.TMSFNCDataGrid,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame, UDemoData;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
+  TForm1 = class(TDemoFrameForm)
+    GridCaption: TTMSFNCHTMLText;
+    IndicatorCheck: TTMSFNCCheckBox;
+    AggregatesCheck: TTMSFNCCheckBox;
+    SearchCheck: TTMSFNCCheckBox;
+    StretchCheck: TTMSFNCCheckBox;
+    BooleanCheck: TTMSFNCCheckBox;
+    MultiCheck: TTMSFNCCheckBox;
+    ShareText: TTMSFNCHTMLText;
+    OrderCaption: TTMSFNCHTMLText;
+    StatusText: TTMSFNCHTMLText;
+    SelectionCaption: TTMSFNCHTMLText;
+    SelectionText: TTMSFNCHTMLText;
+    FormPanel: TTMSFNCPanel;
+    FormCaption: TTMSFNCHTMLText;
+    FormScroll: TTMSFNCScrollBox;
+    FormStack: TTMSFNCStackPanel;
+    NumberLabel: TTMSFNCHTMLText;
+    NumberEdit: TTMSFNCEdit;
+    CustomerLabel: TTMSFNCHTMLText;
+    CustomerEdit: TTMSFNCEdit;
+    DateLabel: TTMSFNCHTMLText;
+    DateEdit: TTMSFNCDatePicker;
+    CarrierLabel: TTMSFNCHTMLText;
+    CarrierCombo: TTMSFNCComboBox;
+    TotalLabel: TTMSFNCHTMLText;
+    TotalEdit: TTMSFNCEdit;
+    DoneLabel: TTMSFNCHTMLText;
+    DoneTrack: TTMSFNCTrackBar;
+    PaidLabel: TTMSFNCHTMLText;
+    PaidHolder: TTMSFNCPanel;
+    PaidSwitch: TTMSFNCSwitch;
+    PriorityCheck: TTMSFNCCheckBox;
+    NoteLabel: TTMSFNCHTMLText;
+    NoteText: TTMSFNCHTMLText;
+    KpiRow: TTMSFNCStackPanel;
+    OrdersTile: TTMSFNCPanel;
+    OrdersTileCaption: TTMSFNCHTMLText;
+    OrdersValue: TTMSFNCHTMLText;
+    RevenueTile: TTMSFNCPanel;
+    RevenueTileCaption: TTMSFNCHTMLText;
+    RevenueValue: TTMSFNCHTMLText;
+    PaidTile: TTMSFNCPanel;
+    PaidTileCaption: TTMSFNCHTMLText;
+    PaidValue: TTMSFNCHTMLText;
+    Navigator: TTMSFNCDataNavigator;
+    Grid: TTMSFNCDataGrid;
+    Binder: TTMSFNCDataBinder;
     procedure FormCreate(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure SelectionChanged(Sender: TObject; AStartCell, AEndCell, AFocusedCell: TTMSFNCDataGridCellCoord);
   private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FFormScroll: TTMSFNCScrollBox;
-    FIndicatorCheck: TTMSFNCCheckBox;
-    FAggregatesCheck: TTMSFNCCheckBox;
-    FSearchCheck: TTMSFNCCheckBox;
-    FStretchCheck: TTMSFNCCheckBox;
-    FBooleanCheck: TTMSFNCCheckBox;
-    FMultiCheck: TTMSFNCCheckBox;
-    FStatus: TTMSFNCHTMLText;
-    FSelection: TTMSFNCHTMLText;
     FKpis: TDemoDataSet;
     FKpisSource: TDataSource;
-    FBinder: TTMSFNCDataBinder;
     FCustomers: TDemoDataSet;
     FOrders: TDemoDataSet;
     FCustomersSource: TDataSource;
     FOrdersSource: TDataSource;
-    FGrid: TTMSFNCDataGrid;
-    FNavigator: TTMSFNCDataNavigator;
-    FCustomerEdit: TTMSFNCEdit;
     procedure CreateData;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure CreateForm(AParent: TDemoParent);
-    procedure CreateKpis(AParent: TDemoParent);
+    procedure BindControls;
+    procedure ConnectTile(AText: TTMSFNCHTMLText; const ATemplate: string);
     procedure UpdateKpis;
-    procedure SelectionChanged(Sender: TObject; AStartCell, AEndCell, AFocusedCell: TTMSFNCDataGridCellCoord);
     procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
     procedure DataChange(Sender: TObject; Field: TField);
     procedure NewRecord(DataSet: TDataSet);
-    function FieldLabel(AParent: TDemoParent; const AText: string): TTMSFNCHTMLText;
-  public
   end;
 
 var
@@ -114,18 +117,14 @@ implementation
 const
   Cities: array[0..7] of string = ('Seattle', 'Brussels', 'Ghent', 'Lyon', 'Austin', 'Rotterdam', 'Porto', 'Graz');
   Carriers: array[0..3] of string = ('Post', 'Courier', 'Express', 'Pick-up');
-  { the record form on the right: its width and the inner margin of its labels and editors }
-  FormWidth = 300;
-  FormMargin = 16;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self);
   CreateData;
-  CreateSettings;
-  CreateContent;
+  BindControls;
   ApplySettings;
   DataChange(nil, nil);
+  FormScroll.UpdateContent;
 end;
 
 procedure TForm1.CreateData;
@@ -136,11 +135,11 @@ var
 begin
   { customers: the lookup table of the orders }
   names := TTMSFNCSampleData.Customers;
-  FCustomers := FLayout.NewDataSet;
+  FCustomers := NewDemoDataSet(Self);
   FCustomers.FieldDefs.Add('CustomerID', ftInteger);
   FCustomers.FieldDefs.Add('Company', ftString, 40);
   FCustomers.FieldDefs.Add('City', ftString, 30);
-  FLayout.OpenDataSet(FCustomers);
+  OpenDemoDataSet(FCustomers);
   for I := 0 to High(names) do
   begin
     FCustomers.Append;
@@ -150,10 +149,10 @@ begin
     FCustomers.Post;
   end;
   FCustomers.First;
-  FCustomersSource := FLayout.NewSource(FCustomers);
+  FCustomersSource := NewDemoSource(Self, FCustomers);
 
   { orders: the fields carry the labels, widths and formats the grid columns take over }
-  FOrders := FLayout.NewDataSet;
+  FOrders := NewDemoDataSet(Self);
   FOrders.FieldDefs.Add('Number', ftString, 10);
   FOrders.FieldDefs.Add('OrderDate', ftDate);
   FOrders.FieldDefs.Add('CustomerID', ftInteger);
@@ -163,7 +162,7 @@ begin
   FOrders.FieldDefs.Add('Paid', ftBoolean);
   FOrders.FieldDefs.Add('Priority', ftString, 1);
   FOrders.FieldDefs.Add('Note', ftString, 200);
-  FLayout.OpenDataSet(FOrders);
+  OpenDemoDataSet(FOrders);
   orders := TTMSFNCSampleData.Orders;
   for I := 0 to High(orders) do
   begin
@@ -203,19 +202,45 @@ begin
   FOrders.FieldByName('Priority').Visible := False;
   FOrders.FieldByName('Note').Visible := False;
   FOrders.OnNewRecord := {$IFDEF WEBLIB}@{$ENDIF}NewRecord;
-  FOrdersSource := FLayout.NewSource(FOrders);
+  FOrdersSource := NewDemoSource(Self, FOrders);
   FOrdersSource.OnDataChange := {$IFDEF WEBLIB}@{$ENDIF}DataChange;
 
   { the KPIs: one record the binder shows in the tiles, recalculated after every change }
-  FKpis := FLayout.NewDataSet;
+  FKpis := NewDemoDataSet(Self);
   FKpis.FieldDefs.Add('Orders', ftInteger);
   FKpis.FieldDefs.Add('Revenue', ftString, 20);
   FKpis.FieldDefs.Add('Paid', ftString, 10);
-  FLayout.OpenDataSet(FKpis);
+  OpenDemoDataSet(FKpis);
   FKpis.Append;
   FKpis.Post;
-  FKpisSource := FLayout.NewSource(FKpis);
+  FKpisSource := NewDemoSource(Self, FKpis);
   UpdateKpis;
+end;
+
+procedure TForm1.ConnectTile(AText: TTMSFNCHTMLText; const ATemplate: string);
+begin
+  { the binder fills the text from the field in the template }
+  Binder.ConnectSingleHTMLTemplate(AText, FKpisSource, 'Text', ATemplate);
+end;
+
+procedure TForm1.BindControls;
+begin
+  Navigator.DataSource := FOrdersSource;
+  Grid.DataSource := FOrdersSource;
+  NumberEdit.DataSource := FOrdersSource;
+  CustomerEdit.Lookup.ListSource := FCustomersSource;
+  CustomerEdit.DataSource := FOrdersSource;
+  DateEdit.DataSource := FOrdersSource;
+  CarrierCombo.DataSource := FOrdersSource;
+  TotalEdit.DataSource := FOrdersSource;
+  DoneTrack.DataSource := FOrdersSource;
+  PaidSwitch.DataSource := FOrdersSource;
+  PriorityCheck.DataSource := FOrdersSource;
+  NoteText.DataSource := FOrdersSource;
+  ConnectTile(OrdersValue, '<#Orders>');
+  ConnectTile(RevenueValue, '<#Revenue>');
+  ConnectTile(PaidValue, '<#Paid>');
+  Binder.Active := True;
 end;
 
 procedure TForm1.UpdateKpis;
@@ -251,220 +276,6 @@ begin
   FKpis.Post;
 end;
 
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self, 240);
-
-  FLayout.AddCaption(FSettings, 'Grid');
-  FIndicatorCheck := FLayout.AddCheck(FSettings, 'Record indicator', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FAggregatesCheck := FLayout.AddCheck(FSettings, 'Aggregates in the footer', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FSearchCheck := FLayout.AddCheck(FSettings, 'Find by typing in the grid', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FStretchCheck := FLayout.AddCheck(FSettings, 'Stretch the last column', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FBooleanCheck := FLayout.AddCheck(FSettings, 'Boolean field as a check box', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FMultiCheck := FLayout.AddCheck(FSettings, 'Select several rows (Ctrl+click)', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddText(FSettings, 'The grid, the editors and the navigator share one TDataSource; there is no adapter ' +
-    'component. Type in the customer field to search the customers.', 84);
-
-  FLayout.AddCaption(FSettings, 'Current order');
-  FStatus := FLayout.AddText(FSettings, '', 80);
-
-  FLayout.AddCaption(FSettings, 'Selected records');
-  FSelection := FLayout.AddText(FSettings, 'Nothing selected.', 60);
-end;
-
-procedure TForm1.CreateKpis(AParent: TDemoParent);
-var
-  row: TTMSFNCStackPanel;
-  procedure AddTile(const ACaption, ATemplate: string);
-  var
-    card: TTMSFNCPanel;
-    t: TTMSFNCHTMLText;
-  begin
-    card := FLayout.AddPanel(row, daLeft, 160, 0, 0, 0, 0);
-    card.Width := FLayout.Size(160);
-    card.Height := FLayout.Size(64);
-    FLayout.AddCaption(card, ACaption, 6).TextRole := gtrSecondary;
-    t := TTMSFNCHTMLText.Create(Self);
-    t.Parent := card;
-    FLayout.Place(t, daClient, 0, 16, 0, 16, 6);
-    t.Fill.Kind := gfkNone;
-    t.Stroke.Kind := gskNone;
-    t.HorizontalTextAlign := gtaLeading;
-    {$IFDEF FMX}
-    t.Font.Size := 18;
-    {$ELSE}
-    t.Font.Height := -FLayout.Size(18);
-    {$ENDIF}
-    { the binder fills the text from the field in the template }
-    FBinder.ConnectSingleHTMLTemplate(t, FKpisSource, 'Text', ATemplate);
-  end;
-begin
-  FBinder := TTMSFNCDataBinder.Create(Self);
-  row := TTMSFNCStackPanel.Create(Self);
-  row.Parent := AParent;
-  FLayout.Place(row, daTop, 64, 0, 0, 0, 8);
-  row.Orientation := spnoHorizontal;
-  row.Gap := 8;
-  row.Appearance.Stroke.Kind := gskNone;
-  row.Appearance.Fill.Kind := gfkNone;
-  AddTile('Orders', '<#Orders>');
-  AddTile('Revenue', '<#Revenue>');
-  AddTile('Paid', '<#Paid>');
-  FBinder.Active := True;
-end;
-
-function TForm1.FieldLabel(AParent: TDemoParent; const AText: string): TTMSFNCHTMLText;
-begin
-  Result := FLayout.AddCaption(AParent, AText, 6);
-  { in line with the editors under it: the scroll box keeps the margin }
-  Result.Margins.Left := 0;
-  Result.Margins.Right := 0;
-  Result.Font.Style := [];
-  Result.TextRole := gtrSecondary;
-end;
-
-procedure TForm1.CreateForm(AParent: TDemoParent);
-var
-  stack: TTMSFNCStackPanel;
-  e: TTMSFNCEdit;
-  cb: TTMSFNCComboBox;
-  dp: TTMSFNCDatePicker;
-  tb: TTMSFNCTrackBar;
-  sw: TTMSFNCSwitch;
-  ck: TTMSFNCCheckBox;
-  t: TTMSFNCHTMLText;
-  I: Integer;
-begin
-  stack := TTMSFNCStackPanel.Create(Self);
-  stack.Parent := AParent;
-  stack.SetBounds(0, 0, FLayout.Size(FormWidth - 2 * FormMargin), FLayout.Size(100));
-  stack.SizeToContent := True;
-  stack.ContentPadding.Rect := RectF(0, 4, 0, 8);
-  stack.Appearance.Stroke.Kind := gskNone;
-  stack.Gap := 2;
-
-  FieldLabel(stack, 'Order number');
-  e := TTMSFNCEdit.Create(Self);
-  e.Parent := stack;
-  e.Width := FLayout.Size(260);
-  e.Height := FLayout.Size(32);
-  e.DataSource := FOrdersSource;
-  e.DataField := 'Number';
-
-  { the lookup edit: the customers while typing, the key written to the order }
-  FieldLabel(stack, 'Customer (type to search)');
-  FCustomerEdit := TTMSFNCEdit.Create(Self);
-  FCustomerEdit.Parent := stack;
-  FCustomerEdit.Width := FLayout.Size(260);
-  FCustomerEdit.Height := FLayout.Size(32);
-  FCustomerEdit.Lookup.Enabled := True;
-  FCustomerEdit.Lookup.ListSource := FCustomersSource;
-  FCustomerEdit.Lookup.ListField := 'Company';
-  FCustomerEdit.Lookup.KeyField := 'CustomerID';
-  FCustomerEdit.Lookup.MatchMode := elmContains;
-  FCustomerEdit.Lookup.HighlightMatch := True;
-  FCustomerEdit.Lookup.EmptyText := 'No customer matches';
-  FCustomerEdit.DataSource := FOrdersSource;
-  FCustomerEdit.DataField := 'CustomerID';
-
-  FieldLabel(stack, 'Order date');
-  dp := TTMSFNCDatePicker.Create(Self);
-  dp.Parent := stack;
-  dp.Width := FLayout.Size(180);
-  dp.Height := FLayout.Size(32);
-  dp.DataSource := FOrdersSource;
-  dp.DataField := 'OrderDate';
-
-  FieldLabel(stack, 'Carrier');
-  cb := TTMSFNCComboBox.Create(Self);
-  cb.Parent := stack;
-  cb.Width := FLayout.Size(180);
-  cb.Height := FLayout.Size(32);
-  for I := 0 to High(Carriers) do
-    cb.Items.Add(Carriers[I]);
-  cb.DataSource := FOrdersSource;
-  cb.DataField := 'Carrier';
-
-  FieldLabel(stack, 'Total');
-  e := TTMSFNCEdit.Create(Self);
-  e.Parent := stack;
-  e.Width := FLayout.Size(180);
-  e.Height := FLayout.Size(32);
-  e.DataSource := FOrdersSource;
-  e.DataField := 'Total';
-
-  FieldLabel(stack, 'Done');
-  tb := TTMSFNCTrackBar.Create(Self);
-  tb.Parent := stack;
-  tb.Width := FLayout.Size(260);
-  tb.Height := FLayout.Size(32);
-  tb.Min := 0;
-  tb.Max := 100;
-  tb.DataSource := FOrdersSource;
-  tb.DataField := 'Progress';
-
-  FieldLabel(stack, 'Paid');
-  sw := TTMSFNCSwitch.Create(Self);
-  sw.Parent := stack;
-  sw.Width := FLayout.Size(48);
-  sw.Height := FLayout.Size(24);
-  sw.DataSource := FOrdersSource;
-  sw.DataField := 'Paid';
-
-  { a Y/N string field on a check box, its caption from the field label }
-  ck := TTMSFNCCheckBox.Create(Self);
-  ck.Parent := stack;
-  ck.Width := FLayout.Size(260);
-  ck.Height := FLayout.Size(32);
-  ck.Text := 'Priority order';
-  ck.ValueChecked := 'Y';
-  ck.ValueUnchecked := 'N';
-  ck.DataSource := FOrdersSource;
-  ck.DataField := 'Priority';
-
-  FieldLabel(stack, 'Note (read-only HTML)');
-  t := TTMSFNCHTMLText.Create(Self);
-  t.Parent := stack;
-  t.Width := FLayout.Size(260);
-  t.Height := FLayout.Size(48);
-  t.HorizontalTextAlign := gtaLeading;
-  t.VerticalTextAlign := gtaLeading;
-  t.WordWrapping := True;
-  t.DataSource := FOrdersSource;
-  t.DataField := 'Note';
-end;
-
-procedure TForm1.CreateContent;
-var
-  form: TTMSFNCPanel;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  form := FLayout.AddPanel(FContent, daRight, FormWidth, 16, 0, 0, 0);
-  FLayout.AddCaption(form, 'Order', 12);
-  FFormScroll := TTMSFNCScrollBox.Create(Self);
-  FFormScroll.Parent := form;
-  FLayout.Place(FFormScroll, daClient, 0, FormMargin, 0, FormMargin, 0);
-  FFormScroll.HorizontalScrolling := False;
-  FFormScroll.Appearance.Fill.Kind := gfkNone;
-  FFormScroll.Appearance.Stroke.Kind := gskNone;
-  CreateForm(FFormScroll);
-  FFormScroll.UpdateContent;
-
-  CreateKpis(FContent);
-
-  FNavigator := TTMSFNCDataNavigator.Create(Self);
-  FNavigator.Parent := FContent;
-  FLayout.Place(FNavigator, daTop, 36, 0, 0, 0, 8);
-  FNavigator.DataSource := FOrdersSource;
-
-  FGrid := TTMSFNCDataGrid.Create(Self);
-  FGrid.Parent := FContent;
-  FLayout.Place(FGrid, daClient, 0, 0, 0, 0, 0);
-  FGrid.DataSource := FOrdersSource;
-  FGrid.OnSelectCell := {$IFDEF WEBLIB}@{$ENDIF}SelectionChanged;
-end;
-
 procedure TForm1.SelectionChanged(Sender: TObject; AStartCell, AEndCell, AFocusedCell: TTMSFNCDataGridCellCoord);
 var
   I, n: Integer;
@@ -472,10 +283,10 @@ var
   bm: TBookmark;
 begin
   { SelectedRecords holds a bookmark per selected row; the dataset visits them and comes back }
-  n := FGrid.SelectedRecords.Count;
+  n := Grid.SelectedRecords.Count;
   if n = 0 then
   begin
-    FSelection.Text := 'Nothing selected.';
+    SelectionText.Text := 'Nothing selected.';
     Exit;
   end;
   total := 0;
@@ -484,50 +295,56 @@ begin
     bm := FOrders.Bookmark;
     for I := 0 to n - 1 do
     begin
-      FOrders.Bookmark := FGrid.SelectedRecords[I];
+      FOrders.Bookmark := Grid.SelectedRecords[I];
       total := total + FOrders.FieldByName('Total').AsFloat;
     end;
     FOrders.Bookmark := bm;
   finally
     FOrders.EnableControls;
   end;
-  FSelection.Text := '<b>' + IntToStr(n) + '</b> selected, total ' + FormatFloat('#,##0.00', total);
+  SelectionText.Text := '<b>' + IntToStr(n) + '</b> selected, total ' + FormatFloat('#,##0.00', total);
 end;
 
 procedure TForm1.ApplySettings;
 begin
-  FGrid.BeginUpdate;
-  FGrid.DataOptions.ShowIndicator := FIndicatorCheck.Checked;
-  FGrid.DataOptions.ShowAggregates := FAggregatesCheck.Checked;
-  FGrid.DataOptions.IncrementalSearch := FSearchCheck.Checked;
-  if FStretchCheck.Checked then
-    FGrid.DataOptions.ColumnStretch := gdcsLastColumn
+  Grid.BeginUpdate;
+  Grid.DataOptions.ShowIndicator := IndicatorCheck.Checked;
+  Grid.DataOptions.ShowAggregates := AggregatesCheck.Checked;
+  Grid.DataOptions.IncrementalSearch := SearchCheck.Checked;
+  if StretchCheck.Checked then
+    Grid.DataOptions.ColumnStretch := gdcsLastColumn
   else
-    FGrid.DataOptions.ColumnStretch := gdcsNone;
-  FGrid.DataOptions.ShowBooleanFields := FBooleanCheck.Checked;
-  if FMultiCheck.Checked then
-    FGrid.Options.Selection.Mode := gsmDisjunctRow
+    Grid.DataOptions.ColumnStretch := gdcsNone;
+  Grid.DataOptions.ShowBooleanFields := BooleanCheck.Checked;
+  if MultiCheck.Checked then
+    Grid.Options.Selection.Mode := gsmDisjunctRow
   else
-    FGrid.Options.Selection.Mode := gsmSingleRow;
-  FGrid.EndUpdate;
+    Grid.Options.Selection.Mode := gsmSingleRow;
+  Grid.EndUpdate;
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
+procedure TForm1.SettingChange(Sender: TObject);
 begin
-  ApplySettings;
+  if Assigned(FOrdersSource) then
+  begin
+    ApplySettings;
+    ShowLastAction(TTMSFNCCheckBox(Sender).Text + ': ' + BoolToStr(TTMSFNCCheckBox(Sender).Checked, True));
+  end;
 end;
 
 procedure TForm1.DataChange(Sender: TObject; Field: TField);
 begin
-  if not Assigned(FStatus) or not FOrders.Active then
+  if not Assigned(StatusText) or not FOrders.Active then
     Exit;
   if Assigned(FKpis) and (FOrders.State = dsBrowse) and Assigned(Field) then
+  begin
     UpdateKpis;
+    ShowLastAction('Posted order ' + FOrders.FieldByName('Number').AsString);
+  end;
   if FOrders.IsEmpty then
-    FStatus.Text := 'No orders'
+    StatusText.Text := 'No orders'
   else
-    FStatus.Text := 'Record ' + IntToStr(FOrders.RecNo) + ' of ' + IntToStr(FOrders.RecordCount) + '<br><b>' +
-      FOrders.FieldByName('Number').AsString + '</b>, ' + FormatFloat('#,##0.00', FOrders.FieldByName('Total').AsFloat);
+    StatusText.Text := FOrders.FieldByName('Number').AsString + ', ' + FormatFloat('#,##0.00', FOrders.FieldByName('Total').AsFloat);
 end;
 
 procedure TForm1.NewRecord(DataSet: TDataSet);

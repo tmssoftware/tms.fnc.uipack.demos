@@ -16,7 +16,7 @@ section of its quick setup (the lightning button).
 
 ## Controls
 
-`TTMSFNCSegmentedControl`, `TTMSFNCDataGrid`, `TTMSFNCDetailView`, `TTMSFNCKanbanBoard`, `TTMSFNCListBox`, `TTMSFNCSplitter`, `TTMSFNCTreeView`
+`TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCSegmentedControl`, `TTMSFNCSplitter`, `TTMSFNCDataGrid`, `TTMSFNCDetailView`, `TTMSFNCKanbanBoard`, `TTMSFNCListBox`
 
 ## Same family: Master-detail
 

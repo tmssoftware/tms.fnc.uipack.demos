@@ -6,7 +6,7 @@ A trip budget in two sheets: formulas across sheets, finance, conversion and tex
 
 ## Controls
 
-`TTMSFNCSpreadGrid`, `TTMSFNCConversionMathLib`, `TTMSFNCEdit`, `TTMSFNCFinanceMathLib`, `TTMSFNCGridBinder`, `TTMSFNCMiscMathLib`, `TTMSFNCSegmentedControl`, `TTMSFNCStringMathLib`
+`TTMSFNCSpreadGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCSegmentedControl`, `TTMSFNCConversionMathLib`, `TTMSFNCFinanceMathLib`, `TTMSFNCGridBinder`
 
 ## Same family: Grids and spreadsheets
 

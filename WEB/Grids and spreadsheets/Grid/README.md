@@ -6,7 +6,7 @@ The classic TTMSFNCGrid under a theme: the Modern look, sorting, a filter drop-d
 
 ## Controls
 
-`TTMSFNCGrid`, `TTMSFNCGridDatabaseAdapter`, `TTMSFNCGridPDFIO`, `TTMSFNCGridPrintIO`, `TTMSFNCGridToolBarPopup`
+`TTMSFNCGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCRadioButton`, `TTMSFNCGridDatabaseAdapter`, `TTMSFNCGridPDFIO`, `TTMSFNCGridPrintIO`, `TTMSFNCGridToolBarPopup`
 
 ## Same family: Grids and spreadsheets
 

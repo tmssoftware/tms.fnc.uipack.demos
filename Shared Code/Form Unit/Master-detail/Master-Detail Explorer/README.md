@@ -6,7 +6,7 @@ Customers with their orders and order lines from linked datasets: grid, form, ta
 
 ## Controls
 
-`TTMSFNCSegmentedControl`, `TTMSFNCDataGrid`, `TTMSFNCDetailView`
+`TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCDataGrid`, `TTMSFNCRadioButton`, `TTMSFNCSegmentedControl`, `TTMSFNCDetailView`
 
 ## Same family: Master-detail
 

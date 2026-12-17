@@ -6,7 +6,7 @@ A data navigator and a data grid on one data source: buttons follow the dataset 
 
 ## Controls
 
-`TTMSFNCDataNavigator`, `TTMSFNCDataGrid`
+`TTMSFNCDataNavigator`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCDataGrid`
 
 ## Same family: Data binding and forms
 
