@@ -89,8 +89,10 @@ var
 {$ENDIF}
 begin
   {$IFDEF WEBLIB}
+  { the compiler does not see the assignment in the script }
+  Result := '';
   asm
-    Result = 'data:image/svg+xml;base64,' + window.btoa(unescape(encodeURIComponent(ASvg)));
+    Result ='data:image/svg+xml;base64,' + window.btoa(unescape(encodeURIComponent(ASvg)));
   end;
   {$ELSE}
   s := TStringStream.Create(ASvg, TEncoding.UTF8);

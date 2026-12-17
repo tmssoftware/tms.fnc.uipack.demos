@@ -6,7 +6,7 @@ The theme, swatch and accent selectors, a segmented control and the theme logo, 
 
 ## Controls
 
-`TTMSFNCAccentSelector`, `TTMSFNCCardPanel`, `TTMSFNCEdit`, `TTMSFNCProgressBar`, `TTMSFNCSegmentedControl`, `TTMSFNCStackPanel`, `TTMSFNCSwatchSelector`, `TTMSFNCSwitch`
+`TTMSFNCButton`, `TTMSFNCAccentSelector`, `TTMSFNCCardPanel`, `TTMSFNCCheckBox`, `TTMSFNCEdit`, `TTMSFNCProgressBar`, `TTMSFNCSegmentedControl`, `TTMSFNCStackPanel`
 
 ## Same family: Theming and styles
 

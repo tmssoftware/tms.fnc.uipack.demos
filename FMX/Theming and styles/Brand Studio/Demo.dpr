@@ -3,7 +3,8 @@ program Demo;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  UDemoLayout in '..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas',
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UThemeSamples in '..\..\..\Shared Code\Business Logic\Theme Samples\UThemeSamples.pas',
   UDemo in '..\..\..\Shared Code\Form Unit\Theming and styles\Brand Studio\UDemo.pas' {Form1};
 

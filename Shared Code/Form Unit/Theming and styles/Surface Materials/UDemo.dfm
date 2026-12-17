@@ -1,117 +1,383 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - Surface Materials'
-  ClientHeight = 888
-  ClientWidth = 1180
-  Font.Charset = DEFAULT_CHARSET
-  Font.Height = -11
-  Font.Name = 'Tahoma'
-  Font.Style = []
-  Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  PixelsPerInch = 96
-  TextHeight = 13
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 1180
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 916
-      Top = 18
-      Width = 240
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Glass Light=Glass Light'
-        'Glass Dark=Glass Dark'
-        'Fluent Light=Fluent Light'
-        'Fluent Dark=Fluent Dark'
-        'Material 3 Expressive Light=Material 3 Expressive Light'
-        'Material 3 Expressive Dark=Material 3 Expressive Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 876
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Surface Materials'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 876
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Glass, frosted cards and window backdrops over real content, live, with what each surface draws and why.'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Surface Materials'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Glass, frosted cards and window backdrops of the themes, live over a journal that scrolls and a chart that moves'
+      end
     end
   end
-  object DemoContent: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 16
-    Top = 72
-    Width = 1148
-    Height = 800
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 16
-    Align = alClient
-    TabOrder = 1
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoParts: TTMSFNCPanel
+  inherited SettingsPanel: TTMSFNCPanel
+    Width = 300
+    inherited LastActionPanel: TTMSFNCPanel
+      Visible = False
+    end
+    object BackdropCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 12
+      Width = 272
+      Height = 20
       AlignWithMargins = True
-      Left = 0
-      Top = 0
-      Width = 1148
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Window backdrop</b>'
+    end
+    object BackdropNoneRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Backdrop'
+      Text = 'None'
+      WordWrapping = True
+      OnChange = BackdropClick
+    end
+    object BackdropAutoRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 64
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Checked = True
+      GroupName = 'Backdrop'
+      Text = 'Auto: the backdrop of the theme'
+      WordWrapping = True
+      Tag = 1
+      OnChange = BackdropClick
+    end
+    object BackdropMicaRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 92
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Backdrop'
+      Text = 'Mica'
+      WordWrapping = True
+      Tag = 2
+      OnChange = BackdropClick
+    end
+    object BackdropMicaAltRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 120
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Backdrop'
+      Text = 'Mica Alt'
+      WordWrapping = True
+      Tag = 3
+      OnChange = BackdropClick
+    end
+    object BackdropAcrylicRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 148
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Backdrop'
+      Text = 'Acrylic'
+      WordWrapping = True
+      Tag = 4
+      OnChange = BackdropClick
+    end
+    object BackdropGlassRadio: TTMSFNCRadioButton
+      Align = alTop
+      Left = 14
+      Top = 176
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      GroupName = 'Backdrop'
+      Text = 'Glass'
+      WordWrapping = True
+      Tag = 5
+      OnChange = BackdropClick
+    end
+    object GlassCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 218
+      Width = 272
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Window glass</b>'
+    end
+    object GlassRow: TTMSFNCPanel
+      Align = alTop
+      Left = 14
+      Top = 242
+      Width = 286
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 0
+      Margins.Bottom = 0
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object GlassSubtleRadio: TTMSFNCRadioButton
+        Align = alLeft
+        Left = 0
+        Top = 0
+        Width = 84
+        Height = 32
+        GroupName = 'Glass'
+        Text = 'Subtle'
+        OnChange = GlassClick
+      end
+      object GlassStandardRadio: TTMSFNCRadioButton
+        Align = alLeft
+        Left = 84
+        Top = 0
+        Width = 100
+        Height = 32
+        Tag = 1
+        Checked = True
+        GroupName = 'Glass'
+        Text = 'Standard'
+        OnChange = GlassClick
+      end
+      object GlassClearRadio: TTMSFNCRadioButton
+        Align = alLeft
+        Left = 184
+        Top = 0
+        Width = 84
+        Height = 32
+        Tag = 2
+        GroupName = 'Glass'
+        Text = 'Clear'
+        OnChange = GlassClick
+      end
+    end
+    object PreferencesCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 288
+      Width = 272
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>System preferences</b>'
+    end
+    object PreferencesNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 312
+      Width = 272
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'As if the system had them on.'
+    end
+    object TransparencyCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 332
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Reduce transparency'
+      WordWrapping = True
+      Tag = 1
+      OnChange = PreferenceClick
+    end
+    object ContrastCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 360
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Increase contrast'
+      WordWrapping = True
+      Tag = 2
+      OnChange = PreferenceClick
+    end
+    object MotionCheck: TTMSFNCCheckBox
+      Align = alTop
+      Left = 14
+      Top = 388
+      Width = 272
+      Height = 28
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Reduce motion'
+      WordWrapping = True
+      OnChange = PreferenceClick
+    end
+    object ShowsCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 430
+      Width = 272
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>What shows</b>'
+    end
+    object WindowStatus: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 454
+      Width = 272
+      Height = 40
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+    object SurfaceStatus: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 498
+      Width = 272
+      Height = 116
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DemoParts: TTMSFNCPanel
+      Align = alTop
+      Width = 764
       Height = 56
+      AlignWithMargins = True
       Margins.Left = 0
       Margins.Top = 0
       Margins.Right = 0
       Margins.Bottom = 12
-      Align = alTop
       TabOrder = 0
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
       Header.Visible = False
       object ApplyCaption: TTMSFNCHTMLText
-        Left = 0
-        Top = 0
         Width = 156
         Height = 24
-        Font.Height = -13
-        Font.Style = [fsBold]
         TabOrder = 0
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -119,7 +385,6 @@ object Form1: TForm1
         Text = 'Apply'
       end
       object ApplyCombo: TTMSFNCComboBox
-        Left = 0
         Top = 24
         Width = 156
         Height = 32
@@ -129,12 +394,11 @@ object Form1: TForm1
       end
       object CornersCaption: TTMSFNCHTMLText
         Left = 168
-        Top = 0
         Width = 112
         Height = 24
-        Font.Height = -13
-        Font.Style = [fsBold]
         TabOrder = 2
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -158,12 +422,11 @@ object Form1: TForm1
       end
       object ShadowsCaption: TTMSFNCHTMLText
         Left = 292
-        Top = 0
         Width = 112
         Height = 24
-        Font.Height = -13
-        Font.Style = [fsBold]
         TabOrder = 4
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -187,12 +450,11 @@ object Form1: TForm1
       end
       object EdgesCaption: TTMSFNCHTMLText
         Left = 416
-        Top = 0
         Width = 112
         Height = 24
-        Font.Height = -13
-        Font.Style = [fsBold]
         TabOrder = 6
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
         HorizontalTextAlign = gtaLeading
         Trimming = gttCharacter
         Fill.Kind = gfkNone
@@ -214,16 +476,16 @@ object Form1: TForm1
         OnItemSelected = EdgesComboItemSelected
       end
       object PhotoSearch: TTMSFNCEdit
-        AlignWithMargins = True
+        Align = alClient
         Left = 552
         Top = 24
-        Width = 596
+        Width = 212
         Height = 32
+        AlignWithMargins = True
         Margins.Left = 552
         Margins.Top = 24
         Margins.Right = 0
         Margins.Bottom = 0
-        Align = alClient
         TabOrder = 8
         ShowClearButton = True
         TextHint = 'Find a photo'
@@ -231,9 +493,7 @@ object Form1: TForm1
       end
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
+  inherited ThemeManager: TTMSFNCThemeManager
     Theme = 'Glass Light'
-    Left = 24
-    Top = 24
   end
 end

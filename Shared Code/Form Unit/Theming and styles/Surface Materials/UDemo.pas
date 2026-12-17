@@ -1,4 +1,4 @@
-unit UDemo;
+﻿unit UDemo;
 
 { TMS FNC UI Pack - Surface Materials
 
@@ -43,7 +43,7 @@ uses
   WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
   WEBLib.TMSFNCPopup, WEBLib.TMSFNCLooks, WEBLib.TMSFNCSurfaceRendering,
   {$ENDIF}
-  UDemoLayout;
+  UDemoLayout, UDemoFrame;
 
 type
   { the surfaces of the demo, each with its role: the theme gives every role its material }
@@ -122,13 +122,29 @@ type
     property OnUserScroll: TNotifyEvent read FOnUserScroll write FOnUserScroll;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    DemoContent: TTMSFNCPanel;
+  { the settings and the parts of the theme are in the form; the surfaces are made in code, as their class gives
+    them their role (TTMSFNCSurfaceMaterials.RegisterRole) }
+  TForm1 = class(TDemoFrameForm)
+    BackdropCaption: TTMSFNCHTMLText;
+    BackdropNoneRadio: TTMSFNCRadioButton;
+    BackdropAutoRadio: TTMSFNCRadioButton;
+    BackdropMicaRadio: TTMSFNCRadioButton;
+    BackdropMicaAltRadio: TTMSFNCRadioButton;
+    BackdropAcrylicRadio: TTMSFNCRadioButton;
+    BackdropGlassRadio: TTMSFNCRadioButton;
+    GlassCaption: TTMSFNCHTMLText;
+    GlassRow: TTMSFNCPanel;
+    GlassSubtleRadio: TTMSFNCRadioButton;
+    GlassStandardRadio: TTMSFNCRadioButton;
+    GlassClearRadio: TTMSFNCRadioButton;
+    PreferencesCaption: TTMSFNCHTMLText;
+    PreferencesNote: TTMSFNCHTMLText;
+    TransparencyCheck: TTMSFNCCheckBox;
+    ContrastCheck: TTMSFNCCheckBox;
+    MotionCheck: TTMSFNCCheckBox;
+    ShowsCaption: TTMSFNCHTMLText;
+    WindowStatus: TTMSFNCHTMLText;
+    SurfaceStatus: TTMSFNCHTMLText;
     DemoParts: TTMSFNCPanel;
     ApplyCaption: TTMSFNCHTMLText;
     ApplyCombo: TTMSFNCComboBox;
@@ -146,13 +162,11 @@ type
     procedure ShadowsComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
     procedure EdgesComboItemSelected(Sender: TObject; AText: string; AItemIndex: Integer);
     procedure PhotoSearchChange(Sender: TObject);
+    procedure BackdropClick(Sender: TObject);
+    procedure GlassClick(Sender: TObject);
+    procedure PreferenceClick(Sender: TObject);
   private
     FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FBackdrops: array[TTMSFNCWindowBackdrop] of TTMSFNCRadioButton;
-    FPreferences: array[TTMSFNCSystemPreference] of TTMSFNCCheckBox;
-    FWindowStatus: TTMSFNCHTMLText;
-    FSurfaceStatus: TTMSFNCHTMLText;
     FJournalStage: TDemoStage;
     FJournal: TDemoJournal;
     FBar: TDemoBar;
@@ -188,7 +202,6 @@ type
     procedure CloseDialog(Sender: TObject);
     {$ENDIF}
     procedure ShowParts;
-    procedure CreateSettings;
     procedure CreateContent;
     procedure CreateJournal(AParent: TDemoParent);
     procedure CreatePane(AParent: TDemoParent);
@@ -221,9 +234,6 @@ type
     {$ENDIF}
     procedure RepaintWaves;
     procedure Tick(Sender: TObject);
-    procedure BackdropClick(Sender: TObject);
-    procedure GlassClick(Sender: TObject);
-    procedure PreferenceClick(Sender: TObject);
     procedure ThemeChanged(Sender: TObject);
     procedure UpdatePlayButton;
     procedure UpdateCard;
@@ -269,15 +279,9 @@ type
   end;
 
 const
-  BackdropCaptions: array[TTMSFNCWindowBackdrop] of string = ('None', 'Auto: the backdrop of the theme', 'Mica',
-    'Mica Alt', 'Acrylic', 'Glass');
   BackdropNames: array[TTMSFNCWindowBackdrop] of string = ('None', 'Auto', 'Mica', 'Mica Alt', 'Acrylic', 'Glass');
-  { the window glass: its caption, the width of its radio button in pixels at 96 DPI and its status text }
-  GlassCaptions: array[TTMSFNCWindowGlass] of string = ('Subtle', 'Standard', 'Clear');
-  GlassWidths: array[TTMSFNCWindowGlass] of Integer = (84, 100, 84);
+  { the window glass as the status names it }
   GlassTexts: array[TTMSFNCWindowGlass] of string = ('Subtle, the most tint', 'Standard', 'Clear, the least tint');
-  PreferenceCaptions: array[TTMSFNCSystemPreference] of string = ('Reduce motion', 'Reduce transparency',
-    'Increase contrast', 'Power saving', 'Remote session');
   MaterialNames: array[TTMSFNCSurfaceMaterial] of string = ('Theme', 'Solid', 'Layer', 'Acrylic', 'Tinted glass',
     'Clear glass', 'Frosted glass');
   FallbackTexts: array[TTMSFNCSurfaceFallbackReason] of string = ('', 'high contrast', 'Reduce transparency',
@@ -779,7 +783,6 @@ begin
   FPhoto := -1;
   FFound := -1;
   ShowParts;
-  CreateSettings;
   CreateContent;
   CreatePopup;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
@@ -848,44 +851,6 @@ begin
   CornersCombo.ItemIndex := Ord(ThemeManager.Corners);
   ShadowsCombo.ItemIndex := Ord(ThemeManager.Shadows);
   EdgesCombo.ItemIndex := Ord(ThemeManager.Edges);
-end;
-
-procedure TForm1.CreateSettings;
-var
-  b: TTMSFNCWindowBackdrop;
-  g: TTMSFNCWindowGlass;
-  row: TTMSFNCPanel;
-  glass: TTMSFNCRadioButton;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self, 300);
-  FLayout.AddCaption(FSettings, 'Window backdrop');
-  for b := Low(TTMSFNCWindowBackdrop) to High(TTMSFNCWindowBackdrop) do
-  begin
-    FBackdrops[b] := FLayout.AddRadio(FSettings, BackdropCaptions[b], 'Backdrop', b = wbdAuto, {$IFDEF WEBLIB}@{$ENDIF}BackdropClick);
-    FBackdrops[b].Tag := Ord(b);
-  end;
-  { how much of what is behind the glass shows, in one row }
-  FLayout.AddCaption(FSettings, 'Window glass');
-  row := FLayout.AddPanel(FSettings, daTop, 32, 16, 0, 0, 0);
-  row.Fill.Kind := gfkNone;
-  row.Stroke.Kind := gskNone;
-  for g := Low(TTMSFNCWindowGlass) to High(TTMSFNCWindowGlass) do
-  begin
-    glass := FLayout.AddRadio(row, GlassCaptions[g], 'Glass', g = ThemeManager.WindowGlass, {$IFDEF WEBLIB}@{$ENDIF}GlassClick);
-    FLayout.Place(glass, daLeft, GlassWidths[g], 0, 0, 0, 0);
-    glass.Tag := Ord(g);
-  end;
-  FLayout.AddCaption(FSettings, 'System preferences');
-  FLayout.AddText(FSettings, 'As if the system had them on.', 20);
-  FPreferences[sprReduceTransparency] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceTransparency], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
-  FPreferences[sprIncreaseContrast] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprIncreaseContrast], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
-  FPreferences[sprReduceMotion] := FLayout.AddCheck(FSettings, PreferenceCaptions[sprReduceMotion], False, {$IFDEF WEBLIB}@{$ENDIF}PreferenceClick);
-  FPreferences[sprReduceTransparency].Tag := Ord(sprReduceTransparency);
-  FPreferences[sprIncreaseContrast].Tag := Ord(sprIncreaseContrast);
-  FPreferences[sprReduceMotion].Tag := Ord(sprReduceMotion);
-  FLayout.AddCaption(FSettings, 'What shows');
-  FWindowStatus := FLayout.AddText(FSettings, '', 40);
-  FSurfaceStatus := FLayout.AddText(FSettings, '', 120);
 end;
 
 procedure TForm1.CreateContent;
@@ -1477,7 +1442,7 @@ begin
     s := Format('<b>Window</b>: %s asked for; the window color of the theme shows.', [BackdropNames[requested]])
   else
     s := Format('<b>Window</b>: %s asked for, %s shows.', [BackdropNames[requested], BackdropNames[shown]]);
-  FWindowStatus.Text := s + why + '<br><b>Window glass</b>: ' + GlassTexts[TTMSFNCTheme.WindowGlass] + '.';
+  WindowStatus.Text := s + why + '<br><b>Window glass</b>: ' + GlassTexts[TTMSFNCTheme.WindowGlass] + '.';
 
   if shown = wbdNone then
     FWindowText.Text := 'The window color of the theme, around every surface.'
@@ -1533,8 +1498,8 @@ begin
     + '<br><b>Pop-up</b>: ' + SurfaceText(FPopupContent, t);
   if TTMSFNCMotion.ReducedMotion then
     s := s + '<br>Reduce motion: the journal jumps.';
-  if FSurfaceStatus.Text <> s then
-    FSurfaceStatus.Text := s;
+  if SurfaceStatus.Text <> s then
+    SurfaceStatus.Text := s;
 end;
 
 initialization

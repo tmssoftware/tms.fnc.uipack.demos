@@ -23,6 +23,8 @@ interface
 
 {$IFDEF LCL}
 {$mode delphi}{$H+}
+{ an event handler keeps the Sender of its event type, also when it does not use it }
+{$WARN 5024 OFF}
 {$ENDIF}
 
 uses
@@ -450,7 +452,7 @@ var
   { no local named like a member of the form (Name): Free Pascal takes it for a duplicate }
   line, entry, html, gap, title: string;
   {$IFNDEF WEBLIB}
-  dir, link: string;
+  dir: string;
   {$ENDIF}
   inFamily, shown, listed: Boolean;
 
@@ -484,6 +486,47 @@ var
       AddThis;
     inFamily := False;
     listed := False;
+  end;
+
+  { the text of a markdown link; on desktop a link that opens its file }
+  function LinkTo(const AText, ATarget: string): string;
+  {$IFNDEF WEBLIB}
+  var
+    target: string;
+  {$ENDIF}
+  begin
+    Result := Plain(AText);
+    {$IFNDEF WEBLIB}
+    target := ATarget;
+    if Pos('#', target) > 0 then
+      target := Copy(target, 1, Pos('#', target) - 1);
+    target := StringReplace(DecodeURL(target), '/', PathDelim, [rfReplaceAll]);
+    Result := '<a href="' + AddLink(ExpandFileName(JoinPath(dir, target))) + '">' + Result + '</a>';
+    {$ENDIF}
+  end;
+
+  { a line with its markdown links as LinkTo gives them, so no link target shows (a path does not wrap) }
+  function LinkedLine(const ALine: string): string;
+  var
+    rest, tail: string;
+    s, m, e: Integer;
+  begin
+    Result := '';
+    rest := ALine;
+    s := Pos('[', rest);
+    m := Pos('](', rest);
+    while (s > 0) and (m > s) do
+    begin
+      tail := Copy(rest, m + 2, MaxInt);
+      e := Pos(')', tail);
+      if e = 0 then
+        Break;
+      Result := Result + PlainLine(Copy(rest, 1, s - 1)) + LinkTo(Copy(rest, s + 1, m - s - 1), Copy(tail, 1, e - 1));
+      rest := Copy(tail, e + 1, MaxInt);
+      s := Pos('[', rest);
+      m := Pos('](', rest);
+    end;
+    Result := Result + PlainLine(rest);
   end;
 
 begin
@@ -520,14 +563,7 @@ begin
           entry := PlainLine(Copy(line, 3, MaxInt));
         if not shown and (CompareText(entry, title) > 0) then
           AddThis;
-        {$IFNDEF WEBLIB}
-        if StartsWith(line, '- [') and (p > 0) then
-        begin
-          link := StringReplace(DecodeURL(Copy(line, p + 2, Length(line) - p - 2)), '/', PathDelim, [rfReplaceAll]);
-          entry := '<a href="' + AddLink(ExpandFileName(JoinPath(dir, link))) + '">' + entry + '</a>';
-        end;
-        {$ENDIF}
-        AddSibling(entry);
+        AddSibling(LinkedLine(Copy(line, 3, MaxInt)));
         Continue;
       end;
       EndFamily;
@@ -543,7 +579,10 @@ begin
         Add('<b>' + PlainLine(line) + '</b>');
         Continue;
       end;
-      Add(PlainLine(line));
+      { a list item of another section ("Also see") is a line of its own }
+      if StartsWith(line, '- ') then
+        line := Copy(line, 3, MaxInt);
+      Add(LinkedLine(line));
     end;
     EndFamily;
   finally
