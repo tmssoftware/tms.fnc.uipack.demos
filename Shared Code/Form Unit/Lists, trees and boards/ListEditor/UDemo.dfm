@@ -1,242 +1,200 @@
-object Form130: TForm130
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - ListEditor'
-  ClientHeight = 600
-  ClientWidth = 800
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -11
-  Font.Name = 'Tahoma'
-  Font.Style = []
-  OldCreateOrder = True
-  Position = poScreenCenter
   OnCreate = FormCreate
-  PixelsPerInch = 96
-  TextHeight = 13
-  object DemoHeader: TTMSFNCPanel
-    Left = 0
-    Top = 0
-    Width = 462
-    Height = 72
-    Align = alTop
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      AlignWithMargins = True
-      Left = 278
-      Top = 18
-      Width = 160
-      Height = 36
-      Margins.Left = 0
-      Margins.Top = 18
-      Margins.Right = 24
-      Margins.Bottom = 18
-      Align = alRight
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Left = 24
-      Top = 12
-      Width = 238
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      TabOrder = 1
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ListEditor'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      Left = 24
-      Top = 42
-      Width = 238
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 2
-      TextRole = gtrSecondary
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Edit lists of items inline, or click an item in the read-only list to see its details'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ListEditor'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Edit lists of items inline, or click an item in the read-only list to see its details'
+      end
     end
   end
-  object GroupBox1: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 10
-    Top = 10
-    Width = 768
-    Height = 232
-    Align = alTop
-    TabOrder = 1
-    Header.Visible = False
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 8
-    object Section1: TTMSFNCHTMLText
-      Left = 16
+  inherited SettingsPanel: TTMSFNCPanel
+    object EditCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
       Top = 12
-      Width = 420
-      Height = 24
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 0
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Editing and selecting values'
+      Text = '<b>Edit the list</b>'
     end
-    object Label2: TTMSFNCHTMLText
-      Left = 16
-      Top = 44
-      Width = 420
-      Height = 40
-      Text = 
-        'Add items to the list by pressing enter. Use cursor keys to navi' +
-        'gate in the list. Press DEL to delete values.'
-      WordWrapping = True
+    object EditNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 36
+      Width = 232
+      Height = 58
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
       HorizontalTextAlign = gtaLeading
-      AutoSize = True
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
+      Text = 'Type and press Enter to add an item, move with the cursor keys, press Delete to remove one.'
     end
-    object TMSFNCListEditor1: TTMSFNCListEditor
+    object GetValuesButton: TTMSFNCButton
+      Align = alTop
+      Left = 14
+      Top = 102
+      Width = 232
+      Height = 32
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Text = 'Get values'
+      OnClick = GetValuesButtonClick
+    end
+    object ReadOnlyCaption: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 148
+      Width = 232
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Read-only list</b>'
+    end
+    object ReadOnlyNote: TTMSFNCHTMLText
+      Align = alTop
+      Left = 14
+      Top = 172
+      Width = 232
+      Height = 40
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Height = -12
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Click an item in the list to see its detail.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object EditTitle: TTMSFNCHTMLText
+      Align = alTop
       Left = 16
-      Top = 96
-      Width = 420
+      Top = 16
+      Width = 752
+      Height = 20
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 16
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Edit the list</b>'
+    end
+    object EditList: TTMSFNCListEditor
+      Align = alTop
+      Left = 16
+      Top = 44
+      Width = 752
       Height = 56
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 1
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 8
+      Margins.Right = 16
+      Margins.Bottom = 0
       Items = <
         item
           Text = 'Sun'
-          Tag = 0
         end
         item
           Text = 'Moon'
-          Tag = 0
         end
         item
           Text = 'Mars'
-          Tag = 0
         end>
-      ItemAppearance.FillNormal.Kind = gfkGradient
-      ItemAppearance.FillNormal.Color = 9827572
-      ItemAppearance.FillNormal.ColorTo = 709330
-      ItemAppearance.FillSelected.Kind = gfkGradient
-      ItemAppearance.FillSelected.Color = 15115123
-      ItemAppearance.FillSelected.ColorTo = 14183971
-      ItemAppearance.StrokeNormal.Color = 1215469
-      ItemAppearance.StrokeSelected.Color = 14183971
-      ItemAppearance.RoundingNormal = 0.000000000000000000
-      ItemAppearance.Font.Charset = DEFAULT_CHARSET
-      ItemAppearance.Font.Color = clWindowText
-      ItemAppearance.Font.Height = -11
-      ItemAppearance.Font.Name = 'Tahoma'
-      ItemAppearance.Font.Style = []
-      Stroke.Color = 11119017
     end
-    object Button1: TTMSFNCButton
+    object ValuesList: TTMSFNCListBox
+      Align = alTop
       Left = 16
-      Top = 168
-      Width = 120
-      Height = 32
-      Text = 'Get Values'
-      TabOrder = 2
-      OnClick = Button1Click
-    end
-    object ListBox1: TTMSFNCListBox
-      Left = 456
-      Top = 44
-      Width = 296
-      Height = 176
-      Anchors = [akTop, akRight]
-      TabOrder = 3
-      Items = <>
+      Top = 108
+      Width = 752
+      Height = 140
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 8
+      Margins.Right = 16
+      Margins.Bottom = 0
       Header.Visible = False
     end
-  end
-  object GroupBox2: TTMSFNCPanel
-    AlignWithMargins = True
-    Left = 10
-    Top = 165
-    Width = 442
-    Height = 159
-    Align = alClient
-    TabOrder = 2
-    Header.Visible = False
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 16
-    Margins.Bottom = 16
-    object Section2: TTMSFNCHTMLText
+    object ReadOnlyTitle: TTMSFNCHTMLText
+      Align = alTop
       Left = 16
-      Top = 12
-      Width = 420
-      Height = 24
-      Anchors = [akLeft, akTop, akRight]
-      TabOrder = 0
-      Font.Height = -17
-      Font.Name = 'Segoe UI Semibold'
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Read-only list'
-    end
-    object Label3: TTMSFNCHTMLText
+      Top = 264
+      Width = 752
+      Height = 20
       AlignWithMargins = True
-      Left = 16
-      Top = 44
-      Width = 420
-      Height = 24
-      Text = 'Click on an item in the list to see the detail.'
-      HorizontalTextAlign = gtaLeading
-      AutoSize = True
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-    end
-    object Label4: TTMSFNCHTMLText
-      Left = 16
-      Top = 160
-      Width = 720
-      Height = 48
-      AutoSize = False
-      WordWrapping = True
+      Margins.Left = 16
+      Margins.Top = 16
+      Margins.Right = 16
+      Margins.Bottom = 0
+      TabStop = False
+      Font.Height = -13
       HorizontalTextAlign = gtaLeading
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Anchors = [akLeft, akTop, akRight]
+      Text = '<b>Read-only list</b>'
     end
-    object TMSFNCListEditor2: TTMSFNCListEditor
+    object ReadOnlyList: TTMSFNCListEditor
+      Align = alTop
       Left = 16
-      Top = 80
-      Width = 420
+      Top = 292
+      Width = 752
       Height = 64
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      TabOrder = 1
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 8
+      Margins.Right = 16
+      Margins.Bottom = 0
       ReadOnly = True
-      OnItemClick = TMSFNCListEditor2ItemClick
+      OnItemClick = ReadOnlyListItemClick
       Items = <
         item
           Text = 'Banana'
@@ -410,25 +368,22 @@ object Form130: TForm130
             D6D345FE0F1F3D76DE9FF6661B37233832610000000049454E44AE426082}
           Tag = 0
         end>
-      ItemAppearance.FillNormal.Kind = gfkGradient
-      ItemAppearance.FillNormal.Color = 16312028
-      ItemAppearance.FillNormal.ColorTo = 15847357
-      ItemAppearance.FillSelected.Kind = gfkGradient
-      ItemAppearance.FillSelected.Color = 15115123
-      ItemAppearance.FillSelected.ColorTo = 14183971
-      ItemAppearance.StrokeNormal.Color = 14124408
-      ItemAppearance.StrokeSelected.Color = 14183971
-      ItemAppearance.Font.Charset = DEFAULT_CHARSET
-      ItemAppearance.Font.Color = clWindowText
-      ItemAppearance.Font.Height = -11
-      ItemAppearance.Font.Name = 'Segoe UI'
-      ItemAppearance.Font.Style = []
-      Stroke.Color = 11119017
     end
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+    object DetailText: TTMSFNCHTMLText
+      Align = alClient
+      Width = 752
+      Height = 236
+      AlignWithMargins = True
+      Margins.Left = 16
+      Margins.Top = 8
+      Margins.Right = 16
+      Margins.Bottom = 16
+      TabStop = False
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+    end
   end
 end

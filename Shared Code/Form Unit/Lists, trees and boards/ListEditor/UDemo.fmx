@@ -1,205 +1,190 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - ListEditor'
-  ClientHeight = 600
-  ClientWidth = 800
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 535.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
-    end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 311.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ListEditor'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 311.000000000000000000
-      Size.Height = 20.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 2
-      Font.Size = 13.000000000000000000
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Edit lists of items inline, or click an item in the read-only list to see its details'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ListEditor'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Edit lists of items inline, or click an item in the read-only list to see its details'
+      end
     end
   end
-  object GroupBox1: TTMSFNCPanel
-    Align = Top
-    Position.X = 5.000000000000000000
-    Position.Y = 5.000000000000000000
-    Size.Width = 768.000000000000000000
-    Size.Height = 232.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 1
-    Header.Visible = False
-    Margins.Left = 16.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 16.000000000000000000
-    Margins.Bottom = 8.000000000000000000
-    object Section1: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 16.000000000000000000
+  inherited SettingsPanel: TTMSFNCPanel
+    object EditCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 420.000000000000000000
-      Size.Height = 24.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 0
+      TabStop = False
       Font.Size = 13.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Editing and selecting values'
+      Text = '<b>Edit the list</b>'
     end
-    object Label1: TTMSFNCHTMLText
-      Position.X = 16.000000000000000000
-      Position.Y = 44.000000000000000000
-      Size.Width = 420.000000000000000000
-      Size.Height = 40.000000000000000000
+    object EditNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 58.000000000000000000
       Size.PlatformDefault = False
-      Text = 
-        'Add items to the list by pressing enter. Use cursor keys to navi' +
-        'gate in the list. Press DEL to delete values.'
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
       HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
       WordWrapping = True
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
+      Text = 'Type and press Enter to add an item, move with the cursor keys, press Delete to remove one.'
     end
-    object Button1: TTMSFNCButton
-      Position.X = 16.000000000000000000
-      Position.Y = 168.000000000000000000
-      Size.Width = 120.000000000000000000
+    object GetValuesButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
       Text = 'Get values'
-      OnClick = Button1Click
+      OnClick = GetValuesButtonClick
     end
-    object TMSFNCListEditor1: TTMSFNCListEditor
-      Position.X = 16.000000000000000000
-      Position.Y = 96.000000000000000000
-      Size.Width = 420.000000000000000000
-      Size.Height = 56.000000000000000000
+    object ReadOnlyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
-      Items = <
-        item
-          Text = 'Sun'
-          Tag = 0
-        end
-        item
-          Text = 'Moon'
-          Tag = 0
-        end
-        item
-          Text = 'Mars'
-          Tag = 0
-        end>
-      ItemAppearance.FillNormal.Kind = gfkGradient
-      ItemAppearance.FillNormal.Color = xFFF4F495
-      ItemAppearance.FillNormal.ColorTo = xFFD2D20A
-      ItemAppearance.FillSelected.Kind = gfkGradient
-      ItemAppearance.FillSelected.Color = xFF73A3E6
-      ItemAppearance.FillSelected.ColorTo = xFF236ED8
-      ItemAppearance.StrokeNormal.Color = xFFED8B12
-      ItemAppearance.StrokeSelected.Color = xFF236ED8
-      ItemAppearance.Font.Name = 'Segoe UI'
-      Stroke.Color = claDarkgray
-    end
-    object ListBox1: TTMSFNCListBox
-      Anchors = [akTop, akRight]
-      Position.X = 456.000000000000000000
-      Position.Y = 44.000000000000000000
-      Size.Width = 296.000000000000000000
-      Size.Height = 176.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 3
-      Items = <>
-      Header.Visible = False
-    end
-  end
-  object GroupBox2: TTMSFNCPanel
-    Align = Client
-    Size.Width = 525.000000000000000000
-    Size.Height = 134.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 2
-    Header.Visible = False
-    Margins.Left = 16.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 16.000000000000000000
-    Margins.Bottom = 16.000000000000000000
-    object Section2: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 16.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 420.000000000000000000
-      Size.Height = 24.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
+      TabStop = False
       Font.Size = 13.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Read-only list'
+      Text = '<b>Read-only list</b>'
     end
-    object TMSFNCListEditor2: TTMSFNCListEditor
+    object ReadOnlyNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 172.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Click an item in the list to see its detail.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object EditTitle: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
       Position.X = 16.000000000000000000
-      Position.Y = 80.000000000000000000
-      Size.Width = 420.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Edit the list</b>'
+    end
+    object EditList: TTMSFNCListEditor
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'Sun'
+        end
+        item
+          Text = 'Moon'
+        end
+        item
+          Text = 'Mars'
+        end>
+    end
+    object ValuesList: TTMSFNCListBox
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 108.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      Header.Visible = False
+    end
+    object ReadOnlyTitle: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 264.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Read-only list</b>'
+    end
+    object ReadOnlyList: TTMSFNCListEditor
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 292.000000000000000000
+      Size.Width = 752.000000000000000000
       Size.Height = 64.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
       ReadOnly = True
-      OnItemClick = TMSFNCListEditor2ItemClick
+      OnItemClick = ReadOnlyListItemClick
       Items = <
         item
           Text = 'Banana'
@@ -373,48 +358,22 @@ object Form1: TForm1
             6082}
           Tag = 0
         end>
-      ItemAppearance.FillNormal.Kind = gfkGradient
-      ItemAppearance.FillNormal.Color = xFFDCE6F8
-      ItemAppearance.FillNormal.ColorTo = xFFBDCFF1
-      ItemAppearance.FillSelected.Kind = gfkGradient
-      ItemAppearance.FillSelected.Color = xFF73A3E6
-      ItemAppearance.FillSelected.ColorTo = xFF236ED8
-      ItemAppearance.StrokeNormal.Color = xFF7885D7
-      ItemAppearance.StrokeSelected.Color = xFF236ED8
-      ItemAppearance.Font.Name = 'Segoe UI'
-      Stroke.Color = claDarkgray
     end
-    object Label2: TTMSFNCHTMLText
-      Position.X = 16.000000000000000000
-      Position.Y = 160.000000000000000000
-      Size.Width = 720.000000000000000000
-      Size.Height = 48.000000000000000000
+    object DetailText: TTMSFNCHTMLText
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 236.000000000000000000
       Size.PlatformDefault = False
+      TabStop = False
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
       WordWrapping = True
-      HorizontalTextAlign = gtaLeading
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Anchors = [akLeft, akTop, akRight]
     end
-    object Label3: TTMSFNCHTMLText
-      AutoSize = True
-      Position.X = 16.000000000000000000
-      Position.Y = 44.000000000000000000
-      Size.Width = 420.000000000000000000
-      Size.Height = 24.000000000000000000
-      Size.PlatformDefault = False
-      WordWrapping = False
-      Text = 'Click on an item in the list to see the detail.'
-      HorizontalTextAlign = gtaLeading
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-    end
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end
