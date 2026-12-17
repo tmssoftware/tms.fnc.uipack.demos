@@ -1,76 +1,412 @@
-object Form1: TForm1
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - ListView'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Position.X = 916.000000000000000000
-      Position.Y = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ListView'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Files in four views with groups, check boxes and rename, and a virtual list of a million rows'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ViewCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 876.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'ListView'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 876.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Files and folders in icon, list and report views: sortable columns, groups, check boxes, rename in place and a million rows'
+      Text = '<b>View</b>'
+    end
+    object IconRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'View'
+      Text = 'Large icons'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SmallIconRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'View'
+      Text = 'Small icons'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ListRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'View'
+      Text = 'List'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ReportRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'View'
+      Text = 'Report'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FilesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Files</b>'
+    end
+    object GroupsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Groups'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ChecksCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Check boxes'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MultiCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Select several (Ctrl, Shift)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object RenameCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Rename with F2 or a second click'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object GridCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 314.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Grid lines in the report'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SortButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 350.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sort by size, largest first'
+      OnClick = SortSizeClick
+    end
+    object AddButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 390.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Add a file'
+      OnClick = AddFileClick
     end
   end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoContent: TTMSFNCPanel
+    object FilesTitle: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Files</b>'
+    end
+    object FilesList: TTMSFNCListView
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 34.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 290.000000000000000000
+      Size.PlatformDefault = False
+      Columns = <
+        item
+          Text = 'Name'
+          Width = 240
+        end
+        item
+          Text = 'Type'
+          Width = 120
+        end
+        item
+          Text = 'Size'
+          Width = 100
+          Alignment = gtaTrailing
+        end
+        item
+          Text = 'Modified'
+          Width = 120
+        end>
+      Groups = <
+        item
+          Text = 'Folders'
+        end
+        item
+          Text = 'Documents'
+        end
+        item
+          Text = 'Images'
+        end>
+      Items = <
+        item
+          Text = 'Projects'
+          SubItems.Strings = (
+            'Folder'
+            ''
+            '02/11/2026')
+          IconName = 'Folder'
+          Group = 0
+        end
+        item
+          Text = 'Invoices'
+          SubItems.Strings = (
+            'Folder'
+            ''
+            '28/10/2026')
+          IconName = 'Folder'
+          Group = 0
+        end
+        item
+          Text = 'Budget 2026.xlsx'
+          SubItems.Strings = (
+            'Spreadsheet'
+            '48 KB'
+            '28/10/2026')
+          IconName = 'Document'
+          Group = 1
+        end
+        item
+          Text = 'Release notes.docx'
+          SubItems.Strings = (
+            'Document'
+            '212 KB'
+            '05/11/2026')
+          IconName = 'Document'
+          Group = 1
+          Checked = True
+        end
+        item
+          Text = 'Contract draft.pdf'
+          SubItems.Strings = (
+            'PDF'
+            '1.4 MB'
+            '30/10/2026')
+          IconName = 'Document'
+          Group = 1
+        end
+        item
+          Text = 'Readme.txt'
+          SubItems.Strings = (
+            'Text'
+            '2 KB'
+            '06/11/2026')
+          IconName = 'Document'
+          Group = 1
+        end
+        item
+          Text = 'Logo.png'
+          SubItems.Strings = (
+            'Image'
+            '126 KB'
+            '14/10/2026')
+          IconName = 'Image'
+          Group = 2
+        end
+        item
+          Text = 'Team photo.jpg'
+          SubItems.Strings = (
+            'Image'
+            '3.2 MB'
+            '01/09/2026')
+          IconName = 'Image'
+          Group = 2
+        end
+        item
+          Text = 'Banner.svg'
+          SubItems.Strings = (
+            'Image'
+            '18 KB'
+            '22/10/2026')
+          IconName = 'Image'
+          Group = 2
+          Enabled = False
+        end>
+      ViewStyle = lvvsReport
+      ShowGroups = True
+      ShowCheckBoxes = True
+      MultiSelect = True
+      AllowRename = True
+      OnSelectionChanged = FilesSelectionChange
+      OnItemCheckChanged = FilesCheckChange
+      OnBeforeUpdateItem = FilesBeforeUpdate
+    end
+    object OrdersTitle: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 14.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Orders: a virtual list of 1,000,000 rows</b>'
+    end
+    object OrdersList: TTMSFNCListView
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 362.000000000000000000
+      Size.Width = 772.000000000000000000
+      Size.Height = 238.000000000000000000
+      Size.PlatformDefault = False
+      Columns = <
+        item
+          Text = 'Order'
+          Width = 150
+        end
+        item
+          Text = 'City'
+          Width = 130
+        end
+        item
+          Text = 'Amount'
+          Width = 110
+          Alignment = gtaTrailing
+        end
+        item
+          Text = 'Date'
+          Width = 120
+        end>
+      VirtualMode = True
+      VirtualItemCount = 1000000
+      ItemIndex = 499999
+      OnGetItemData = OrdersData
+      OnItemIndexChanged = OrdersItemIndexChange
+    end
   end
 end

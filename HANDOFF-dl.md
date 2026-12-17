@@ -12,7 +12,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 |---|---|---|---|
 | Kanban Board | open | | |
 | ListBox | open | | |
-| ListView | open | | |
+| ListView | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | Repeater | done | ok / ok / ok | 24 windows, 0 clipped (About-pane "Also see" line only, see Findings) |
 | TreeView Database | open | | |
 | Avatar | open | | |
