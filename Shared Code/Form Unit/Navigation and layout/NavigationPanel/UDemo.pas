@@ -114,7 +114,7 @@ var
   img: TTMSFNCImage;
   cal: TTMSFNCCalendar;
   s: TTMSFNCPanelSection;
-  y: Single;
+  y: {$IFDEF FMX}Single{$ELSE}Integer{$ENDIF};
 begin
   s := AItem.Container.Sections.Add;
   s.Text := 'Appearance';

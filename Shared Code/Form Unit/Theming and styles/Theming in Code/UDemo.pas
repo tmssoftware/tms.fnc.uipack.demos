@@ -73,8 +73,8 @@ implementation
 const
   AcmeLight = 'Acme Light';
   AcmeDark = 'Acme Dark';
-  FluentLight = 'Fluent Light';
-  FluentDark = 'Fluent Dark';
+  BaseLight = 'Fluent Light';
+  BaseDark = 'Fluent Dark';
 
 { the Acme themes: Modern with the Acme red, a 6 px control radius and the grid's column headers in the accent }
 procedure RegisterAcmeThemes;
@@ -82,7 +82,7 @@ var
   d: TTMSFNCThemeDefinition;
 begin
   d := TTMSFNCThemeDefinition.Create(AcmeLight);
-  d.Extends := FluentLight;
+  d.Extends := BaseLight;
   d.Mode := tmLight;
   d.Counterpart := AcmeDark;
   d.WithToken(ttAccent, '#C8102E').WithMetric(tmxRadiusControl, 6)
@@ -91,7 +91,7 @@ begin
   TTMSFNCTheme.RegisterTheme(d);
 
   d := TTMSFNCThemeDefinition.Create(AcmeDark);
-  d.Extends := FluentDark;
+  d.Extends := BaseDark;
   d.Mode := tmDark;
   d.Counterpart := AcmeLight;
   d.WithToken(ttAccent, '#FF5A6E').WithMetric(tmxRadiusControl, 6)
@@ -105,13 +105,13 @@ var
   dark: Boolean;
 begin
   { the same mode (light or dark) in the other family }
-  dark := (ThemeManager.Theme = AcmeDark) or (ThemeManager.Theme = FluentDark);
+  dark := (ThemeManager.Theme = AcmeDark) or (ThemeManager.Theme = BaseDark);
   if (ThemeManager.Theme = AcmeLight) or (ThemeManager.Theme = AcmeDark) then
   begin
     if dark then
-      ThemeManager.Theme := FluentDark
+      ThemeManager.Theme := BaseDark
     else
-      ThemeManager.Theme := FluentLight;
+      ThemeManager.Theme := BaseLight;
     SwitchButton.Text := 'Switch to Acme';
   end
   else
@@ -120,7 +120,7 @@ begin
       ThemeManager.Theme := AcmeDark
     else
       ThemeManager.Theme := AcmeLight;
-    SwitchButton.Text := 'Switch to Fluent';
+    SwitchButton.Text := 'Switch to the built-in theme';
   end;
   ShowLastAction('Theme: ' + ThemeManager.Theme);
 end;
