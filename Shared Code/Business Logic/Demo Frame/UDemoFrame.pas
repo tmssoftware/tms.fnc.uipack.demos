@@ -405,6 +405,12 @@ begin
   AboutPane.Visible := AVisible;
   if not AVisible then
     Exit;
+  {$IFDEF WEBLIB}
+  { the anchors of a page move the pane by the whole size of the page: it takes the right edge of the content }
+  AboutPane.Anchors := [];
+  AboutPane.SetBounds(DemoContent.Left + DemoContent.Width - AboutPane.Width, DemoContent.Top, AboutPane.Width,
+    DemoContent.Height);
+  {$ENDIF}
   AboutPane.BringToFront;
   LoadReadme;
 end;
