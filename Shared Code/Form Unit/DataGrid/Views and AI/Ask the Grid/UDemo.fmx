@@ -1,0 +1,326 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Ask the Grid'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Views and AI'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Ask the Grid'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A sentence becomes a filter, a sort or totals; a question is answered from the rows'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object TryCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Try</b>'
+    end
+    object FilterExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Late orders over 2,000 in Europe'
+      OnClick = ExampleClick
+    end
+    object QuestionExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 74.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Who has the most late orders?'
+      OnClick = ExampleClick
+    end
+    object GroupExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Group by status with totals'
+      OnClick = ExampleClick
+    end
+    object ExplainExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 146.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Explain the Fulfilment column'
+      OnClick = ExampleClick
+    end
+    object ApplyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Apply a request</b>'
+    end
+    object ApplyRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Apply'
+      Text = 'Right away, with Undo'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ProposeRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Apply'
+      Text = 'As a proposal to accept'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ModelCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Model</b>'
+    end
+    object ModelText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 308.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Demo model: scripted answers, nothing leaves this computer.'
+    end
+    object SettingsButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 368.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'AI settings...'
+      OnClick = SettingsClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object AskBar: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object UndoButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 724.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Undo'
+        Enabled = False
+        OnClick = UndoClick
+      end
+      object AskButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 636.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Ask'
+        OnClick = AskClick
+      end
+      object AskEdit: TTMSFNCEdit
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 628.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Late orders over 2,000 in Europe'
+      end
+    end
+    object AnswerText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Top = 10.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 46.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Ask the grid in words, or press Ctrl+K in the grid.'
+    end
+    object ProposalBar: TTMSFNCPanel
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 94.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Visible = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object AcceptButton: TTMSFNCButton
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Accept'
+        OnClick = AcceptClick
+      end
+      object SkipButton: TTMSFNCButton
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Position.X = 104.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Discard'
+        OnClick = SkipClick
+      end
+    end
+    object OrdersGrid: TTMSFNCDataGrid
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 138.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 478.000000000000000000
+      Size.PlatformDefault = False
+      DataSource = ShowcaseData.OrderListSource
+      DataOptions.AllowDelete = False
+      DataOptions.AllowInsert = False
+      DataOptions.NewRowLine = False
+      DataOptions.LoadMode = gdslmAllRecords
+      Options.Selection.Mode = gsmSingleRow
+      Options.Sorting.Enabled = True
+      Options.Filtering.Enabled = True
+    end
+  end
+  object AIService: TTMSFNCAIService
+    Left = 660
+    Top = 560
+    Active = True
+    Profiles = <
+      item
+        Name = 'Default'
+      end>
+    Privacy.DataLevel = aspSchemaAndSamples
+    Privacy.RequireUserConsent = False
+    Memory.Enabled = True
+    OnGetAPIKey = AIServiceGetAPIKey
+  end
+  object OrdersCompanion: TTMSFNCAICompanion
+    Left = 760
+    Top = 560
+    Target = OrdersGrid
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    Surfaces = [asfCommandBox, asfControlText, asfPromptButton]
+    OnStatusChanged = CompanionStatusChanged
+  end
+end

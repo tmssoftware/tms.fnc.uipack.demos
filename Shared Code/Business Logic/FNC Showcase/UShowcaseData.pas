@@ -261,13 +261,19 @@ begin
   end;
 end;
 
-// a model writes the arguments of a step as text
+// a model writes the arguments of a step as text; a step of a plan over several controls also names its target and
+// its title
 function ModelStep(AStep: TJSONValue): TJSONObject;
+var
+  name, value: string;
 begin
   Result := TJSONObject.Create;
   Result.AddPair('kind', AStep.GetValue<string>('kind'));
   Result.AddPair('args', AStep.GetValue<TJSONObject>('args').ToJSON);
   Result.AddPair('why', AStep.GetValue<string>('why'));
+  for name in ['target', 'title'] do
+    if AStep.TryGetValue<string>(name, value) then
+      Result.AddPair(name, value);
 end;
 
 procedure TShowcaseData.LoadAnswers(AItems: TJSONArray);
