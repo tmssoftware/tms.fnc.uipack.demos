@@ -9,7 +9,7 @@ inherited Form1: TForm1
         Text = 'Touch Keyboard'
       end
       inherited DemoDescription: TTMSFNCHTMLText
-        Text = 'An on-screen keyboard in six layouts, typing into the control with the focus, and a pop-up keyboard'
+        Text = 'Six on-screen keyboard layouts typing into the focused control, plus a pop-up keyboard'
       end
     end
   end
@@ -225,7 +225,7 @@ inherited Form1: TForm1
       Left = 14
       Top = 376
       Width = 232
-      Height = 44
+      Height = 58
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 8
@@ -291,11 +291,11 @@ inherited Form1: TForm1
       TabStop = False
       Header.Visible = False
       object FieldsColumn: TTMSFNCPanel
-        Align = alLeft
+        Align = alTop
         Left = 0
         Top = 0
-        Width = 292
-        Height = 616
+        Width = 804
+        Height = 300
         TabStop = False
         Header.Visible = False
         Fill.Kind = gfkNone
@@ -325,6 +325,7 @@ inherited Form1: TForm1
           Top = 40
           Width = 260
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 16
           Margins.Top = 4
@@ -357,6 +358,7 @@ inherited Form1: TForm1
           Top = 104
           Width = 260
           Height = 32
+          AutoSize = False
           AlignWithMargins = True
           Margins.Left = 16
           Margins.Top = 4
@@ -388,7 +390,7 @@ inherited Form1: TForm1
           Left = 16
           Top = 168
           Width = 260
-          Height = 160
+          Height = 96
           AlignWithMargins = True
           Margins.Left = 16
           Margins.Top = 4
@@ -400,10 +402,10 @@ inherited Form1: TForm1
       end
       object Keyboard: TTMSFNCTouchKeyboard
         Align = alClient
-        Left = 292
-        Top = 0
-        Width = 512
-        Height = 616
+        Left = 0
+        Top = 300
+        Width = 600
+        Height = 210
         OnKeyClick = KeyClick
       end
     end

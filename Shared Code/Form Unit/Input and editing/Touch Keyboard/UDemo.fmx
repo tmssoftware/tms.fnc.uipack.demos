@@ -9,7 +9,7 @@ inherited Form1: TForm1
         Text = 'Touch Keyboard'
       end
       inherited DemoDescription: TTMSFNCHTMLText
-        Text = 'An on-screen keyboard in six layouts, typing into the control with the focus, and a pop-up keyboard'
+        Text = 'Six on-screen keyboard layouts typing into the focused control, plus a pop-up keyboard'
       end
     end
   end
@@ -210,7 +210,7 @@ inherited Form1: TForm1
       Position.X = 14.000000000000000000
       Position.Y = 376.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 44.000000000000000000
+      Size.Height = 58.000000000000000000
       Size.PlatformDefault = False
       TabStop = False
       TextRole = gtrSecondary
@@ -271,11 +271,11 @@ inherited Form1: TForm1
       TabStop = False
       Header.Visible = False
       object FieldsColumn: TTMSFNCPanel
-        Align = Left
+        Align = Top
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 292.000000000000000000
-        Size.Height = 616.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 300.000000000000000000
         Size.PlatformDefault = False
         TabStop = False
         Header.Visible = False
@@ -367,7 +367,7 @@ inherited Form1: TForm1
           Position.X = 16.000000000000000000
           Position.Y = 168.000000000000000000
           Size.Width = 260.000000000000000000
-          Size.Height = 160.000000000000000000
+          Size.Height = 96.000000000000000000
           Size.PlatformDefault = False
           Lines.Strings = (
             'Enter, Backspace and the arrow keys work as on a real keyboard.')
@@ -375,10 +375,10 @@ inherited Form1: TForm1
       end
       object Keyboard: TTMSFNCTouchKeyboard
         Align = Client
-        Position.X = 292.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 512.000000000000000000
-        Size.Height = 616.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 300.000000000000000000
+        Size.Width = 600.000000000000000000
+        Size.Height = 210.000000000000000000
         Size.PlatformDefault = False
         OnKeyClick = KeyClick
       end
