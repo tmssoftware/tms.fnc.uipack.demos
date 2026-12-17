@@ -20,7 +20,7 @@ Files per demo (only these): `Shared Code/Form Unit/Navigation and layout/<demo>
 | Demo | State | Commit | Compile FMX / VCL (win32, win64) / WEB | Clip check FMX + VCL, 96 + 144 |
 |---|---|---|---|---|
 | Breadcrumb | done | this commit | ok / ok / ok | 24 windows, 0 clipped |
-| CardPanel | open | | | |
+| CardPanel | done | this commit | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
 | Divider | open | | | |
 | GroupBox and Expander | open | | | |
 | HeaderControl | open | | | |
