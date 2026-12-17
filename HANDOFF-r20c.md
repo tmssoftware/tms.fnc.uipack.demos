@@ -18,6 +18,8 @@ Compile = D13 FMX win32 + win64 / VCL win32 + win64 / WEB. Click = democheck at 
 |---|---|---|---|---|
 | TileList | ok / ok / ok | 0 errors, 0 warnings | ok, 14 tiles | e4c194d |
 | ProgressBar and Rating | ok / ok / ok | 0 errors, 0 warnings | ok | b2183fb |
+| Timeline Positions | ok / ok / ok | 0 errors, 0 warnings | ok | 4e462f5 |
+| NavigationPanel | ok / ok / n/a | 0 errors; warn: the code-built section panels lie outside the collapsed container in compact mode (the walk switches compact mode on), Tab stays in the grid | n/a (no WEB) | 1cfd852 |
 
 LCL twins keep their own LCL form, as in part 1.
 
@@ -29,6 +31,19 @@ LCL twins keep their own LCL form, as in part 1.
   manager, theme selector and navigation (the Showcase hosts the theme panel the frame uses, UDemoThemes; the
   Dashboard is the reference look of DemoGuidelines.md, designed for 1440 x 1277). On the frame their theme switch
   would be doubled and their layout squeezed into the 840-wide content area.
+
+## Left (my groups), with notes
+
+Not started: SearchList (M; two lists side by side, data files in the project folder, VCL code uses TColor), TableView
+(L), TreeView (L), TreeView Database Adapter (L), Database Adapter Detail (M), Chat Client and Chat Server (M; Indy TCP
+on FMX / VCL and a VCL WebSocket server under WEB: the click walk would open listening ports, firewall prompt risk:
+run with the server off and the Connect button not clicked, or exclude from the walk), TaskDialog (L), Ribbon (L),
+TabSet and PageControl (L), Calendar and DatePicker (L), Planner (L), Planner Database Adapter (L), Planner TV Guide
+(L), Timeline Database Adapter (M), Timeline Timetable (M, FMX only), Styles (L), Theming in Code (S, needs the
+decision part 1 named: its own theme manager vs the frame's switch).
+Timeline Custom Drawing (M): the FMX demo and the VCL / WEB demo are two different demos (other data, other drawing
+code: FMX draws coloured circles with images, VCL / WEB rectangles with years and long texts); one shared form needs a
+choice of one design first (recommended: the FMX design, it is the newer one).
 
 ## Findings
 
