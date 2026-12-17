@@ -26,6 +26,7 @@ A menu bar with drop-down menus, accelerator keys, keyboard navigation and theme
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../../../FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../../../FMX/Navigation%20and%20layout/ToolBar%20Customizer/README.md)
 - [ToolBar Family](../../../FMX/Navigation%20and%20layout/ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, WEB

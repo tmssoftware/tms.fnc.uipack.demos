@@ -22,6 +22,7 @@ section of its quick setup (the lightning button).
 
 - [Database Adapter Detail](../Database%20Adapter%20Detail/README.md)
 - [Master-Detail Explorer](../Master-Detail%20Explorer/README.md)
+- [MasterDetailLink](../MasterDetailLink/README.md)
 
 ## Also see
 

@@ -6,7 +6,7 @@ Cards with a header, a body and a footer, an accent, elevation that rises on hov
 
 ## Controls
 
-`TTMSFNCCardPanel`, `TTMSFNCStackPanel`, `TTMSFNCProgressBar`
+`TTMSFNCCardPanel`, `TTMSFNCCheckBox`, `TTMSFNCRadioButton`, `TTMSFNCStackPanel`, `TTMSFNCProgressBar`
 
 ## Same family: Navigation and layout
 
@@ -26,6 +26,7 @@ Cards with a header, a body and a footer, an accent, elevation that rises on hov
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../../../../FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, WEB

@@ -26,6 +26,7 @@ Pick an entry to show a grid, tree view or image; collapse the panel to its comp
 - [StackPanel and FlowPanel](../../../FMX/Navigation%20and%20layout/StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../../../FMX/Navigation%20and%20layout/Stepper/README.md)
 - [TabSet and PageControl](../TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../../../FMX/Navigation%20and%20layout/ToolBar%20Customizer/README.md)
 - [ToolBar Family](../../../FMX/Navigation%20and%20layout/ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, LCL

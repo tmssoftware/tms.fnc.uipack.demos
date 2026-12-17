@@ -26,6 +26,7 @@ Close, insert and reorder tabs, open the tab list; the pages hold a data grid, t
 - [SplitView](../SplitView/README.md)
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, LCL

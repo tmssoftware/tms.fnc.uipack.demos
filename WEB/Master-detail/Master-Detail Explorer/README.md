@@ -11,6 +11,7 @@ Customers with their orders and order lines from linked datasets: grid, form, ta
 ## Same family: Master-detail
 
 - [Database Adapter Detail](../../../FMX/Master-detail/Database%20Adapter%20Detail/README.md)
+- [MasterDetailLink](../../../FMX/Master-detail/MasterDetailLink/README.md)
 - [Service Desk Details](../../../FMX/Master-detail/Service%20Desk%20Details/README.md)
 
 ## Also see

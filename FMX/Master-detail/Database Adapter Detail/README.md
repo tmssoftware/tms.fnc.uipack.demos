@@ -11,6 +11,7 @@ The master-detail of the TTMSFNCDataGridDatabaseAdapter: a detail grid bound thr
 ## Same family: Master-detail
 
 - [Master-Detail Explorer](../Master-Detail%20Explorer/README.md)
+- [MasterDetailLink](../MasterDetailLink/README.md)
 - [Service Desk Details](../Service%20Desk%20Details/README.md)
 
 ## Also see

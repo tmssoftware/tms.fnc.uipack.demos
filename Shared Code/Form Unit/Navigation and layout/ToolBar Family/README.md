@@ -27,5 +27,6 @@ Tool bars in a dock panel above a rich editor: the ready-made font, paragraph, c
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../../../../FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 
 Frameworks: FMX, VCL

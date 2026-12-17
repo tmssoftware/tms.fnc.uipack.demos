@@ -26,6 +26,7 @@ A navigation pane that docks or overlays the content, collapses to a compact ico
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, WEB
