@@ -6,7 +6,7 @@ The new 8.0 controls together in one application: a menu bar and the theme logo 
 
 ## Controls
 
-`TTMSFNCAvatar`, `TTMSFNCBadge`, `TTMSFNCButton`, `TTMSFNCDivider`, `TTMSFNCStackPanel`, `TTMSFNCAccentSelector`, `TTMSFNCBreadcrumb`, `TTMSFNCCardPanel`
+`TTMSFNCAvatar`, `TTMSFNCBadge`, `TTMSFNCCardPanel`, `TTMSFNCStackPanel`, `TTMSFNCGroupBox`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDivider`
 
 ## Same family: Start here
 
