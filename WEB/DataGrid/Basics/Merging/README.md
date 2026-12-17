@@ -6,7 +6,7 @@ Select a range of cells and merge it, or split a merged cell.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`
+`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`
 
 ## Same family: DataGrid
 
@@ -15,6 +15,7 @@ Select a range of cells and merge it, or split a merged cell.
 - Editing and import: [Database Editing](../../Editing%20and%20import/Database%20Editing/README.md) &middot; [Editing](../../Editing%20and%20import/Editing/README.md) &middot; [Import](../../../../FMX/DataGrid/Editing%20and%20import/Import/README.md)
 - Databases: [ClientDataSet](../../../../FMX/DataGrid/Databases/ClientDataSet/README.md) &middot; [ClientDataSet Filtering and Sorting](../../../../FMX/DataGrid/Databases/ClientDataSet%20Filtering%20and%20Sorting/README.md) &middot; [FireDAC SQLite](../../../../FMX/DataGrid/Databases/FireDAC%20SQLite/README.md) &middot; [StellarDS](../../../../FMX/DataGrid/Databases/StellarDS/README.md)
 - Export and print: [Export without a Grid](../../Export%20and%20print/Export%20without%20a%20Grid/README.md) &middot; [PDF Export](../../Export%20and%20print/PDF%20Export/README.md) &middot; [XLS Export](../../../../FMX/DataGrid/Export%20and%20print/XLS%20Export/README.md)
+- Views and AI: [Ask the Grid](../../../../FMX/DataGrid/Views%20and%20AI/Ask%20the%20Grid/README.md) &middot; [View Editor](../../../../FMX/DataGrid/Views%20and%20AI/View%20Editor/README.md)
 - Master-detail: [Grid in Grid](../../Master-detail/Grid%20in%20Grid/README.md)
 - Templates: [DataGrid Starter](../../../../Template/DataGrid/README.md)
 
