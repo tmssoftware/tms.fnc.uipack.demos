@@ -104,12 +104,19 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="UDemo.pas">
-            <Form>Form43</Form>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas">
+            <Form>DemoFrameForm</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TWebForm</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Lists, trees and boards\TileList\UDemo.pas">
+            <Form>Form1</Form>
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
         <None Include="index.html"/>
+        <None Include="README.md"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

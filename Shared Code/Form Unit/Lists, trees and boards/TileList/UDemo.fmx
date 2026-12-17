@@ -1,245 +1,245 @@
-object Form2: TForm2
-  Left = 0
-  Top = 0
+inherited Form1: TForm1
   Caption = 'TMS FNC UI Pack - TileList'
-  ClientHeight = 720
-  ClientWidth = 1000
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  DesignerMasterStyle = 0
-  object DemoHeader: TTMSFNCPanel
-    Align = Top
-    Size.Width = 544.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    Fill.Kind = gfkNone
-    Stroke.Kind = gskNone
-    Header.Visible = False
-    object DemoThemeSelector: TTMSFNCThemeSelector
-      Align = Right
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 18.000000000000000000
-      Size.Width = 160.000000000000000000
-      Size.Height = 36.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 0
-      ThemeManager = ThemeManager
-      Themes.Strings = (
-        'Fluent Light=Light'
-        'Fluent Dark=Dark')
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'TileList'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Tiles in pages or scrolling, horizontal or vertical, with header, footer and drag to reorder'
+      end
     end
-    object DemoTitle: TTMSFNCHTMLText
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object NavigationCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
       Position.Y = 12.000000000000000000
-      Size.Width = 320.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Font.Size = 20.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'TileList'
-    end
-    object DemoDescription: TTMSFNCHTMLText
-      TextRole = gtrSecondary
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 24.000000000000000000
-      Position.Y = 42.000000000000000000
-      Size.Width = 320.000000000000000000
+      Size.Width = 232.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
+      TabStop = False
       Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Tiles in pages or scrolling, horizontal or vertical, with header, footer and drag to reorder'
+      Text = '<b>Navigation</b>'
     end
-  end
-  object SettingsPanel: TTMSFNCPanel
-    Align = Left
-    Margins.Left = 16.000000000000000000
-    Margins.Bottom = 16.000000000000000000
-    Position.Y = 72.000000000000000000
-    Size.Width = 260.000000000000000000
-    Size.Height = 632.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 1
-    Header.Visible = False
-    object NavCaption: TTMSFNCHTMLText
+    object PagingRadio: TTMSFNCRadioButton
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
-      Size.PlatformDefault = False
-      Font.Size = 15.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
-      HorizontalTextAlign = gtaLeading
-      Trimming = gttCharacter
-      Fill.Kind = gfkNone
-      Stroke.Kind = gskNone
-      Text = 'Navigation mode'
-    end
-    object RadioButton1: TTMSFNCRadioButton
-      Align = Top
-      Margins.Left = 16.000000000000000000
+      Margins.Left = 14.000000000000000000
       Margins.Top = 4.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 40.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 0
-      Text = 'Paging'
       Checked = True
-      GroupName = 'navigation'
-      OnClick = RadioButton1Change
+      GroupName = 'Navigation'
+      Text = 'Pages'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object RadioButton2: TTMSFNCRadioButton
+    object ScrollingRadio: TTMSFNCRadioButton
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 4.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 68.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
+      GroupName = 'Navigation'
       Text = 'Scrolling'
-      GroupName = 'navigation'
-      OnClick = RadioButton2Change
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object OrientCaption: TTMSFNCHTMLText
+    object OrientationCaption: TTMSFNCHTMLText
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 16.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 108.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      Font.Size = 15.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
+      TabStop = False
+      Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Orientation'
+      Text = '<b>Orientation</b>'
     end
-    object RadioButton3: TTMSFNCRadioButton
+    object HorizontalRadio: TTMSFNCRadioButton
       Align = Top
-      Margins.Left = 16.000000000000000000
+      Margins.Left = 14.000000000000000000
       Margins.Top = 4.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 136.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
-      Text = 'Horizontal'
       Checked = True
-      GroupName = 'orientation'
-      OnClick = RadioButton3Change
+      GroupName = 'Orientation'
+      Text = 'Horizontal'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object RadioButton4: TTMSFNCRadioButton
+    object VerticalRadio: TTMSFNCRadioButton
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 4.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 164.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 3
+      GroupName = 'Orientation'
       Text = 'Vertical'
-      GroupName = 'orientation'
-      OnClick = RadioButton4Change
+      WordWrapping = True
+      OnChange = SettingChange
     end
     object OptionsCaption: TTMSFNCHTMLText
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 16.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 204.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 200.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      Font.Size = 15.000000000000000000
-      Font.StyleExt = {00060000000000000004000000}
+      TabStop = False
+      Font.Size = 13.000000000000000000
       HorizontalTextAlign = gtaLeading
       Trimming = gttCharacter
       Fill.Kind = gfkNone
       Stroke.Kind = gskNone
-      Text = 'Options'
+      Text = '<b>Pages</b>'
     end
-    object CheckBox1: TTMSFNCCheckBox
+    object HeaderCheck: TTMSFNCCheckBox
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 236.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 224.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 4
       Text = 'Header'
-      OnChange = CheckBox1Change
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object CheckBox2: TTMSFNCCheckBox
+    object FooterCheck: TTMSFNCCheckBox
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 268.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 5
-      Text = 'Footer'
       Checked = True
-      OnChange = CheckBox2Change
+      Text = 'Footer'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object CheckBox3: TTMSFNCCheckBox
+    object ArrowsCheck: TTMSFNCCheckBox
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 300.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 6
-      Text = 'Enable drag'
-      OnChange = CheckBox3Change
+      Text = 'Arrows in header and footer'
+      WordWrapping = True
+      OnChange = SettingChange
     end
-    object CheckBox4: TTMSFNCCheckBox
+    object ReorderCaption: TTMSFNCHTMLText
       Align = Top
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Position.Y = 332.000000000000000000
-      Size.Width = 228.000000000000000000
-      Size.Height = 24.000000000000000000
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 322.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 7
-      Text = 'Show arrows'
-      OnChange = CheckBox4Change
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Reorder</b>'
+    end
+    object DragCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 346.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Drag tiles to swap them'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DragNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 378.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Drag a tile onto another to swap the two.'
     end
   end
-  object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
+  inherited DemoContent: TTMSFNCPanel
+    object TileList: TTMSFNCTileList
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 584.000000000000000000
+      Size.PlatformDefault = False
+      BitmapContainer = Images
+      Rows = 3
+      Columns = 3
+      OnItemClick = TileListItemClick
+    end
+  end
+  object Images: TTMSFNCBitmapContainer
     Size.Width = 39.000000000000000000
     Size.Height = 39.000000000000000000
     Size.PlatformDefault = False
@@ -855,60 +855,5 @@ object Form2: TForm2
         Name = 'store.svg'
         Tag = 0
       end>
-  end
-  object TMSFNCTileList1: TTMSFNCTileList
-    Align = Client
-    Size.Width = 544.000000000000000000
-    Size.Height = 513.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 1
-    BitmapContainer = TMSFNCBitmapContainer1
-    Items = <
-      item
-        Title = 'Title A'
-        Description = 'Some default description'
-      end
-      item
-        Title = 'Title B'
-        Description = 
-          '<p align="center">Each title and description <b>supports</b> <u>' +
-          'HTML</u> <i>formatting</i></p>'
-      end
-      item
-        Title = 'Title C'
-        Description = 
-          '<p align="center"><a href="https://tmssoftware.com">Anchors</a> ' +
-          'are also supported</p>'
-      end
-      item
-        Title = 'Title D'
-        Description = 'Row and column span can be set per tile'
-        ColumnSpan = 2
-        RowSpan = 2
-      end
-      item
-        Title = 'Title E'
-        Description = 'Tiles can have badges with a custom text'
-        Badge = '123'
-        RowSpan = 2
-      end>
-    Rows = 3
-    Appearance.BadgeFill.Color = claRed
-    Appearance.BadgeStroke.Color = claRed
-    Appearance.BadgeStroke.Width = 2.000000000000000000
-    Appearance.BadgeFont.Color = claWhite
-    Appearance.BadgeFont.Name = 'Segoe UI'
-    Appearance.BadgeFont.StyleExt = {00070000000000000004000000}
-    Columns = 3
-    OnItemClick = TMSFNCTileList1ItemClick
-    Margins.Left = 16.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 16.000000000000000000
-    Margins.Bottom = 16.000000000000000000
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
   end
 end

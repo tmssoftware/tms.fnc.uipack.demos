@@ -2,13 +2,15 @@ program TMSWeb_FNCTileList;
 
 uses
   WEBLib.Forms,
-  UDemo in 'UDemo.pas' {Form43: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\TileList\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TForm43, Form43);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.
