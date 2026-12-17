@@ -26,6 +26,7 @@ Controls stacked in a row or a column with a gap, alignment and justification, o
 - [SplitView](../SplitView/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, WEB

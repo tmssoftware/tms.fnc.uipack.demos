@@ -15,6 +15,7 @@ The AI companion (`TTMSFNCAICompanion`) on a DataGrid: a sentence becomes a filt
 - Editing and import: [Database Editing](../../Editing%20and%20import/Database%20Editing/README.md) &middot; [Editing](../../../../../FMX/DataGrid/Editing%20and%20import/Editing/README.md) &middot; [Import](../../Editing%20and%20import/Import/README.md)
 - Databases: [ClientDataSet](../../../../../FMX/DataGrid/Databases/ClientDataSet/README.md) &middot; [ClientDataSet Filtering and Sorting](../../../../../FMX/DataGrid/Databases/ClientDataSet%20Filtering%20and%20Sorting/README.md) &middot; [FireDAC SQLite](../../../../../FMX/DataGrid/Databases/FireDAC%20SQLite/README.md) &middot; [StellarDS](../../../../../FMX/DataGrid/Databases/StellarDS/README.md)
 - Export and print: [Export without a Grid](../../../../../FMX/DataGrid/Export%20and%20print/Export%20without%20a%20Grid/README.md) &middot; [PDF Export](../../../../../FMX/DataGrid/Export%20and%20print/PDF%20Export/README.md) &middot; [XLS Export](../../../../../FMX/DataGrid/Export%20and%20print/XLS%20Export/README.md)
+- Views and AI: [View Editor](../View%20Editor/README.md)
 - Master-detail: [Grid in Grid](../../../../../FMX/DataGrid/Master-detail/Grid%20in%20Grid/README.md)
 - Templates: [DataGrid Starter](../../../../../Template/DataGrid/README.md)
 

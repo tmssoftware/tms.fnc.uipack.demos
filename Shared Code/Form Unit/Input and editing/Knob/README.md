@@ -21,7 +21,7 @@ Ticks, labels and value formats, pointer styles and drag modes; turn a knob or u
 - [NumberBox](../NumberBox/README.md)
 - [Object Inspector](../../../../FMX/Input%20and%20editing/Object%20Inspector/README.md)
 - [PassLock](../../../../FMX/Input%20and%20editing/PassLock/README.md)
-- [Pickers](../../../../FMX/Input%20and%20editing/Pickers/README.md)
+- [Pickers](../Pickers/README.md)
 - [RichEditor](../../../../FMX/Input%20and%20editing/RichEditor/README.md)
 - [SignatureCapture](../../../../FMX/Input%20and%20editing/SignatureCapture/README.md)
 - [TagEdit](../TagEdit/README.md)

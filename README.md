@@ -68,6 +68,11 @@ Every DataGrid demo, in groups.
 - [PDF Export](FMX/DataGrid/Export%20and%20print/PDF%20Export/README.md) - FMX, VCL, WEB
 - [XLS Export](FMX/DataGrid/Export%20and%20print/XLS%20Export/README.md) - FMX, VCL
 
+### Views and AI
+
+- [Ask the Grid](FMX/DataGrid/Views%20and%20AI/Ask%20the%20Grid/README.md) - FMX, VCL
+- [View Editor](FMX/DataGrid/Views%20and%20AI/View%20Editor/README.md) - FMX, VCL
+
 ### Master-detail
 
 - [Grid in Grid](FMX/DataGrid/Master-detail/Grid%20in%20Grid/README.md) - FMX, VCL, WEB
@@ -84,6 +89,7 @@ Every way to show a master and its details, across controls.
 
 - [Database Adapter Detail](FMX/Master-detail/Database%20Adapter%20Detail/README.md) - FMX, VCL
 - [Master-Detail Explorer](FMX/Master-detail/Master-Detail%20Explorer/README.md) - FMX, VCL, WEB
+- [MasterDetailLink](FMX/Master-detail/MasterDetailLink/README.md) - FMX, VCL
 - [Service Desk Details](FMX/Master-detail/Service%20Desk%20Details/README.md) - FMX, VCL
 
 Also listed here: [Grid in Grid](FMX/DataGrid/Master-detail/Grid%20in%20Grid/README.md) (DataGrid) &middot; [Mobile Field Service](FMX/Data%20binding%20and%20forms/Mobile%20Field%20Service/README.md) (Data binding and forms) &middot; [Orders Data Form](FMX/Data%20binding%20and%20forms/Orders%20Data%20Form/README.md) (Data binding and forms) &middot; [TreeView Database](FMX/Lists%2C%20trees%20and%20boards/TreeView%20Database/README.md) (Lists, trees and boards)
@@ -169,6 +175,7 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 - [StackPanel and FlowPanel](FMX/Navigation%20and%20layout/StackPanel%20and%20FlowPanel/README.md) - FMX, VCL, WEB
 - [Stepper](FMX/Navigation%20and%20layout/Stepper/README.md) - FMX, VCL, WEB
 - [TabSet and PageControl](FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md) - FMX, VCL, LCL
+- [ToolBar Customizer](FMX/Navigation%20and%20layout/ToolBar%20Customizer/README.md) - FMX, VCL
 - [ToolBar Family](FMX/Navigation%20and%20layout/ToolBar%20Family/README.md) - FMX, VCL
 
 ## Input and editing
@@ -187,7 +194,7 @@ Buttons, editors, pickers, memo and rich editor, touch input.
 - [NumberBox](FMX/Input%20and%20editing/NumberBox/README.md) - FMX, VCL, WEB
 - [Object Inspector](FMX/Input%20and%20editing/Object%20Inspector/README.md) - FMX, VCL, LCL
 - [PassLock](FMX/Input%20and%20editing/PassLock/README.md) - FMX, VCL, WEB, LCL
-- [Pickers](FMX/Input%20and%20editing/Pickers/README.md) - FMX, VCL, LCL
+- [Pickers](FMX/Input%20and%20editing/Pickers/README.md) - FMX, VCL, WEB, LCL
 - [RichEditor](FMX/Input%20and%20editing/RichEditor/README.md) - FMX, VCL, LCL
 - [SignatureCapture](FMX/Input%20and%20editing/SignatureCapture/README.md) - FMX, VCL, LCL
 - [TagEdit](FMX/Input%20and%20editing/TagEdit/README.md) - FMX, VCL, WEB
@@ -223,3 +230,13 @@ HTML engine, SVG, images, PDF library and printing.
 - [Printing](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printing/README.md) - FMX, VCL, WEB, LCL
 - [SVG Images](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Images/README.md) - FMX, VCL, WEB, LCL
 - SVG VirtualImageList (Core demos)
+
+## AI
+
+FMX and VCL only; scripted demo models, no key in any demo.
+
+- [AI Companion](FMX/AI/AI%20Companion/README.md) - FMX, VCL
+- [AI Data Desk](FMX/AI/AI%20Data%20Desk/README.md) - FMX, VCL
+- AI Menu Studio (Core demos)
+
+Also listed here: [Ask the Grid](FMX/DataGrid/Views%20and%20AI/Ask%20the%20Grid/README.md) (DataGrid)

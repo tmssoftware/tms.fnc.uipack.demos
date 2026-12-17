@@ -26,6 +26,7 @@ Close, insert and reorder tabs, open the tab list; the pages hold a data grid, t
 - [SplitView](../../../FMX/Navigation%20and%20layout/SplitView/README.md)
 - [StackPanel and FlowPanel](../../../FMX/Navigation%20and%20layout/StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../../../FMX/Navigation%20and%20layout/Stepper/README.md)
+- [ToolBar Customizer](../../../FMX/Navigation%20and%20layout/ToolBar%20Customizer/README.md)
 - [ToolBar Family](../../../FMX/Navigation%20and%20layout/ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, LCL

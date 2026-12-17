@@ -21,7 +21,7 @@ Add a custom language or a custom colour theme to the code editor.
 - [NumberBox](../NumberBox/README.md)
 - [Object Inspector](../../../FMX/Input%20and%20editing/Object%20Inspector/README.md)
 - [PassLock](../PassLock/README.md)
-- [Pickers](../../../FMX/Input%20and%20editing/Pickers/README.md)
+- [Pickers](../Pickers/README.md)
 - [RichEditor](../../../FMX/Input%20and%20editing/RichEditor/README.md)
 - [SignatureCapture](../../../FMX/Input%20and%20editing/SignatureCapture/README.md)
 - [TagEdit](../TagEdit/README.md)

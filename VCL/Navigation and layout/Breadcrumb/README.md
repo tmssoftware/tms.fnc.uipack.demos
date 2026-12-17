@@ -26,6 +26,7 @@ Drop-downs per segment, a home icon, an editable path and segments that collapse
 - [StackPanel and FlowPanel](../StackPanel%20and%20FlowPanel/README.md)
 - [Stepper](../Stepper/README.md)
 - [TabSet and PageControl](../TabSet%20and%20PageControl/README.md)
+- [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
 Frameworks: FMX, VCL, WEB

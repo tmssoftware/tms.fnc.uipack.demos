@@ -2,11 +2,11 @@
 
 [UI Pack demos](../../../README.md) / [Input and editing](../../../README.md#input-and-editing) / Pickers
 
-Time, fill and stroke, colour, date and font pickers and the selectors that show the choice inline.
+Time, date/time, fill and stroke kind, color and font pickers and selectors.
 
 ## Controls
 
-`TTMSFNCAnalogTimePicker`, `TTMSFNCAnalogTimeSelector`, `TTMSFNCDigitalTimePicker`, `TTMSFNCDigitalTimeSelector`, `TTMSFNCFillKindPicker`, `TTMSFNCFillKindSelector`, `TTMSFNCStrokeKindPicker`, `TTMSFNCStrokeKindSelector`, `TTMSFNCColorWheel`, `TTMSFNCColorPicker`, `TTMSFNCColorSelector`, `TTMSFNCDateTimePicker`, `TTMSFNCFontNamePicker`, `TTMSFNCFontDialog`, `TTMSFNCSegmentedControl`
+`TTMSFNCRadioButton`, `TTMSFNCCheckBox`, `TTMSFNCAnalogTimePicker`, `TTMSFNCAnalogTimeSelector`, `TTMSFNCColorPicker`, `TTMSFNCColorSelector`, `TTMSFNCColorWheel`, `TTMSFNCDateTimePicker`
 
 ## Same family: Input and editing
 
@@ -28,4 +28,4 @@ Time, fill and stroke, colour, date and font pickers and the selectors that show
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 - [TrackBar](../TrackBar/README.md)
 
-Frameworks: FMX, VCL, WEB
+Frameworks: FMX, VCL, WEB, LCL
