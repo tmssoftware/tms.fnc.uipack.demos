@@ -258,7 +258,7 @@ begin
     AssigneeEdit.Lookup.MatchMode := elmContains
   else
     AssigneeEdit.Lookup.MatchMode := elmStartsWith;
-  AssigneeEdit.Lookup.HighlightMatch := HighlightCheck.Checked;
+  AssigneeEdit.Lookup.Highlight := HighlightCheck.Checked;
   if RecentCheck.Checked then
     AssigneeEdit.Lookup.RecentCount := RecentChoices
   else

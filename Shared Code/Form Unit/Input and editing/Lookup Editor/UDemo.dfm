@@ -245,7 +245,7 @@ inherited Form1: TForm1
         Lookup.Enabled = True
         Lookup.ListField = 'Name'
         Lookup.KeyField = 'PersonID'
-        Lookup.HighlightMatch = True
+        Lookup.Highlight = True
         Lookup.EmptyText = 'Nobody matches'
         DataField = 'AssigneeID'
       end

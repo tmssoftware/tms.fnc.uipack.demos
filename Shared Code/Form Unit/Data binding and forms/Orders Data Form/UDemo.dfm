@@ -348,7 +348,7 @@ inherited Form1: TForm1
             Lookup.ListField = 'Company'
             Lookup.KeyField = 'CustomerID'
             Lookup.MatchMode = elmContains
-            Lookup.HighlightMatch = True
+            Lookup.Highlight = True
             Lookup.EmptyText = 'No customer matches'
             DataField = 'CustomerID'
           end

@@ -112,7 +112,7 @@ begin
     te.AllowDuplicates := DuplicatesCheck.Checked;
     te.EndUpdate;
   end;
-  SkillsEdit.ShowCounter := CounterCheck.Checked;
+  SkillsEdit.ShowCount := CounterCheck.Checked;
 end;
 
 procedure TForm1.Log(const AText: string);
