@@ -15,7 +15,7 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.DateUtils, Vcl.Controls, Vcl.Forms,
+  System.SysUtils, System.Classes, System.DateUtils, Winapi.Windows, Vcl.Controls, Vcl.Forms,
   VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton,
   VCL.TMSFNCCheckBox, VCL.TMSFNCEdit, VCL.TMSFNCDataGrid, VCL.TMSFNCKanbanBoard, VCL.TMSFNCPlanner,
   VCL.TMSFNCPlannerData, VCL.TMSFNCAIPlanView, VCL.TMSFNCAIControlOperations,
@@ -59,6 +59,7 @@ type
     FRegistry: TTMSFNCAIOperationRegistry;
     FPlan: TTMSFNCAIPlan;
     procedure ShowState;
+    function Px(AValue: Integer): Integer;
   public
     destructor Destroy; override;
   end;
@@ -108,7 +109,7 @@ begin
     CallPlanner.Positions.Count := PlannerDays;
     CallPlanner.TimeLine.DisplayStart := PlannerFirstUnit;
     CallPlanner.TimeLine.DisplayEnd := PlannerLastUnit;
-    CallPlanner.TimeLine.DisplayUnitSize := PlannerUnitSize;
+    CallPlanner.TimeLine.DisplayUnitSize := Px(PlannerUnitSize);
   finally
     CallPlanner.EndUpdate;
   end;
@@ -175,6 +176,16 @@ procedure TForm1.StepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
 begin
   ShowLastAction(AStep.Title + ': ' + TMSFNCAIPlanStepStatusToString(AStep.Status));
   ShowState;
+end;
+
+{ a size in pixels at 96 DPI as the form's DPI shows it: sizes set in code are not scaled by the form }
+function TForm1.Px(AValue: Integer): Integer;
+begin
+  {$IFDEF VCL}
+  Result := MulDiv(AValue, CurrentPPI, 96);
+  {$ELSE}
+  Result := AValue;
+  {$ENDIF}
 end;
 
 procedure TForm1.ShowState;
