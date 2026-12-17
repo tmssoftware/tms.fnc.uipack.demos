@@ -1,0 +1,117 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Chat Server'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Messages and feedback'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Chat server'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Relays the messages of the connected chat clients and logs the traffic'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ServerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Server</b>'
+    end
+    object PortLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Port'
+    end
+    object PortEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 56.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '8888'
+    end
+    object StartButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 90.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Start server'
+      OnClick = StartButtonClick
+    end
+    object ServerNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 126.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 94.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Start the server, then connect one or more Chat Client demos to it; the log shows who connects and every message passed on.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Log: TMemo
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+      ReadOnly = True
+    end
+  end
+end
