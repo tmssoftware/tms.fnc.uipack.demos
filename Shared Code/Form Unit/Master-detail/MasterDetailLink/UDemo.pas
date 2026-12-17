@@ -101,7 +101,7 @@ begin
     current := ShowcaseData.CustomersName.AsString
   else
     current := 'order ' + ShowcaseData.OrderListId.AsString;
-  ShowLastAction('OnChange ' + TComponent(Sender).Name + ': ' + current + ' (' + ReasonText[AReason] + ')');
+  ShowLastAction('OnChange: ' + current + ', ' + ReasonText[AReason]);
 end;
 
 end.
