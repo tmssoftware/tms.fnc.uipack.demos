@@ -9,19 +9,21 @@ accepted). Controls line of the demo's README written with the harness `controls
 
 ## State
 
-| Demo | State | Compile FMX / VCL / WEB | Clip check |
-|---|---|---|---|
-| App Shell | done (audit below) | ok / ok / ok | 24 windows, 0 clipped (About-state occlusion only) |
-| DataNavigator | open | | |
-| Mobile Field Service | open | | |
-| Orders Data Form | open | | |
-| Project Board | open | | |
-| Database Editing | open | | |
-| Import | open | | |
-| Grid | open | | |
-| SpreadGrid Workbook | open | | |
-| Master-Detail Explorer | open | | |
-| Service Desk Details | open | | |
+| Demo | Commit | Compile (frameworks) | Warnings/hints of the demo | Clip check 96 + 144 PPI |
+|---|---|---|---|---|
+| App Shell | 9c0a9d9 | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| DataNavigator | 6317e88 | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Mobile Field Service | 60b735a | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Orders Data Form | 5cb59fb | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Project Board | 5520f71 | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Database Editing | f23060c | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Import | d07d53d | FMX/VCL ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Grid | 1e8ce26 | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| SpreadGrid Workbook | 582620e | FMX/VCL ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Master-Detail Explorer | 2525ef1 | FMX/VCL/WEB ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+| Service Desk Details | 1c86603 | FMX/VCL ok | 0 | 24 windows, 0 clipped text, 0 clipped controls |
+
+All 11 done. Clip remainder = About pane items only (frame limits, see Findings) and scrolled-content edge texts.
 
 ## Audit of the App Shell WIP (a4f9967, work/df)
 
@@ -40,7 +42,18 @@ The WIP was an IDE-saved form with the state of a design session in it. Found an
 
 ## Findings
 
-(none yet)
+For the frame / shared code owner (not fixed here, Demo Frame is not lane DD):
+- About pane: a list under `## Also see` (`- [name](path)`) is printed as raw markdown; only `## Same family: x` is a list.
+- About pane has a fixed height (about 544 px): a long family list plus Also see overflows it (Orders Data Form, DataNavigator,
+  Master-Detail Explorer, Service Desk Details, Database Editing, Import).
+- `ShowLastAction` text wraps to two lines at about 50 characters: shorter messages are needed.
+- Hidden TTMSFNCSpreadGrid at start (Visible = False on the Rates sheet) gave "Circular reference B5" from the formulas of the
+  Budget sheet: both sheets are visible at load now and the segmented control hides one (possible spread grid bug: a
+  hidden grid does not calculate the sheet reference).
+- `demo_readmes.py` needs an `--only <demo>` switch (R-54 makes the whole-repo run forbidden).
+- New shared file: `Shared Code/Business Logic/Demo Data/UDemoData.pas` (TDemoDataSet, NewDemoDataSet, OpenDemoDataSet,
+  NewDemoSource): the data helpers of UDemoLayout for demos on the frame; wired into the data demos' .dpr/.dproj.
+- Design observation: Orders Data Form shows 2 columns by default, Total/Done/Paid scroll sideways.
 
 ## Lessons
 
@@ -48,3 +61,11 @@ The WIP was an IDE-saved form with the state of a design session in it. Found an
   before it is the master; compile alone does not find an `OnTimer` handler that does not exist, the clip run does.
 - `RLINK32: Error opening file ...UDemo.fmx` is a form file that does not parse (here a missing `end`).
 - `fmx2dfm.py` cannot read a string split over lines with `+` and stops on `Bitmaps = <>` inside a collection.
+- WEB (pas2js) compiles the DFM: every component of the form must be a published field of the unit, graphics types
+  (`WEBLib.TMSFNCGraphicsTypes`) must be in uses, VCL-only classes (popup menus, TFDMemTable) are made in code.
+- A VCL `TTMSFNCEdit` in a DFM needs `AutoSize = False` or it is squashed to the font height.
+- `OnCreate = FormCreate` must be in the form file (the form is not created through the IDE's saved events).
+- A control that changes its place at run time (a detail view beside / below) lives in fixed host panels with one
+  splitter each; the control changes its Parent: no run-time `Align` juggling, same result in FMX and VCL.
+- Self-review against code-quality.md: no UDemoLayout left in the 11 demos, no dead code, sample data only, one form
+  file master (FMX) with the DFM generated; large generator scripts are not committed (scratch only).
