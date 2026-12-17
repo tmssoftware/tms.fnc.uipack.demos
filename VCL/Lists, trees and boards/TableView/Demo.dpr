@@ -2,13 +2,15 @@ program Demo;
 
 uses
   Vcl.Forms,
-  UDemo in 'UDemo.pas' {Form5};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Lists, trees and boards\TableView\UDemo.pas' {Form1};
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TForm5, Form5);
+  Application.CreateForm(TForm1, Form1);
   Application.Run;
 end.
