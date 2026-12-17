@@ -14,7 +14,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 | ListBox | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | ListView | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | Repeater | done | ok / ok / ok | 24 windows, 0 clipped (About-pane "Also see" line only, see Findings) |
-| TreeView Database | open | | |
+| TreeView Database | done | ok / ok / ok | 24 windows, 0 clipped (VCL ellipsis / tab text see Findings) |
 | Avatar | open | | |
 | Skeleton | open | | |
 | Toast | open | | |
@@ -35,6 +35,13 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
   half a card at its edge); no text or control is clipped.
 - FMX names the placeholder of `TTMSFNCEdit` `TextPrompt`, VCL and WEB `TextHint` (WEB does not know `TextPrompt`): the
   form generator writes `TextPrompt` and renames it for the DFM.
+
+- TreeView Database (VCL, not fixed): `CatalogTree.Columns[0].Width := 240` is honoured in FMX, but in VCL the catalog
+  columns stay about 94 px wide (96 PPI): "Business Subscription", "Consulting hour" end in an ellipsis. The tab captions of the
+  `TTMSFNCTabSet` report "text 20 high in 17" in VCL at 96 PPI (also with the tab set 40 px high).
+- Demo frame (candidate): the data demos need the in-memory dataset helpers that `TDemoLayout` had (`NewDataSet`,
+  `OpenDataSet`, `NewSource`); TreeView Database has them as three private methods now. The Data lanes (DD) need the same:
+  one shared unit in the Demo Frame folder would remove the copies.
 
 ## Lessons
 

@@ -6,7 +6,7 @@ A tree view bound through DataSource and DataOptions without an adapter componen
 
 ## Controls
 
-`TTMSFNCTreeView`, `TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCTabSet`
+`TTMSFNCTreeView`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCRadioButton`, `TTMSFNCDataGrid`, `TTMSFNCDataNavigator`, `TTMSFNCTabSet`
 
 ## Same family: Lists, trees and boards
 
