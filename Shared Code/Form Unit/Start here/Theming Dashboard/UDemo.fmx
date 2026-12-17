@@ -1104,7 +1104,7 @@ object Form1: TForm1
         Align = Top
         Padding.Top = 57.000000000000000000
         Size.Width = 324.000000000000000000
-        Size.Height = 404.000000000000000000
+        Size.Height = 417.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         Sections = <>
@@ -1203,7 +1203,7 @@ object Form1: TForm1
         object CustomerLabel: TTMSFNCHTMLText
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 56.000000000000000000
+          Position.Y = 69.000000000000000000
           Size.Width = 282.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1220,7 +1220,7 @@ object Form1: TForm1
         object CustomerCombo: TTMSFNCComboBox
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 82.000000000000000000
+          Position.Y = 95.000000000000000000
           Size.Width = 282.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
@@ -1275,7 +1275,7 @@ object Form1: TForm1
         end
         object DateLabel: TTMSFNCHTMLText
           Position.X = 21.000000000000000000
-          Position.Y = 128.000000000000000000
+          Position.Y = 141.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1291,7 +1291,7 @@ object Form1: TForm1
         end
         object DatePicker: TTMSFNCDatePicker
           Position.X = 21.000000000000000000
-          Position.Y = 154.000000000000000000
+          Position.Y = 167.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
@@ -1314,7 +1314,7 @@ object Form1: TForm1
         end
         object AmountLabel: TTMSFNCHTMLText
           Position.X = 168.000000000000000000
-          Position.Y = 128.000000000000000000
+          Position.Y = 141.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1332,7 +1332,7 @@ object Form1: TForm1
           Touch.InteractiveGestures = [LongTap, DoubleTap]
           TabOrder = 6
           Position.X = 168.000000000000000000
-          Position.Y = 154.000000000000000000
+          Position.Y = 167.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
@@ -1343,7 +1343,7 @@ object Form1: TForm1
         end
         object StatusLabel: TTMSFNCHTMLText
           Position.X = 21.000000000000000000
-          Position.Y = 200.000000000000000000
+          Position.Y = 213.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1359,7 +1359,7 @@ object Form1: TForm1
         end
         object StatusCombo: TTMSFNCComboBox
           Position.X = 21.000000000000000000
-          Position.Y = 226.000000000000000000
+          Position.Y = 239.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
@@ -1423,7 +1423,7 @@ object Form1: TForm1
         object ExpressCheck: TTMSFNCCheckBox
           Color = claNull
           Position.X = 168.000000000000000000
-          Position.Y = 232.000000000000000000
+          Position.Y = 245.000000000000000000
           Size.Width = 135.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1432,7 +1432,7 @@ object Form1: TForm1
         end
         object FulfilmentLabel: TTMSFNCHTMLText
           Position.X = 21.000000000000000000
-          Position.Y = 272.000000000000000000
+          Position.Y = 285.000000000000000000
           Size.Width = 222.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1450,7 +1450,7 @@ object Form1: TForm1
           TextRole = gtrSecondary
           Anchors = [akTop, akRight]
           Position.X = 243.000000000000000000
-          Position.Y = 272.000000000000000000
+          Position.Y = 285.000000000000000000
           Size.Width = 60.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1466,7 +1466,7 @@ object Form1: TForm1
         object FulfilmentBar: TTMSFNCTrackBar
           Anchors = [akLeft, akTop, akRight]
           Position.X = 17.000000000000000000
-          Position.Y = 300.000000000000000000
+          Position.Y = 313.000000000000000000
           Size.Width = 291.000000000000000000
           Size.Height = 18.000000000000000000
           Size.PlatformDefault = False
@@ -1479,7 +1479,7 @@ object Form1: TForm1
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           Position.X = 21.000000000000000000
-          Position.Y = 350.000000000000000000
+          Position.Y = 363.000000000000000000
           TabOrder = 13
           Text = 'Delete'
           OnClick = DeleteButtonClick
@@ -1491,7 +1491,7 @@ object Form1: TForm1
           Size.PlatformDefault = False
           Anchors = [akTop, akRight]
           Position.X = 231.000000000000000000
-          Position.Y = 350.000000000000000000
+          Position.Y = 363.000000000000000000
           TabOrder = 14
           Text = 'Save'
           OnClick = SaveButtonClick
@@ -1502,7 +1502,7 @@ object Form1: TForm1
           Size.PlatformDefault = False
           Anchors = [akTop, akRight]
           Position.X = 139.000000000000000000
-          Position.Y = 350.000000000000000000
+          Position.Y = 363.000000000000000000
           TabOrder = 15
           Text = 'Cancel'
           OnClick = CancelButtonClick
@@ -1528,9 +1528,9 @@ object Form1: TForm1
         Align = Top
         Padding.Top = 57.000000000000000000
         Margins.Top = 12.000000000000000000
-        Position.Y = 416.000000000000000000
+        Position.Y = 429.000000000000000000
         Size.Width = 324.000000000000000000
-        Size.Height = 206.000000000000000000
+        Size.Height = 219.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         Sections = <>
@@ -1623,7 +1623,7 @@ object Form1: TForm1
         object RevenueGoalLabel: TTMSFNCHTMLText
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 56.000000000000000000
+          Position.Y = 69.000000000000000000
           Size.Width = 222.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1640,7 +1640,7 @@ object Form1: TForm1
           TextRole = gtrSecondary
           Anchors = [akTop, akRight]
           Position.X = 243.000000000000000000
-          Position.Y = 56.000000000000000000
+          Position.Y = 69.000000000000000000
           Size.Width = 60.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1656,7 +1656,7 @@ object Form1: TForm1
         object RevenueGoalBar: TTMSFNCProgressBar
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 82.000000000000000000
+          Position.Y = 95.000000000000000000
           Size.Width = 282.000000000000000000
           Size.Height = 8.000000000000000000
           Size.PlatformDefault = False
@@ -1671,7 +1671,7 @@ object Form1: TForm1
         object OnTimeGoalLabel: TTMSFNCHTMLText
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 104.000000000000000000
+          Position.Y = 117.000000000000000000
           Size.Width = 222.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1688,7 +1688,7 @@ object Form1: TForm1
           TextRole = gtrSecondary
           Anchors = [akTop, akRight]
           Position.X = 243.000000000000000000
-          Position.Y = 104.000000000000000000
+          Position.Y = 117.000000000000000000
           Size.Width = 60.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1704,7 +1704,7 @@ object Form1: TForm1
         object OnTimeGoalBar: TTMSFNCProgressBar
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 130.000000000000000000
+          Position.Y = 143.000000000000000000
           Size.Width = 282.000000000000000000
           Size.Height = 8.000000000000000000
           Size.PlatformDefault = False
@@ -1719,7 +1719,7 @@ object Form1: TForm1
         object RetentionGoalLabel: TTMSFNCHTMLText
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 152.000000000000000000
+          Position.Y = 165.000000000000000000
           Size.Width = 222.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1736,7 +1736,7 @@ object Form1: TForm1
           TextRole = gtrSecondary
           Anchors = [akTop, akRight]
           Position.X = 243.000000000000000000
-          Position.Y = 152.000000000000000000
+          Position.Y = 165.000000000000000000
           Size.Width = 60.000000000000000000
           Size.Height = 20.000000000000000000
           Size.PlatformDefault = False
@@ -1752,7 +1752,7 @@ object Form1: TForm1
         object RetentionGoalBar: TTMSFNCProgressBar
           Anchors = [akLeft, akTop, akRight]
           Position.X = 21.000000000000000000
-          Position.Y = 178.000000000000000000
+          Position.Y = 191.000000000000000000
           Size.Width = 282.000000000000000000
           Size.Height = 8.000000000000000000
           Size.PlatformDefault = False

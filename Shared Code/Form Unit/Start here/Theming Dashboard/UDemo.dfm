@@ -1216,7 +1216,7 @@ object Form1: TForm1
         Left = 0
         Top = 0
         Width = 324
-        Height = 404
+        Height = 417
         Margins.Left = 0
         Margins.Top = 0
         Margins.Right = 0
@@ -1297,10 +1297,10 @@ object Form1: TForm1
           2035203520352D35222F3E0D0A3C2F7376673E0D0A}
         DesignSize = (
           324
-          404)
+          417)
         object CustomerLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 56
+          Top = 69
           Width = 282
           Height = 20
           ParentDoubleBuffered = False
@@ -1322,7 +1322,7 @@ object Form1: TForm1
         end
         object CustomerCombo: TTMSFNCComboBox
           Left = 21
-          Top = 82
+          Top = 95
           Width = 282
           Height = 32
           ParentDoubleBuffered = False
@@ -1409,7 +1409,7 @@ object Form1: TForm1
         end
         object DateLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 128
+          Top = 141
           Width = 135
           Height = 20
           ParentDoubleBuffered = False
@@ -1430,7 +1430,7 @@ object Form1: TForm1
         end
         object DatePicker: TTMSFNCDatePicker
           Left = 21
-          Top = 154
+          Top = 167
           Width = 135
           Height = 32
           ParentDoubleBuffered = False
@@ -1507,7 +1507,7 @@ object Form1: TForm1
         end
         object AmountLabel: TTMSFNCHTMLText
           Left = 168
-          Top = 128
+          Top = 141
           Width = 135
           Height = 20
           ParentDoubleBuffered = False
@@ -1528,7 +1528,7 @@ object Form1: TForm1
         end
         object AmountEdit: TTMSFNCEdit
           Left = 168
-          Top = 154
+          Top = 167
           Width = 135
           Height = 32
           AutoSize = False
@@ -1540,7 +1540,7 @@ object Form1: TForm1
         end
         object StatusLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 200
+          Top = 213
           Width = 135
           Height = 20
           ParentDoubleBuffered = False
@@ -1561,7 +1561,7 @@ object Form1: TForm1
         end
         object StatusCombo: TTMSFNCComboBox
           Left = 21
-          Top = 226
+          Top = 239
           Width = 135
           Height = 32
           ParentDoubleBuffered = False
@@ -1654,7 +1654,7 @@ object Form1: TForm1
         end
         object ExpressCheck: TTMSFNCCheckBox
           Left = 168
-          Top = 232
+          Top = 245
           Width = 135
           Height = 20
           ParentDoubleBuffered = False
@@ -1670,7 +1670,7 @@ object Form1: TForm1
         end
         object FulfilmentLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 272
+          Top = 285
           Width = 222
           Height = 20
           ParentDoubleBuffered = False
@@ -1692,7 +1692,7 @@ object Form1: TForm1
         object FulfilmentValue: TTMSFNCHTMLText
           TextRole = gtrSecondary
           Left = 243
-          Top = 272
+          Top = 285
           Width = 60
           Height = 20
           ParentDoubleBuffered = False
@@ -1714,7 +1714,7 @@ object Form1: TForm1
         end
         object FulfilmentBar: TTMSFNCTrackBar
           Left = 17
-          Top = 300
+          Top = 313
           Width = 291
           Height = 18
           ParentDoubleBuffered = False
@@ -1736,7 +1736,7 @@ object Form1: TForm1
         end
         object DeleteButton: TTMSFNCButton
           Left = 21
-          Top = 350
+          Top = 363
           Width = 80
           Height = 32
           Font.Charset = DEFAULT_CHARSET
@@ -1750,7 +1750,7 @@ object Form1: TForm1
         end
         object SaveButton: TTMSFNCButton
           Left = 231
-          Top = 350
+          Top = 363
           Width = 72
           Height = 32
           Font.Charset = DEFAULT_CHARSET
@@ -1766,7 +1766,7 @@ object Form1: TForm1
         end
         object CancelButton: TTMSFNCButton
           Left = 139
-          Top = 350
+          Top = 363
           Width = 84
           Height = 32
           Font.Charset = DEFAULT_CHARSET
@@ -1820,9 +1820,9 @@ object Form1: TForm1
       object GoalsCard: TTMSFNCPanel
         AlignWithMargins = True
         Left = 0
-        Top = 416
+        Top = 429
         Width = 324
-        Height = 206
+        Height = 219
         Margins.Left = 0
         Margins.Top = 12
         Margins.Right = 0
@@ -1903,10 +1903,10 @@ object Form1: TForm1
           2035203520352D35222F3E0D0A3C2F7376673E0D0A}
         DesignSize = (
           324
-          206)
+          219)
         object RevenueGoalLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 56
+          Top = 69
           Width = 222
           Height = 20
           ParentDoubleBuffered = False
@@ -1929,7 +1929,7 @@ object Form1: TForm1
         object RevenueGoalValue: TTMSFNCHTMLText
           TextRole = gtrSecondary
           Left = 243
-          Top = 56
+          Top = 69
           Width = 60
           Height = 20
           ParentDoubleBuffered = False
@@ -1951,7 +1951,7 @@ object Form1: TForm1
         end
         object RevenueGoalBar: TTMSFNCProgressBar
           Left = 21
-          Top = 82
+          Top = 95
           Width = 282
           Height = 8
           ParentDoubleBuffered = False
@@ -1977,7 +1977,7 @@ object Form1: TForm1
         end
         object OnTimeGoalLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 104
+          Top = 117
           Width = 222
           Height = 20
           ParentDoubleBuffered = False
@@ -2000,7 +2000,7 @@ object Form1: TForm1
         object OnTimeGoalValue: TTMSFNCHTMLText
           TextRole = gtrSecondary
           Left = 243
-          Top = 104
+          Top = 117
           Width = 60
           Height = 20
           ParentDoubleBuffered = False
@@ -2022,7 +2022,7 @@ object Form1: TForm1
         end
         object OnTimeGoalBar: TTMSFNCProgressBar
           Left = 21
-          Top = 130
+          Top = 143
           Width = 282
           Height = 8
           ParentDoubleBuffered = False
@@ -2048,7 +2048,7 @@ object Form1: TForm1
         end
         object RetentionGoalLabel: TTMSFNCHTMLText
           Left = 21
-          Top = 152
+          Top = 165
           Width = 222
           Height = 20
           ParentDoubleBuffered = False
@@ -2071,7 +2071,7 @@ object Form1: TForm1
         object RetentionGoalValue: TTMSFNCHTMLText
           TextRole = gtrSecondary
           Left = 243
-          Top = 152
+          Top = 165
           Width = 60
           Height = 20
           ParentDoubleBuffered = False
@@ -2093,7 +2093,7 @@ object Form1: TForm1
         end
         object RetentionGoalBar: TTMSFNCProgressBar
           Left = 21
-          Top = 178
+          Top = 191
           Width = 282
           Height = 8
           ParentDoubleBuffered = False
