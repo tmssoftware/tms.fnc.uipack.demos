@@ -6,7 +6,7 @@ Show and edit a ClientDataSet with the database adapter.
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCDataGridDatabaseAdapter`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataNavigator`
 
 ## Same family: DataGrid
 

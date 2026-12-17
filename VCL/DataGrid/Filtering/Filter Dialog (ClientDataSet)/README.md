@@ -6,7 +6,7 @@ Build a filter with the filter dialog or type the filter text; the grid follows 
 
 ## Controls
 
-`TTMSFNCDataGrid`, `TTMSFNCButton`, `TTMSFNCCheckBox`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataSetFilterDialog`, `TTMSFNCEdit`
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataSetFilterDialog`, `TTMSFNCEdit`
 
 ## Same family: DataGrid
 
