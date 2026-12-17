@@ -11,7 +11,7 @@ README Controls line, compile FMX + VCL (win32, win64) + WEB, clip check FMX + V
 | Demo | State | Compile FMX / VCL (win32, win64) / WEB | Clip check FMX + VCL, 96 + 144 |
 |---|---|---|---|
 | Kanban Board | done | ok / ok / ok | 24 windows, 0 clipped; 'cut by the surface' only for cards at the scroll edge of a column and the Also-see line |
-| ListBox | open | | |
+| ListBox | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | ListView | done | ok / ok / ok | 24 windows, 0 clipped (About-pane occlusion and the Also-see line only) |
 | Repeater | done | ok / ok / ok | 24 windows, 0 clipped (About-pane "Also see" line only, see Findings) |
 | TreeView Database | open | | |
