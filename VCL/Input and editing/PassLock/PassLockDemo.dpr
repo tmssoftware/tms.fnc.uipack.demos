@@ -2,7 +2,9 @@ program PassLockDemo;
 
 uses
   Vcl.Forms,
-  UPassLockDemo in 'UPassLockDemo.pas' {Form1};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\PassLock\UDemo.pas' {Form1};
 
 {$R *.res}
 

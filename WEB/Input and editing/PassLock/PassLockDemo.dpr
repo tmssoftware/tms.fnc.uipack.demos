@@ -3,7 +3,9 @@ program PassLockDemo;
 uses
   Vcl.Forms,
   WEBLib.Forms,
-  UPassLockDemo in 'UPassLockDemo.pas' {Form1: TWebForm} {*.html};
+  UDemoThemes in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoThemes.pas',
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm: TWebForm} {*.html},
+  UDemo in '..\..\..\Shared Code\Form Unit\Input and editing\PassLock\UDemo.pas' {Form1: TWebForm} {*.html};
 
 {$R *.res}
 
