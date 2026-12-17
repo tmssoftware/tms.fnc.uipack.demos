@@ -6,7 +6,7 @@ Phone numbers, dates, IBANs and product keys typed into a mask, with a placehold
 
 ## Controls
 
-`TTMSFNCMaskEdit`, `TTMSFNCStackPanel`
+`TTMSFNCMaskEdit`, `TTMSFNCButton`, `TTMSFNCRadioButton`, `TTMSFNCCheckBox`
 
 ## Same family: Input and editing
 

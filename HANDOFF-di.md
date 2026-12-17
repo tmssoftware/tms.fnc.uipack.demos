@@ -7,7 +7,7 @@ README: demo_readmes.py rewrites every README of the repository; run it, then re
 | Demo | Form/unit/projects/README | Compiled (FMX+VCL win32/win64, WEB) |
 |---|---|---|
 | Buttons and Toggles | done | ok |
-| MaskEdit | open | |
+| MaskEdit | done | ok |
 | NumberBox | open | |
 | TagEdit | open | |
 | Input Forms | open | |

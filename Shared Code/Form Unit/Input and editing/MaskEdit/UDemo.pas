@@ -11,60 +11,62 @@ interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCPanel, VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton,
-  VCL.TMSFNCStackPanel, VCL.TMSFNCMaskEdit, VCL.TMSFNCTheme, VCL.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel,
+  VCL.TMSFNCHTMLText, VCL.TMSFNCButton, VCL.TMSFNCCheckBox, VCL.TMSFNCRadioButton, VCL.TMSFNCMaskEdit,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCPanel, FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton,
-  FMX.TMSFNCStackPanel, FMX.TMSFNCMaskEdit, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
+  FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCCheckBox, FMX.TMSFNCRadioButton, FMX.TMSFNCMaskEdit,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCStackPanel, WEBLib.TMSFNCMaskEdit,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeSelector,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl,
+  WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText, WEBLib.TMSFNCButton, WEBLib.TMSFNCCheckBox,
+  WEBLib.TMSFNCRadioButton, WEBLib.TMSFNCMaskEdit,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TTMSFNCPanel;
-    DemoTitle: TTMSFNCHTMLText;
-    DemoDescription: TTMSFNCHTMLText;
-    DemoThemeSelector: TTMSFNCThemeSelector;
-    procedure FormCreate(Sender: TObject);
-  private
-    FLayout: TDemoLayout;
-    FSettings: TTMSFNCPanel;
-    FContent: TTMSFNCPanel;
-    FFocusedRadio: TTMSFNCRadioButton;
-    FAlwaysRadio: TTMSFNCRadioButton;
-    FClearCheck: TTMSFNCCheckBox;
-    FValues: TTMSFNCHTMLText;
-    FEdits: array of TTMSFNCMaskEdit;
-    FPhone: TTMSFNCMaskEdit;
-    FDate: TTMSFNCMaskEdit;
-    function AddField(AParent: TTMSFNCStackPanel; const ALabel, AMask, APlaceholder: string): TTMSFNCMaskEdit;
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
+  TForm1 = class(TDemoFrameForm)
+    MaskCaption: TTMSFNCHTMLText;
+    FocusedRadio: TTMSFNCRadioButton;
+    AlwaysRadio: TTMSFNCRadioButton;
+    ClearCheck: TTMSFNCCheckBox;
+    FillButton: TTMSFNCButton;
+    ClearButton: TTMSFNCButton;
+    ValuesCaption: TTMSFNCHTMLText;
+    ValuesText: TTMSFNCHTMLText;
+    FieldsCard: TTMSFNCPanel;
+    LeftColumn: TTMSFNCPanel;
+    PhoneCaption: TTMSFNCHTMLText;
+    PhoneEdit: TTMSFNCMaskEdit;
+    DateCaption: TTMSFNCHTMLText;
+    DateEdit: TTMSFNCMaskEdit;
+    IbanCaption: TTMSFNCHTMLText;
+    IbanEdit: TTMSFNCMaskEdit;
+    RightColumn: TTMSFNCPanel;
+    PostalCaption: TTMSFNCHTMLText;
+    PostalEdit: TTMSFNCMaskEdit;
+    StartTimeCaption: TTMSFNCHTMLText;
+    StartTimeEdit: TTMSFNCMaskEdit;
+    ProductKeyCaption: TTMSFNCHTMLText;
+    ProductKeyEdit: TTMSFNCMaskEdit;
+    LicenceCaption: TTMSFNCHTMLText;
+    LicenceEdit: TTMSFNCMaskEdit;
+    HintText: TTMSFNCHTMLText;
+    procedure SettingChange(Sender: TObject);
     procedure EditChange(Sender: TObject);
     procedure DateValidate(Sender: TObject; const AText: string; AComplete: Boolean; var AState: TTMSFNCValidationState);
-    procedure FillClick(Sender: TObject);
-    procedure ClearClick(Sender: TObject);
+    procedure FillButtonClick(Sender: TObject);
+    procedure ClearButtonClick(Sender: TObject);
+  private
     procedure UpdateValues;
-  public
+  protected
+    procedure DoShow; override;
   end;
 
 var
@@ -82,96 +84,38 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-procedure TForm1.FormCreate(Sender: TObject);
+const
+  OnOff: array[Boolean] of string = ('off', 'on');
+
+procedure TForm1.DoShow;
 begin
-  FLayout := TDemoLayout.Create(Self);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
+  inherited;
   UpdateValues;
 end;
 
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Mask characters');
-  FFocusedRadio := FLayout.AddRadio(FSettings, 'Shown while the field has the focus', 'Mask', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FAlwaysRadio := FLayout.AddRadio(FSettings, 'Always shown', 'Mask', False, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FClearCheck := FLayout.AddCheck(FSettings, 'Clear button', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Fill in sample values', {$IFDEF WEBLIB}@{$ENDIF}FillClick);
-  FLayout.AddButton(FSettings, 'Clear all', {$IFDEF WEBLIB}@{$ENDIF}ClearClick);
-
-  FLayout.AddCaption(FSettings, 'Values');
-  FValues := FLayout.AddText(FSettings, '', 180);
-end;
-
-function TForm1.AddField(AParent: TTMSFNCStackPanel; const ALabel, AMask, APlaceholder: string): TTMSFNCMaskEdit;
-begin
-  FLayout.AddCaption(AParent, ALabel, 8);
-  Result := TTMSFNCMaskEdit.Create(Self);
-  Result.Parent := AParent;
-  Result.Width := FLayout.Size(300);
-  Result.Height := FLayout.Size(32);
-  Result.EditMask := AMask;
-  Result.Placeholder := APlaceholder;
-  Result.Hint := AMask;
-  Result.OnChange := {$IFDEF WEBLIB}@{$ENDIF}EditChange;
-  SetLength(FEdits, Length(FEdits) + 1);
-  FEdits[High(FEdits)] := Result;
-end;
-
-procedure TForm1.CreateContent;
-var
-  left, right: TTMSFNCStackPanel;
-  e: TTMSFNCMaskEdit;
-begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  left := TTMSFNCStackPanel.Create(Self);
-  left.Parent := FContent;
-  FLayout.Place(left, daLeft, 340, 0, 0, 16, 0);
-  left.Appearance.Stroke.Kind := gskNone;
-  left.Gap := 4;
-  right := TTMSFNCStackPanel.Create(Self);
-  right.Parent := FContent;
-  FLayout.Place(right, daLeft, 340, 0, 0, 16, 0);
-  right.Appearance.Stroke.Kind := gskNone;
-  right.Gap := 4;
-
-  FPhone := AddField(left, 'Phone', '!\(999\) 000-0000;1;_', '(555) 123-4567');
-  FDate := AddField(left, 'Date of birth (dd/mm/yyyy, past)', '!99/99/0000;1;_', 'dd/mm/yyyy');
-  FDate.OnValidate := {$IFDEF WEBLIB}@{$ENDIF}DateValidate;
-  AddField(left, 'IBAN', '>LL00 AAAA 0000 0000 00;0;_', 'NL00 BANK 0000 0000 00');
-  AddField(right, 'Postal code', '0000 >LL;1;_', '1234 AB');
-  AddField(right, 'Start time', '!90:00;1;_', 'hh:mm');
-  e := AddField(right, 'Product key', '>AAAAA-AAAAA-AAAAA;1;_', '');
-  e.Text := 'X7K2P9QW4MT6RZ8';
-  e := AddField(right, 'Licence (read only)', '>AAAA-0000;1;_', '');
-  e.Text := 'TMSF2026';
-  e.ReadOnly := True;
-
-  FLayout.AddText(FContent, 'Tab through the fields. The date accepts only a past date; a field left half ' +
-    'filled is marked as an error when it loses the focus, a complete one as valid.', 44);
-end;
-
-procedure TForm1.ApplySettings;
+{ every field of the form takes the settings }
+procedure TForm1.SettingChange(Sender: TObject);
 var
   I: Integer;
+  e: TTMSFNCMaskEdit;
 begin
-  for I := 0 to High(FEdits) do
+  if csLoading in ComponentState then
+    Exit;
+  for I := 0 to ComponentCount - 1 do
   begin
-    if FAlwaysRadio.Checked then
-      FEdits[I].MaskVisibility := memvAlways
+    if not (Components[I] is TTMSFNCMaskEdit) then
+      Continue;
+    e := TTMSFNCMaskEdit(Components[I]);
+    if AlwaysRadio.Checked then
+      e.MaskVisibility := memvAlways
     else
-      FEdits[I].MaskVisibility := memvFocused;
-    FEdits[I].ShowClearButton := FClearCheck.Checked and not FEdits[I].ReadOnly;
+      e.MaskVisibility := memvFocused;
+    e.ShowClearButton := ClearCheck.Checked and not e.ReadOnly;
   end;
-end;
-
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
+  if Sender = ClearCheck then
+    ShowLastAction('Clear button: ' + OnOff[ClearCheck.Checked])
+  else if (Sender as TTMSFNCRadioButton).Checked then
+    ShowLastAction('Mask characters: ' + (Sender as TTMSFNCRadioButton).Text);
 end;
 
 procedure TForm1.EditChange(Sender: TObject);
@@ -196,36 +140,32 @@ begin
     AState := vlsError;
 end;
 
-procedure TForm1.FillClick(Sender: TObject);
+procedure TForm1.FillButtonClick(Sender: TObject);
 begin
-  FEdits[0].Text := '5551234567';
-  FEdits[1].Text := '07112001';
-  FEdits[2].Text := 'NL91ABNA0417164300';
-  FEdits[3].Text := '1234AB';
-  FEdits[4].Text := '0930';
-  UpdateValues;
+  PhoneEdit.Text := '5551234567';
+  DateEdit.Text := '07112001';
+  IbanEdit.Text := 'NL91ABNA0417164300';
+  PostalEdit.Text := '1234AB';
+  StartTimeEdit.Text := '0930';
+  ShowLastAction('Sample values filled in');
 end;
 
-procedure TForm1.ClearClick(Sender: TObject);
+procedure TForm1.ClearButtonClick(Sender: TObject);
 var
   I: Integer;
 begin
-  for I := 0 to High(FEdits) do
-    if not FEdits[I].ReadOnly then
-      FEdits[I].Text := '';
-  UpdateValues;
+  for I := 0 to ComponentCount - 1 do
+    if (Components[I] is TTMSFNCMaskEdit) and not TTMSFNCMaskEdit(Components[I]).ReadOnly then
+      TTMSFNCMaskEdit(Components[I]).Text := '';
+  ShowLastAction('All fields cleared');
 end;
 
+{ Text is the value without the mask literals, as an application stores it }
 procedure TForm1.UpdateValues;
-var
-  I: Integer;
-  s: string;
 begin
-  { Text is the value without the mask literals, as an application stores it }
-  s := '';
-  for I := 0 to High(FEdits) do
-    s := s + '<b>' + FEdits[I].Text + '</b><br>';
-  FValues.Text := s;
+  ValuesText.Text := '<b>' + PhoneEdit.Text + '</b><br><b>' + DateEdit.Text + '</b><br><b>' + IbanEdit.Text +
+    '</b><br><b>' + PostalEdit.Text + '</b><br><b>' + StartTimeEdit.Text + '</b><br><b>' + ProductKeyEdit.Text +
+    '</b><br><b>' + LicenceEdit.Text + '</b>';
 end;
 
 end.
