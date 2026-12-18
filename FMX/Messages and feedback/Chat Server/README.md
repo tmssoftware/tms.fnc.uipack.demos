@@ -6,7 +6,7 @@ Relays the messages of the connected chat clients and logs the traffic.
 
 ## Controls
 
-`TTMSFNCButton`
+`TTMSFNCButton`, `TTMSFNCEdit`
 
 ## Same family: Messages and feedback
 
