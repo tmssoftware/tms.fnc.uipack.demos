@@ -8,7 +8,7 @@ Every demo has a README with what it shows, the controls it uses and the other d
 Complete applications; the FNC Showcase is the first demo to open.
 
 - [App Shell](FMX/Start%20here/App%20Shell/README.md) - FMX, VCL, WEB
-- [FNC Showcase](FMX/Start%20here/FNC%20Showcase/README.md) - FMX, VCL
+- FNC Showcase: [FMX](FMX/Start%20here/FNC%20Showcase/README.md), [VCL](VCL/Start%20here/FNC%20Showcase/README.md)
 - [Theming Dashboard](FMX/Start%20here/Theming%20Dashboard/README.md) - FMX, VCL, WEB
 
 ## Theming and styles
