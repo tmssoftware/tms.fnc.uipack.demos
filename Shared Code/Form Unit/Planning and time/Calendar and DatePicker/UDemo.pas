@@ -18,7 +18,7 @@ uses
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCHTMLText,
   VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCPanel, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent,
   VCL.TMSFNCBitmapContainer, VCL.TMSFNCCustomScrollControl, VCL.TMSFNCListBox, VCL.TMSFNCCalendar,
-  VCL.TMSFNCDatePicker,
+  VCL.TMSFNCDatePicker, VCL.TMSFNCTheme,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -26,7 +26,7 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCHTMLText,
   FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCPanel, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent,
   FMX.TMSFNCBitmapContainer, FMX.TMSFNCCustomScrollControl, FMX.TMSFNCListBox, FMX.TMSFNCCalendar,
-  FMX.TMSFNCDatePicker,
+  FMX.TMSFNCDatePicker, FMX.TMSFNCTheme,
   {$ENDIF}
   UDemoFrame;
 
@@ -178,69 +178,47 @@ begin
   Result.Stroke := AStroke;
 end;
 
-{ the own green look with week numbers and the days of the months around, or the theme's look of ASource }
-procedure SetLook(const AParts, ASource: TLookParts; AOwn: Boolean);
+{ the own green look with week numbers and the days of the months around, or the theme's look: ResetToTheme gives the
+  colours set in code back to the theme (the theme leaves colours set in code as they are) }
+procedure SetLook(AControl: TComponent; const AParts: TLookParts; AOwn: Boolean);
 begin
   AParts.Weeks.Visible := AOwn;
   AParts.Dates.ShowDaysBefore := AOwn;
   AParts.Dates.ShowDaysAfter := AOwn;
-  if AOwn then
+  if not AOwn then
   begin
-    AParts.Header.Fill.Color := gcSeagreen;
-    AParts.Header.Stroke.Color := gcDarkgreen;
-    AParts.Header.Font.Color := gcWhite;
-    AParts.Header.Arrow.Color := gcWhite;
-    AParts.Footer.Fill.Color := gcSeagreen;
-    AParts.Footer.Stroke.Color := gcDarkgreen;
-    AParts.Footer.Font.Color := gcWhite;
-    AParts.Weeks.Fill.Color := gcMoneyGreen;
-    AParts.Weeks.Font.Color := gcDarkgreen;
-    AParts.DayNames.Fill.Color := gcMoneyGreen;
-    AParts.DayNames.Font.Color := gcDarkgreen;
-    AParts.Dates.Fill.Color := gcMoneyGreen;
-    AParts.Dates.DateBeforeFill.Color := gcMoneyGreen;
-    AParts.Dates.DateAfterFill.Color := gcMoneyGreen;
-    AParts.Dates.Font.Color := gcBlack;
-    AParts.Dates.DateBeforeFont.Color := gcDimgray;
-    AParts.Dates.DateAfterFont.Color := gcDimgray;
-    AParts.Dates.SelectedFill.Color := gcLimegreen;
-    AParts.Dates.SelectedStroke.Color := gcLimegreen;
-    AParts.Lines.Stroke.Color := gcDarkgreen;
-    AParts.Fill.Color := gcMoneyGreen;
-    AParts.Stroke.Color := gcDarkgreen;
-  end
-  else
-  begin
-    AParts.Header.Fill.Assign(ASource.Header.Fill);
-    AParts.Header.Stroke.Assign(ASource.Header.Stroke);
-    AParts.Header.Font.Assign(ASource.Header.Font);
-    AParts.Header.Arrow.Color := ASource.Header.Arrow.Color;
-    AParts.Footer.Fill.Assign(ASource.Footer.Fill);
-    AParts.Footer.Stroke.Assign(ASource.Footer.Stroke);
-    AParts.Footer.Font.Assign(ASource.Footer.Font);
-    AParts.Weeks.Fill.Assign(ASource.Weeks.Fill);
-    AParts.Weeks.Font.Assign(ASource.Weeks.Font);
-    AParts.DayNames.Fill.Assign(ASource.DayNames.Fill);
-    AParts.DayNames.Font.Assign(ASource.DayNames.Font);
-    AParts.Dates.Fill.Assign(ASource.Dates.Fill);
-    AParts.Dates.DateBeforeFill.Assign(ASource.Dates.DateBeforeFill);
-    AParts.Dates.DateAfterFill.Assign(ASource.Dates.DateAfterFill);
-    AParts.Dates.Font.Assign(ASource.Dates.Font);
-    AParts.Dates.DateBeforeFont.Assign(ASource.Dates.DateBeforeFont);
-    AParts.Dates.DateAfterFont.Assign(ASource.Dates.DateAfterFont);
-    AParts.Dates.SelectedFill.Assign(ASource.Dates.SelectedFill);
-    AParts.Dates.SelectedStroke.Assign(ASource.Dates.SelectedStroke);
-    AParts.Lines.Stroke.Assign(ASource.Lines.Stroke);
-    AParts.Fill.Assign(ASource.Fill);
-    AParts.Stroke.Assign(ASource.Stroke);
+    TTMSFNCTheme.ResetToTheme(AControl, []);
+    Exit;
   end;
+  AParts.Header.Fill.Color := gcSeagreen;
+  AParts.Header.Stroke.Color := gcDarkgreen;
+  AParts.Header.Font.Color := gcWhite;
+  AParts.Header.Arrow.Color := gcWhite;
+  AParts.Footer.Fill.Color := gcSeagreen;
+  AParts.Footer.Stroke.Color := gcDarkgreen;
+  AParts.Footer.Font.Color := gcWhite;
+  AParts.Weeks.Fill.Color := gcMoneyGreen;
+  AParts.Weeks.Font.Color := gcDarkgreen;
+  AParts.DayNames.Fill.Color := gcMoneyGreen;
+  AParts.DayNames.Font.Color := gcDarkgreen;
+  AParts.Dates.Fill.Color := gcMoneyGreen;
+  AParts.Dates.DateBeforeFill.Color := gcMoneyGreen;
+  AParts.Dates.DateAfterFill.Color := gcMoneyGreen;
+  AParts.Dates.Font.Color := gcBlack;
+  AParts.Dates.DateBeforeFont.Color := gcDimgray;
+  AParts.Dates.DateAfterFont.Color := gcDimgray;
+  AParts.Dates.SelectedFill.Color := gcLimegreen;
+  AParts.Dates.SelectedStroke.Color := gcLimegreen;
+  AParts.Lines.Stroke.Color := gcDarkgreen;
+  AParts.Fill.Color := gcMoneyGreen;
+  AParts.Stroke.Color := gcDarkgreen;
 end;
 
-{ the right calendar and picker: the own look, or the theme's look as the left ones have it }
+{ the right calendar and picker: the own look or the theme's }
 procedure TForm1.ApplyLook;
 begin
-  SetLook(CalendarParts(LookCalendar), CalendarParts(SyncCalendar), ColorsCheck.Checked);
-  SetLook(PickerParts(LookPicker), PickerParts(SyncPicker), ColorsCheck.Checked);
+  SetLook(LookCalendar, CalendarParts(LookCalendar), ColorsCheck.Checked);
+  SetLook(LookPicker, PickerParts(LookPicker), ColorsCheck.Checked);
 end;
 
 function TForm1.CalendarParts(ACalendar: TTMSFNCCalendar): TLookParts;
