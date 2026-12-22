@@ -105,7 +105,8 @@ begin
     {$IFDEF FMX}
     Result.AddObject(mi);
     {$ELSE}
-    Result.Items.Add(mi);
+    { the standard items of the menu (Items of the FNC menu are its own items) }
+    TPopupMenu(Result).Items.Add(mi);
     {$ENDIF}
   end;
 end;
