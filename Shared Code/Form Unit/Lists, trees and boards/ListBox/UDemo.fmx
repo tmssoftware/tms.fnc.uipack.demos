@@ -80,6 +80,7 @@ inherited Form1: TForm1
       ShowClearButton = True
       TextPrompt = 'Sender, subject or text'
       OnChange = SearchChange
+      OnChangeTracking = SearchChange
     end
     object SortCaption: TTMSFNCHTMLText
       Align = Top
