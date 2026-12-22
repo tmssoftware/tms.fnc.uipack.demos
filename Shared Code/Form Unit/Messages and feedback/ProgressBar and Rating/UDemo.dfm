@@ -455,11 +455,13 @@ inherited Form1: TForm1
       Appearance.ShowInActiveBitmaps = False
       Interaction.SnapToValue = True
       Interaction.KeyboardSupport = True
+      Layout.Blocks = 20
       Layout.Decimals = 1
       Layout.Interval = 5.000000000000000000
       Layout.ShowValue = True
+      Layout.Spacing = 1
       Layout.Suffix = '% happy'
-      Layout.TextPosition = ptpProgressEnd
+      Layout.TextPosition = ptpFollowEnd
       Layout.ValueType = pvtValue
       Levels = <
         item
