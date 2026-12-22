@@ -57,7 +57,7 @@ inherited Form1: TForm1
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
-      Text = 'Light or dark as Windows is'
+      Text = 'Light or dark as the system is'
       WordWrapping = True
       OnChange = SettingChange
     end
@@ -189,7 +189,7 @@ inherited Form1: TForm1
         Align = Left
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 124.000000000000000000
+        Size.Width = 140.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         Text = 'Edit the theme...'
@@ -199,9 +199,9 @@ inherited Form1: TForm1
       object SaveButton: TTMSFNCButton
         Align = Client
         Margins.Left = 8.000000000000000000
-        Position.X = 132.000000000000000000
+        Position.X = 148.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 100.000000000000000000
+        Size.Width = 84.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         Text = 'Save...'

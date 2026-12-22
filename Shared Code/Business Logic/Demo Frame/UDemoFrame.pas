@@ -39,7 +39,8 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel,
   FMX.TMSFNCHTMLText, FMX.TMSFNCButton, FMX.TMSFNCTheme, FMX.TMSFNCThemeSelector, FMX.TMSFNCPopup,
-  FMX.TMSFNCCardPanel, FMX.TMSFNCSegmentedControl, FMX.TMSFNCScrollBox;
+  FMX.TMSFNCCardPanel, FMX.TMSFNCSegmentedControl, FMX.TMSFNCScrollBox, FMX.TMSFNCCheckBox,
+  FMX.TMSFNCEdit;
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -113,6 +114,9 @@ type
     function IndexLink: string;
     function ReadmeHTML(const AText: string): string;
     procedure ShowCrumb;
+    {$IFDEF FMX}
+    procedure ShowPlatformShortcuts;
+    {$ENDIF}
     {$IFNDEF LCL}
     procedure ShowThemeFamilyName;
     {$ENDIF}
@@ -265,11 +269,34 @@ begin
   begin
     FCrumb := DemoCrumb.Text;
     ShowCrumb;
+    {$IFDEF FMX}
+    ShowPlatformShortcuts;
+    {$ENDIF}
   end;
   {$IFNDEF LCL}
   ShowThemeFamilyName;
   {$ENDIF}
 end;
+
+{$IFDEF FMX}
+{ the shortcuts the texts of the demo name (Ctrl+K, Alt+F) in the key names of the platform (macOS: Command, Option) }
+procedure TDemoFrameForm.ShowPlatformShortcuts;
+var
+  I: Integer;
+  c: TComponent;
+begin
+  for I := 0 to ComponentCount - 1 do
+  begin
+    c := Components[I];
+    if c is TTMSFNCHTMLText then
+      TTMSFNCHTMLText(c).Text := TTMSFNCUtils.PlatformShortcutText(TTMSFNCHTMLText(c).Text)
+    else if c is TTMSFNCCheckBox then
+      TTMSFNCCheckBox(c).Text := TTMSFNCUtils.PlatformShortcutText(TTMSFNCCheckBox(c).Text)
+    else if c is TTMSFNCEdit then
+      TTMSFNCEdit(c).TextPrompt := TTMSFNCUtils.PlatformShortcutText(TTMSFNCEdit(c).TextPrompt);
+  end;
+end;
+{$ENDIF}
 
 procedure TDemoFrameForm.ShowLastAction(const AText: string);
 var

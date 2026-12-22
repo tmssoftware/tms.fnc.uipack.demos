@@ -60,7 +60,7 @@ inherited Form1: TForm1
       Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      Text = 'Light or dark as Windows is'
+      Text = 'Light or dark as the system is'
       WordWrapping = True
       OnChange = SettingChange
     end

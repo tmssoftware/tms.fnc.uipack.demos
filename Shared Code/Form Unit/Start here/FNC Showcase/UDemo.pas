@@ -455,6 +455,12 @@ var
   I: Integer;
 begin
   FPages := [TourPage, ThemesPage, MasterDetailPage, KanbanPage, AskPage, IdePage, RowsPage, SettingsPage];
+  {$IFDEF FMX}
+  // the shortcut in the key names of the platform (macOS: Command)
+  AskEdit.TextPrompt := TTMSFNCUtils.PlatformShortcutText(AskEdit.TextPrompt);
+  TourSubtitle.Text := TTMSFNCUtils.PlatformShortcutText(TourSubtitle.Text);
+  AnswerText.Text := TTMSFNCUtils.PlatformShortcutText(AnswerText.Text);
+  {$ENDIF}
   // the pop-up takes the size of its content as it is now, scaled for the screen
   ThemePopup.ContentControl := ThemePanel;
   FCards := Copy(ShowcaseData.Cards);
@@ -496,7 +502,7 @@ procedure TShowcaseForm.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShif
 {$ENDIF}
 begin
   // Ctrl+K focuses the ask box; on the Ask page the companion handles it
-  if (Key = Ord('K')) and (ssCtrl in Shift) and (FPage <> PageAsk) then
+  if (Key = Ord('K')) and ((ssCtrl in Shift) or (ssCommand in Shift)) and (FPage <> PageAsk) then
   begin
     AskEdit.SetFocus;
     Key := 0;
