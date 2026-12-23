@@ -115,6 +115,7 @@ type
     procedure ShowCrumb;
     {$IFNDEF LCL}
     procedure ShowThemeFamilyName;
+    procedure ShowThemeFamilyWindow;
     {$ENDIF}
     procedure ShowAbout(AVisible: Boolean);
     procedure LoadReadme;
@@ -170,6 +171,7 @@ const
   CrumbArrow = {$IFDEF LCL}' '#$E2#$80#$BA' '{$ELSE}' '#$203A' '{$ENDIF};
   {$IFNDEF LCL}
   DropDownMark = ' '#$25BE;
+  GlassFamily = 'Glass';
   {$ENDIF}
   { the anchor of the crumb on WEB, where the demo's own README is the only one deployed }
   AboutAnchor = 'about';
@@ -268,6 +270,7 @@ begin
   end;
   {$IFNDEF LCL}
   ShowThemeFamilyName;
+  ShowThemeFamilyWindow;
   {$ENDIF}
 end;
 
@@ -363,6 +366,16 @@ begin
     ThemeFamilyButton.Text := ThemeFamilies[I] + DropDownMark;
 end;
 
+{ the Glass family shows its glass in the window too (the backdrop of the theme, wbdAuto); the other families keep the
+  window as it is }
+procedure TDemoFrameForm.ShowThemeFamilyWindow;
+begin
+  if SameText(TTMSFNCTheme.ThemeFamily(TTMSFNCTheme.Current), GlassFamily) then
+    ThemeManager.WindowBackdrop := wbdAuto
+  else
+    ThemeManager.WindowBackdrop := wbdNone;
+end;
+
 procedure TDemoFrameForm.ThemeFamilyButtonClick(Sender: TObject);
 begin
   PopupUnder(ThemePopup, ThemeFamilyButton);
@@ -384,6 +397,7 @@ begin
     Exit;
   ApplyThemeFamily(ThemeManager, ThemeFamilySegmented.ItemIndex);
   ShowThemeFamilyName;
+  ShowThemeFamilyWindow;
   ThemePopup.IsOpen := False;
 end;
 {$ENDIF}
