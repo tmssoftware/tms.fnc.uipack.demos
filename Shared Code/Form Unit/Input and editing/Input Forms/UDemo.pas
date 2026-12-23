@@ -128,7 +128,8 @@ begin
   {$IFNDEF WEBLIB}
   FolderEdit := TTMSFNCDirectoryEdit.Create(Self);
   FolderEdit.Parent := LeftColumn;
-  FolderEdit.SetBounds(FolderCaption.Left, FolderCaption.Top + FolderCaption.Height + 4, FolderCaption.Width, 32);
+  { as high as the edits of the column, which the form scales with the DPI }
+  FolderEdit.SetBounds(FolderCaption.Left, FolderCaption.Top + FolderCaption.Height + 4, FolderCaption.Width, NameEdit.Height);
   FolderEdit.EmptyText := 'Pick a folder';
   {$ELSE}
   FolderCaption.Visible := False;
