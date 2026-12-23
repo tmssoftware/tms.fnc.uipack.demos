@@ -24,14 +24,14 @@ interface
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Winapi.Windows, Data.DB,
-  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCMasterDetail,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCMasterDetail,
   VCL.TMSFNCDetailView, VCL.TMSFNCTreeViewData, VCL.TMSFNCCustomTreeView, VCL.TMSFNCDataTools,
   VCL.TMSFNCHTMLText, VCL.TMSFNCRadioButton, VCL.TMSFNCSegmentedControl, VCL.TMSFNCCheckBox, VCL.TMSFNCPanel, VCL.TMSFNCSplitter, VCL.TMSFNCTreeView, VCL.TMSFNCKanbanBoard, VCL.TMSFNCListBox, VCL.TMSFNCDataGrid,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
-  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCMasterDetail,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCMasterDetail,
   FMX.TMSFNCDetailView, FMX.TMSFNCTreeViewData, FMX.TMSFNCCustomTreeView, FMX.TMSFNCDataTools,
   FMX.TMSFNCHTMLText, FMX.TMSFNCRadioButton, FMX.TMSFNCSegmentedControl, FMX.TMSFNCCheckBox, FMX.TMSFNCPanel, FMX.TMSFNCSplitter, FMX.TMSFNCTreeView, FMX.TMSFNCKanbanBoard, FMX.TMSFNCListBox, FMX.TMSFNCDataGrid,
   {$ENDIF}
@@ -522,7 +522,7 @@ begin
     dmBoard: s := 'Pick a card: its comments show.';
     dmAgents: s := 'Pick an agent: tickets come from code.';
   else if FWhere = dwInline then
-    s := 'Ctrl+Enter or a chip opens a detail.'
+    s := TTMSFNCUtils.PlatformShortcutText('Ctrl+Enter or a chip opens a detail.')
   else
     s := 'Pick a customer, then a ticket.';
   end;

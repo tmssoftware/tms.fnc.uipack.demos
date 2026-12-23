@@ -161,7 +161,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       Checked = True
-      Text = 'Select several (Ctrl, Shift)'
+      Text = 'Select several (Ctrl+click, Shift+click)'
       WordWrapping = True
       OnChange = SettingChange
     end

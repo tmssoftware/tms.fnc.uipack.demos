@@ -1431,6 +1431,9 @@ begin
   shown := TTMSFNCWindowBackdropProvider.Effective(asked, t);
   if wblGlassAcrylic in limits then
     shown := wbdAcrylic;
+  { no system backdrops (macOS, an older Windows): the window shows its color }
+  if wblSystem in limits then
+    shown := wbdNone;
   why := '';
   for l := Low(TTMSFNCWindowBackdropLimit) to High(TTMSFNCWindowBackdropLimit) do
     if (l in limits) and (l <> wblCovered) then

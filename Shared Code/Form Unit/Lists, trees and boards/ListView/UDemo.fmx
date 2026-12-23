@@ -147,7 +147,7 @@ inherited Form1: TForm1
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
       Checked = True
-      Text = 'Select several (Ctrl, Shift)'
+      Text = 'Select several (Ctrl+click, Shift+click)'
       WordWrapping = True
       OnChange = SettingChange
     end

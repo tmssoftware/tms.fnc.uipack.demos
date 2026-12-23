@@ -327,6 +327,9 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       TabStop = False
+      AutoSize = True
+      AutoWidth = False
+      AutoHeight = True
       TextRole = gtrSecondary
       Font.Height = -12
       HorizontalTextAlign = gtaLeading
