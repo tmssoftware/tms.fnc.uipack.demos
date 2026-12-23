@@ -19,7 +19,7 @@ inherited Form1: TForm1
       Left = 0
       Top = 0
       Width = 260
-      Height = 468
+      Height = 484
       TabStop = False
       Header.Visible = False
       Fill.Kind = gfkNone

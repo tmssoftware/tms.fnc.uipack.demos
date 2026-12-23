@@ -166,6 +166,9 @@ procedure TForm1.DoShow;
 begin
   inherited;
   ShowDate(DatePicker.SelectedDateTime);
+  { the picker shows the font of the sample }
+  if FontPicker.SelectedFontName = '' then
+    FontPicker.SelectedFontName := FontSample.Font.Name;
   ShowFont;
   {$IFNDEF WEBLIB}
   FFontDialog := TTMSFNCFontDialog.Create(Self);
