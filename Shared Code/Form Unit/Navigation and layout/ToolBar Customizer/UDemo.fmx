@@ -1,0 +1,306 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - ToolBar Customizer'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ToolBar Customizer'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Users hide and reorder the buttons of a tool bar and get the same tool bar the next time'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object CustomizerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Customizer</b>'
+    end
+    object HideCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Users can hide buttons'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ReorderCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Users can change the order'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object OpensCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Opens as</b>'
+    end
+    object PopoverRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Opens'
+      Text = 'Popover under the tool bar'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object WindowRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Opens'
+      Text = 'Window'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CustomizeButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 198.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Customize the tool bar...'
+      OnClick = CustomizeClick
+    end
+    object LayoutCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Layout</b>'
+    end
+    object KeepCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 268.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Keep the layout between sessions'
+      WordWrapping = True
+      OnChange = KeepChange
+    end
+    object ResetButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 320.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Reset to the default'
+      OnClick = ResetClick
+    end
+    object CustomizeNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 366.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 100.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Uncheck Print and drag Find after Insert table: the tool bar follows every change. Close the demo and start it again to get the same tool bar.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object EditorToolBar: TTMSFNCToolBar
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Look = lkModern
+      object NewButton: TTMSFNCToolBarButton
+        Position.X = 4.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 52.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'New'
+        OnClick = BarButtonClick
+      end
+      object OpenButton: TTMSFNCToolBarButton
+        Position.X = 58.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Open'
+        OnClick = BarButtonClick
+      end
+      object SaveButton: TTMSFNCToolBarButton
+        Position.X = 116.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 54.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Save'
+        OnClick = BarButtonClick
+      end
+      object PrintButton: TTMSFNCToolBarButton
+        Position.X = 172.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 54.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Print'
+        OnClick = BarButtonClick
+      end
+      object FileSeparator: TTMSFNCToolBarSeparator
+        Position.X = 228.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 8.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object TableButton: TTMSFNCToolBarButton
+        Position.X = 238.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Insert table'
+        OnClick = BarButtonClick
+      end
+      object FindButton: TTMSFNCToolBarButton
+        Position.X = 336.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 52.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Find'
+        OnClick = BarButtonClick
+      end
+      object ImageButton: TTMSFNCToolBarButton
+        Position.X = 390.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 66.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Picture'
+        OnClick = BarButtonClick
+      end
+      object EditSeparator: TTMSFNCToolBarSeparator
+        Position.X = 458.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 8.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object CustomizeBarButton: TTMSFNCToolBarButton
+        Position.X = 468.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Customize...'
+        OnClick = CustomizeClick
+      end
+    end
+    object NotesEditor: TTMSFNCRichEditor
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 568.000000000000000000
+      Size.PlatformDefault = False
+    end
+  end
+  object BarCustomizer: TTMSFNCToolBarCustomizer
+    Left = 760
+    Top = 560
+    ToolBar = EditorToolBar
+    OnGetControl = CustomizerGetControl
+    OnClose = CustomizerClose
+  end
+end

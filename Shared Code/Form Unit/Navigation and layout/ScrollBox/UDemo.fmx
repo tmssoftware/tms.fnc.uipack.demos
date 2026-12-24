@@ -1,0 +1,933 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - ScrollBox'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ScrollBox'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Themed overlay scroll bars, drag and inertia, a sticky header, and content that scrolls both ways'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object BarsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Scroll bars</b>'
+    end
+    object AutoHideRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Bars'
+      Text = 'Overlay, hidden when idle'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AlwaysRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Bars'
+      Text = 'Always visible'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object NeverRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Bars'
+      Text = 'Never (wheel and drag only)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ScrollingCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Scrolling</b>'
+    end
+    object DragCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Drag the content'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object InertiaCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Inertia after a drag'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SmoothCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Smooth wheel scrolling'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object StickyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Header stays at the top'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TopButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Scroll the form to the top'
+      OnClick = TopClick
+    end
+    object LastButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 320.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Bring the last field into view'
+      OnClick = LastClick
+    end
+    object PositionCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 366.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Position</b>'
+    end
+    object PositionText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 390.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Form: 0 of 0<br>Tiles: 0, 0 of 0, 0'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object FormBox: TTMSFNCScrollBox
+      Align = Left
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 320.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      StickyControl = FormHeader
+      Appearance.Fill.Kind = gfkSolid
+      Appearance.Stroke.Kind = gskSolid
+      Appearance.Rounding = 8
+      OnScroll = BoxScroll
+      object FormHeader: TTMSFNCHeaderControl
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Sections = <
+          item
+            Text = 'Setting'
+            Width = 200
+          end
+          item
+            Text = 'Value'
+            Width = 100
+          end>
+        SortMode = hsmNone
+        StretchLastSection = True
+      end
+      object FormStack: TTMSFNCStackPanel
+        Position.X = 1.000000000000000000
+        Position.Y = 33.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 1098.000000000000000000
+        Size.PlatformDefault = False
+        Gap = 6
+        SizeToContent = True
+        object Field1Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Automatic updates</b>'
+        end
+        object Field1Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 38.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 1'
+        end
+        object Field2Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Download over metered connections</b>'
+        end
+        object Field2Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 106.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 2'
+        end
+        object Field3Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 148.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Restart notifications</b>'
+        end
+        object Field3Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 174.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 3'
+        end
+        object Field4Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 216.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Delivery optimisation</b>'
+        end
+        object Field4Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 242.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 4'
+        end
+        object Field5Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 284.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Active hours</b>'
+        end
+        object Field5Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 310.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 5'
+        end
+        object Field6Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 352.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Optional updates</b>'
+        end
+        object Field6Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 378.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 6'
+        end
+        object Field7Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 420.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Pause updates</b>'
+        end
+        object Field7Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 446.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 7'
+        end
+        object Field8Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 488.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Insider programme</b>'
+        end
+        object Field8Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 514.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 8'
+        end
+        object Field9Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 556.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Notifications</b>'
+        end
+        object Field9Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 582.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 9'
+        end
+        object Field10Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 624.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Focus assist</b>'
+        end
+        object Field10Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 650.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 10'
+        end
+        object Field11Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 692.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Clipboard history</b>'
+        end
+        object Field11Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 718.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 11'
+        end
+        object Field12Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 760.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Nearby sharing</b>'
+        end
+        object Field12Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 786.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 12'
+        end
+        object Field13Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 828.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Storage sense</b>'
+        end
+        object Field13Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 854.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 13'
+        end
+        object Field14Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 896.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Battery saver</b>'
+        end
+        object Field14Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 922.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 14'
+        end
+        object Field15Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 964.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Night light</b>'
+        end
+        object Field15Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 990.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 15'
+        end
+        object Field16Caption: TTMSFNCHTMLText
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 1032.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Default browser</b>'
+        end
+        object Field16Edit: TTMSFNCEdit
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 1058.000000000000000000
+          Size.Width = 276.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Value 16'
+        end
+      end
+    end
+    object TilesBox: TTMSFNCScrollBox
+      Align = Client
+      Position.X = 336.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 468.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      Appearance.Fill.Kind = gfkSolid
+      Appearance.Stroke.Kind = gskSolid
+      Appearance.Rounding = 8
+      OnScroll = BoxScroll
+      object TilesFlow: TTMSFNCFlowPanel
+        Position.X = 12.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 900.000000000000000000
+        Size.Height = 840.000000000000000000
+        Size.PlatformDefault = False
+        SizeToContent = True
+        HorizontalGap = 12
+        VerticalGap = 12
+        object Tile1Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 1'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile2Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 2'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile3Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 3'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile4Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 4'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile5Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 142.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 5'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile6Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 142.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 6'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile7Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 142.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 7'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile8Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 142.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 8'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile9Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 284.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 9'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile10Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 284.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 10'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile11Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 284.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 11'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile12Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 284.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 12'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile13Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 426.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 13'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile14Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 426.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 14'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile15Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 426.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 15'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile16Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 426.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 16'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile17Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 568.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 17'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile18Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 568.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 18'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile19Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 568.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 19'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile20Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 568.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 20'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile21Card: TTMSFNCCardPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 710.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 21'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile22Card: TTMSFNCCardPanel
+          Position.X = 222.000000000000000000
+          Position.Y = 710.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 22'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile23Card: TTMSFNCCardPanel
+          Position.X = 444.000000000000000000
+          Position.Y = 710.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 23'
+          Header.Description = 'Scrolls in both directions'
+        end
+        object Tile24Card: TTMSFNCCardPanel
+          Position.X = 666.000000000000000000
+          Position.Y = 710.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          Header.Text = 'Tile 24'
+          Header.Description = 'Scrolls in both directions'
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,313 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Import'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Editing and import'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Import'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Bring a CSV, JSON, XML or text file into the grid through the import dialog with its preview'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 280.000000000000000000
+    object FormatCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Format</b>'
+    end
+    object Format0Radio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Format'
+      Text = 'Detect from the file'
+      WordWrapping = True
+      Tag = 0
+    end
+    object Format1Radio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Format'
+      Text = 'CSV'
+      WordWrapping = True
+      Tag = 1
+    end
+    object Format2Radio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Format'
+      Text = 'JSON'
+      WordWrapping = True
+      Tag = 2
+    end
+    object Format3Radio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Format'
+      Text = 'XML'
+      WordWrapping = True
+      Tag = 3
+    end
+    object Format4Radio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Format'
+      Text = 'Tab separated text'
+      WordWrapping = True
+      Tag = 4
+    end
+    object OptionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Options</b>'
+    end
+    object ReplaceCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Replace the data in the grid'
+      WordWrapping = True
+    end
+    object HeaderCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'First row holds the column names'
+      WordWrapping = True
+    end
+    object TypesCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Change column types in the dialog'
+      WordWrapping = True
+    end
+    object ImportCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Import</b>'
+    end
+    object ChooseButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Choose a file...'
+      OnClick = ImportClick
+    end
+    object Sample0Button: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 374.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sample products.csv'
+      Tag = 0
+      OnClick = ImportSampleClick
+    end
+    object Sample1Button: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 412.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sample customers.json'
+      Tag = 1
+      OnClick = ImportSampleClick
+    end
+    object Sample2Button: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 450.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sample employees.xml'
+      Tag = 2
+      OnClick = ImportSampleClick
+    end
+    object Sample3Button: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 488.000000000000000000
+      Size.Width = 252.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sample sales.txt'
+      Tag = 3
+      OnClick = ImportSampleClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object ResultBar: TTMSFNCPanel
+      Align = Bottom
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 572.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ResetButton: TTMSFNCButton
+        Align = Left
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 6.000000000000000000
+        Size.Width = 190.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Back to the sample grid'
+        OnClick = ResetClick
+      end
+      object ResultText: TTMSFNCHTMLText
+        Align = Client
+        Position.X = 202.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 582.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        VerticalTextAlign = gtaCenter
+        Text = ''
+      end
+    end
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 564.000000000000000000
+      Size.PlatformDefault = False
+    end
+  end
+  object ImportDialog: TTMSFNCDataGridImportDialog
+    Left = 24
+    Top = 24
+    DataGrid = Grid
+    Title = 'Import into the grid'
+  end
+end

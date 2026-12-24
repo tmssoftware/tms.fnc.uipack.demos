@@ -1,0 +1,199 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - DataGrid FireDAC SQLite'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Databases'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'DataGrid and FireDAC'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Browse and edit a SQLite table through FireDAC and the database adapter'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DataCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Data</b>'
+    end
+    object ActiveCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Customers table open'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AdapterCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sort and filter</b>'
+    end
+    object SortCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Sort: automatic'
+        'Sort in the dataset'
+        'Sort in the grid')
+      ItemIndex = 0
+      OnChange = SettingChange
+    end
+    object FilterCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 138.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Filter: automatic'
+        'Filter in the dataset'
+        'Filter in the grid')
+      ItemIndex = 0
+      OnChange = SettingChange
+    end
+    object CaseCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 168.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Filter ignores case'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object EditNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 200.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 76.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Edit a company name or phone number: an empty name or letters in a phone number are refused, and the record stays in edit mode.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Navigator: TTMSFNCDataNavigator
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      DataSource = CustomersSource
+    end
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 536.000000000000000000
+      Size.PlatformDefault = False
+      Adapter = Adapter
+      Options.Column.Stretching.Enabled = True
+      Options.Filtering.Enabled = True
+      Options.Selection.Mode = gsmSingleRow
+      ScrollMode = gsmCellScrolling
+    end
+  end
+  object Adapter: TTMSFNCDataGridDatabaseAdapter
+    Position.X = 344.000000000000000000
+    Position.Y = 648.000000000000000000
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    DataSource = CustomersSource
+    KeyFields = 'CustomerID'
+    Columns = <>
+    OnValidateCell = AdapterValidateCell
+    OnDataPostError = AdapterDataPostError
+  end
+  object CustomersSource: TDataSource
+    DataSet = Customers
+    Left = 424
+    Top = 648
+  end
+  object Connection: TFDConnection
+    Params.Strings = (
+      'Database=fddemo.sdb'
+      'DriverID=SQLite')
+    LoginPrompt = False
+    Left = 464
+    Top = 648
+  end
+  object Customers: TFDTable
+    Connection = Connection
+    TableName = 'Customers'
+    Left = 504
+    Top = 648
+  end
+end

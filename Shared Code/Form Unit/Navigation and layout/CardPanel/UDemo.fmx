@@ -1,0 +1,357 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - CardPanel'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'CardPanel'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Cards with a header, a body and a footer, an accent bar, elevation and clickable cards'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object AccentCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Accent</b>'
+    end
+    object NoAccentRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Accent'
+      Text = 'No accent bar'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LeftAccentRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Accent'
+      Text = 'Accent bar on the left'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TopAccentRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Accent'
+      Text = 'Accent bar at the top'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ElevationCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Elevation</b>'
+    end
+    object FlatRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Elevation'
+      Text = 'Flat with a border'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object RaisedRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Elevation'
+      Text = 'Raised, higher on hover'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PartsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 228.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Parts</b>'
+    end
+    object DividerCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Divider under the header'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FooterCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Footer'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClickableCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 308.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Clickable (hand cursor, hover)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object CardsRow: TTMSFNCStackPanel
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 250.000000000000000000
+      Size.PlatformDefault = False
+      Orientation = spnoHorizontal
+      Gap = 16
+      Alignment = lpaStart
+      object StorageCard: TTMSFNCCardPanel
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 250.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Elevation = 0
+        Appearance.HoverElevation = 0
+        Header.Text = 'Storage'
+        Header.Description = 'Last synced 5 minutes ago'
+        Header.ShowDivider = True
+        Footer.Visible = True
+        Footer.Text = '12.4 GB of 15 GB used'
+        AllowClick = True
+        OnPartClick = CardPartClick
+        object StorageStack: TTMSFNCStackPanel
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 218.000000000000000000
+          Size.Height = 106.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 2
+          object PhotosCheck: TTMSFNCCheckBox
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 218.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Checked = True
+            Text = 'Photos'
+            WordWrapping = True
+          end
+          object DocumentsCheck: TTMSFNCCheckBox
+            Position.X = 0.000000000000000000
+            Position.Y = 30.000000000000000000
+            Size.Width = 218.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Checked = True
+            Text = 'Documents'
+            WordWrapping = True
+          end
+          object MusicCheck: TTMSFNCCheckBox
+            Position.X = 0.000000000000000000
+            Position.Y = 60.000000000000000000
+            Size.Width = 218.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Music'
+            WordWrapping = True
+          end
+        end
+      end
+      object BuildCard: TTMSFNCCardPanel
+        Position.X = 266.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 250.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Elevation = 0
+        Appearance.HoverElevation = 0
+        Header.Text = 'Build 1284'
+        Header.Description = 'main branch'
+        Header.ShowDivider = True
+        Footer.Visible = True
+        Footer.Text = 'Started 10:42'
+        AllowClick = True
+        OnPartClick = CardPartClick
+        object BuildStack: TTMSFNCStackPanel
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 218.000000000000000000
+          Size.Height = 106.000000000000000000
+          Size.PlatformDefault = False
+          object BuildText: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 218.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '312 of 340 tests passed, 2 skipped'
+          end
+          object BuildProgress: TTMSFNCProgressBar
+            Position.X = 0.000000000000000000
+            Position.Y = 48.000000000000000000
+            Size.Width = 218.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            Value = 92
+          end
+        end
+      end
+      object ReportCard: TTMSFNCCardPanel
+        Position.X = 532.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 250.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Elevation = 0
+        Appearance.HoverElevation = 0
+        Header.Text = 'Quarterly report'
+        Header.Description = 'PDF, 2.4 MB'
+        Header.ShowDivider = True
+        Footer.Visible = True
+        Footer.Text = 'Click to open'
+        Footer.TextAlign = gtaTrailing
+        AllowClick = True
+        OnPartClick = CardPartClick
+        object ReportText: TTMSFNCHTMLText
+          Align = Client
+          Position.X = 16.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 218.000000000000000000
+          Size.Height = 106.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaLeading
+          WordWrapping = True
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Revenue, costs and headcount per region with the comparison to last year.'
+        end
+      end
+    end
+    object CardsNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 4.000000000000000000
+      Position.X = 4.000000000000000000
+      Position.Y = 266.000000000000000000
+      Size.Width = 796.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The cards keep their size; the row is a stack panel with a gap of 16. The header description and the footer use the secondary text colour of the theme.'
+    end
+  end
+end

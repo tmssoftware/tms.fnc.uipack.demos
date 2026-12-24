@@ -1,0 +1,3559 @@
+object ShowcaseForm: TShowcaseForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC UI Pack - FNC Showcase'
+  ClientHeight = 820
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  DesignerMasterStyle = 0
+  object TitleBar: TTMSFNCPanel
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Header.Visible = False
+    Fill.Kind = gfkNone
+    Stroke.Kind = gskNone
+    object TitleActions: TTMSFNCPanel
+      Align = Right
+      Position.X = 920.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ThemesButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 234.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 110.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Themes'
+        OnClick = ThemesButtonClick
+      end
+      object TitleModeSelector: TTMSFNCThemeSelector
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 6.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Kind = tskModes
+        ThemeManager = ThemeManager
+      end
+    end
+    object AppTitle: TTMSFNCHTMLText
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      TabStop = False
+      Font.Size = 16.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>FNC Showcase</b>'
+    end
+    object AskEdit: TTMSFNCEdit
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 244.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 652.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      ShowClearButton = True
+      TextPrompt = 'Ask, search or jump to a stop   (Ctrl+K)'
+      OnKeyDown = AskEditKeyDown
+    end
+  end
+  object StatusBar: TTMSFNCStatusBar
+    Align = Bottom
+    Position.X = 0.000000000000000000
+    Position.Y = 792.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    TabStop = False
+    Panels = <
+      item
+        Text = 'Theme: '
+        Style = spsThemeName
+        Width = 240
+      end
+      item
+        Text = '200 orders, 20 customers, 16 cards'
+        Style = spsText
+        Width = 300
+      end
+      item
+        Style = spsText
+        Width = 500
+        Stretch = True
+      end>
+  end
+  object Navigation: TTMSFNCSplitView
+    Align = Left
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 220.000000000000000000
+    Size.Height = 736.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Items = <
+      item
+        Text = 'Tour'
+        IconName = 'Navigation'
+        DataInteger = 0
+      end
+      item
+        Text = 'Stops'
+        Kind = svikHeader
+      end
+      item
+        Text = 'Themes and glass'
+        IconName = 'PaintBucket'
+        DataInteger = 1
+      end
+      item
+        Text = 'Master-detail'
+        IconName = 'SplitHorizontal'
+        DataInteger = 2
+      end
+      item
+        Text = 'Kanban'
+        IconName = 'SquareMultiple'
+        DataInteger = 3
+      end
+      item
+        Text = 'Ask the grid'
+        IconName = 'Sparkle'
+        DataInteger = 4
+      end
+      item
+        Text = 'Ask AI in the IDE'
+        IconName = 'Wand'
+        DataInteger = 5
+      end
+      item
+        Text = '100,000 rows'
+        IconName = 'TextBulletList'
+        DataInteger = 6
+      end
+      item
+        Text = 'Settings'
+        IconName = 'Settings'
+        DataInteger = 7
+        InFooter = True
+      end>
+    ItemIndex = 0
+    OpenedWidth = 220.000000000000000000
+    OnItemIndexChanged = NavigationItemIndexChanged
+  end
+  object Content: TTMSFNCPanel
+    Align = Client
+    Position.X = 220.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1060.000000000000000000
+    Size.Height = 736.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    Header.Visible = False
+    Fill.Kind = gfkNone
+    Stroke.Kind = gskNone
+    object TourPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object TourHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object TourActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 882.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 130.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object NextStopButton: TTMSFNCButton
+            Align = Right
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 10.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Default = True
+            Text = 'Next stop'
+            OnClick = NextStopButtonClick
+          end
+        end
+        object TourTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 882.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object TourTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 882.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Take the tour</b>'
+          end
+          object TourSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 882.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Six stops, about ten minutes. Every stop is a real form you can open in the IDE. Press Ctrl+K anywhere to ask or to jump to a stop.'
+          end
+        end
+      end
+      object TourStepper: TTMSFNCStepper
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Steps = <
+          item
+            Text = 'Themes and glass'
+          end
+          item
+            Text = 'Master-detail'
+          end
+          item
+            Text = 'Kanban'
+          end
+          item
+            Text = 'Ask the grid'
+          end
+          item
+            Text = 'Ask AI in the IDE'
+          end
+          item
+            Text = '100,000 rows'
+          end>
+        ClickMode = stcmAll
+        OnStepClick = TourStepperStepClick
+      end
+      object TourRow1: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 176.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        ChildLayout = pclEqualColumns
+        object ThemesTile: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 330.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Themes and glass'
+          Header.Description = 'Stop 1'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 1'
+          AllowClick = True
+          Tag = 1
+          OnClick = TileClick
+          object ThemesTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 322.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Switch between the Glass, Fluent, Microsoft 365 and Material 3 themes while the app runs.'
+          end
+        end
+        object MasterDetailTile: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 346.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 330.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Text = 'Master-detail in the grid'
+          Header.Description = 'Stop 2'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 2'
+          AllowClick = True
+          Tag = 2
+          OnClick = TileClick
+          object MasterDetailTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 322.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Open a customer into its orders in place; the order you pick shows as a card.'
+          end
+        end
+        object KanbanTile: TTMSFNCCardPanel
+          Align = Client
+          Position.X = 692.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Header.Text = 'Kanban with limits'
+          Header.Description = 'Stop 3'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 3'
+          AllowClick = True
+          Tag = 3
+          OnClick = TileClick
+          object KanbanTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 312.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Swimlanes and work-in-progress limits the board enforces. Add a thousand cards: it stays fast.'
+          end
+        end
+      end
+      object TourRow2: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 412.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        ChildLayout = pclEqualColumns
+        object AskTile: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 330.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Ask the grid in words'
+          Header.Description = 'Stop 4'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 4'
+          AllowClick = True
+          Tag = 4
+          OnClick = TileClick
+          object AskTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 322.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'A sentence becomes a filter you accept or undo; a question gets an answer from the rows.'
+          end
+        end
+        object IdeTile: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 346.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 330.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Text = 'Ask AI in the IDE'
+          Header.Description = 'Stop 5'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 5'
+          AllowClick = True
+          Tag = 5
+          OnClick = TileClick
+          object IdeTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 322.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Describe the form in the designer and get a plan that says why for every step.'
+          end
+        end
+        object RowsTile: TTMSFNCCardPanel
+          Align = Client
+          Position.X = 692.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Header.Text = '100,000 rows'
+          Header.Description = 'Stop 6'
+          Footer.Visible = True
+          Footer.Text = 'Open stop 6'
+          AllowClick = True
+          Tag = 6
+          OnClick = TileClick
+          object RowsTileText: TTMSFNCHTMLText
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Margins.Right = 4.000000000000000000
+            Margins.Bottom = 4.000000000000000000
+            Position.X = 4.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 312.000000000000000000
+            Size.Height = 212.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Scroll, sort and filter a large data set, and switch the theme while it scrolls.'
+          end
+        end
+      end
+    end
+    object ThemesPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 1
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ThemesHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ThemesActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 872.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object ThemePanelButton: TTMSFNCButton
+            Align = Right
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 10.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Default = True
+            Text = 'Theme panel'
+            OnClick = ThemesButtonClick
+          end
+        end
+        object ThemesTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 872.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object ThemesTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 872.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Themes and glass</b>'
+          end
+          object ThemesSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 872.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Every control here follows the theme. The theme panel switches the Glass and Fluent themes, light and dark, the backdrop and the glass.'
+          end
+        end
+      end
+      object GalleryRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 440.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object OrderCard: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 470.000000000000000000
+          Size.Height = 440.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Order 10425'
+          Header.Description = 'Lumenfold Group, packing'
+          object OrderCardContent: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 470.000000000000000000
+            Size.Height = 440.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object CustomerCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Customer'
+            end
+            object CustomerEdit: TTMSFNCEdit
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 110.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 328.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = 'Lumenfold Group'
+            end
+            object StatusCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 40.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Status'
+            end
+            object StatusCombo: TTMSFNCComboBox
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 110.000000000000000000
+              Position.Y = 40.000000000000000000
+              Size.Width = 328.000000000000000000
+              Size.Height = 30.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Items.Strings = (
+                'Open'
+                'Packing'
+                'Shipped'
+                'Late')
+              ItemIndex = 1
+              Style = csDropDownList
+            end
+            object FulfilmentCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 80.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Fulfilment'
+            end
+            object FulfilmentTrack: TTMSFNCTrackBar
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 110.000000000000000000
+              Position.Y = 80.000000000000000000
+              Size.Width = 264.000000000000000000
+              Size.Height = 30.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              Value = 68.000000000000000000
+              OnValueChange = FulfilmentTrackValueChange
+            end
+            object FulfilmentValue: TTMSFNCHTMLText
+              Anchors = [akTop, akRight]
+              Position.X = 382.000000000000000000
+              Position.Y = 80.000000000000000000
+              Size.Width = 56.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 6
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = '68 %'
+            end
+            object ExpressCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 120.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 7
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Express'
+            end
+            object ExpressSwitch: TTMSFNCSwitch
+              Position.X = 110.000000000000000000
+              Position.Y = 120.000000000000000000
+              Size.Width = 52.000000000000000000
+              Size.Height = 30.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 8
+              State = ssOn
+            end
+            object ExpressText: TTMSFNCHTMLText
+              Position.X = 174.000000000000000000
+              Position.Y = 120.000000000000000000
+              Size.Width = 200.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 9
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Express delivery'
+            end
+            object ConfirmCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 160.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 10
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Confirmation'
+            end
+            object ConfirmCheck: TTMSFNCCheckBox
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 110.000000000000000000
+              Position.Y = 160.000000000000000000
+              Size.Width = 328.000000000000000000
+              Size.Height = 30.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 11
+              Checked = True
+              Text = 'Send to Nina Vogel'
+            end
+            object CarrierCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 200.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 12
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Carrier'
+            end
+            object RoadRadio: TTMSFNCRadioButton
+              Position.X = 110.000000000000000000
+              Position.Y = 200.000000000000000000
+              Size.Width = 80.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 13
+              Checked = True
+              GroupName = 'Carrier'
+              Text = 'Road'
+            end
+            object AirRadio: TTMSFNCRadioButton
+              Position.X = 194.000000000000000000
+              Position.Y = 200.000000000000000000
+              Size.Width = 80.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 14
+              GroupName = 'Carrier'
+              Text = 'Air'
+            end
+            object SeaRadio: TTMSFNCRadioButton
+              Position.X = 278.000000000000000000
+              Position.Y = 200.000000000000000000
+              Size.Width = 80.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 15
+              GroupName = 'Carrier'
+              Text = 'Sea'
+            end
+            object PeriodSegmented: TTMSFNCSegmentedControl
+              Position.X = 110.000000000000000000
+              Position.Y = 244.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 16
+              Items = <
+                item
+                  Text = 'Day'
+                end
+                item
+                  Text = 'Week'
+                  Selected = True
+                end
+                item
+                  Text = 'Month'
+                end>
+            end
+            object PeriodCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 244.000000000000000000
+              Size.Width = 102.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 17
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Period'
+            end
+            object SaveOrderButton: TTMSFNCButton
+              Position.X = 0.000000000000000000
+              Position.Y = 296.000000000000000000
+              Size.Width = 120.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 18
+              Default = True
+              Text = 'Save order'
+            end
+            object CancelOrderButton: TTMSFNCButton
+              Position.X = 128.000000000000000000
+              Position.Y = 296.000000000000000000
+              Size.Width = 100.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 19
+              Text = 'Cancel'
+            end
+            object DiscardOrderButton: TTMSFNCButton
+              Position.X = 236.000000000000000000
+              Position.Y = 296.000000000000000000
+              Size.Width = 130.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 20
+              Text = 'Discard draft'
+            end
+          end
+        end
+        object GalleryCard: TTMSFNCCardPanel
+          Align = Client
+          Position.X = 486.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 526.000000000000000000
+          Size.Height = 440.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Text = 'Status colours, tabs and inputs'
+          Header.Description = 'The colours come from the theme'
+          object GalleryCardContent: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 526.000000000000000000
+            Size.Height = 440.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object BadgesCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 300.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Status colours'
+            end
+            object OpenBadge: TTMSFNCBadge
+              Position.X = 0.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Visible = True
+              Text = 'Open'
+              BadgeKind = tskInfo
+              Shape = bshPill
+            end
+            object PackingBadge: TTMSFNCBadge
+              Position.X = 78.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Visible = True
+              Text = 'Packing'
+              BadgeKind = tskWarning
+              Shape = bshPill
+            end
+            object ShippedBadge: TTMSFNCBadge
+              Position.X = 156.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Visible = True
+              Text = 'Shipped'
+              BadgeKind = tskSuccess
+              Shape = bshPill
+            end
+            object LateBadge: TTMSFNCBadge
+              Position.X = 234.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              Visible = True
+              Text = 'Late'
+              BadgeKind = tskError
+              Shape = bshPill
+            end
+            object PlannedBadge: TTMSFNCBadge
+              Position.X = 312.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              Visible = True
+              Text = 'Planned'
+              BadgeKind = tskNeutral
+              Shape = bshPill
+            end
+            object AIBadge: TTMSFNCBadge
+              Position.X = 390.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 70.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 6
+              Visible = True
+              Text = 'AI'
+              BadgeKind = tskAccent
+              Shape = bshPill
+            end
+            object TabsCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 80.000000000000000000
+              Size.Width = 300.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 7
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Tabs'
+            end
+            object DetailTabs: TTMSFNCTabSet
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 112.000000000000000000
+              Size.Width = 420.000000000000000000
+              Size.Height = 36.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 8
+              Tabs = <
+                item
+                  Text = 'Details'
+                  CloseButton = False
+                end
+                item
+                  Text = 'Lines'
+                  CloseButton = False
+                end
+                item
+                  Text = 'History'
+                  CloseButton = False
+                end>
+            end
+            object InputsCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 164.000000000000000000
+              Size.Width = 300.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 9
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Inputs'
+            end
+            object GallerySearch: TTMSFNCEdit
+              Position.X = 0.000000000000000000
+              Position.Y = 192.000000000000000000
+              Size.Width = 200.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 10
+              ShowClearButton = True
+              TextPrompt = 'Search orders'
+            end
+            object DisabledEdit: TTMSFNCEdit
+              Position.X = 212.000000000000000000
+              Position.Y = 192.000000000000000000
+              Size.Width = 200.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 11
+              Text = 'Disabled'
+              Enabled = False
+            end
+            object ProgressCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 240.000000000000000000
+              Size.Width = 300.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 12
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Progress'
+            end
+            object GalleryProgress: TTMSFNCProgressBar
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 268.000000000000000000
+              Size.Width = 412.000000000000000000
+              Size.Height = 16.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 13
+              Maximum = 100.000000000000000000
+              Minimum = 0.000000000000000000
+              Value = 68.000000000000000000
+              Layout.ShowValue = False
+            end
+          end
+        end
+      end
+    end
+    object MasterDetailPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 2
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object MasterDetailHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object MasterDetailActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 702.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 310.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object CustomerFilter: TTMSFNCSegmentedControl
+            Align = Right
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 10.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Items = <
+              item
+                Text = 'All customers'
+                Selected = True
+              end
+              item
+                Text = 'With late orders'
+              end>
+            OnChange = CustomerFilterChange
+          end
+        end
+        object MasterDetailTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 702.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object MasterDetailTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 702.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Master-detail</b>'
+          end
+          object MasterDetailSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 702.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Customers and their orders in one grid; open a customer and pick an order.'
+          end
+        end
+      end
+      object MasterDetailBody: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 616.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object RecordCard: TTMSFNCCardPanel
+          Align = Right
+          Margins.Left = 16.000000000000000000
+          Position.X = 712.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 300.000000000000000000
+          Size.Height = 616.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Order'
+          Header.Description = 'Select an order'
+          object RecordEmpty: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 284.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Open a customer with the arrow in front of its name and select one of its orders.'
+          end
+          object RecordBody: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 544.000000000000000000
+            Size.PlatformDefault = False
+            Visible = False
+            TabOrder = 1
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object RecordStatus: TTMSFNCBadge
+              Position.X = 8.000000000000000000
+              Position.Y = 8.000000000000000000
+              Size.Width = 80.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Visible = True
+              Text = 'Open'
+              BadgeKind = tskInfo
+              Shape = bshPill
+            end
+            object RecordCustomerCaption: TTMSFNCHTMLText
+              Position.X = 8.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Customer'
+            end
+            object RecordCustomer: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 100.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 168.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object RecordContactCaption: TTMSFNCHTMLText
+              Position.X = 8.000000000000000000
+              Position.Y = 74.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Contact'
+            end
+            object RecordContact: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 100.000000000000000000
+              Position.Y = 74.000000000000000000
+              Size.Width = 168.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object RecordDateCaption: TTMSFNCHTMLText
+              Position.X = 8.000000000000000000
+              Position.Y = 104.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Date'
+            end
+            object RecordDate: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 100.000000000000000000
+              Position.Y = 104.000000000000000000
+              Size.Width = 168.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 6
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object RecordAmountCaption: TTMSFNCHTMLText
+              Position.X = 8.000000000000000000
+              Position.Y = 134.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 7
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Amount'
+            end
+            object RecordAmount: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 100.000000000000000000
+              Position.Y = 134.000000000000000000
+              Size.Width = 168.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 8
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object RecordFulfilmentCaption: TTMSFNCHTMLText
+              Position.X = 8.000000000000000000
+              Position.Y = 164.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 9
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Fulfilment'
+            end
+            object RecordFulfilment: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 100.000000000000000000
+              Position.Y = 164.000000000000000000
+              Size.Width = 168.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 10
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object RecordProgress: TTMSFNCProgressBar
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 8.000000000000000000
+              Position.Y = 198.000000000000000000
+              Size.Width = 260.000000000000000000
+              Size.Height = 8.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 11
+              Maximum = 100.000000000000000000
+              Minimum = 0.000000000000000000
+              Value = 0.000000000000000000
+              Layout.ShowValue = False
+            end
+            object RecordExpress: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 8.000000000000000000
+              Position.Y = 214.000000000000000000
+              Size.Width = 260.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 12
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object ShipButton: TTMSFNCButton
+              Position.X = 8.000000000000000000
+              Position.Y = 254.000000000000000000
+              Size.Width = 150.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 13
+              Default = True
+              Text = 'Mark as shipped'
+              OnClick = ShipButtonClick
+            end
+          end
+        end
+        object CustomersGrid: TTMSFNCDataGrid
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 696.000000000000000000
+          Size.Height = 616.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          DataSource = ShowcaseData.CustomersSource
+          DataOptions.AllowDelete = False
+          DataOptions.AllowInsert = False
+          DataOptions.NewRowLine = False
+          Options.Selection.Mode = gsmSingleRow
+          Options.Sorting.Enabled = True
+          MasterDetail.Enabled = True
+          MasterDetail.Summary = '%count:order|orders% '#183' %sum:Amount%'
+          MasterDetail.DetailHeight = 240
+          MasterDetail.AllowEdit = False
+          OnDetailCreated = CustomersGridDetailCreated
+        end
+      end
+    end
+    object KanbanPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 3
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object KanbanHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object KanbanActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 612.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 400.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object KanbanInfo: TTMSFNCHTMLText
+            Align = Client
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 400.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = ''
+            HorizontalTextAlign = gtaTrailing
+          end
+        end
+        object KanbanTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 612.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object KanbanTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 612.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Sprint board</b>'
+          end
+          object KanbanSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 612.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Checkout and payments. Drag a card onto a full column: the board enforces its limits.'
+          end
+        end
+      end
+      object KanbanBar: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 92.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object CardFilter: TTMSFNCEdit
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 220.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          ShowClearButton = True
+          OnChange = CardFilterChange
+          TextPrompt = 'Filter cards'
+        end
+        object LanesCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Left = 16.000000000000000000
+          Position.X = 236.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Checked = True
+          Text = 'Swimlanes'
+          OnChange = LanesCheckChange
+        end
+        object LimitCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 354.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 190.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Checked = True
+          Text = 'Limit work in progress'
+          OnChange = LimitCheckChange
+        end
+        object ArchiveCheck: TTMSFNCCheckBox
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 552.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 230.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Add 1,000 archived cards'
+          OnChange = ArchiveCheckChange
+        end
+        object NewCardButton: TTMSFNCButton
+          Align = Right
+          Position.X = 902.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'New card'
+          OnClick = NewCardButtonClick
+        end
+      end
+      object KanbanBody: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 572.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object CardDetails: TTMSFNCCardPanel
+          Align = Right
+          Margins.Left = 16.000000000000000000
+          Position.X = 708.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 304.000000000000000000
+          Size.Height = 572.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Card'
+          Header.Description = 'Select a card to edit it'
+          object CardEmpty: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 288.000000000000000000
+            Size.Height = 80.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Select a card on the board to see and change its details here.'
+          end
+          object CardFields: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 88.000000000000000000
+            Size.Width = 304.000000000000000000
+            Size.Height = 484.000000000000000000
+            Size.PlatformDefault = False
+            Visible = False
+            TabOrder = 1
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object CardTitleCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 8.000000000000000000
+              Size.Width = 212.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Title'
+            end
+            object CardTitleEdit: TTMSFNCEdit
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 32.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = ''
+              OnChange = CardFieldChange
+            end
+            object CardOwnerCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 72.000000000000000000
+              Size.Width = 212.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Owner'
+            end
+            object CardOwnerCombo: TTMSFNCComboBox
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 96.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Style = csDropDownList
+              OnItemSelected = CardOwnerComboItemSelected
+            end
+            object CardPriorityCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 136.000000000000000000
+              Size.Width = 212.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Priority'
+            end
+            object CardPriority: TTMSFNCSegmentedControl
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 160.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              Items = <
+                item
+                  Text = 'Low'
+                end
+                item
+                  Text = 'Normal'
+                end
+                item
+                  Text = 'High'
+                end
+                item
+                  Text = 'Blocker'
+                end>
+              OnChange = CardFieldChange
+            end
+            object CardPointsCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 200.000000000000000000
+              Size.Width = 212.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 6
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Story points and due date'
+            end
+            object CardPoints: TTMSFNCNumberBox
+              Position.X = 0.000000000000000000
+              Position.Y = 224.000000000000000000
+              Size.Width = 104.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 7
+              Decimals = 0
+              MaxValue = 21.000000000000000000
+              OnChange = CardFieldChange
+            end
+            object CardDue: TTMSFNCDatePicker
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 112.000000000000000000
+              Position.Y = 224.000000000000000000
+              Size.Width = 192.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 8
+              OnDateSelected = CardDueDateSelected
+            end
+            object CardNotesCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 264.000000000000000000
+              Size.Width = 212.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 9
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Notes'
+            end
+            object CardNotes: TTMSFNCHTMLText
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 288.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 64.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 10
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object MoveCardButton: TTMSFNCButton
+              Anchors = [akLeft, akTop, akRight]
+              Position.X = 0.000000000000000000
+              Position.Y = 360.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 11
+              Text = 'Move to next column'
+              OnClick = MoveCardButtonClick
+            end
+          end
+        end
+        object Board: TTMSFNCKanbanBoard
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 692.000000000000000000
+          Size.Height = 572.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Columns = <
+            item
+              HeaderText = 'Backlog'
+              FooterVisible = True
+              Width = 165.000000000000000000
+            end
+            item
+              HeaderText = 'To do'
+              FooterVisible = True
+              Width = 165.000000000000000000
+              WIPLimit = 6
+            end
+            item
+              HeaderText = 'In progress'
+              FooterVisible = True
+              Width = 165.000000000000000000
+              WIPLimit = 3
+            end
+            item
+              HeaderText = 'Review'
+              FooterVisible = True
+              Width = 165.000000000000000000
+              WIPLimit = 2
+            end
+            item
+              HeaderText = 'Done'
+              FooterVisible = True
+              Width = 165.000000000000000000
+              Expandable = True
+              Expanded = False
+            end>
+          Lanes = <
+            item
+              Text = 'Expedite'
+            end
+            item
+              Text = 'Planned'
+            end>
+          ColumnsAppearance.Stretch = True
+          Interaction.DragDropMode = kbdmMove
+          Interaction.EnforceWIPLimit = True
+          Interaction.MouseEditMode = kbemDoubleClick
+          OnSelectItem = BoardSelectItem
+          OnBeforeDropItem = BoardBeforeDropItem
+          OnAfterDropItem = BoardAfterDropItem
+        end
+      end
+    end
+    object AskPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 4
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object AskHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object AskActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 592.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 420.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object ViewChips: TTMSFNCSegmentedControl
+            Align = Right
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 10.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 340.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            AutoSize = True
+            Items = <
+              item
+                Text = 'All orders'
+                Selected = True
+              end
+              item
+                Text = 'Late'
+              end
+              item
+                Text = 'Late by customer'
+              end>
+            Style = scsChips
+            OnChange = ViewChipsChange
+          end
+        end
+        object AskTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 592.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object AskTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 662.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Ask the grid</b>'
+          end
+          object AskSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 662.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'A sentence becomes a filter you accept or undo; a question gets an answer.'
+          end
+        end
+      end
+      object SuggestionBar: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 92.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object SuggestionCaption: TTMSFNCHTMLText
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 40.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TabStop = False
+          TextRole = gtrSecondary
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Try'
+        end
+        object SuggestFilterButton: TTMSFNCButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 40.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 330.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Late orders over 2,000 in Europe, biggest first'
+          OnClick = SuggestionClick
+        end
+        object SuggestQuestionButton: TTMSFNCButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 378.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 300.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Which customer has the most late orders?'
+          OnClick = SuggestionClick
+        end
+        object SuggestGroupButton: TTMSFNCButton
+          Align = Left
+          Position.X = 686.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 210.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Group by status with totals'
+          OnClick = SuggestionClick
+        end
+      end
+      object AskBody: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 576.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object AnswerCard: TTMSFNCCardPanel
+          Align = Right
+          Margins.Left = 16.000000000000000000
+          Position.X = 692.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 576.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Answer'
+          Header.Description = 'What the companion did'
+          object AnswerButtons: TTMSFNCPanel
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 304.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object UndoRequestButton: TTMSFNCButton
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Text = 'Undo'
+              OnClick = UndoRequestButtonClick
+            end
+            object SaveViewButton: TTMSFNCButton
+              Align = Left
+              Margins.Left = 8.000000000000000000
+              Position.X = 98.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 130.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = 'Save the view'
+              OnClick = SaveViewButtonClick
+            end
+          end
+          object AnswerText: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 48.000000000000000000
+            Size.Width = 304.000000000000000000
+            Size.Height = 180.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Pick an example next to Try, or ask in your own words: press Ctrl+K on the grid or use the sparkle button at its top right.'
+          end
+          object ProposalButtons: TTMSFNCPanel
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 236.000000000000000000
+            Size.Width = 304.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Visible = False
+            TabOrder = 2
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object AcceptButton: TTMSFNCButton
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 100.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Default = True
+              Text = 'Accept'
+              OnClick = AcceptButtonClick
+            end
+            object SkipButton: TTMSFNCButton
+              Align = Left
+              Margins.Left = 8.000000000000000000
+              Position.X = 108.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 90.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = 'Skip'
+              OnClick = SkipButtonClick
+            end
+          end
+          object ModelBar: TTMSFNCPanel
+            Align = Bottom
+            Margins.Left = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Margins.Bottom = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 448.000000000000000000
+            Size.Width = 304.000000000000000000
+            Size.Height = 120.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object ModelText: TTMSFNCHTMLText
+              Align = Client
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 88.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object ModelButtons: TTMSFNCPanel
+              Align = Bottom
+              Position.X = 0.000000000000000000
+              Position.Y = 88.000000000000000000
+              Size.Width = 304.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Header.Visible = False
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              object AISettingsButton: TTMSFNCButton
+                Align = Left
+                Position.X = 0.000000000000000000
+                Position.Y = 0.000000000000000000
+                Size.Width = 130.000000000000000000
+                Size.Height = 32.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                Text = 'AI settings...'
+                OnClick = AISettingsButtonClick
+              end
+            end
+          end
+        end
+        object OrdersGrid: TTMSFNCDataGrid
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 676.000000000000000000
+          Size.Height = 576.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          DataSource = ShowcaseData.OrderListSource
+          DataOptions.AllowDelete = False
+          DataOptions.AllowInsert = False
+          DataOptions.NewRowLine = False
+          DataOptions.LoadMode = gdslmAllRecords
+          Options.Selection.Mode = gsmSingleRow
+          Options.Sorting.Enabled = True
+          Options.Filtering.Enabled = True
+        end
+      end
+    end
+    object IdePage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 5
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object IdeHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object IdeTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 1012.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object IdeTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 1012.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Ask AI in the IDE</b>'
+          end
+          object IdeSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 1012.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Describe the form in the designer: FNC answers with a plan, a reason for each step, and changes nothing until you accept it.'
+          end
+        end
+      end
+      object IdeBody: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 616.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object IdeStepsCard: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 380.000000000000000000
+          Size.Height = 616.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'In the IDE'
+          Header.Description = 'Four steps, no code'
+          object IdeStep1: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 364.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>1</b>&nbsp;&nbsp;Select an FNC control in the form designer, for example DataGrid1.'
+          end
+          object IdeStep2: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 80.000000000000000000
+            Size.Width = 364.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>2</b>&nbsp;&nbsp;Right-click it and choose <b>Ask AI...</b>'
+          end
+          object IdeStep3: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 152.000000000000000000
+            Size.Width = 364.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>3</b>&nbsp;&nbsp;Describe what the form should do in a sentence, as on the right.'
+          end
+          object IdeStep4: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 224.000000000000000000
+            Size.Width = 364.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>4</b>&nbsp;&nbsp;Read the plan: every step says why. <b>Hold to preview</b> shows it on the form; <b>Accept</b> applies it.'
+          end
+          object IdeNote: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 304.000000000000000000
+            Size.Width = 364.000000000000000000
+            Size.Height = 84.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 4
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Ask AI uses the model you choose in AI settings: a cloud service with your own key or a model on your own computer. This page shows a plan it made; nothing here calls a model.'
+          end
+        end
+        object IdePlanCard: TTMSFNCCardPanel
+          Align = Client
+          Position.X = 396.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 616.000000000000000000
+          Size.Height = 616.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Text = 'Ask AI'
+          Header.Description = 'Selection: DataGrid1'
+          object IdePrompt: TTMSFNCHTMLText
+            Align = Top
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 600.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<i>Show the customers with their orders below, a total per customer, and let users ask the grid in words.</i>'
+          end
+          object IdePlanFooter: TTMSFNCHTMLText
+            Align = Bottom
+            Margins.Left = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Margins.Bottom = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 568.000000000000000000
+            Size.Width = 600.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Nothing on the form changes until you accept a step; the plan stays open while you try it.'
+          end
+          object IdePlan: TTMSFNCAIPlanView
+            Align = Client
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 8.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Margins.Bottom = 8.000000000000000000
+            Position.X = 8.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 600.000000000000000000
+            Size.Height = 496.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Actions = []
+            ReadOnly = True
+          end
+        end
+      end
+    end
+    object RowsPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 6
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object RowsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object RowsActions: TTMSFNCPanel
+          Align = Right
+          Position.X = 632.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 380.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object RefillButton: TTMSFNCButton
+            Align = Right
+            Margins.Left = 8.000000000000000000
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 270.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Fill again'
+            OnClick = RefillButtonClick
+          end
+          object RowsInfo: TTMSFNCHTMLText
+            Align = Client
+            Margins.Top = 16.000000000000000000
+            Margins.Right = 8.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 254.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = ''
+            HorizontalTextAlign = gtaTrailing
+          end
+        end
+        object RowsTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 632.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object RowsTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 632.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>100,000 rows</b>'
+          end
+          object RowsSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 632.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Scroll, sort and filter a large data set, and switch the theme while it scrolls.'
+          end
+        end
+      end
+      object BigGrid: TTMSFNCDataGrid
+        Align = Client
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 616.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Columns = <
+          item
+            Header = 'Order'
+            Width = 90.000000000000000000
+          end
+          item
+            Header = 'Customer'
+            Width = 240.000000000000000000
+          end
+          item
+            Header = 'Region'
+            Width = 120.000000000000000000
+          end
+          item
+            Header = 'Date'
+            Width = 120.000000000000000000
+            Formatting.Type = gdftDate
+            Formatting.Format = 'd mmm yyyy'
+            Settings = [gcsFormatting]
+          end
+          item
+            Header = 'Amount'
+            Width = 120.000000000000000000
+            Formatting.Type = gdftFloat
+            Formatting.Format = '#,##0.00'
+            Settings = [gcsFormatting]
+          end
+          item
+            Header = 'Status'
+            Width = 100.000000000000000000
+          end
+          item
+            Header = 'Fulfilment'
+            Width = 100.000000000000000000
+            Formatting.Type = gdftNumber
+            Formatting.Format = '%.0f %%'
+            Settings = [gcsFormatting]
+          end>
+        FixedColumnCount = 0
+        Options.Column.Stretching.Enabled = True
+        Options.Selection.Mode = gsmSingleRow
+        Options.Sorting.Enabled = True
+        Options.Filtering.Enabled = True
+      end
+    end
+    object SettingsPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1060.000000000000000000
+      Size.Height = 736.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      TabOrder = 7
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object SettingsHeader: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object SettingsTexts: TTMSFNCPanel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 1012.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          object SettingsTitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 1012.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TabStop = False
+            Font.Size = 20.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Settings</b>'
+          end
+          object SettingsSubtitle: TTMSFNCHTMLText
+            Align = Top
+            Position.X = 0.000000000000000000
+            Position.Y = 32.000000000000000000
+            Size.Width = 1012.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            TextRole = gtrSecondary
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'For this run of the app: nothing is written to disk.'
+          end
+        end
+      end
+      object SettingsBody: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 1012.000000000000000000
+        Size.Height = 420.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        ChildLayout = pclEqualColumns
+        object AppearanceCard: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 420.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Header.Text = 'Appearance'
+          Header.Description = 'Theme, mode, accent and glass'
+          object AppearanceCardContent: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 420.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object OpenThemePanelButton: TTMSFNCButton
+              Position.X = 0.000000000000000000
+              Position.Y = 4.000000000000000000
+              Size.Width = 150.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Default = True
+              Text = 'Theme panel...'
+              OnClick = ThemesButtonClick
+            end
+            object DensityCaption: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 52.000000000000000000
+              Size.Width = 270.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Density'
+            end
+            object DensitySegmented: TTMSFNCSegmentedControl
+              Position.X = 0.000000000000000000
+              Position.Y = 76.000000000000000000
+              Size.Width = 270.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Items = <
+                item
+                  Text = 'Compact'
+                end
+                item
+                  Text = 'Standard'
+                  Selected = True
+                end
+                item
+                  Text = 'Roomy'
+                end>
+              OnChange = DensitySegmentedChange
+            end
+          end
+        end
+        object MotionCard: TTMSFNCCardPanel
+          Align = Left
+          Margins.Right = 16.000000000000000000
+          Position.X = 336.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 420.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header.Text = 'Window and motion'
+          Header.Description = 'System preferences, for this app'
+          object MotionCardContent: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 420.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object ReduceTransparencySwitch: TTMSFNCSwitch
+              Position.X = 0.000000000000000000
+              Position.Y = 4.000000000000000000
+              Size.Width = 52.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              OnChange = PreferenceSwitchChange
+            end
+            object ReduceTransparencyText: TTMSFNCHTMLText
+              Position.X = 60.000000000000000000
+              Position.Y = 4.000000000000000000
+              Size.Width = 210.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Reduce transparency'
+            end
+            object ReduceMotionSwitch: TTMSFNCSwitch
+              Position.X = 0.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 52.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              OnChange = PreferenceSwitchChange
+            end
+            object ReduceMotionText: TTMSFNCHTMLText
+              Position.X = 60.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 210.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Reduce motion'
+            end
+            object MotionNote: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 88.000000000000000000
+              Size.Width = 270.000000000000000000
+              Size.Height = 64.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Windows can turn both on for every app: glass becomes solid and motion instant.'
+            end
+          end
+        end
+        object CompanionCard: TTMSFNCCardPanel
+          Align = Client
+          Position.X = 672.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 340.000000000000000000
+          Size.Height = 420.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Header.Text = 'AI companion'
+          Header.Description = 'Ask the grid in words'
+          object CompanionCardContent: TTMSFNCPanel
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 340.000000000000000000
+            Size.Height = 420.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Header.Visible = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            object CompanionOnSwitch: TTMSFNCSwitch
+              Position.X = 0.000000000000000000
+              Position.Y = 4.000000000000000000
+              Size.Width = 52.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              State = ssOn
+              OnChange = CompanionSwitchChange
+            end
+            object CompanionOnText: TTMSFNCHTMLText
+              Position.X = 60.000000000000000000
+              Position.Y = 4.000000000000000000
+              Size.Width = 210.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Ask in words'
+            end
+            object ProposalSwitch: TTMSFNCSwitch
+              Position.X = 0.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 52.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              State = ssOn
+              OnChange = CompanionSwitchChange
+            end
+            object ProposalText: TTMSFNCHTMLText
+              Position.X = 60.000000000000000000
+              Position.Y = 44.000000000000000000
+              Size.Width = 210.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              Trimming = gttCharacter
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'Propose before a change'
+            end
+            object PrivacyNote: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 88.000000000000000000
+              Size.Width = 270.000000000000000000
+              Size.Height = 84.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              TabStop = False
+              TextRole = gtrSecondary
+              HorizontalTextAlign = gtaLeading
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = 'A request changes the view only: filter, sort, group and totals. The model sees the column names and a few sample values.'
+            end
+            object SettingsModelText: TTMSFNCHTMLText
+              Position.X = 0.000000000000000000
+              Position.Y = 176.000000000000000000
+              Size.Width = 270.000000000000000000
+              Size.Height = 84.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              TabStop = False
+              HorizontalTextAlign = gtaLeading
+              VerticalTextAlign = gtaLeading
+              WordWrapping = True
+              Fill.Kind = gfkNone
+              Stroke.Kind = gskNone
+              Text = ''
+            end
+            object SettingsAIButton: TTMSFNCButton
+              Position.X = 0.000000000000000000
+              Position.Y = 268.000000000000000000
+              Size.Width = 130.000000000000000000
+              Size.Height = 32.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 6
+              Text = 'AI settings...'
+              OnClick = AISettingsButtonClick
+            end
+          end
+        end
+      end
+    end
+  end
+  object ThemePanel: TTMSFNCCardPanel
+    Position.X = 600.000000000000000000
+    Position.Y = 60.000000000000000000
+    Size.Width = 412.000000000000000000
+    Size.Height = 592.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    Header.Text = 'Theme'
+    Header.Description = 'Applies at once, to the whole app'
+    object ThemePanelContent: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 412.000000000000000000
+      Size.Height = 592.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ThemeCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Theme</b>'
+      end
+      object FamilySegmented: TTMSFNCSegmentedControl
+        Position.X = 0.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Items = <
+          item
+            Text = 'Glass'
+            Selected = True
+          end
+          item
+            Text = 'Fluent'
+          end
+          item
+            Text = 'Microsoft 365'
+          end
+          item
+            Text = 'Material 3'
+          end>
+        OnChange = FamilySegmentedChange
+      end
+      object ModeSelector: TTMSFNCThemeSelector
+        Position.X = 0.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Kind = tskModes
+        ThemeManager = ThemeManager
+      end
+      object BackdropCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Window backdrop</b>'
+      end
+      object BackdropSegmented: TTMSFNCSegmentedControl
+        Position.X = 0.000000000000000000
+        Position.Y = 148.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Items = <
+          item
+            Text = 'Auto'
+            Selected = True
+          end
+          item
+            Text = 'Mica'
+          end
+          item
+            Text = 'Acrylic'
+          end
+          item
+            Text = 'Glass'
+          end
+          item
+            Text = 'None'
+          end>
+        OnChange = BackdropSegmentedChange
+      end
+      object WindowGlassCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 196.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Window glass</b>'
+      end
+      object GlassSegmented: TTMSFNCSegmentedControl
+        Position.X = 0.000000000000000000
+        Position.Y = 224.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Items = <
+          item
+            Text = 'Subtle'
+          end
+          item
+            Text = 'Standard'
+            Selected = True
+          end
+          item
+            Text = 'Clear'
+          end>
+        OnChange = GlassSegmentedChange
+      end
+      object GlassCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 268.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Glass material</b> (Glass themes only)'
+      end
+      object BlurCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 296.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        TabStop = False
+        TextRole = gtrSecondary
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Blur'
+      end
+      object BlurTrack: TTMSFNCTrackBar
+        Position.X = 64.000000000000000000
+        Position.Y = 296.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 9
+        Max = 40.000000000000000000
+        OnValueChanged = GlassTrackValueChanged
+      end
+      object BlurValue: TTMSFNCHTMLText
+        Position.X = 288.000000000000000000
+        Position.Y = 296.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 10
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object TintCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 332.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 11
+        TabStop = False
+        TextRole = gtrSecondary
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Tint'
+      end
+      object TintTrack: TTMSFNCTrackBar
+        Position.X = 64.000000000000000000
+        Position.Y = 332.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 12
+        Max = 100.000000000000000000
+        OnValueChanged = GlassTrackValueChanged
+      end
+      object TintValue: TTMSFNCHTMLText
+        Position.X = 288.000000000000000000
+        Position.Y = 332.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 13
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object RimCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 368.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 14
+        TabStop = False
+        TextRole = gtrSecondary
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Rim'
+      end
+      object RimTrack: TTMSFNCTrackBar
+        Position.X = 64.000000000000000000
+        Position.Y = 368.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 15
+        Max = 30.000000000000000000
+        OnValueChanged = GlassTrackValueChanged
+      end
+      object RimValue: TTMSFNCHTMLText
+        Position.X = 288.000000000000000000
+        Position.Y = 368.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 16
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object AccentCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 412.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 17
+        TabStop = False
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Accent</b>'
+      end
+      object AccentSelector: TTMSFNCAccentSelector
+        Position.X = 0.000000000000000000
+        Position.Y = 440.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 18
+        ThemeManager = ThemeManager
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Glass Light'
+    FollowSystem = True
+    WindowBackdrop = wbdAuto
+    Left = 40
+    Top = 740
+  end
+  object ThemePopup: TTMSFNCPopup
+    PlacementControl = ThemesButton
+    Placement = ppBottom
+    OnPopup = ThemePopupPopup
+    Left = 140
+    Top = 740
+  end
+  object AIService: TTMSFNCAIService
+    Active = True
+    Profiles = <
+      item
+        Name = 'Default'
+      end>
+    Privacy.DataLevel = aspSchemaAndSamples
+    Privacy.RequireUserConsent = False
+    Memory.Enabled = True
+    OnGetAPIKey = AIServiceGetAPIKey
+    Left = 240
+    Top = 740
+  end
+  object AICompanion: TTMSFNCAICompanion
+    Target = OrdersGrid
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    Surfaces = [asfCommandBox, asfControlText, asfPromptButton]
+    ApplyMode = acamPropose
+    OnStatusChanged = AICompanionStatusChanged
+    Left = 340
+    Top = 740
+  end
+  object BoardToast: TTMSFNCToast
+    Host = Board
+    Left = 440
+    Top = 740
+  end
+end

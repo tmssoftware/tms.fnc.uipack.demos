@@ -1,0 +1,446 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - MaskEdit'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'MaskEdit'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Input masks for a phone number, a date, an IBAN, a postal code, a time and a product key'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object MaskCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Mask characters</b>'
+    end
+    object FocusedRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'MaskVisibility'
+      Text = 'Shown while focused'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AlwaysRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'MaskVisibility'
+      Text = 'Always shown'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClearCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 100.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Clear button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FillButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 142.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Fill in sample values'
+      OnClick = FillButtonClick
+    end
+    object ClearButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 182.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Clear all'
+      OnClick = ClearButtonClick
+    end
+    object ValuesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 228.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Values</b>'
+    end
+    object ValuesText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 180.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object FieldsCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object LeftColumn: TTMSFNCPanel
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 392.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object PhoneCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Phone'
+        end
+        object PhoneEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '!\(999\) 000-0000;1;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Placeholder = '(555) 123-4567'
+          Hint = '!\(999\) 000-0000;1;_'
+          OnChange = EditChange
+        end
+        object DateCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 88.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Date of birth (dd/mm/yyyy, past)'
+        end
+        object DateEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 112.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '!99/99/0000;1;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Placeholder = 'dd/mm/yyyy'
+          Hint = '!99/99/0000;1;_'
+          OnChange = EditChange
+          OnValidate = DateValidate
+        end
+        object IbanCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 160.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'IBAN'
+        end
+        object IbanEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 184.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '>LL00 AAAA 0000 0000 00;0;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Placeholder = 'NL00 BANK 0000 0000 00'
+          Hint = '>LL00 AAAA 0000 0000 00;0;_'
+          OnChange = EditChange
+        end
+      end
+      object RightColumn: TTMSFNCPanel
+        Align = Left
+        Position.X = 392.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 392.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object PostalCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Postal code'
+        end
+        object PostalEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '0000 >LL;1;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Placeholder = '1234 AB'
+          Hint = '0000 >LL;1;_'
+          OnChange = EditChange
+        end
+        object StartTimeCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 88.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Start time'
+        end
+        object StartTimeEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 112.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '!90:00;1;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Placeholder = 'hh:mm'
+          Hint = '!90:00;1;_'
+          OnChange = EditChange
+        end
+        object ProductKeyCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 160.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Product key'
+        end
+        object ProductKeyEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 184.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '>AAAAA-AAAAA-AAAAA;1;_'
+          MaskVisibility = memvFocused
+          ShowClearButton = True
+          Hint = '>AAAAA-AAAAA-AAAAA;1;_'
+          Text = 'X7K2P9QW4MT6RZ8'
+          OnChange = EditChange
+        end
+        object LicenceCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 232.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Licence (read only)'
+        end
+        object LicenceEdit: TTMSFNCMaskEdit
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 256.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          EditMask = '>AAAA-0000;1;_'
+          MaskVisibility = memvFocused
+          ReadOnly = True
+          Hint = '>AAAA-0000;1;_'
+          Text = 'TMSF2026'
+          OnChange = EditChange
+        end
+      end
+      object HintText: TTMSFNCHTMLText
+        Align = Bottom
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 568.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Tab through the fields. The date accepts only a past date; a field left half filled is marked as an error when it loses the focus, a complete one as valid.'
+      end
+    end
+  end
+end

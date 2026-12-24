@@ -1,0 +1,378 @@
+object DemoFrameForm: TDemoFrameForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC UI Pack'
+  ClientHeight = 700
+  ClientWidth = 1100
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object DemoHeader: TTMSFNCPanel
+    Align = Top
+    Size.Width = 1100.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Header.Visible = False
+    Fill.Kind = gfkNone
+    Stroke.Kind = gskNone
+    object ThemeModeSelector: TTMSFNCThemeSelector
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 904.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Kind = tskModes
+      ThemeManager = ThemeManager
+    end
+    object ThemeFamilyButton: TTMSFNCButton
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 764.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 132.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Fluent'
+      Hint = 'Theme family'
+      ShowHint = True
+      OnClick = ThemeFamilyButtonClick
+    end
+    object AboutButton: TTMSFNCButton
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 620.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 136.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'About this demo'
+      OnClick = AboutButtonClick
+    end
+    object DemoTexts: TTMSFNCPanel
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 580.000000000000000000
+      Size.Height = 72.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object DemoCrumb: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 2.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 2.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        TextRole = gtrSecondary
+        AutoOpenURL = False
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'UI Pack'
+        OnAnchorClick = LinkClick
+      end
+      object DemoTitle: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 27.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TabStop = False
+        Font.Size = 20.000000000000000000
+        Font.StyleExt = {00060000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Demo'
+      end
+      object DemoDescription: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 51.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'What the demo shows, in one line'
+      end
+    end
+  end
+  object SettingsPanel: TTMSFNCPanel
+    Align = Left
+    Margins.Left = 12.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Position.X = 12.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Header.Visible = False
+    object LastActionPanel: TTMSFNCPanel
+      Align = Bottom
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 10.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 542.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object LastActionLine: TTMSFNCPanel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 1.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        Header.Visible = False
+      end
+      object LastActionCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 7.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Last action</b>'
+      end
+      object LastActionText: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        TabStop = False
+        TextRole = gtrSecondary
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Nothing yet'
+      end
+    end
+  end
+  object DemoContent: TTMSFNCPanel
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Position.X = 284.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Header.Visible = False
+    Fill.Kind = gfkNone
+    Stroke.Kind = gskNone
+  end
+  object AboutPane: TTMSFNCPanel
+    Anchors = [akTop, akRight, akBottom]
+    Position.X = 748.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 340.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 3
+    Header.Visible = False
+    object AboutHeader: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 316.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object AboutCloseButton: TTMSFNCButton
+        Align = Right
+        Margins.Top = 6.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 244.000000000000000000
+        Position.Y = 6.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Close'
+        OnClick = AboutCloseButtonClick
+      end
+      object AboutTitle: TTMSFNCHTMLText
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 244.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TabStop = False
+        Font.Size = 16.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>About this demo</b>'
+      end
+    end
+    object AboutScroll: TTMSFNCScrollBox
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Size.Width = 316.000000000000000000
+      Size.Height = 544.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      TabStop = False
+      Appearance.Fill.Kind = gfkNone
+      Appearance.Stroke.Kind = gskNone
+      object AboutText: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 284.000000000000000000
+        Size.Height = 544.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        AutoOpenURL = False
+        AutoSize = True
+        AutoWidth = False
+        AutoHeight = True
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+        OnAnchorClick = LinkClick
+      end
+    end
+  end
+  object ThemePanel: TTMSFNCCardPanel
+    Position.X = 676.000000000000000000
+    Position.Y = 528.000000000000000000
+    Size.Width = 412.000000000000000000
+    Size.Height = 148.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    Header.Text = 'Theme'
+    Header.Description = 'Applies at once, to the whole demo'
+    object ThemePanelContent: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 412.000000000000000000
+      Size.Height = 148.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ThemeFamilySegmented: TTMSFNCSegmentedControl
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 348.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Items = <
+          item
+            Text = 'Glass'
+          end
+          item
+            Text = 'Fluent'
+            Selected = True
+          end
+          item
+            Text = 'Microsoft 365'
+          end
+          item
+            Text = 'Material 3'
+          end>
+        OnChange = ThemeFamilySegmentedChange
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    FollowSystem = True
+    Left = 24
+    Top = 648
+  end
+  object ThemePopup: TTMSFNCPopup
+    PlacementControl = ThemeFamilyButton
+    Placement = ppBottom
+    ContentControl = ThemePanel
+    OnPopup = ThemePopupPopup
+    Left = 104
+    Top = 648
+  end
+end

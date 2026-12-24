@@ -1,0 +1,198 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Memo Sources'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Memo Sources'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Open source files in tabs, load a file and save it back'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object FilesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Files</b>'
+    end
+    object OpenButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open a file...'
+      OnClick = OpenButtonClick
+    end
+    object SaveButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save the active file as...'
+      OnClick = SaveButtonClick
+    end
+    object TabsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 122.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Tabs</b>'
+    end
+    object TabsNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 146.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 112.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Each tab is one source of the memo, with its own text, language and caret. The + tab adds an empty source, the cross closes one.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object FileTabs: TTMSFNCTabSet
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Options.CloseMode = tcmTab
+      Options.CloseAction = ttcaFree
+      Options.InsertMode = timTab
+      Tabs = <
+        item
+          Text = 'Invoice.pas'
+        end
+        item
+          Text = 'settings.json'
+        end
+        item
+          Text = 'index.html'
+        end>
+      OnBeforeCloseTab = FileTabsBeforeCloseTab
+      OnChangeTab = FileTabsChangeTab
+      OnInsertTab = FileTabsInsertTab
+    end
+    object Editor: TTMSFNCMemo
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 540.000000000000000000
+      Size.PlatformDefault = False
+      Options.WordWrap = wwtOff
+      ActiveSource = 0
+      Sources = <
+        item
+          Name = 'Invoice.pas'
+          Language = mlPascal
+          Lines.Strings = (
+            'unit Invoice;'
+            ''
+            'interface'
+            ''
+            'type'
+            '  TInvoiceLine = record'
+            '    Article: string;'
+            '    Quantity: Integer;'
+            '    UnitPrice: Currency;'
+            '    function Total: Currency;'
+            '  end;'
+            ''
+            'implementation'
+            ''
+            'function TInvoiceLine.Total: Currency;'
+            'begin'
+            '  Result := Quantity * UnitPrice;'
+            'end;'
+            ''
+            'end.')
+        end
+        item
+          Name = 'settings.json'
+          Language = mlJSON
+          Lines.Strings = (
+            '{'
+            '  "theme": "Fluent",'
+            '  "mode": "dark",'
+            '  "autosave": true,'
+            '  "recentFiles": ['
+            '    "Invoice.pas",'
+            '    "index.html"'
+            '  ]'
+            '}')
+        end
+        item
+          Name = 'index.html'
+          Language = mlHtml
+          Lines.Strings = (
+            '<!DOCTYPE html>'
+            '<html>'
+            '  <head>'
+            '    <title>Invoices</title>'
+            '  </head>'
+            '  <body>'
+            '    <h1>Open invoices</h1>'
+            '    <p>Three invoices wait for approval.</p>'
+            '  </body>'
+            '</html>')
+        end>
+    end
+  end
+end

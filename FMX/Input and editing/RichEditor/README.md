@@ -1,0 +1,31 @@
+# TMS FNC UI Pack - RichEditor
+
+[UI Pack demos](../../../README.md) / [Input and editing](../../../README.md#input-and-editing) / RichEditor
+
+Edit formatted text, load a sample, find and replace, save as HTML or RTF, export to PDF or print.
+
+## Controls
+
+`TTMSFNCRichEditor`, `TTMSFNCButton`, `TTMSFNCRichEditorEditToolBar`, `TTMSFNCRichEditorFormatToolBar`, `TTMSFNCRichEditorHorizontalRuler`, `TTMSFNCRichEditorPDFIO`, `TTMSFNCRichEditorPrintIO`, `TTMSFNCFindDialog`
+
+## Same family: Input and editing
+
+- [Buttons and Toggles](../Buttons%20and%20Toggles/README.md)
+- [Control Picker](../Control%20Picker/README.md)
+- [Input Forms](../Input%20Forms/README.md)
+- [Knob](../Knob/README.md)
+- [Label Maker](../Label%20Maker/README.md)
+- [MaskEdit](../MaskEdit/README.md)
+- [Memo](../Memo/README.md)
+- [Memo Language and Theme](../Memo%20Language%20and%20Theme/README.md)
+- [Memo Sources](../Memo%20Sources/README.md)
+- [NumberBox](../NumberBox/README.md)
+- [Object Inspector](../Object%20Inspector/README.md)
+- [PassLock](../PassLock/README.md)
+- [Pickers](../Pickers/README.md)
+- [SignatureCapture](../SignatureCapture/README.md)
+- [TagEdit](../TagEdit/README.md)
+- [Touch Keyboard](../Touch%20Keyboard/README.md)
+- [TrackBar](../TrackBar/README.md)
+
+Frameworks: FMX, VCL
