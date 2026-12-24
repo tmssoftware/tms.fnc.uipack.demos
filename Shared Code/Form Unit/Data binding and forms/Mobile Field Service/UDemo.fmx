@@ -1,0 +1,339 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Mobile Field Service'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Data binding and forms'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Mobile Field Service'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A technician''s phone app in a device frame: jobs, customers and parts, 44 px touch rows'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object DeviceCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Device</b>'
+    end
+    object PhoneRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'device'
+      Text = 'Phone (390 px)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TabletRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'device'
+      Text = 'Tablet (768 px)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FullRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'device'
+      Text = 'Full width'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TouchCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Touch</b>'
+    end
+    object PresetCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Mobile preset: 44 px rows'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object HideCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Hide columns that do not fit'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DrillCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Open a job in place on a phone'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object HelpText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 256.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 160.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Make the device narrow: the address, technician and work columns leave the grid, the job and status columns follow. On a phone a job opens in place of the list (tap it twice); the breadcrumb leads back. Switch the preset off to compare with desktop rows.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DeviceFrame: TTMSFNCPanel
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 390.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      Header.Visible = False
+      object AppBar: TTMSFNCPanel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 390.000000000000000000
+        Size.Height = 96.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object AppTitle: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 358.000000000000000000
+          Size.Height = 44.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaLeading
+          WordWrapping = True
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Today</b><br><font color="var(--text-secondary)">Friday 14 November, 9 jobs</font>'
+        end
+        object Pages: TTMSFNCSegmentedControl
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 4.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 56.000000000000000000
+          Size.Width = 366.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Items = <
+            item
+              Text = 'Jobs'
+            end
+            item
+              Text = 'Customers'
+            end
+            item
+              Text = 'Parts'
+            end>
+          ItemIndex = 0
+          OnChange = PageChange
+        end
+      end
+      object JobsPage: TTMSFNCPanel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 390.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object JobsGrid: TTMSFNCDataGrid
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 390.000000000000000000
+          Size.Height = 520.000000000000000000
+          Size.PlatformDefault = False
+          FixedColumnCount = 0
+          Options.Editing.Enabled = False
+          MasterDetail.Template = mdtGrid
+          MasterDetail.DrillDown.RootText = 'Jobs'
+          MasterDetail.MultipleExpand = False
+          OnGetDetailData = GetJobTasks
+          OnCellDblClick = JobDblClick
+        end
+      end
+      object CustomersPage: TTMSFNCPanel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 390.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Visible = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object Path: TTMSFNCBreadcrumb
+          Align = Top
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 4.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 374.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          OnItemClick = PathClick
+        end
+        object Tree: TTMSFNCTreeView
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 390.000000000000000000
+          Size.Height = 476.000000000000000000
+          Size.PlatformDefault = False
+          Columns = <
+            item
+              Text = 'Customer'
+            end>
+          ColumnsAppearance.Stretch = True
+          ColumnsAppearance.TopSize = 0
+          OnAfterSelectNode = TreeSelect
+        end
+      end
+      object PartsPage: TTMSFNCPanel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 390.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Visible = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object Search: TTMSFNCEdit
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 366.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          OnChange = SearchChange
+        end
+        object PartsList: TTMSFNCListBox
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 52.000000000000000000
+          Size.Width = 390.000000000000000000
+          Size.Height = 468.000000000000000000
+          Size.PlatformDefault = False
+          Header.Visible = False
+          Look = lkModern
+        end
+      end
+    end
+  end
+  object PathTimer: TTimer
+    Left = 24
+    Top = 24
+    Enabled = False
+    Interval = 1
+    OnTimer = PathTimerTimer
+  end
+end

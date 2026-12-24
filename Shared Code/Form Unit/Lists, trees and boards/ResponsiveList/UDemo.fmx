@@ -1,0 +1,165 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - ResponsiveList'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Lists, trees and boards'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'ResponsiveList'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Resize the window: the number of columns follows its width'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ColumnsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Columns</b>'
+    end
+    object ColumnsNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'One column below 250 pixels, two up to 500, three up to 750, four above. Resize the window.'
+    end
+    object SearchCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 108.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Search</b>'
+    end
+    object SearchEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = ''
+      OnChangeTracking = SearchEditChange
+    end
+    object CountText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 172.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object CarList: TTMSFNCResponsiveList
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      Font.Size = 14.000000000000000000
+      Conditions = <
+        item
+          Columns = 1
+          HeightFrom = -1
+          ItemHeight = 150
+          Margins.Left = 3
+          Margins.Top = 3
+          Margins.Right = 3
+          Margins.Bottom = 3
+          WidthTo = 250
+          Tag = 0
+        end
+        item
+          Columns = 2
+          HeightFrom = -1
+          ItemHeight = 150
+          Margins.Left = 3
+          Margins.Top = 3
+          Margins.Right = 3
+          Margins.Bottom = 3
+          WidthFrom = 250
+          WidthTo = 500
+          Tag = 0
+        end
+        item
+          Columns = 3
+          HeightFrom = -1
+          ItemHeight = 150
+          Margins.Left = 3
+          Margins.Top = 3
+          Margins.Right = 3
+          Margins.Bottom = 3
+          WidthFrom = 500
+          WidthTo = 750
+          Tag = 0
+        end
+        item
+          Columns = 4
+          HeightFrom = -1
+          ItemHeight = 150
+          Margins.Left = 3
+          Margins.Top = 3
+          Margins.Right = 3
+          Margins.Bottom = 3
+          WidthFrom = 750
+          Tag = 0
+        end>
+    end
+  end
+end

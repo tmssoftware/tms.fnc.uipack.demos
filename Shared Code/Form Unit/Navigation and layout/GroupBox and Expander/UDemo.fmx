@@ -1,0 +1,554 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - GroupBox and Expander'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'GroupBox and Expander'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Group boxes with a caption check box and collapsible groups that work as an accordion'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object StyleCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Style</b>'
+    end
+    object CardRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Style'
+      Text = 'Card'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FrameRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Style'
+      Text = 'Frame'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object HeaderRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Style'
+      Text = 'Header only'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CheckCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Check box</b>'
+    end
+    object DisableCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Unchecked disables the content'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ExpanderCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Expander</b>'
+    end
+    object AccordionCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Accordion: one group open at a time'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ChevronCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 288.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Chevron on the left'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AnimateCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 316.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Animate'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ExpandButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 352.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Expand all'
+      OnClick = ExpandAllClick
+    end
+    object CollapseButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 392.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Collapse all'
+      OnClick = CollapseAllClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object LeftColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object GroupsCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Group boxes</b>'
+      end
+      object NotificationsGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 180.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Notifications'
+        Description = 'How you want to be told about activity'
+        ShowCheckBox = True
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object MailCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Mail on every comment'
+          OnChange = OptionChange
+        end
+        object SummaryCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Daily summary'
+          OnChange = OptionChange
+        end
+        object MentionsCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 56.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Mentions only'
+          OnChange = OptionChange
+        end
+      end
+      object SyncGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 148.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Synchronisation'
+        Description = 'Keep this device up to date'
+        ShowCheckBox = True
+        Checked = False
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object PhotosCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Photos'
+          OnChange = OptionChange
+        end
+        object DocumentsCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Documents'
+          OnChange = OptionChange
+        end
+      end
+      object AppearanceGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 380.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 112.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Appearance'
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object CompactCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Compact rows'
+          OnChange = OptionChange
+        end
+        object IconsCheck: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Show icons'
+          OnChange = OptionChange
+        end
+      end
+    end
+    object RightColumn: TTMSFNCPanel
+      Align = Client
+      Position.X = 376.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 428.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ExpandersCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 428.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Expanders</b>'
+      end
+      object AccountGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 428.000000000000000000
+        Size.Height = 150.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Account'
+        Description = 'Name, e-mail and password'
+        Collapsible = True
+        GroupName = 'Settings'
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object AccountOne: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option one of Account'
+          OnChange = OptionChange
+        end
+        object AccountTwo: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Option two'
+          OnChange = OptionChange
+        end
+        object AccountThree: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 56.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option three'
+          OnChange = OptionChange
+        end
+      end
+      object PrivacyGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 190.000000000000000000
+        Size.Width = 428.000000000000000000
+        Size.Height = 150.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Privacy'
+        Description = 'What others can see'
+        Collapsible = True
+        GroupName = 'Settings'
+        Collapsed = True
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object PrivacyOne: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option one of Privacy'
+          OnChange = OptionChange
+        end
+        object PrivacyTwo: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Option two'
+          OnChange = OptionChange
+        end
+        object PrivacyThree: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 56.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option three'
+          OnChange = OptionChange
+        end
+      end
+      object AdvancedGroup: TTMSFNCGroupBox
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 352.000000000000000000
+        Size.Width = 428.000000000000000000
+        Size.Height = 150.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Advanced'
+        Description = 'For experienced users'
+        Collapsible = True
+        GroupName = 'Settings'
+        Collapsed = True
+        OnCheckChanged = GroupCheckChanged
+        OnAfterCollapse = GroupToggled
+        OnAfterExpand = GroupToggled
+        object AdvancedOne: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option one of Advanced'
+          OnChange = OptionChange
+        end
+        object AdvancedTwo: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 28.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Option two'
+          OnChange = OptionChange
+        end
+        object AdvancedThree: TTMSFNCCheckBox
+          Align = Top
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 56.000000000000000000
+          Size.Width = 404.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Option three'
+          OnChange = OptionChange
+        end
+      end
+    end
+  end
+end

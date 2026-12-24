@@ -1,0 +1,684 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Orders Data Form'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Data binding and forms'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Orders Data Form'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A grid, a record form and a navigator on one data source, with KPI tiles bound by the data binder'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 240.000000000000000000
+    object GridCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Grid</b>'
+    end
+    object IndicatorCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Record indicator'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AggregatesCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Aggregates in the footer'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SearchCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Find by typing in the grid'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object StretchCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Stretch the last column'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object BooleanCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Boolean field as a check box'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MultiCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Select several rows (Ctrl+click)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ShareText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 230.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 100.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The grid, the editors and the navigator share one TDataSource; there is no adapter component. Type in the customer field to search the customers.'
+    end
+    object OrderCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 344.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Current order</b>'
+    end
+    object StatusText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 368.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+    object SelectionCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 422.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Selected records</b>'
+    end
+    object SelectionText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 212.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Nothing selected.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object FormPanel: TTMSFNCPanel
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Position.X = 524.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object FormCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 268.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Order</b>'
+      end
+      object FormScroll: TTMSFNCScrollBox
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 268.000000000000000000
+        Size.Height = 582.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalScrolling = False
+        Appearance.Fill.Kind = gfkNone
+        Appearance.Stroke.Kind = gskNone
+        object FormStack: TTMSFNCStackPanel
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 268.000000000000000000
+          Size.Height = 100.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 2
+          SizeToContent = True
+          ContentPadding.Top = 4
+          ContentPadding.Bottom = 8
+          Appearance.Stroke.Kind = gskNone
+          object NumberLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 2.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Order number'
+          end
+          object NumberEdit: TTMSFNCEdit
+            Position.X = 0.000000000000000000
+            Position.Y = 24.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            DataField = 'Number'
+          end
+          object CustomerLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 56.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Customer (type to search)'
+          end
+          object CustomerEdit: TTMSFNCEdit
+            Position.X = 0.000000000000000000
+            Position.Y = 78.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Lookup.Enabled = True
+            Lookup.ListField = 'Company'
+            Lookup.KeyField = 'CustomerID'
+            Lookup.MatchMode = elmContains
+            Lookup.Highlight = True
+            Lookup.EmptyText = 'No customer matches'
+            DataField = 'CustomerID'
+          end
+          object DateLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 110.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Order date'
+          end
+          object DateEdit: TTMSFNCDatePicker
+            Position.X = 0.000000000000000000
+            Position.Y = 132.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            DataField = 'OrderDate'
+          end
+          object CarrierLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 164.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Carrier'
+          end
+          object CarrierCombo: TTMSFNCComboBox
+            Position.X = 0.000000000000000000
+            Position.Y = 186.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Items.Strings = (
+              'Post'
+              'Courier'
+              'Express'
+              'Pick-up')
+            DataField = 'Carrier'
+          end
+          object TotalLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 218.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Total'
+          end
+          object TotalEdit: TTMSFNCEdit
+            Position.X = 0.000000000000000000
+            Position.Y = 240.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            DataField = 'Total'
+          end
+          object DoneLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 272.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Done'
+          end
+          object DoneTrack: TTMSFNCTrackBar
+            Position.X = 0.000000000000000000
+            Position.Y = 294.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            DataField = 'Progress'
+          end
+          object PaidLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 326.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Paid'
+          end
+          object PaidHolder: TTMSFNCPanel
+            Position.X = 0.000000000000000000
+            Position.Y = 348.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Header.Visible = False
+            object PaidSwitch: TTMSFNCSwitch
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 48.000000000000000000
+              Size.Height = 24.000000000000000000
+              Size.PlatformDefault = False
+              DataField = 'Paid'
+            end
+          end
+          object PriorityCheck: TTMSFNCCheckBox
+            Position.X = 0.000000000000000000
+            Position.Y = 374.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Priority order'
+            ValueChecked = 'Y'
+            ValueUnchecked = 'N'
+            DataField = 'Priority'
+          end
+          object NoteLabel: TTMSFNCHTMLText
+            Margins.Top = 2.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 406.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrSecondary
+            Font.Size = 12.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Note (read-only HTML)'
+          end
+          object NoteText: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 428.000000000000000000
+            Size.Width = 268.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            DataField = 'Note'
+            Text = ''
+          end
+        end
+      end
+    end
+    object KpiRow: TTMSFNCStackPanel
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 508.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Orientation = spnoHorizontal
+      Appearance.Stroke.Kind = gskNone
+      Appearance.Fill.Kind = gfkNone
+      object OrdersTile: TTMSFNCPanel
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        object OrdersTileCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 6.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Orders'
+        end
+        object OrdersValue: TTMSFNCHTMLText
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 6.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 26.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 18.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = ''
+        end
+      end
+      object RevenueTile: TTMSFNCPanel
+        Position.X = 168.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        object RevenueTileCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 6.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Revenue'
+        end
+        object RevenueValue: TTMSFNCHTMLText
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 6.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 26.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 18.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = ''
+        end
+      end
+      object PaidTile: TTMSFNCPanel
+        Position.X = 336.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        object PaidTileCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 6.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Paid'
+        end
+        object PaidValue: TTMSFNCHTMLText
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 6.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 26.000000000000000000
+          Size.Width = 128.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 18.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = ''
+        end
+      end
+    end
+    object Navigator: TTMSFNCDataNavigator
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 508.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 116.000000000000000000
+      Size.Width = 508.000000000000000000
+      Size.Height = 500.000000000000000000
+      Size.PlatformDefault = False
+      OnSelectCell = SelectionChanged
+    end
+  end
+  object Binder: TTMSFNCDataBinder
+    Left = 24
+    Top = 24
+  end
+end

@@ -1,0 +1,327 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - SplitView'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'SplitView'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A navigation pane with icons and badges: docked or overlay, compact rail or collapsed'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ModeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Display mode</b>'
+    end
+    object DockedRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Mode'
+      Text = 'Docked next to the content'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object OverlayRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Mode'
+      Text = 'Overlay over the content'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClosedCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>When closed</b>'
+    end
+    object CompactRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Close'
+      Text = 'Compact rail of icons'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CollapseRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Close'
+      Text = 'Collapse completely'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PlacementCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 200.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Placement</b>'
+    end
+    object LeftRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 224.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Side'
+      Text = 'Left'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object RightRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Side'
+      Text = 'Right'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object BehaviourCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Behaviour</b>'
+    end
+    object HamburgerCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 318.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Hamburger button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DismissCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 346.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Light dismiss (overlay)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AnimateCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 374.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Animate'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ToggleButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 412.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open or close the pane'
+      OnClick = ToggleClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object MailCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object MailSplit: TTMSFNCSplitView
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 616.000000000000000000
+        Size.PlatformDefault = False
+        Title = 'Mail'
+        OpenedWidth = 220
+        Items = <
+          item
+            Text = 'Inbox'
+            IconName = 'Folder'
+            Badge = '12'
+          end
+          item
+            Text = 'Starred'
+            IconName = 'Star'
+          end
+          item
+            Text = 'Sent'
+            IconName = 'Send'
+          end
+          item
+            Text = 'Drafts'
+            IconName = 'Document'
+            Badge = '3'
+          end
+          item
+            Text = 'Workspace'
+            Kind = svikHeader
+          end
+          item
+            Text = 'Calendar'
+            IconName = 'Calendar'
+          end
+          item
+            Text = 'People'
+            IconName = 'People'
+          end
+          item
+            Text = 'Archive'
+            IconName = 'Folder'
+            Enabled = False
+            Hint = 'Not available offline'
+          end
+          item
+            Kind = svikSeparator
+          end
+          item
+            Text = 'Settings'
+            IconName = 'Settings'
+            InFooter = True
+          end>
+        ItemIndex = 0
+        OnItemIndexChanged = ItemIndexChanged
+        OnOpened = PaneOpened
+        OnClosed = PaneClosed
+      end
+      object MailText: TTMSFNCHTMLText
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 16.000000000000000000
+        Position.X = 236.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 552.000000000000000000
+        Size.Height = 584.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Inbox</b><br><br>Quarterly report ready for review<br>Team lunch moved to Friday<br>Build 1284 passed all checks<br>Invoice 2026-118 paid<br><br>12 unread messages.'
+      end
+    end
+  end
+end

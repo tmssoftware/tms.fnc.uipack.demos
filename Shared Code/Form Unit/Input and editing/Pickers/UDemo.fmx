@@ -1,0 +1,1057 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Pickers'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Pickers'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Time, fill and stroke, colour, date and font pickers and the selectors that show their choices inline'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object TimeSettings: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object PickerCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Drop-down pickers</b>'
+      end
+      object EditableCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Type the time in the picker'
+        WordWrapping = True
+        OnChange = EditableChange
+      end
+      object OfficeCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 64.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Digital picker: office hours only'
+        WordWrapping = True
+        OnChange = RangeChange
+      end
+      object FormatCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 122.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Time format</b>'
+      end
+      object FormatMinutesRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 146.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Format'
+        Text = 'Hours and minutes'
+        WordWrapping = True
+        OnChange = FormatChange
+      end
+      object FormatSecondsRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 174.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        GroupName = 'Format'
+        Text = 'With seconds'
+        WordWrapping = True
+        OnChange = FormatChange
+      end
+      object FormatMillisRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 202.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Format'
+        Text = 'With milliseconds'
+        WordWrapping = True
+        OnChange = FormatChange
+      end
+      object SelectorCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 244.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Selectors</b>'
+      end
+      object SecondsCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 268.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Second hand follows the clock'
+        WordWrapping = True
+        OnChange = ClockChange
+      end
+      object ReadOnlyCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 296.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Clock is read only'
+        WordWrapping = True
+        OnChange = ClockChange
+      end
+      object BlackWhiteCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 324.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Black and white clock'
+        WordWrapping = True
+        OnChange = ClockChange
+      end
+      object UnitCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 366.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Digital selector interval (5)</b>'
+      end
+      object UnitSecondsRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 390.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Unit'
+        Text = 'Seconds'
+        WordWrapping = True
+        OnChange = UnitChange
+      end
+      object UnitMinutesRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 418.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        GroupName = 'Unit'
+        Text = 'Minutes'
+        WordWrapping = True
+        OnChange = UnitChange
+      end
+      object UnitHoursRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 446.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Unit'
+        Text = 'Hours'
+        WordWrapping = True
+        OnChange = UnitChange
+      end
+    end
+    object FillSettings: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 468.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object FillHelpCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Kinds</b>'
+      end
+      object FillHelpNote: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 80.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'The selectors and the drop-down pickers show the same choice: pick a fill kind or a stroke kind in either and the card on the right follows.'
+      end
+    end
+    object ColorSettings: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 608.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 220.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object PaletteCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Palette of the selector and picker</b>'
+      end
+      object PaletteSimpleRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        GroupName = 'Palette'
+        Text = 'Simple'
+        WordWrapping = True
+        OnChange = PaletteChange
+      end
+      object PaletteExtendedRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 64.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Palette'
+        Text = 'Extended'
+        WordWrapping = True
+        OnChange = PaletteChange
+      end
+      object PaletteMoreRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 92.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Palette'
+        Text = 'Extended, more colours'
+        WordWrapping = True
+        OnChange = PaletteChange
+      end
+      object PaletteThemeRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Palette'
+        Text = 'Colours of the theme'
+        WordWrapping = True
+        OnChange = PaletteChange
+      end
+    end
+    object DateSettings: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 828.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 250.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object DateCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Date and time picker</b>'
+      end
+      object DateEditableCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Type the date in the picker'
+        WordWrapping = True
+        OnChange = DateEditableChange
+      end
+      object ClockCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 78.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Time part</b>'
+      end
+      object ClockAnalogRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 102.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Clock'
+        Text = 'Analog clock'
+        WordWrapping = True
+        OnChange = ClockModeChange
+      end
+      object ClockDigitalRadio: TTMSFNCRadioButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 130.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        GroupName = 'Clock'
+        Text = 'Digital list'
+        WordWrapping = True
+        OnChange = ClockModeChange
+      end
+      object FontCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Font</b>'
+      end
+      object BoldCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 196.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Bold'
+        WordWrapping = True
+        OnChange = FontStyleChange
+      end
+      object ItalicCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 224.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Italic'
+        WordWrapping = True
+        OnChange = FontStyleChange
+      end
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object ContentTabs: TTMSFNCSegmentedControl
+      Align = Top
+      Margins.Right = 324.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'Time'
+          Selected = True
+        end
+        item
+          Text = 'Fill and stroke'
+        end
+        item
+          Text = 'Colour'
+        end
+        item
+          Text = 'Date and font'
+        end>
+      OnChange = TabChange
+    end
+    object TimePage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object TimePickersCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Drop-down pickers</b>'
+      end
+      object AnalogPicker: TTMSFNCAnalogTimePicker
+        Position.X = 0.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        DropDownWidth = 200
+        DropDownHeight = 200
+        TimeFormat = 'hh:nn:ss'
+        OnTimeSelected = TimePicked
+      end
+      object DigitalPicker: TTMSFNCDigitalTimePicker
+        Position.X = 166.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        DropDownWidth = 240
+        DropDownHeight = 190
+        TimeFormat = 'hh:nn:ss'
+        OnTimeSelected = TimePicked
+      end
+      object PickedTime: TTMSFNCHTMLText
+        Position.X = 340.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 420.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'No time picked yet'
+      end
+      object TimeSelectorsCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 98.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Selectors</b>'
+      end
+      object AnalogSelector: TTMSFNCAnalogTimeSelector
+        Position.X = 0.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        OnTimeChanged = ClockChanged
+      end
+      object DigitalSelector: TTMSFNCDigitalTimeSelector
+        Position.X = 252.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        TimeFormat = 'hh:nn:ss'
+        TimeInterval = 5
+        IntervalUnit = tsuMinutes
+        OnTimeSelected = TimePicked
+      end
+      object ClockTime: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 364.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Clock: 12:00:00'
+      end
+    end
+    object FillPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object FillKindCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Fill kind</b>'
+      end
+      object FillSelector: TTMSFNCFillKindSelector
+        Position.X = 0.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 130.000000000000000000
+        Size.PlatformDefault = False
+        Columns = 1
+        Items = <
+          item
+            Name = 'None'
+          end
+          item
+            Kind = gfkSolid
+            Name = 'Solid'
+          end
+          item
+            Kind = gfkGradient
+            Name = 'Gradient'
+          end
+          item
+            Kind = gfkTexture
+            Name = 'Texture'
+          end>
+        OnFillKindSelected = FillKindSelected
+      end
+      object FillPicker: TTMSFNCFillKindPicker
+        Position.X = 150.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        DropDownWidth = 150
+        DropDownHeight = 130
+        Columns = 1
+        Items = <
+          item
+            Name = 'None'
+          end
+          item
+            Kind = gfkSolid
+            Name = 'Solid'
+          end
+          item
+            Kind = gfkGradient
+            Name = 'Gradient'
+          end
+          item
+            Kind = gfkTexture
+            Name = 'Texture'
+          end>
+        OnFillKindSelected = FillKindSelected
+      end
+      object StrokeKindCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 190.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Stroke kind</b>'
+      end
+      object StrokeSelector: TTMSFNCStrokeKindSelector
+        Position.X = 0.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 170.000000000000000000
+        Size.PlatformDefault = False
+        Columns = 1
+        Rows = 6
+        Items = <
+          item
+          end
+          item
+            Kind = gskSolid
+          end
+          item
+            Kind = gskDash
+          end
+          item
+            Kind = gskDot
+          end
+          item
+            Kind = gskDashDot
+          end
+          item
+            Kind = gskDashDotDot
+          end>
+        OnStrokeKindSelected = StrokeKindSelected
+      end
+      object StrokePicker: TTMSFNCStrokeKindPicker
+        Position.X = 170.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        DropDownWidth = 150
+        Columns = 1
+        Rows = 6
+        Items = <
+          item
+          end
+          item
+            Kind = gskSolid
+          end
+          item
+            Kind = gskDash
+          end
+          item
+            Kind = gskDot
+          end
+          item
+            Kind = gskDashDot
+          end
+          item
+            Kind = gskDashDotDot
+          end>
+        OnStrokeKindSelected = StrokeKindSelected
+      end
+      object PreviewCard: TTMSFNCPanel
+        Position.X = 360.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 400.000000000000000000
+        Size.Height = 360.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkSolid
+        Fill.Color = xFFE4ECFA
+        Fill.ColorTo = xFF7E9FD8
+        Stroke.Kind = gskSolid
+        Stroke.Color = xFF2F5FB3
+        Stroke.Width = 3
+      end
+      object PreviewNote: TTMSFNCHTMLText
+        Position.X = 360.000000000000000000
+        Position.Y = 408.000000000000000000
+        Size.Width = 400.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'The card shows the fill kind and the stroke kind you picked.'
+      end
+    end
+    object ColorPage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object WheelCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Colour wheel</b>'
+      end
+      object Wheel: TTMSFNCColorWheel
+        Position.X = 0.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 380.000000000000000000
+        Size.Height = 260.000000000000000000
+        Size.PlatformDefault = False
+        OnSelectedColorChanged = ColorSelected
+      end
+      object Swatch: TTMSFNCPanel
+        Position.X = 0.000000000000000000
+        Position.Y = 316.000000000000000000
+        Size.Width = 380.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkSolid
+        Fill.Color = xFFFFFFFF
+        Stroke.Kind = gskSolid
+      end
+      object SwatchText: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 364.000000000000000000
+        Size.Width = 380.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Selected colour: none yet'
+      end
+      object ColorPickerCaption: TTMSFNCHTMLText
+        Position.X = 420.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Colour picker</b>'
+      end
+      object ColorDropDown: TTMSFNCColorPicker
+        Position.X = 420.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        OnColorSelected = ColorSelected
+      end
+      object ColorSelectorCaption: TTMSFNCHTMLText
+        Position.X = 420.000000000000000000
+        Position.Y = 98.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Colour selector</b>'
+      end
+      object ColorGrid: TTMSFNCColorSelector
+        Position.X = 420.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        OnColorSelected = ColorSelected
+      end
+    end
+    object DatePage: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 572.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Visible = False
+      object DateTimeCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Date and time</b>'
+      end
+      object DatePicker: TTMSFNCDateTimePicker
+        Position.X = 0.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        OnDateTimeChanged = DateChanged
+      end
+      object DateText: TTMSFNCHTMLText
+        Position.X = 260.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 480.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object FontNameCaption: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 110.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Font</b>'
+      end
+      object FontPicker: TTMSFNCFontNamePicker
+        Position.X = 0.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        ShowSearch = True
+        OnFontNameSelected = FontPicked
+      end
+      object FontDialogButton: TTMSFNCButton
+        Position.X = 260.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Font dialog...'
+        OnClick = FontDialogClick
+      end
+      object FontSample: TTMSFNCHTMLText
+        Position.X = 0.000000000000000000
+        Position.Y = 196.000000000000000000
+        Size.Width = 760.000000000000000000
+        Size.Height = 110.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 28.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Pack my box with five dozen liquor jugs'
+      end
+    end
+  end
+end

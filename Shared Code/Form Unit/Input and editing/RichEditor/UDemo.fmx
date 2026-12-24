@@ -1,0 +1,379 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - RichEditor'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Rich text editor'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Edit formatted text, load a sample, find and replace, save as HTML or RTF, export to PDF or print'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SampleCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Sample</b>'
+    end
+    object SampleCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Text file'
+        'Indent'
+        'Bullets'
+        'Alignment'
+        'Format'
+        'Many lines'
+        'Images'
+        'Empty')
+      ItemIndex = 0
+      OnChange = SampleComboChange
+    end
+    object FindCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Find and replace</b>'
+    end
+    object FindButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 104.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Find...'
+      OnClick = FindButtonClick
+    end
+    object ReplaceButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Replace...'
+      OnClick = ReplaceButtonClick
+    end
+    object SaveCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Save and export</b>'
+    end
+    object HtmlButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save as HTML'
+      OnClick = HtmlButtonClick
+    end
+    object RtfButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 254.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save as RTF'
+      OnClick = RtfButtonClick
+    end
+    object PdfButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Export to PDF'
+      OnClick = PdfButtonClick
+    end
+    object PrintButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Print...'
+      OnClick = PrintButtonClick
+    end
+    object OpenCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 366.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open the file after saving'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SaveNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 398.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The files go to the temporary folder; select text for the formatting tool bar.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object ToolBars: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 929.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object EditToolBar: TTMSFNCRichEditorEditToolBar
+        DisableFocusEffect = False
+        Size.Width = 210.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Appearance.Fill.Kind = gfkGradient
+        Appearance.Stroke.Color = claGray
+        Appearance.SeparatorStroke.Color = claWhite
+        CompactBitmaps = <>
+        CompactAppearance.NormalFill.Kind = gfkGradient
+        CompactAppearance.NormalStroke.Color = claGray
+        CompactAppearance.HoverFill.Kind = gfkGradient
+        CompactAppearance.HoverStroke.Color = claGray
+        CompactAppearance.DownFill.Kind = gfkGradient
+        CompactAppearance.DownStroke.Color = claGray
+        CompactAppearance.DisabledFill.Color = claLightgray
+        CompactAppearance.DisabledStroke.Color = claGray
+        QuickMenuButtonAppearance.NormalFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.NormalStroke.Color = claGray
+        QuickMenuButtonAppearance.HoverFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.HoverStroke.Color = claGray
+        QuickMenuButtonAppearance.DownFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.DownStroke.Color = claGray
+        QuickMenuButtonAppearance.DisabledFill.Color = claLightgray
+        QuickMenuButtonAppearance.DisabledStroke.Color = claGray
+        Font.Name = 'Segoe UI'
+        OptionsMenu.ShowButton = False
+        RichEditor = Editor
+        Position.X = 8.000000000000000000
+        Position.Y = 6.000000000000000000
+      end
+      object FormatToolBar: TTMSFNCRichEditorFormatToolBar
+        DisableFocusEffect = False
+        Position.X = 8.000000000000000000
+        Size.Width = 692.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Appearance.Fill.Kind = gfkGradient
+        Appearance.Stroke.Color = claGray
+        Appearance.SeparatorStroke.Color = claWhite
+        CompactBitmaps = <>
+        CompactAppearance.NormalFill.Kind = gfkGradient
+        CompactAppearance.NormalStroke.Color = claGray
+        CompactAppearance.HoverFill.Kind = gfkGradient
+        CompactAppearance.HoverStroke.Color = claGray
+        CompactAppearance.DownFill.Kind = gfkGradient
+        CompactAppearance.DownStroke.Color = claGray
+        CompactAppearance.DisabledFill.Color = claLightgray
+        CompactAppearance.DisabledStroke.Color = claGray
+        QuickMenuButtonAppearance.NormalFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.NormalStroke.Color = claGray
+        QuickMenuButtonAppearance.HoverFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.HoverStroke.Color = claGray
+        QuickMenuButtonAppearance.DownFill.Kind = gfkGradient
+        QuickMenuButtonAppearance.DownStroke.Color = claGray
+        QuickMenuButtonAppearance.DisabledFill.Color = claLightgray
+        QuickMenuButtonAppearance.DisabledStroke.Color = claGray
+        Font.Name = 'Segoe UI'
+        OptionsMenu.ShowButton = False
+        RichEditor = Editor
+        Position.Y = 42.000000000000000000
+      end
+    end
+    object Ruler: TTMSFNCRichEditorHorizontalRuler
+      Align = Top
+      Position.Y = 100.000000000000000000
+      Margins.Left = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 696.000000000000000000
+      Size.Height = 31.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Appearance.Font.Name = 'Segoe UI'
+      Appearance.MarginFill.Color = claLightgray
+      Layout.AutoPosition = True
+      Layout.AutoWidth = True
+      Layout.RightMargin = 40
+      RichEditor = Editor
+      Stroke.Kind = gskNone
+      Tabs = <>
+    end
+    object Editor: TTMSFNCRichEditor
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Cursor = crIBeam
+      Font.Size = 14.000000000000000000
+      Font.Name = 'Segoe UI'
+      Size.Width = 688.000000000000000000
+      Size.Height = 533.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Version = '1.8.5.3'
+      Align = Client
+      Position.Y = 140.000000000000000000
+      Margins.Left = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+    end
+  end
+  object PDFExport: TTMSFNCRichEditorPDFIO
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Position.X = 192.000000000000000000
+    Position.Y = 240.000000000000000000
+    RichEditor = Editor
+    Options.DefaultFont.Name = 'Arial'
+    Options.Header = 'TMS PDF Header'
+    Options.Footer = 'TMS PDF Footer'
+    Options.Margins.Left = 20.000000000000000000
+    Options.Margins.Top = 50.000000000000000000
+    Options.Margins.Right = 20.000000000000000000
+    Options.Margins.Bottom = 50.000000000000000000
+    Options.HeaderFont.Name = 'Arial'
+    Options.FooterFont.Name = 'Arial'
+    Options.HeaderMargins.Left = 5.000000000000000000
+    Options.HeaderMargins.Top = 5.000000000000000000
+    Options.HeaderMargins.Right = 5.000000000000000000
+    Options.HeaderMargins.Bottom = 5.000000000000000000
+    Options.FooterMargins.Left = 5.000000000000000000
+    Options.FooterMargins.Top = 5.000000000000000000
+    Options.FooterMargins.Right = 5.000000000000000000
+    Options.FooterMargins.Bottom = 5.000000000000000000
+    Options.PageNumberMargins.Left = 10.000000000000000000
+    Options.PageNumberMargins.Top = 5.000000000000000000
+    Options.PageNumberMargins.Right = 10.000000000000000000
+    Options.PageNumberMargins.Bottom = 5.000000000000000000
+    Options.PageNumberFont.Name = 'Arial'
+    OnGetFooter = PDFExportGetFooter
+  end
+  object PrintExport: TTMSFNCRichEditorPrintIO
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Position.X = 192.000000000000000000
+    Position.Y = 280.000000000000000000
+    Options.DefaultFont.Name = 'Segoe UI'
+    Options.FooterFont.Name = 'Segoe UI'
+    Options.FooterMargins.Left = 20.000000000000000000
+    Options.FooterMargins.Top = 10.000000000000000000
+    Options.FooterMargins.Right = 20.000000000000000000
+    Options.FooterMargins.Bottom = 10.000000000000000000
+    Options.HeaderFont.Name = 'Segoe UI'
+    Options.HeaderMargins.Left = 20.000000000000000000
+    Options.HeaderMargins.Top = 10.000000000000000000
+    Options.HeaderMargins.Right = 20.000000000000000000
+    Options.HeaderMargins.Bottom = 10.000000000000000000
+    Options.Margins.Left = 20.000000000000000000
+    Options.Margins.Top = 50.000000000000000000
+    Options.Margins.Right = 20.000000000000000000
+    Options.Margins.Bottom = 50.000000000000000000
+    Options.PageNumberFont.Name = 'Segoe UI'
+    Options.PageNumberFormat = '%d'
+    Options.PageNumberMargins.Left = 20.000000000000000000
+    Options.PageNumberMargins.Top = 10.000000000000000000
+    Options.PageNumberMargins.Right = 20.000000000000000000
+    Options.PageNumberMargins.Bottom = 10.000000000000000000
+    RichEditor = Editor
+  end
+end

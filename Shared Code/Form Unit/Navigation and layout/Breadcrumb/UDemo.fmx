@@ -1,0 +1,327 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Breadcrumb'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Breadcrumb'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Drop-downs per segment, a home icon, an editable path and segments that collapse'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SeparatorCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Separator</b>'
+    end
+    object ChevronRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Separator'
+      Text = 'Chevron'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SlashRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Separator'
+      Text = 'Slash'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TextRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Separator'
+      Text = 'Text (>)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object BehaviourCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Behaviour</b>'
+    end
+    object EditCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Click the free space to type a path'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TruncateCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 202.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'A click on a segment drops what follows'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object KeepFirstCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 246.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Keep the first segment when collapsing'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FramedCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 290.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Framed like an address bar'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DeeperButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 328.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Go one level deeper'
+      OnClick = DeeperButtonClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object PathsPanel: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object FoldersCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Folders</b>'
+      end
+      object ExplorerBreadcrumb: TTMSFNCBreadcrumb
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Items = <
+          item
+            Text = 'This PC'
+            IconName = 'Folder'
+            DropDownItems.Strings = (
+              'Desktop'
+              'Documents'
+              'Downloads'
+              'Music'
+              'Pictures')
+          end
+          item
+            Text = 'Documents'
+            DropDownItems.Strings = (
+              'Invoices'
+              'Projects'
+              'Templates')
+          end
+          item
+            Text = 'Projects'
+            DropDownItems.Strings = (
+              'TMS FNC Chart'
+              'TMS FNC UI Pack'
+              'TMS WEB Core')
+          end
+          item
+            Text = 'TMS FNC UI Pack'
+          end>
+        SeparatorText = '>'
+        OnItemClick = BreadcrumbItemClick
+        OnPathChanged = BreadcrumbPathChanged
+        OnDropDownItemClick = ExplorerBreadcrumbDropDownItemClick
+        OnPathEdit = ExplorerBreadcrumbPathEdit
+      end
+      object NarrowCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 24.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Narrow: the middle collapses</b>'
+      end
+      object NarrowRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object NarrowBreadcrumb: TTMSFNCBreadcrumb
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 320.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Items = <
+            item
+              Text = 'C:'
+              IconName = 'Folder'
+            end
+            item
+              Text = 'Users'
+            end
+            item
+              Text = 'Public'
+            end
+            item
+              Text = 'Documents'
+            end
+            item
+              Text = 'Reports'
+            end
+            item
+              Text = '2026'
+            end
+            item
+              Text = 'November'
+            end>
+          SeparatorText = '>'
+          OnPathChanged = BreadcrumbPathChanged
+        end
+      end
+      object KeyboardNote: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 24.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 188.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 38.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Keyboard: Tab into the breadcrumb, move with the arrow keys, Enter opens a drop-down or follows a segment, F4 or Ctrl+L edits the path.'
+      end
+    end
+  end
+end

@@ -99,3 +99,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# written by the Stellar Data Store demo at run time
+StellarDataStoreConnection.ini

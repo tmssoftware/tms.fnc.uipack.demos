@@ -1,0 +1,448 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - PageSlider'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'PageSlider'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Pages that slide, with headers, footers, arrow keys, swipe and a page that can refuse'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object BehaviourCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Behaviour</b>'
+    end
+    object AnimateCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Animate the slide'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object KeyboardCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Arrow keys, Home and End'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LockCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'The terms must be accepted to pass page 3'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PagesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Pages</b>'
+    end
+    object HeadersCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 174.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Headers'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FootersCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 202.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Footers'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FirstButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'First page'
+      OnClick = FirstClick
+    end
+    object LastButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Last page'
+      OnClick = LastClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object NavBar: TTMSFNCPanel
+      Align = Bottom
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 568.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object NextButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 684.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Next'
+        Default = True
+        OnClick = NextClick
+      end
+      object BackButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 548.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Back'
+        Enabled = False
+        OnClick = BackClick
+      end
+      object TourProgress: TTMSFNCProgressBar
+        Align = Left
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 14.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 14.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Maximum = 100
+        Value = 25
+      end
+    end
+    object TourSlider: TTMSFNCPageSlider
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 560.000000000000000000
+      Size.PlatformDefault = False
+      ActivePageIndex = 0
+      Pages = <
+        item
+        end
+        item
+        end
+        item
+        end
+        item
+        end>
+      OnPageChange = PageChange
+      OnPageChanging = PageChanging
+      object WelcomePage: TTMSFNCPageSliderContainer
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        Header.Text = 'Welcome'
+        Footer.Text = 'Page 1 of 4'
+        PageIndex = 0
+        object WelcomePageStack: TTMSFNCStackPanel
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 48.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 48.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 772.000000000000000000
+          Size.Height = 464.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 6
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object WelcomeText: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 80.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrPrimary
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>A short tour</b><br>Four pages slide through this control. Use the buttons below, the arrow keys while the slider has the focus, or drag a page sideways.'
+          end
+          object WelcomeNote: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 86.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'Each page is a container: put any controls on it, as on a panel.'
+          end
+        end
+      end
+      object DetailsPage: TTMSFNCPageSliderContainer
+        Position.X = 804.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        Header.Text = 'Your details'
+        Footer.Text = 'Page 2 of 4'
+        PageIndex = 1
+        object DetailsPageStack: TTMSFNCStackPanel
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 48.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 48.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 772.000000000000000000
+          Size.Height = 464.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 6
+          Alignment = lpaStart
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object NameLabel: TTMSFNCHTMLText
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Name</b>'
+          end
+          object NameEdit: TTMSFNCEdit
+            Position.X = 0.000000000000000000
+            Position.Y = 30.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Anna Lee'
+          end
+          object MailLabel: TTMSFNCHTMLText
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            Trimming = gttCharacter
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>E-mail</b>'
+          end
+          object MailEdit: TTMSFNCEdit
+            Position.X = 0.000000000000000000
+            Position.Y = 98.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'anna@example.com'
+          end
+        end
+      end
+      object TermsPage: TTMSFNCPageSliderContainer
+        Position.X = 1608.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        Header.Text = 'Terms'
+        Footer.Text = 'Page 3 of 4'
+        PageIndex = 2
+        object TermsPageStack: TTMSFNCStackPanel
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 48.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 48.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 772.000000000000000000
+          Size.Height = 464.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 6
+          Alignment = lpaStart
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object TermsText: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 60.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = 'The demo licence: use it, change it, ship it with your application. Accept the terms to continue; OnPageChanging refuses the move until you do.'
+          end
+          object AgreeCheck: TTMSFNCCheckBox
+            Position.X = 0.000000000000000000
+            Position.Y = 66.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'I accept the terms'
+          end
+        end
+      end
+      object DonePage: TTMSFNCPageSliderContainer
+        Position.X = 2412.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 560.000000000000000000
+        Size.PlatformDefault = False
+        Header.Text = 'Done'
+        Footer.Text = 'Page 4 of 4'
+        PageIndex = 3
+        object DonePageStack: TTMSFNCStackPanel
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 48.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 48.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 772.000000000000000000
+          Size.Height = 464.000000000000000000
+          Size.PlatformDefault = False
+          Gap = 6
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object DoneText: TTMSFNCHTMLText
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 772.000000000000000000
+            Size.Height = 80.000000000000000000
+            Size.PlatformDefault = False
+            TabStop = False
+            TextRole = gtrPrimary
+            Font.Size = 13.000000000000000000
+            HorizontalTextAlign = gtaLeading
+            VerticalTextAlign = gtaLeading
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>That is the tour.</b><br>Home and End jump to the first and last page; the page index is a property the application can set at any time.'
+          end
+        end
+      end
+    end
+  end
+end

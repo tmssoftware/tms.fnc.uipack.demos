@@ -1,0 +1,387 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - AI Companion'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / AI'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'AI Companion'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'One companion component steers a board, a planner and a tree: preview, accept, undo'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object TryCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Try</b>'
+    end
+    object BoardExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Move the refund cards to Review'
+      OnClick = ExampleClick
+    end
+    object PlanExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 74.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Plan a release review Thursday 2 pm'
+      OnClick = ExampleClick
+    end
+    object TreeExample: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Add a studio monitor under Audio'
+      OnClick = ExampleClick
+    end
+    object SurfacesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 154.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Where users ask</b>'
+    end
+    object CommandCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 178.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Ctrl+K command box'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TextCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'The control''s own text'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PromptCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 230.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Prompt button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AllowCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>What it may change</b>'
+    end
+    object DataCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Cards, items and nodes'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ThemeCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 320.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Colors and fonts'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ApplyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 360.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Apply a request</b>'
+    end
+    object ProposeRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 384.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Apply'
+      Text = 'As a proposal to preview'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ApplyRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 412.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Apply'
+      Text = 'Right away, with Undo'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object ProposalBar: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object UndoButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 732.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Undo'
+        Enabled = False
+        OnClick = UndoClick
+      end
+      object SkipButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 654.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Discard'
+        Enabled = False
+        OnClick = SkipClick
+      end
+      object AcceptButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 576.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Accept'
+        Enabled = False
+        OnClick = AcceptClick
+      end
+      object PreviewButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 6.000000000000000000
+        Position.X = 466.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 104.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Preview'
+        Enabled = False
+        OnClick = PreviewClick
+      end
+      object StatusLabel: TTMSFNCHTMLText
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 460.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Ask a control with Ctrl+K, or try an example.'
+      end
+    end
+    object SprintBoard: TTMSFNCKanbanBoard
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 280.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object LowerPanel: TTMSFNCPanel
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 332.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 284.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object CatalogueTree: TTMSFNCTreeView
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 564.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 284.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object DeliveryPlanner: TTMSFNCPlanner
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 556.000000000000000000
+        Size.Height = 284.000000000000000000
+        Size.PlatformDefault = False
+      end
+    end
+  end
+  object AIService: TTMSFNCAIService
+    Left = 660
+    Top = 560
+    Active = True
+    Profiles = <
+      item
+        Name = 'Default'
+      end>
+    Privacy.DataLevel = aspSchemaAndSamples
+    Privacy.RequireUserConsent = False
+  end
+  object BoardCompanion: TTMSFNCAICompanion
+    Left = 740
+    Top = 560
+    Target = SprintBoard
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    ApplyMode = acamPropose
+    OnStatusChanged = CompanionStatusChanged
+  end
+  object PlannerCompanion: TTMSFNCAICompanion
+    Left = 820
+    Top = 560
+    Target = DeliveryPlanner
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    ApplyMode = acamPropose
+    OnStatusChanged = CompanionStatusChanged
+  end
+  object TreeCompanion: TTMSFNCAICompanion
+    Left = 900
+    Top = 560
+    Target = CatalogueTree
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    ApplyMode = acamPropose
+    OnStatusChanged = CompanionStatusChanged
+  end
+end

@@ -1,0 +1,200 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Printing'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Graphics, HTML, PDF and printing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Printing'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Print a grid as a graphic or print the data grid itself, with footer and page numbers'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object PrintCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Print</b>'
+    end
+    object GraphicsPrintButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Print as a graphic...'
+      OnClick = GraphicsPrintButtonClick
+    end
+    object GraphicsPrintNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'TTMSFNCGraphicsPrintIO prints the grid as it is drawn, on one page.'
+    end
+    object GridPrintButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Print the data grid...'
+      OnClick = GridPrintButtonClick
+    end
+    object GridPrintNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 156.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'TTMSFNCDataGridPrintIO prints all rows over as many pages as needed.'
+    end
+    object OptionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Options</b>'
+    end
+    object AsOnScreenCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Print as on screen (also in a dark theme)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object OptionsNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 266.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 76.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Both print a header with the page number and a footer. A dark theme prints in its light counterpart unless printed as on screen.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 576.000000000000000000
+      Size.PlatformDefault = False
+      ColumnCount = 6
+      OnGetCellLayout = GridGetCellLayout
+    end
+  end
+  object GraphicsPrint: TTMSFNCGraphicsPrintIO
+    Position.X = 344.000000000000000000
+    Position.Y = 648.000000000000000000
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Options.Footer = 'TMS FNC UI Pack - Printing'
+    Options.PageNumber = pnHeader
+    Options.PageNumberFormat = 'Page %d'
+    Options.Margins.Left = 20
+    Options.Margins.Top = 50
+    Options.Margins.Right = 20
+    Options.Margins.Bottom = 50
+  end
+  object GridPrint: TTMSFNCDataGridPrintIO
+    Position.X = 384.000000000000000000
+    Position.Y = 648.000000000000000000
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    DataGrid = Grid
+    Options.Footer = 'TMS FNC UI Pack - Printing'
+    Options.PageNumber = pnHeader
+    Options.PageNumberFormat = 'Page %d'
+    Options.Margins.Left = 20
+    Options.Margins.Top = 50
+    Options.Margins.Right = 20
+    Options.Margins.Bottom = 50
+  end
+end

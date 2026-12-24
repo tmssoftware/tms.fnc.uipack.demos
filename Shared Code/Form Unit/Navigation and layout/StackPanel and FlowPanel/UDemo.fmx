@@ -1,0 +1,577 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - StackPanel and FlowPanel'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Navigation and layout'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'StackPanel and FlowPanel'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Layout without pixel positions: stack panels in a column and a row, a flow panel that wraps'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object AlignCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Alignment across the axis</b>'
+    end
+    object AlignStretchRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Align'
+      Text = 'Stretch'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AlignStartRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Align'
+      Text = 'Start'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AlignCenterRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Align'
+      Text = 'Centre'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AlignEndRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Align'
+      Text = 'End'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object JustifyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Justification along the axis</b>'
+    end
+    object JustifyStartRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Justify'
+      Text = 'Start'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object JustifyCenterRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Justify'
+      Text = 'Centre'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object JustifyEndRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Justify'
+      Text = 'End'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object JustifySpaceRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Justify'
+      Text = 'Space between'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PanelsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Panels</b>'
+    end
+    object GapCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Wide gap (16 instead of 6)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FrameCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 364.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Show the panel frames'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AddChipButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 400.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Add a chip to the flow'
+      OnClick = AddChipClick
+    end
+    object RemoveChipButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 440.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Remove the last chip'
+      OnClick = RemoveChipClick
+    end
+    object CountText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 482.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '14 chips in the flow panel'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object FormColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ColumnCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Stack panel, vertical</b>'
+      end
+      object FormStack: TTMSFNCStackPanel
+        Align = Client
+        Margins.Top = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 580.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Rounding = 8
+        Appearance.Stroke.Kind = gskSolid
+        ContentPadding.Left = 12
+        ContentPadding.Top = 12
+        ContentPadding.Right = 12
+        ContentPadding.Bottom = 12
+        object NameEdit: TTMSFNCEdit
+          Position.X = 12.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Ada Lovelace'
+        end
+        object MailEdit: TTMSFNCEdit
+          Position.X = 12.000000000000000000
+          Position.Y = 52.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'ada@example.com'
+        end
+        object PhoneEdit: TTMSFNCEdit
+          Position.X = 12.000000000000000000
+          Position.Y = 92.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = '+32 3 123 45 67'
+        end
+        object NewsletterCheck: TTMSFNCCheckBox
+          Position.X = 12.000000000000000000
+          Position.Y = 132.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Checked = True
+          Text = 'Send me the newsletter'
+        end
+        object VerifyCheck: TTMSFNCCheckBox
+          Position.X = 12.000000000000000000
+          Position.Y = 168.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Two-step verification'
+        end
+        object SaveButton: TTMSFNCButton
+          Position.X = 12.000000000000000000
+          Position.Y = 204.000000000000000000
+          Size.Width = 256.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Save'
+          Default = True
+        end
+      end
+    end
+    object ChipsColumn: TTMSFNCPanel
+      Align = Client
+      Position.X = 296.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 508.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object RowCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 508.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Stack panel, horizontal</b>'
+      end
+      object ChipRow: TTMSFNCStackPanel
+        Align = Top
+        Margins.Top = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 508.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Orientation = spnoHorizontal
+        Appearance.Rounding = 8
+        Appearance.Stroke.Kind = gskSolid
+        ContentPadding.Left = 12
+        ContentPadding.Top = 8
+        ContentPadding.Right = 12
+        ContentPadding.Bottom = 8
+        object DraftChip: TTMSFNCToolBarButton
+          Position.X = 12.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 59.000000000000000000
+          Size.Height = 56.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Draft'
+        end
+        object ReviewChip: TTMSFNCToolBarButton
+          Position.X = 79.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 87.000000000000000000
+          Size.Height = 56.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'In review'
+        end
+        object ApprovedChip: TTMSFNCToolBarButton
+          Position.X = 174.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 56.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Approved'
+        end
+        object PublishedChip: TTMSFNCToolBarButton
+          Position.X = 262.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 87.000000000000000000
+          Size.Height = 56.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Published'
+        end
+      end
+      object FlowCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 108.000000000000000000
+        Size.Width = 508.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Flow panel</b>'
+      end
+      object ChipFlow: TTMSFNCFlowPanel
+        Align = Top
+        Margins.Top = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 508.000000000000000000
+        Size.Height = 120.000000000000000000
+        Size.PlatformDefault = False
+        Appearance.Rounding = 8
+        Appearance.Stroke.Kind = gskDash
+        ContentPadding.Left = 12
+        ContentPadding.Top = 12
+        ContentPadding.Right = 12
+        ContentPadding.Bottom = 12
+        SizeToContent = True
+        object DelphiChip: TTMSFNCToolBarButton
+          Position.X = 12.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 66.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Delphi'
+        end
+        object FMXChip: TTMSFNCToolBarButton
+          Position.X = 84.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 45.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'FMX'
+        end
+        object VCLChip: TTMSFNCToolBarButton
+          Position.X = 135.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 45.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'VCL'
+        end
+        object WEBCoreChip: TTMSFNCToolBarButton
+          Position.X = 186.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'WEB Core'
+        end
+        object CrossplatformChip: TTMSFNCToolBarButton
+          Position.X = 272.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Cross-platform'
+        end
+        object ThemesChip: TTMSFNCToolBarButton
+          Position.X = 400.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 66.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Themes'
+        end
+        object ModernChip: TTMSFNCToolBarButton
+          Position.X = 12.000000000000000000
+          Position.Y = 46.000000000000000000
+          Size.Width = 66.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Modern'
+        end
+        object HighDPIChip: TTMSFNCToolBarButton
+          Position.X = 84.000000000000000000
+          Position.Y = 46.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'High DPI'
+        end
+        object DarkmodeChip: TTMSFNCToolBarButton
+          Position.X = 170.000000000000000000
+          Position.Y = 46.000000000000000000
+          Size.Width = 87.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Dark mode'
+        end
+        object AccessibilityChip: TTMSFNCToolBarButton
+          Position.X = 263.000000000000000000
+          Position.Y = 46.000000000000000000
+          Size.Width = 115.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Accessibility'
+        end
+        object TouchChip: TTMSFNCToolBarButton
+          Position.X = 384.000000000000000000
+          Position.Y = 46.000000000000000000
+          Size.Width = 59.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Touch'
+        end
+        object KeyboardChip: TTMSFNCToolBarButton
+          Position.X = 12.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Keyboard'
+        end
+        object DatabindingChip: TTMSFNCToolBarButton
+          Position.X = 98.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 108.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Data binding'
+        end
+        object LayoutChip: TTMSFNCToolBarButton
+          Position.X = 212.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 66.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Layout'
+        end
+      end
+    end
+  end
+end

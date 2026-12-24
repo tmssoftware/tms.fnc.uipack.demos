@@ -1,0 +1,28 @@
+# TMS FNC UI Pack - DataGrid Filter Dialog (ClientDataSet)
+
+[UI Pack demos](../../../../README.md) / [DataGrid](../../../../README.md#datagrid) / Filter Dialog (ClientDataSet)
+
+Build a filter with the filter dialog or type the filter text; the grid follows the data set.
+
+## Controls
+
+`TTMSFNCDataGrid`, `TTMSFNCCheckBox`, `TTMSFNCButton`, `TTMSFNCDataGridDatabaseAdapter`, `TTMSFNCDataSetFilterDialog`, `TTMSFNCEdit`
+
+## Same family: DataGrid
+
+- Basics: [AutoFill](../../Basics/AutoFill/README.md) &middot; [Cell Controls](../../Basics/Cell%20Controls/README.md) &middot; [Conditional Formatting](../../Basics/Conditional%20Formatting/README.md) &middot; [Grouping](../../Basics/Grouping/README.md) &middot; [Merging](../../Basics/Merging/README.md) &middot; [Multi-Column Grouping](../../Basics/Multi-Column%20Grouping/README.md) &middot; [Renderer Source](../../Basics/Renderer%20Source/README.md) &middot; [Sorting](../../Basics/Sorting/README.md) &middot; [Visual Grouping](../../Basics/Visual%20Grouping/README.md)
+- Filtering: [Filter Dialog (FireDAC)](../Filter%20Dialog%20%28FireDAC%29/README.md) &middot; [Filter Row](../Filter%20Row/README.md) &middot; [Filter View](../Filter%20View/README.md) &middot; [Filter View (data grid)](../../../../FMX/DataGrid/Filtering/Filter%20View%20%28data%20grid%29/README.md) &middot; [Filtering](../Filtering/README.md)
+- Editing and import: [Database Editing](../../Editing%20and%20import/Database%20Editing/README.md) &middot; [Editing](../../Editing%20and%20import/Editing/README.md) &middot; [Import](../../Editing%20and%20import/Import/README.md)
+- Databases: [ClientDataSet](../../Databases/ClientDataSet/README.md) &middot; [ClientDataSet Filtering and Sorting](../../Databases/ClientDataSet%20Filtering%20and%20Sorting/README.md) &middot; [FireDAC SQLite](../../Databases/FireDAC%20SQLite/README.md) &middot; [StellarDS](../../Databases/StellarDS/README.md)
+- Export and print: [Export without a Grid](../../Export%20and%20print/Export%20without%20a%20Grid/README.md) &middot; [PDF Export](../../Export%20and%20print/PDF%20Export/README.md) &middot; [XLS Export](../../Export%20and%20print/XLS%20Export/README.md)
+- Views and AI: [Ask the Grid](../../Views%20and%20AI/Ask%20the%20Grid/README.md) &middot; [View Editor](../../Views%20and%20AI/View%20Editor/README.md)
+- Master-detail: [Grid in Grid](../../Master-detail/Grid%20in%20Grid/README.md)
+- Templates: [DataGrid Starter](../../../../Template/DataGrid/README.md)
+
+## Also see
+
+- [Database Adapter Detail](../../../Master-detail/Database%20Adapter%20Detail/README.md) (Master-detail)
+- [DataNavigator](../../../Data%20binding%20and%20forms/DataNavigator/README.md) (Data binding and forms)
+- [Master-Detail Explorer](../../../Master-detail/Master-Detail%20Explorer/README.md) (Master-detail)
+
+Frameworks: FMX, VCL

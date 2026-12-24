@@ -1,0 +1,403 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - TagEdit'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'TagEdit'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Tags as chips in an edit field, with suggestions, colours, a limit and a counter'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ColourCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Colours</b>'
+    end
+    object UniformRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Colour'
+      Text = 'Uniform, from the theme'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object AutoRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Colour'
+      Text = 'Automatic per tag text'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object OptionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Options</b>'
+    end
+    object WrapCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Wrap to new lines'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClearCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Clear button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CounterCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Counter (skills: 6 at most)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object DuplicatesCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Allow duplicates'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ValuesButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 250.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show the values'
+      OnClick = ValuesButtonClick
+    end
+    object EventsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 296.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Events</b>'
+    end
+    object LogText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 320.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 160.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Add, remove or click a tag.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object TagsCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object SkillsCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Skills (type to see suggestions, Enter or comma adds)'
+      end
+      object SkillsEdit: TTMSFNCTagEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Tags = <
+          item
+            Text = 'Delphi'
+          end
+          item
+            Text = 'FireMonkey'
+          end
+          item
+            Text = 'VCL'
+          end>
+        Placeholder = 'Add a skill'
+        MaxTags = 6
+        ShowCount = True
+        ShowClearButton = True
+        Suggestions.Strings = (
+          'Android'
+          'Azure'
+          'C++Builder'
+          'Delphi'
+          'FireMonkey'
+          'iOS'
+          'Linux'
+          'macOS'
+          'SQL'
+          'TypeScript'
+          'VCL'
+          'WEB Core'
+          'Windows')
+        Wrap = True
+        OnAfterAddTag = TagAdded
+        OnAfterRemoveTag = TagRemoved
+        OnTagClick = TagClick
+      end
+      object RecipientsCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 76.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Recipients (an address with @, lower cased)'
+      end
+      object RecipientsEdit: TTMSFNCTagEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Tags = <
+          item
+            Text = 'anna@example.com'
+          end
+          item
+            Text = 'bart@example.com'
+          end>
+        Placeholder = 'name@example.com'
+        ShowClearButton = True
+        Wrap = True
+        OnAfterAddTag = TagAdded
+        OnAfterRemoveTag = TagRemoved
+        OnTagClick = TagClick
+        OnBeforeAddTag = RecipientBeforeAdd
+      end
+      object LabelsCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Labels (own colours, first one not removable)'
+      end
+      object LabelsEdit: TTMSFNCTagEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Tags = <
+          item
+            Text = 'bug'
+          end
+          item
+            Text = 'feature'
+          end
+          item
+            Text = 'ui'
+          end
+          item
+            Text = 'backend'
+          end
+          item
+            Text = 'urgent'
+          end
+          item
+            Text = 'docs'
+          end>
+        ShowClearButton = True
+        Wrap = True
+        OnAfterAddTag = TagAdded
+        OnAfterRemoveTag = TagRemoved
+        OnTagClick = TagClick
+      end
+      object ReadOnlyCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 196.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Read only'
+      end
+      object ReadOnlyEdit: TTMSFNCTagEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Tags = <
+          item
+            Text = 'approved'
+          end
+          item
+            Text = 'archived'
+          end
+          item
+            Text = '2026'
+          end>
+        ReadOnly = True
+        Wrap = True
+        OnAfterAddTag = TagAdded
+        OnAfterRemoveTag = TagRemoved
+        OnTagClick = TagClick
+      end
+    end
+  end
+end

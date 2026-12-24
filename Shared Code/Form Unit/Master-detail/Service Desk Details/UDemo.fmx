@@ -1,0 +1,390 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Service Desk Details'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Master-detail'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Service Desk Details'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'One detail view beside a tree, a grid, a ticket board and a list, with sections, badges and editing'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object MasterCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Master</b>'
+    end
+    object CustomersRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'master'
+      Text = 'Customers and their tickets'
+      WordWrapping = True
+      OnChange = MasterChange
+    end
+    object GridRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'master'
+      Text = 'Customer grid'
+      WordWrapping = True
+      OnChange = MasterChange
+    end
+    object BoardRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'master'
+      Text = 'Ticket board'
+      WordWrapping = True
+      OnChange = MasterChange
+    end
+    object AgentsRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'master'
+      Text = 'Agents (no database)'
+      WordWrapping = True
+      OnChange = MasterChange
+    end
+    object TemplateCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Show the records as</b>'
+    end
+    object GridTplRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'template'
+      Text = 'Grid of the detail records'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FormTplRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'template'
+      Text = 'Form of one record'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object CardsTplRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'template'
+      Text = 'Cards'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object TabsTplRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'template'
+      Text = 'Tabs'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object WhereCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Where</b>'
+    end
+    object WhereSeg: TTMSFNCSegmentedControl
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'Right'
+        end
+        item
+          Text = 'Below'
+        end
+        item
+          Text = 'Replace'
+        end
+        item
+          Text = 'Rows'
+        end>
+      SegmentAppearance.HorizontalPadding = 2
+      ItemIndex = 0
+      OnChange = SettingChange
+    end
+    object DetailCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 382.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Detail</b>'
+    end
+    object BarModeSeg: TTMSFNCSegmentedControl
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 406.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Text = 'No sections'
+        end
+        item
+          Text = 'Tabs'
+        end
+        item
+          Text = 'Stack'
+        end
+        item
+          Text = 'List'
+        end>
+      SegmentAppearance.HorizontalPadding = 2
+      ItemIndex = 1
+      OnChange = SettingChange
+    end
+    object ToolBarCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 446.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Tool bar: search, Add, count'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object EditingCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 474.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Edit in the detail'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object BottomHost: TTMSFNCPanel
+      Align = Bottom
+      Position.X = 0.000000000000000000
+      Position.Y = 336.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 280.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Visible = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+    end
+    object BottomSplitter: TTMSFNCSplitter
+      Align = Bottom
+      Position.X = 0.000000000000000000
+      Position.Y = 328.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 8.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+    end
+    object RightHost: TTMSFNCPanel
+      Align = Right
+      Position.X = 324.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 328.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object DetailView: TTMSFNCDetailView
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 480.000000000000000000
+        Size.Height = 328.000000000000000000
+        Size.PlatformDefault = False
+        OnGetDetailData = ViewGetDetailData
+        OnAddRecord = ViewAddRecord
+      end
+    end
+    object RightSplitter: TTMSFNCSplitter
+      Align = Right
+      Position.X = 316.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 8.000000000000000000
+      Size.Height = 328.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object MasterHost: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 316.000000000000000000
+      Size.Height = 328.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object Tree: TTMSFNCTreeView
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 316.000000000000000000
+        Size.Height = 328.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Board: TTMSFNCKanbanBoard
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 316.000000000000000000
+        Size.Height = 328.000000000000000000
+        Size.PlatformDefault = False
+        Visible = False
+      end
+      object AgentList: TTMSFNCListBox
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 316.000000000000000000
+        Size.Height = 328.000000000000000000
+        Size.PlatformDefault = False
+        Visible = False
+      end
+      object CustomerGrid: TTMSFNCDataGrid
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 316.000000000000000000
+        Size.Height = 328.000000000000000000
+        Size.PlatformDefault = False
+        Visible = False
+      end
+    end
+  end
+end

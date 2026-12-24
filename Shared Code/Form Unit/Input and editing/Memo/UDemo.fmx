@@ -1,0 +1,564 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Memo'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Code editor'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Syntax highlighting, code completion and breakpoints in TTMSFNCMemo'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object FindCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Find and replace</b>'
+    end
+    object FindLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Find'
+    end
+    object FindEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 56.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Button'
+    end
+    object ReplaceLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 94.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Replace with'
+    end
+    object ReplaceEdit: TTMSFNCEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 114.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'TTMSFNCButton'
+    end
+    object FindButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Find next'
+      OnClick = FindButtonClick
+    end
+    object ReplaceButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Replace next'
+      OnClick = ReplaceButtonClick
+    end
+    object LookCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Look</b>'
+    end
+    object ThemeCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 258.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Visual Studio - Light'
+        'Visual Studio - Dark'
+        'High contrast - Dark')
+      ItemIndex = 0
+      OnChange = LookChange
+    end
+    object FontCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'Consolas'
+        'Courier New'
+        'Segoe UI')
+      ItemIndex = 0
+      OnChange = LookChange
+    end
+    object FontSizeCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 330.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '10'
+        '12'
+        '14'
+        '16'
+        '18')
+      ItemIndex = 2
+      OnChange = LookChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DebugBar: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object StartButton: TTMSFNCButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Start'
+        OnClick = StartButtonClick
+      end
+      object StepBackButton: TTMSFNCButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 78.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Back'
+        OnClick = StepBackButtonClick
+      end
+      object StepButton: TTMSFNCButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 156.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Step'
+        OnClick = StepButtonClick
+      end
+      object NextBreakpointButton: TTMSFNCButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 234.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Next breakpoint'
+        OnClick = NextBreakpointButtonClick
+      end
+      object StopButton: TTMSFNCButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 360.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Stop'
+        OnClick = StopButtonClick
+      end
+    end
+    object GutterHint: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Click the gutter for a breakpoint, right-click it for a bookmark; type for code completion'
+    end
+    object Editor: TTMSFNCMemo
+      Align = Client
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 68.000000000000000000
+      Size.Width = 752.000000000000000000
+      Size.Height = 516.000000000000000000
+      Size.PlatformDefault = False
+      Lines.Strings = (
+        'unit Main;'
+        ''
+        'interface'
+        ''
+        'uses'
+        
+          '  System.SysUtils, System.Types, System.UITypes, System.Classes,' +
+          ' System.Variants,'
+        '  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,'
+        
+          '  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSF' +
+          'NCGraphicsTypes,'
+        
+          '  FMX.TMSFNCCustomControl, FMX.TMSFNCWebBrowser, FMX.TMSFNCCusto' +
+          'mWEBControl,'
+        
+          '  FMX.TMSFNCMemo, FMX.TMSFNCToolBar, FMX.TMSFNCPageControl, FMX.' +
+          'TMSFNCTabSet,'
+        '  FMX.Controls.Presentation, FMX.Edit, FMX.TMSFNCComboBox,'
+        '  FMX.TMSFNCCustomPicker, FMX.TMSFNCFontSizePicker;'
+        ''
+        'type'
+        '  TForm2 = class(TForm)'
+        '    DemoPages: TTMSFNCPageControl;'
+        '    TMSFNCPageControl1Page0: TTMSFNCPageControlContainer;'
+        '    TMSFNCPageControl1Page1: TTMSFNCPageControlContainer;'
+        '    TMSFNCPageControl1Page2: TTMSFNCPageControlContainer;'
+        '    TMSFNCToolBar1: TTMSFNCToolBar;'
+        '    BasicMemo: TTMSFNCMemo;'
+        '    OpenFile: TTMSFNCToolBarButton;'
+        '    SaveFile: TTMSFNCToolBarButton;'
+        '    Search: TTMSFNCToolBarButton;'
+        '    OpenDialog1: TOpenDialog;'
+        '    FIndEdit: TEdit;'
+        '    Replace: TTMSFNCToolBarButton;'
+        '    ReplaceEdit: TEdit;'
+        '    TMSFNCToolBarFontNamePicker1: TTMSFNCToolBarFontNamePicker;'
+        '    TMSFNCFontSizePicker1: TTMSFNCFontSizePicker;'
+        '    ThemeComboBox: TTMSFNCComboBox;'
+        '    CodeCompletionMemo: TTMSFNCMemo;'
+        '    BreakpointsMemo: TTMSFNCMemo;'
+        '    TMSFNCToolBar2: TTMSFNCToolBar;'
+        '    StartDebug: TTMSFNCToolBarButton;'
+        '    StepPrevious: TTMSFNCToolBarButton;'
+        '    StepNext: TTMSFNCToolBarButton;'
+        '    SkipToBreakPoint: TTMSFNCToolBarButton;'
+        '    StopDebugging: TTMSFNCToolBarButton;'
+        '    procedure OpenFileClick(Sender: TObject);'
+        '    procedure SaveFileClick(Sender: TObject);'
+        '    procedure SearchClick(Sender: TObject);'
+        '    procedure ReplaceClick(Sender: TObject);'
+        
+          '    procedure TMSFNCToolBarFontNamePicker1FontNameSelected(Sende' +
+          'r: TObject;'
+        '      AFontName: string);'
+        
+          '    procedure TMSFNCFontSizePicker1FontSizeSelected(Sender: TObj' +
+          'ect;'
+        '      AFontSize: Single);'
+        
+          '    procedure ThemeComboBoxItemSelected(Sender: TObject; AText: ' +
+          'string;'
+        '      AItemIndex: Integer);'
+        '    procedure FormCreate(Sender: TObject);'
+        
+          '    procedure CodeCompletionMemoGetCodeCompletion(Sender: TObjec' +
+          't; Token: string;'
+        '      CustomCompletionList: TTMSFNCMemoCodeCompletion;'
+        '      Position: TTMSFNCMemoCaretPosition);'
+        
+          '    procedure BreakpointsMemoGutterClick(Sender: TObject; LineNu' +
+          'mber: Integer);'
+        
+          '    procedure BreakpointsMemoGutterRightClick(Sender: TObject; L' +
+          'ineNumber: Integer);'
+        '    procedure StartDebugClick(Sender: TObject);'
+        '    procedure StepPreviousClick(Sender: TObject);'
+        '    procedure StepNextClick(Sender: TObject);'
+        '    procedure SkipToBreakPointClick(Sender: TObject);'
+        '    procedure StopDebuggingClick(Sender: TObject);'
+        '  private'
+        '    { Private declarations }'
+        '    FActiveLine: Integer;'
+        '  public'
+        '    { Public declarations }'
+        '  end;'
+        ''
+        'var'
+        '  Form2: TForm2;'
+        ''
+        'implementation'
+        ''
+        '{$R *.fmx}'
+        ''
+        'procedure TForm2.FormCreate(Sender: TObject);'
+        'begin'
+        
+          '  TMSFNCToolBarFontNamePicker1.SelectedFontName := BasicMemo.Fon' +
+          't.Name;'
+        '  TMSFNCFontSizePicker1.SelectedFontSize := BasicMemo.Font.Size;'
+        'end;'
+        ''
+        
+          'procedure TForm2.ThemeComboBoxItemSelected(Sender: TObject; ATex' +
+          't: string;'
+        '  AItemIndex: Integer);'
+        'begin'
+        '  case AITemIndex of'
+        '    0: BasicMemo.Theme := TTMSFNCMemoTheme.mtVisualStudio;'
+        '    1: BasicMemo.Theme := TTMSFNCMemoTheme.mtVisualStudioDark;'
+        '    2: BasicMemo.Theme := TTMSFNCMemoTheme.mtHighContrastDark;'
+        '  end;'
+        'end;'
+        ''
+        
+          'procedure TForm2.TMSFNCFontSizePicker1FontSizeSelected(Sender: T' +
+          'Object;'
+        '  AFontSize: Single);'
+        'begin'
+        '  BasicMemo.Font.Size := AFontSize;'
+        'end;'
+        ''
+        
+          'procedure TForm2.CodeCompletionMemoGetCodeCompletion(Sender: TOb' +
+          'ject; Token: string;'
+        '  CustomCompletionList: TTMSFNCMemoCodeCompletion;'
+        '  Position: TTMSFNCMemoCaretPosition);'
+        'begin'
+        '  CustomCompletionList.Add('#39'console.log'#39');'
+        '  CustomCompletionList.Add('#39'IntToStr('#39');'
+        '  CustomCompletionList.Add('#39'StrToInt('#39');'
+        'end;'
+        ''
+        
+          'procedure TForm2.BreakpointsMemoGutterClick(Sender: TObject; Lin' +
+          'eNumber: Integer);'
+        'begin'
+        
+          '  BreakPointsMemo.BreakPoints[LineNumber] := not BreakPointsMemo' +
+          '.BreakPoints[LineNumber];'
+        'end;'
+        ''
+        
+          'procedure TForm2.BreakpointsMemoGutterRightClick(Sender: TObject' +
+          ';'
+        '  LineNumber: Integer);'
+        'begin'
+        
+          '  BreakPointsMemo.BookMarks[LineNumber] := not BreakPointsMemo.B' +
+          'ookMarks[LineNumber];'
+        'end;'
+        ''
+        'procedure TForm2.OpenFileClick(Sender: TObject);'
+        'begin'
+        '  if OpenDialog1.Execute then'
+        '    BasicMemo.Lines.LoadFromFile(OpenDialog1.Files[0]);'
+        'end;'
+        ''
+        'procedure TForm2.SaveFileClick(Sender: TObject);'
+        'begin'
+        '  if OpenDialog1.Files.Count > 0 then'
+        '    BasicMemo.Lines.SaveToFile(OpenDialog1.Files[0])'
+        '  else'
+        '  begin'
+        '    if OpenDialog1.Execute then'
+        '      BasicMemo.Lines.SaveToFile(OpenDialog1.Files[0]);'
+        '  end;'
+        'end;'
+        ''
+        'procedure TForm2.SearchClick(Sender: TObject);'
+        'begin'
+        '  BasicMemo.FindNext(FindEdit.Text);'
+        'end;'
+        ''
+        'procedure TForm2.ReplaceClick(Sender: TObject);'
+        'begin'
+        '  BasicMemo.ReplaceNext(FindEdit.Text, ReplaceEdit.Text);'
+        'end;'
+        ''
+        'procedure TForm2.StartDebugClick(Sender: TObject);'
+        'var'
+        '  i: Integer;'
+        'begin'
+        '  for i := 0 to BreakPointsMemo.Lines.Count -1 do'
+        '  begin'
+        '    if BreakPointsMemo.BreakPoints[i] = true then'
+        '    begin'
+        '      FActiveLine := i;'
+        '      BreakPointsMemo.LineHighlight[i] := true;'
+        '      exit;'
+        '    end;'
+        '  end;'
+        ''
+        '  TTMSFNCUtils.Message('#39'no breakpoints found'#39');'
+        'end;'
+        ''
+        'procedure TForm2.StepPreviousClick(Sender: TObject);'
+        'begin'
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := false;'
+        ''
+        '  if FActiveLine = 0 then'
+        '    FActiveLine := BreakPointsMemo.Lines.Count -1'
+        '  else'
+        '    dec(FActiveLIne);'
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := true;'
+        'end;'
+        ''
+        'procedure TForm2.StepNextClick(Sender: TObject);'
+        'begin'
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := false;'
+        ''
+        '  if FActiveLine = BreakPointsMemo.Lines.Count -1 then'
+        '    FActiveLine := 0'
+        '  else'
+        '    inc(FActiveLIne);'
+        ''
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := true;'
+        'end;'
+        ''
+        'procedure TForm2.SkipToBreakPointClick(Sender: TObject);'
+        'var'
+        '  i: Integer;'
+        'begin'
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := false;'
+        '  inc(FActiveLine);'
+        '  for i := FActiveLine to BreakPointsMemo.Lines.Count -1 do'
+        '  begin'
+        '    if BreakPointsMemo.BreakPoints[i] = true then'
+        '    begin'
+        '      FActiveLine := i;'
+        '      BreakPointsMemo.LineHighlight[i] := true;'
+        '      exit;'
+        '    end;'
+        '  end;'
+        ''
+        
+          '  i := TTMSFNCUtils.Message('#39'no breakpoints found! Go to beginni' +
+          'ng of file?'#39', TMsgDlgType.mtInformation, mbYesNo, 0 );'
+        ''
+        '  if i = 6 then'
+        '  begin'
+        '    StartDebugClick(Self);'
+        '  end;'
+        ''
+        'end;'
+        ''
+        'procedure TForm2.StopDebuggingClick(Sender: TObject);'
+        'begin'
+        '  BreakPointsMemo.LineHighlight[FActiveLine] := false;'
+        'end;'
+        ''
+        
+          'procedure TForm2.TMSFNCToolBarFontNamePicker1FontNameSelected(Se' +
+          'nder: TObject;'
+        '  AFontName: string);'
+        'begin'
+        '  BasicMemo.Font.Name := AFontName;'
+        'end;'
+        ''
+        'end.')
+      Options.GlyphMargin = True
+      OnGetCodeCompletion = EditorGetCodeCompletion
+      OnGutterClick = EditorGutterClick
+      OnGutterRightClick = EditorGutterRightClick
+    end
+  end
+end

@@ -1,0 +1,392 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Project Board'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Data binding and forms'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Project Board'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'One tasks dataset as a Kanban board, a planner and a timeline, with write-back and a checklist'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ViewCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>View</b>'
+    end
+    object BoardRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'view'
+      Text = 'Kanban board'
+      WordWrapping = True
+      OnChange = ViewChange
+    end
+    object PlannerRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'view'
+      Text = 'Planner (one day per owner)'
+      WordWrapping = True
+      OnChange = ViewChange
+    end
+    object TimelineRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'view'
+      Text = 'Timeline'
+      WordWrapping = True
+      OnChange = ViewChange
+    end
+    object BoardCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Board</b>'
+    end
+    object ColumnsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Columns from the status table'
+      WordWrapping = True
+      OnChange = BoardSettingChange
+    end
+    object LanesCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 186.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Swimlanes per owner'
+      WordWrapping = True
+      OnChange = BoardSettingChange
+    end
+    object BoardText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 224.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 96.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Drag a card to another column or lane: the status and the owner are written to the record and the planner, the timeline and the grid follow.'
+    end
+    object DayCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Day (planner, timeline)</b>'
+    end
+    object DayText: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 358.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+    object PreviousButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 390.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Previous day'
+      OnClick = PreviousDayClick
+    end
+    object NextButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 430.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Next day'
+      OnClick = NextDayClick
+    end
+    object RecordsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 476.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Records</b>'
+    end
+    object GridCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 500.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Task grid with navigator'
+      WordWrapping = True
+      OnChange = GridCheckChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object BottomPanel: TTMSFNCPanel
+      Align = Bottom
+      Margins.Top = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 396.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 220.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object SidePanel: TTMSFNCPanel
+        Align = Right
+        Margins.Left = 16.000000000000000000
+        Position.X = 504.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object ChecklistCaption: TTMSFNCHTMLText
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 300.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Checklist of the selected task</b>'
+        end
+        object ChecklistGrid: TTMSFNCDataGrid
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 20.000000000000000000
+          Size.Width = 300.000000000000000000
+          Size.Height = 200.000000000000000000
+          Size.PlatformDefault = False
+          FixedColumnCount = 0
+          DataOptions.ColumnStretch = gdcsLastColumn
+          DataOptions.ShowIndicator = False
+        end
+      end
+      object GridPanel: TTMSFNCPanel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 488.000000000000000000
+        Size.Height = 220.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object TaskNavigator: TTMSFNCDataNavigator
+          Align = Top
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 488.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object TaskGrid: TTMSFNCDataGrid
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 488.000000000000000000
+          Size.Height = 176.000000000000000000
+          Size.PlatformDefault = False
+          FixedColumnCount = 0
+          DataOptions.ColumnStretch = gdcsLastColumn
+        end
+      end
+    end
+    object Board: TTMSFNCKanbanBoard
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 380.000000000000000000
+      Size.PlatformDefault = False
+      Interaction.DragDropMode = kbdmMove
+      DataOptions.KeyField = 'ID'
+      DataOptions.ColumnField = 'Status'
+      DataOptions.TitleField = 'Title'
+      DataOptions.TextField = 'Notes'
+      DataOptions.OrderField = 'Position'
+      DataOptions.ColumnKeyField = 'Code'
+      DataOptions.ColumnTextField = 'Name'
+      DataOptions.ColumnOrderField = 'SortOrder'
+      DataOptions.ColumnLimitField = 'WIPLimit'
+      DataOptions.LaneKeyField = 'OwnerID'
+      DataOptions.LaneTextField = 'Name'
+      DataOptions.LaneOrderField = 'SortOrder'
+      OnDataPostError = DataPostError
+      MasterDetail.DetailFields = 'TaskID'
+      MasterDetail.Target = ChecklistGrid
+    end
+    object Planner: TTMSFNCPlanner
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 380.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      Mode = pmDay
+      TimeLine.DisplayStart = 16
+      TimeLine.DisplayEnd = 37
+      DataOptions.KeyField = 'ID'
+      DataOptions.StartTimeField = 'StartTime'
+      DataOptions.EndTimeField = 'EndTime'
+      DataOptions.TitleField = 'Title'
+      DataOptions.TextField = 'Notes'
+      DataOptions.ResourceField = 'OwnerID'
+      DataOptions.ResourceKeyField = 'OwnerID'
+      DataOptions.ResourceTextField = 'Name'
+      DataOptions.ResourceOrderField = 'SortOrder'
+      OnDataPostError = DataPostError
+      MasterDetail.DetailFields = 'TaskID'
+      MasterDetail.Target = ChecklistGrid
+    end
+    object Timeline: TTMSFNCTimeline
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 380.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      Range.RangeType = tlrHour
+      DataOptions.KeyField = 'ID'
+      DataOptions.StartField = 'StartTime'
+      DataOptions.EndField = 'EndTime'
+      DataOptions.TextField = 'Title'
+      OnDataPostError = DataPostError
+      MasterDetail.DetailFields = 'TaskID'
+      MasterDetail.Target = ChecklistGrid
+    end
+  end
+end

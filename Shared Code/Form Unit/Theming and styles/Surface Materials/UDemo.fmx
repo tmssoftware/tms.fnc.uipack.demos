@@ -1,0 +1,482 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Surface Materials'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Surface Materials'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Glass, frosted cards and window backdrops of the themes, live over a journal that scrolls and a chart that moves'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 300.000000000000000000
+    inherited LastActionPanel: TTMSFNCPanel
+      Visible = False
+    end
+    object BackdropCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Window backdrop</b>'
+    end
+    object BackdropNoneRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Backdrop'
+      Text = 'None'
+      WordWrapping = True
+      OnChange = BackdropClick
+    end
+    object BackdropAutoRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Backdrop'
+      Text = 'Auto: the backdrop of the theme'
+      WordWrapping = True
+      Tag = 1
+      OnChange = BackdropClick
+    end
+    object BackdropMicaRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Backdrop'
+      Text = 'Mica'
+      WordWrapping = True
+      Tag = 2
+      OnChange = BackdropClick
+    end
+    object BackdropMicaAltRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Backdrop'
+      Text = 'Mica Alt'
+      WordWrapping = True
+      Tag = 3
+      OnChange = BackdropClick
+    end
+    object BackdropAcrylicRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Backdrop'
+      Text = 'Acrylic'
+      WordWrapping = True
+      Tag = 4
+      OnChange = BackdropClick
+    end
+    object BackdropGlassRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Backdrop'
+      Text = 'Glass'
+      WordWrapping = True
+      Tag = 5
+      OnChange = BackdropClick
+    end
+    object GlassCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 218.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Window glass</b>'
+    end
+    object GlassRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 242.000000000000000000
+      Size.Width = 286.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object GlassSubtleRadio: TTMSFNCRadioButton
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        GroupName = 'Glass'
+        Text = 'Subtle'
+        OnChange = GlassClick
+      end
+      object GlassStandardRadio: TTMSFNCRadioButton
+        Align = Left
+        Position.X = 84.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Checked = True
+        GroupName = 'Glass'
+        Text = 'Standard'
+        OnChange = GlassClick
+      end
+      object GlassClearRadio: TTMSFNCRadioButton
+        Align = Left
+        Position.X = 184.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 2
+        GroupName = 'Glass'
+        Text = 'Clear'
+        OnChange = GlassClick
+      end
+    end
+    object PreferencesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 288.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>System preferences</b>'
+    end
+    object PreferencesNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'As if the system had them on.'
+    end
+    object TransparencyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 332.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Reduce transparency'
+      WordWrapping = True
+      Tag = 1
+      OnChange = PreferenceClick
+    end
+    object ContrastCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 360.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Increase contrast'
+      WordWrapping = True
+      Tag = 2
+      OnChange = PreferenceClick
+    end
+    object MotionCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 388.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Reduce motion'
+      WordWrapping = True
+      OnChange = PreferenceClick
+    end
+    object ShowsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 430.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>What shows</b>'
+    end
+    object WindowStatus: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 454.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      AutoSize = True
+      AutoWidth = False
+      AutoHeight = True
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+    object SurfaceStatus: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 498.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 116.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = ''
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DemoParts: TTMSFNCPanel
+      Align = Top
+      Margins.Bottom = 12.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ApplyCaption: TTMSFNCHTMLText
+        Size.Width = 156.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Apply'
+      end
+      object ApplyCombo: TTMSFNCComboBox
+        Position.Y = 24.000000000000000000
+        Size.Width = 156.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Style = csDropDownList
+        OnItemSelected = ApplyComboItemSelected
+      end
+      object CornersCaption: TTMSFNCHTMLText
+        Position.X = 168.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Corners'
+      end
+      object CornersCombo: TTMSFNCComboBox
+        Position.X = 168.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Items.Strings = (
+          'Theme'
+          'Square'
+          'Small'
+          'Large')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = CornersComboItemSelected
+      end
+      object ShadowsCaption: TTMSFNCHTMLText
+        Position.X = 292.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Shadows'
+      end
+      object ShadowsCombo: TTMSFNCComboBox
+        Position.X = 292.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Items.Strings = (
+          'Theme'
+          'None'
+          'Subtle'
+          'Strong')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = ShadowsComboItemSelected
+      end
+      object EdgesCaption: TTMSFNCHTMLText
+        Position.X = 416.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Font.Size = 13.000000000000000000
+        Font.StyleExt = {00070000000000000004000000}
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Edges'
+      end
+      object EdgesCombo: TTMSFNCComboBox
+        Position.X = 416.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Items.Strings = (
+          'Theme'
+          'None'
+          'Soft')
+        ItemIndex = 0
+        Style = csDropDownList
+        OnItemSelected = EdgesComboItemSelected
+      end
+      object PhotoSearch: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 552.000000000000000000
+        Margins.Top = 24.000000000000000000
+        Position.X = 552.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 212.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        ShowClearButton = True
+        TextPrompt = 'Find a photo'
+        OnChangeTracking = PhotoSearchChange
+      end
+    end
+  end
+  inherited ThemeManager: TTMSFNCThemeManager
+    Theme = 'Glass Light'
+  end
+end

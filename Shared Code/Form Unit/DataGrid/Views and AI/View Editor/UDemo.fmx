@@ -1,0 +1,353 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - View Editor'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Views and AI'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'View Editor'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'End users filter, sort, group and format the grid by hand or in words, and keep it as a named view'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object EditorCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Editor</b>'
+    end
+    object PaneRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Editor'
+      Text = 'Pane next to the grid'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object WindowRadio: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Editor'
+      Text = 'Window'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PagesCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Pages</b>'
+    end
+    object FilterCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 130.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Filter'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object SortCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 156.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Sort'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object GroupCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 182.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Group and totals'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object FormatsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 208.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Formats'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ColumnsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Columns'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ViewsCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 260.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Views'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PrintCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 286.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Print'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PartsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 326.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Parts</b>'
+    end
+    object PromptCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 350.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Request in words (demo model)'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PreviewCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Preview and Undo'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object PickerCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 402.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'View picker'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object GridBar: TTMSFNCPanel
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object ViewButton: TTMSFNCButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 694.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 110.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'View...'
+        OnClick = ViewClick
+      end
+      object GridTitle: TTMSFNCHTMLText
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 686.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Orders</b>'
+      end
+    end
+    object GridHint: TTMSFNCHTMLText
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Try: View..., then type "late orders in Europe, biggest first" or add the conditions Status is Late and Region is Europe by hand; save the result as a view.'
+    end
+    object OrdersGrid: TTMSFNCDataGrid
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 528.000000000000000000
+      Size.PlatformDefault = False
+      DataSource = ShowcaseData.OrderListSource
+      DataOptions.AllowDelete = False
+      DataOptions.AllowInsert = False
+      DataOptions.NewRowLine = False
+      DataOptions.LoadMode = gdslmAllRecords
+      Options.Selection.Mode = gsmSingleRow
+      Options.Sorting.Enabled = True
+      Options.Filtering.Enabled = True
+    end
+  end
+  object AIService: TTMSFNCAIService
+    Left = 660
+    Top = 560
+    Active = True
+    Profiles = <
+      item
+        Name = 'Default'
+      end>
+    Privacy.DataLevel = aspSchemaAndSamples
+    Privacy.RequireUserConsent = False
+  end
+  object OrdersCompanion: TTMSFNCAICompanion
+    Left = 760
+    Top = 560
+    Target = OrdersGrid
+    Service = AIService
+    Enabled = True
+    DataLevel = aspSchemaAndSamples
+    Surfaces = []
+    OnStatusChanged = CompanionStatusChanged
+  end
+  object OrdersViewEditor: TTMSFNCDataGridViewEditor
+    Left = 860
+    Top = 560
+    DataGrid = OrdersGrid
+    Service = AIService
+    OnLayoutSaved = ViewSaved
+    OnLayoutLoaded = ViewLoaded
+    OnClose = EditorClose
+  end
+end

@@ -1,0 +1,397 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - PassLock'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'PassLock'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Enter the code 1456, or try the options'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object KeypadSettingsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Keypad lock</b>'
+    end
+    object ShowEntryCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Show the entry'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ShowLengthCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Show the password length'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ShowOkCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show an OK button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ShowClearCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show a clear entry button'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object KeyboardCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Keyboard input'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LearnCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Learn a new code'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object ClearButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Clear the entry'
+      OnClick = ClearButtonClick
+    end
+    object PatternSettingsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 258.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Pattern lock</b>'
+    end
+    object LockButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 282.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Lock the page again'
+      OnClick = LockButtonClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object Columns: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 784.000000000000000000
+      Size.Height = 600.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      ChildLayout = pclEqualColumns
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object KeypadGroup: TTMSFNCPanel
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 392.000000000000000000
+        Size.Height = 600.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object KeypadCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 14.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Keypad lock</b>'
+        end
+        object CodeText: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 0.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Code: 1456'
+        end
+        object EntryText: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 0.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Entry:'
+        end
+        object StatusText: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 0.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Status: enter the code'
+        end
+        object StatusBar: TTMSFNCPanel
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 8.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+        end
+        object Keypad: TTMSFNCPassLock
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 400.000000000000000000
+          Size.PlatformDefault = False
+          PasswordValue = '1456'
+          ButtonAppearance.MaxSize = 50
+          ButtonAppearance.PatternLine.Width = 6
+          ButtonAppearance.Spacing = 6
+          EntryAppearance.MaxSize = 10
+          EntryAppearance.Spacing = 6
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          OnBeforeDrawEntry = KeypadBeforeDrawEntry
+          OnPasswordCheck = KeypadPasswordCheck
+          OnLearnPassword = KeypadLearnPassword
+          OnConfirmPassword = KeypadConfirmPassword
+          OnPasswordEntryChanged = KeypadPasswordEntryChanged
+        end
+      end
+      object PatternGroup: TTMSFNCPanel
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 392.000000000000000000
+        Size.Height = 600.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object PatternCaption: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 16.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 14.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = '<b>Pattern lock</b>'
+        end
+        object PatternText: TTMSFNCHTMLText
+          Align = Top
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 0.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          WordWrapping = True
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Draw top left, one down, one right and one down (1458) to unlock the page.'
+        end
+        object LockedPage: TTMSFNCPanel
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 360.000000000000000000
+          Size.Height = 400.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Header.Visible = False
+          object PageText: TTMSFNCHTMLText
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 360.000000000000000000
+            Size.Height = 400.000000000000000000
+            Size.PlatformDefault = False
+            Visible = False
+            TabStop = False
+            Font.Size = 14.000000000000000000
+            HorizontalTextAlign = gtaCenter
+            WordWrapping = True
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Text = '<b>Unlocked</b><br>This page was behind the pattern lock.'
+          end
+          object PatternLock: TTMSFNCPassLock
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 360.000000000000000000
+            Size.Height = 400.000000000000000000
+            Size.PlatformDefault = False
+            PasswordValue = '1458'
+            ButtonAppearance.Shape = plbsRoundedRectangle
+            Options.LockType = pltPattern
+            ButtonAppearance.MaxSize = 50
+            ButtonAppearance.PatternLine.Width = 6
+            ButtonAppearance.Spacing = 6
+            EntryAppearance.MaxSize = 10
+            EntryAppearance.Spacing = 6
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            OnPasswordCheck = PatternLockPasswordCheck
+          end
+        end
+      end
+    end
+  end
+end

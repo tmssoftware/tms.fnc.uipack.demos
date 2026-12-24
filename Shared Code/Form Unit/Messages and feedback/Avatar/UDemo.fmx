@@ -1,0 +1,441 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Avatar'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Messages and feedback'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Avatar'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A people directory: avatars with initials, presence dots, a group avatar and a profile pane'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object PresenceCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Presence</b>'
+    end
+    object StatusRadio0: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Status'
+      Text = 'Online'
+      WordWrapping = True
+      Tag = 0
+      OnChange = StatusChange
+    end
+    object StatusRadio1: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Status'
+      Text = 'Away'
+      WordWrapping = True
+      Tag = 1
+      OnChange = StatusChange
+    end
+    object StatusRadio2: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Status'
+      Text = 'Busy'
+      WordWrapping = True
+      Tag = 2
+      OnChange = StatusChange
+    end
+    object StatusRadio3: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Status'
+      Text = 'Do not disturb'
+      WordWrapping = True
+      Tag = 3
+      OnChange = StatusChange
+    end
+    object StatusRadio4: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 148.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Status'
+      Text = 'Offline'
+      WordWrapping = True
+      Tag = 4
+      OnChange = StatusChange
+    end
+    object PresenceNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Pick a presence for the person selected in the directory: the dot changes on the card, in the profile pane and in the team group.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object TeamBar: TTMSFNCPanel
+      Align = Top
+      Margins.Bottom = 1.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Fill.Kind = gfkSolid
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object CompanyText: TTMSFNCHTMLText
+        Align = Left
+        Margins.Left = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 15.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        VerticalTextAlign = gtaCenter
+        Text = '<b>Artisan Labs</b>'
+      end
+      object TeamAvatar: TTMSFNCAvatar
+        Position.X = 204.000000000000000000
+        Position.Y = 12.000000000000000000
+        AvatarSize = avzSmall
+        MaxVisible = 5
+      end
+    end
+    object ProfilePanel: TTMSFNCPanel
+      Align = Right
+      Position.X = 572.000000000000000000
+      Position.Y = 65.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 551.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Stroke.Kind = gskSolid
+      Header.Visible = False
+      object ProfileAvatar: TTMSFNCAvatar
+        Position.X = 80.000000000000000000
+        Position.Y = 24.000000000000000000
+        AvatarSize = avzExtraLarge
+      end
+      object ProfileName: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 136.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        VerticalTextAlign = gtaCenter
+        Text = '<b></b>'
+      end
+      object ProfileTitle: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 2.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object ProfileDept: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 2.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 200.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrTertiary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+      object ProfileEmail: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 232.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+    end
+    object PeopleFlow: TTMSFNCFlowPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 65.000000000000000000
+      Size.Width = 572.000000000000000000
+      Size.Height = 551.000000000000000000
+      Size.PlatformDefault = False
+      HorizontalGap = 16
+      VerticalGap = 16
+      ContentPadding.Left = 16
+      ContentPadding.Top = 16
+      ContentPadding.Right = 16
+      ContentPadding.Bottom = 16
+      object PersonCard0: TTMSFNCCardPanel
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 0
+        OnClick = CardClick
+        object PersonAvatar0: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard1: TTMSFNCCardPanel
+        Position.X = 200.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 1
+        OnClick = CardClick
+        object PersonAvatar1: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard2: TTMSFNCCardPanel
+        Position.X = 384.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 2
+        OnClick = CardClick
+        object PersonAvatar2: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard3: TTMSFNCCardPanel
+        Position.X = 16.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 3
+        OnClick = CardClick
+        object PersonAvatar3: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard4: TTMSFNCCardPanel
+        Position.X = 200.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 4
+        OnClick = CardClick
+        object PersonAvatar4: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard5: TTMSFNCCardPanel
+        Position.X = 384.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 5
+        OnClick = CardClick
+        object PersonAvatar5: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard6: TTMSFNCCardPanel
+        Position.X = 16.000000000000000000
+        Position.Y = 328.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 6
+        OnClick = CardClick
+        object PersonAvatar6: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard7: TTMSFNCCardPanel
+        Position.X = 200.000000000000000000
+        Position.Y = 328.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 7
+        OnClick = CardClick
+        object PersonAvatar7: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+      object PersonCard8: TTMSFNCCardPanel
+        Position.X = 384.000000000000000000
+        Position.Y = 328.000000000000000000
+        Size.Width = 168.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 52
+        Header.ShowDivider = True
+        Appearance.AccentPosition = capLeft
+        AllowClick = True
+        Tag = 8
+        OnClick = CardClick
+        object PersonAvatar8: TTMSFNCAvatar
+          Position.X = 56.000000000000000000
+          Position.Y = 68.000000000000000000
+          AvatarSize = avzLarge
+        end
+      end
+    end
+  end
+end

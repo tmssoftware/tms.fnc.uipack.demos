@@ -1,0 +1,400 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Label Maker'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Input and editing'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Label Maker'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A shipping label from radio groups, check groups, pickers, a colour selector and a spinner'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    Size.Width = 300.000000000000000000
+    Size.PlatformDefault = False
+    object SizeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Label size</b>'
+    end
+    object SizeGroup: TTMSFNCRadioGroup
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Title.Text = ''
+      Items.Strings = (
+        'Small'
+        'Medium'
+        'Large')
+      Columns = 3
+      ItemIndex = 1
+      OnChange = Changed
+    end
+    object PrintCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Print</b>'
+    end
+    object PrintGroup: TTMSFNCCheckGroup
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 112.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Title.Text = ''
+      Items.Strings = (
+        'Border'
+        'Return address'
+        'Order number'
+        'Phone number')
+      Columns = 2
+      OnChange = Changed
+    end
+    object CarrierCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Carrier and handling</b>'
+    end
+    object CarrierRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object CarrierPicker: TTMSFNCRadioGroupPicker
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Post'
+          'Express'
+          'Courier')
+        ItemIndex = 0
+        OnChange = Changed
+      end
+      object HandlingPicker: TTMSFNCCheckGroupPicker
+        Align = Client
+        Position.X = 136.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 136.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Items.Strings = (
+          'Fragile'
+          'Keep dry'
+          'This side up'
+          'Perishable')
+        OnChange = Changed
+      end
+    end
+    object FontCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 256.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Font</b>'
+    end
+    object FontPicker: TTMSFNCFontNamePicker
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 280.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      SelectedFontName = 'Segoe UI'
+      OnFontNameSelected = FontSelected
+    end
+    object AccentCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 324.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Accent: the colours of the theme</b>'
+    end
+    object AccentRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 348.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object AccentPicker: TTMSFNCColorPicker
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Bottom = 16.000000000000000000
+        Position.X = 208.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Mode = csmTheme
+        OnColorSelected = ColorSelected
+      end
+      object AccentSelector: TTMSFNCColorSelector
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        Mode = csmTheme
+        OnColorSelected = ColorSelected
+      end
+    end
+    object SpinnerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 424.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Copies and paper</b>'
+    end
+    object PaperSpinner: TTMSFNCSpinner
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 448.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 96.000000000000000000
+      Size.PlatformDefault = False
+      OnSelectedValueChanged = SpinnerChanged
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object LabelCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object IconCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Icon</b>'
+      end
+      object IconRow: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object IconSelector: TTMSFNCBitmapSelector
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 312.000000000000000000
+          Size.Height = 52.000000000000000000
+          Size.PlatformDefault = False
+          Rows = 1
+          Columns = 6
+          OnItemSelected = IconSelected
+        end
+      end
+      object LabelCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Label</b>'
+      end
+      object LabelHost: TTMSFNCPanel
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object PaperLabel: TTMSFNCHTMLText
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 340.000000000000000000
+          Size.Height = 230.000000000000000000
+          Size.PlatformDefault = False
+          WordWrapping = True
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaLeading
+          Font.Size = 13.000000000000000000
+        end
+        object LabelIcon: TTMSFNCImage
+          Position.X = 288.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 40.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stretch = True
+        end
+      end
+      object SummaryText: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 366.000000000000000000
+        Size.Width = 772.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+    end
+  end
+end

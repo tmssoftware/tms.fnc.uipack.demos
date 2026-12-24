@@ -1,0 +1,483 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Brand Studio'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Theming and styles'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Brand Studio'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Light and Dark themes from brand material; CSS design tokens in, a theme file out'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object BrandCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Theme from brand</b>'
+    end
+    object SampleList: TTMSFNCListBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      Header.Visible = False
+      Look = lkModern
+      ItemsAppearance.HeightMode = lihmFixed
+      ItemsAppearance.FixedHeight = 28
+      OnItemSelected = SampleSelected
+    end
+    object TitleCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Title bar in the accent colour'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MakeCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 282.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Make it yours</b>'
+    end
+    object TokensButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 306.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Import CSS design tokens'
+      Default = True
+      OnClick = TokensClick
+    end
+    object OpenButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 346.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open a theme file...'
+      OnClick = OpenClick
+    end
+    object SaveButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 386.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Save the themes as...'
+      OnClick = SaveClick
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object BoardColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 330.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object LogoCaption: TTMSFNCHTMLText
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Logo</b>'
+      end
+      object BrandLogo: TTMSFNCThemeLogo
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        HorizontalAlign = gtaLeading
+      end
+      object ColoursCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Colours</b>'
+      end
+      object AccentSwatch: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ThemingEnabled = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkSolid
+        Stroke.Kind = gskSolid
+        Text = 'Accent'
+      end
+      object InfoSwatch: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 154.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ThemingEnabled = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkSolid
+        Stroke.Kind = gskSolid
+        Text = 'Info'
+      end
+      object SuccessSwatch: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 188.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ThemingEnabled = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkSolid
+        Stroke.Kind = gskSolid
+        Text = 'Success'
+      end
+      object WarningSwatch: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 222.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ThemingEnabled = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkSolid
+        Stroke.Kind = gskSolid
+        Text = 'Warning'
+      end
+      object ErrorSwatch: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 256.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        ThemingEnabled = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaCenter
+        Trimming = gttCharacter
+        Fill.Kind = gfkSolid
+        Stroke.Kind = gskSolid
+        Text = 'Error'
+      end
+      object ThemeInfo: TTMSFNCHTMLText
+        Align = Top
+        Margins.Top = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 298.000000000000000000
+        Size.Width = 330.000000000000000000
+        Size.Height = 150.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        TextRole = gtrSecondary
+        Font.Size = 12.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        VerticalTextAlign = gtaLeading
+        WordWrapping = True
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = ''
+      end
+    end
+    object AppCard: TTMSFNCPanel
+      Align = Client
+      Position.X = 346.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 458.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      object AppBar: TTMSFNCPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 458.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        object AppLogo: TTMSFNCThemeLogo
+          Align = Left
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          HorizontalAlign = gtaLeading
+        end
+        object AppTitle: TTMSFNCHTMLText
+          Align = Client
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 280.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 178.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          Font.Size = 13.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          VerticalTextAlign = gtaCenter
+          Text = '<b>Table booking</b>'
+        end
+      end
+      object BookCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 68.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Book a table</b>'
+      end
+      object DateEdit: TTMSFNCEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Friday, 8 pm'
+      end
+      object GuestEdit: TTMSFNCEdit
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TextPrompt = 'Your name'
+      end
+      object WindowCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 176.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        Text = 'Window seat'
+        WordWrapping = True
+      end
+      object RemindCheck: TTMSFNCCheckBox
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 204.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Remind me the day before'
+        WordWrapping = True
+      end
+      object TablesText: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 240.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = 'Tables left tonight'
+      end
+      object TablesProgress: TTMSFNCProgressBar
+        Align = Top
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 264.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Value = 30
+      end
+      object BookRow: TTMSFNCPanel
+        Align = Bottom
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 568.000000000000000000
+        Size.Width = 426.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object BookButton: TTMSFNCButton
+          Align = Right
+          Margins.Left = 8.000000000000000000
+          Position.X = 326.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Book'
+          Default = True
+        end
+        object LaterButton: TTMSFNCButton
+          Align = Right
+          Margins.Left = 8.000000000000000000
+          Position.X = 218.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Later'
+        end
+      end
+    end
+  end
+end

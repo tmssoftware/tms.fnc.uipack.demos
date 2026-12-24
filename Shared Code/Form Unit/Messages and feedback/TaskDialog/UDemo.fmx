@@ -1,0 +1,538 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - TaskDialog'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Messages and feedback'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'TaskDialog'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Show a ready-made dialog, or design one part by part'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object ReadyCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Ready-made dialogs</b>'
+    end
+    object RadioDialogButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'With radio buttons'
+      OnClick = ReadyButtonClick
+    end
+    object LinksDialogButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'With command links'
+      OnClick = ReadyButtonClick
+    end
+    object FooterDialogButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 116.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'With footer and verify box'
+      OnClick = ReadyButtonClick
+    end
+    object ResultNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 94.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'The button you click in a dialog, the radio button you choose, the verify box and the input show below as the last action.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object DesignCaption: TTMSFNCHTMLText
+      Position.Y = 16.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Design a dialog: tick the parts it shows</b>'
+    end
+    object TitleRow: TTMSFNCPanel
+      Position.Y = 46.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object TitleCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Title'
+        OnChange = SettingChange
+      end
+      object TitleEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'TMS FNC TaskDialog'
+      end
+    end
+    object InstructionRow: TTMSFNCPanel
+      Position.Y = 84.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object InstructionCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        Text = 'Instruction'
+        OnChange = SettingChange
+      end
+      object InstructionEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Do you like the task dialog?'
+      end
+    end
+    object IconRow: TTMSFNCPanel
+      Position.Y = 122.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object IconCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        Text = 'Icon'
+        OnChange = SettingChange
+      end
+      object IconCombo: TTMSFNCComboBox
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Style = csDropDownList
+        Items.Strings = (
+          'Question'
+          'Shield'
+          'Error')
+        ItemIndex = 0
+      end
+    end
+    object ContentRow: TTMSFNCPanel
+      Position.Y = 160.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ContentCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Checked = True
+        Text = 'Content'
+        OnChange = SettingChange
+      end
+      object ContentEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'This is the content area of the task dialog. It supports <b><i>HTML formatting</i></b> too!'
+      end
+    end
+    object InputRow: TTMSFNCPanel
+      Position.Y = 198.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object InputCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Input field'
+        OnChange = SettingChange
+      end
+      object InputCombo: TTMSFNCComboBox
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Style = csDropDownList
+        Items.Strings = (
+          'Text'
+          'Date'
+          'Color wheel')
+        ItemIndex = 0
+      end
+    end
+    object RadioRow: TTMSFNCPanel
+      Position.Y = 236.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object RadioCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Radio buttons'
+        OnChange = SettingChange
+      end
+      object RadioEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Radio button 1;Radio button 2'
+      end
+    end
+    object ButtonsRow: TTMSFNCPanel
+      Position.Y = 274.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ButtonsCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Custom buttons'
+        OnChange = SettingChange
+      end
+      object ButtonsEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Custom 1;Custom 2;Custom 3'
+      end
+    end
+    object LinksRow: TTMSFNCPanel
+      Position.Y = 312.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object LinksCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 440.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Custom buttons as command links'
+        OnChange = SettingChange
+      end
+    end
+    object ExpandRow: TTMSFNCPanel
+      Position.Y = 350.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ExpandCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Expandable text'
+        OnChange = SettingChange
+      end
+      object ExpandEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'This is the expandable text area. It also supports HTML formatting! <img src="Flag-Green.png"/>'
+      end
+    end
+    object VerifyRow: TTMSFNCPanel
+      Position.Y = 388.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object VerifyCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Verify box'
+        OnChange = SettingChange
+      end
+      object VerifyEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Don'#39't show again'
+      end
+    end
+    object FooterRow: TTMSFNCPanel
+      Position.Y = 426.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object FooterCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Footer'
+        OnChange = SettingChange
+      end
+      object FooterEdit: TTMSFNCEdit
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 568.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Brought to Delphi by <a href="https://www.tmssoftware.com/">TMS Software</a>'
+      end
+    end
+    object FooterIconRow: TTMSFNCPanel
+      Position.Y = 464.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object FooterIconCheck: TTMSFNCCheckBox
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Footer icon'
+        OnChange = SettingChange
+      end
+      object FooterIconCombo: TTMSFNCComboBox
+        Align = Left
+        Margins.Left = 8.000000000000000000
+        Position.X = 188.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        Style = csDropDownList
+        Items.Strings = (
+          'About'
+          'Information'
+          'Warning')
+        ItemIndex = 0
+      end
+    end
+    object ShowRow: TTMSFNCPanel
+      Position.Y = 510.000000000000000000
+      Align = Top
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Header.Visible = False
+      object ShowButton: TTMSFNCButton
+        Align = Left
+        Size.Width = 180.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Show the dialog'
+        OnClick = ShowButtonClick
+      end
+    end
+    object ColorWheel: TTMSFNCColorWheel
+      Position.X = 400.000000000000000000
+      Position.Y = 520.000000000000000000
+      Size.Width = 350.000000000000000000
+      Size.Height = 175.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+    end
+  end
+  object TaskDialog: TTMSFNCTaskDialog
+    BitmapContainer = Images
+    OnDialogResult = TaskDialogDialogResult
+  end
+  object Images: TTMSFNCBitmapContainer
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Position.X = 264.000000000000000000
+    Position.Y = 8.000000000000000000
+    Items = <
+      item
+        Bitmap.PNG = {
+          89504E470D0A1A0A0000000D4948445200000020000000200806000000737A7A
+          F4000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+          00AB494441545847EDD2310E82401085E1C99E048E656CB024B61C600F406B2C
+          B5311C0B4EB20A845799C8ECCEA372FE84B00192F71588F7AB18E37BB99673F7
+          BA8DDD706FD617C4C276DF2D8450CD1F3FD8103500B121D900C4821403901562
+          06A052080D8072217400D2420E03683B0C90529A92C8A53F5FEBFED43EB7C75F
+          D101DA614403E40E2333A074181503ACC3281BC01A466A007B18A901EC6164FE
+          09AD39C0010E708003FE3D910F880A6F355340C83D0000000049454E44AE4260
+          82}
+        Name = 'Flag-Green.png'
+        Tag = 0
+      end>
+  end
+end

@@ -1,0 +1,422 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - Toast'
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / Messages and feedback'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Toast'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'Notifications of every kind in every corner, with an action button: a project board that sends them'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object SamplerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Toasts</b>'
+    end
+    object SamplerButton: TTMSFNCButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Send all kinds'
+      OnClick = SamplerClick
+    end
+    object CornerCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 82.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Corner</b>'
+    end
+    object CornerRadio0: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Corner'
+      Text = 'Top left'
+      WordWrapping = True
+      Tag = 0
+      OnChange = CornerChange
+    end
+    object CornerRadio1: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Corner'
+      Text = 'Top right'
+      WordWrapping = True
+      Tag = 1
+      OnChange = CornerChange
+    end
+    object CornerRadio2: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      GroupName = 'Corner'
+      Text = 'Bottom left'
+      WordWrapping = True
+      Tag = 2
+      OnChange = CornerChange
+    end
+    object CornerRadio3: TTMSFNCRadioButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      GroupName = 'Corner'
+      Text = 'Bottom right'
+      WordWrapping = True
+      Tag = 3
+      OnChange = CornerChange
+    end
+    object ToastNote: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 232.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      VerticalTextAlign = gtaLeading
+      WordWrapping = True
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Completing a task sends a success toast, assigning one an info toast; a task past its due date warns when the demo shows.'
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    object TodoColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 584.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object TodoColumnTitle: TTMSFNCHTMLText
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>To Do</b>'
+      end
+      object TaskCard0: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 112.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 0
+        object TaskButtons0: TTMSFNCStackPanel
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Orientation = spnoHorizontal
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object DoneButton0: TTMSFNCButton
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Mark done'
+            Tag = 0
+            OnClick = DoneClick
+          end
+          object AssignButton0: TTMSFNCButton
+            Position.X = 108.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Assign'
+            Tag = 0
+            OnClick = AssignClick
+          end
+        end
+      end
+      object TaskCard1: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 148.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 112.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 1
+        object TaskButtons1: TTMSFNCStackPanel
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Orientation = spnoHorizontal
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object DoneButton1: TTMSFNCButton
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Mark done'
+            Tag = 1
+            OnClick = DoneClick
+          end
+          object AssignButton1: TTMSFNCButton
+            Position.X = 108.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Assign'
+            Tag = 1
+            OnClick = AssignClick
+          end
+        end
+      end
+      object TaskCard2: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 268.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 112.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 2
+        object TaskButtons2: TTMSFNCStackPanel
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Orientation = spnoHorizontal
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object DoneButton2: TTMSFNCButton
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Mark done'
+            Tag = 2
+            OnClick = DoneClick
+          end
+          object AssignButton2: TTMSFNCButton
+            Position.X = 108.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Assign'
+            Tag = 2
+            OnClick = AssignClick
+          end
+        end
+      end
+      object TaskCard5: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 388.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 112.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 5
+        object TaskButtons5: TTMSFNCStackPanel
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 8.000000000000000000
+          Position.Y = 68.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          Orientation = spnoHorizontal
+          Appearance.Fill.Kind = gfkNone
+          Appearance.Stroke.Kind = gskNone
+          object DoneButton5: TTMSFNCButton
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Mark done'
+            Tag = 5
+            OnClick = DoneClick
+          end
+          object AssignButton5: TTMSFNCButton
+            Position.X = 108.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Assign'
+            Tag = 5
+            OnClick = AssignClick
+          end
+        end
+      end
+    end
+    object DoneColumn: TTMSFNCPanel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 392.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 584.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object DoneColumnTitle: TTMSFNCHTMLText
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Font.Size = 14.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>Done</b>'
+      end
+      object TaskCard3: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 28.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 76.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 3
+      end
+      object TaskCard4: TTMSFNCCardPanel
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 112.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 76.000000000000000000
+        Size.PlatformDefault = False
+        Header.Height = 48
+        Tag = 4
+      end
+    end
+  end
+  object TaskToast: TTMSFNCToast
+    Left = 24
+    Top = 700
+    Host = DemoContent
+    Position = tpsBottomRight
+    OnActionClick = ToastActionClick
+  end
+end
