@@ -17,4 +17,4 @@ Design a dialog with the options, or show a ready-made one.
 - [Skeleton](../Skeleton/README.md)
 - [Toast](../Toast/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

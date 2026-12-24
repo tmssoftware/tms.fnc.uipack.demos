@@ -19,4 +19,4 @@ Date selection, navigation modes, badges and a customized look.
 - [Timeline Positions](../../../FMX/Planning%20and%20time/Timeline%20Positions/README.md)
 - [Timeline Timetable](../../../FMX/Planning%20and%20time/Timeline%20Timetable/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

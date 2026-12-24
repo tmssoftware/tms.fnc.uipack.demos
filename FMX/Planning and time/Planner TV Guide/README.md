@@ -19,4 +19,4 @@ Today's programme of invented TV channels from the sample file of the demo: pick
 - [Timeline Positions](../Timeline%20Positions/README.md)
 - [Timeline Timetable](../Timeline%20Timetable/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

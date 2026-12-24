@@ -116,24 +116,24 @@ Also listed here: [Input Forms](FMX/Input%20and%20editing/Input%20Forms/README.m
 TTMSFNCGrid (in maintenance) and the spreadsheet grids.
 
 - [Grid](FMX/Grids%20and%20spreadsheets/Grid/README.md) - FMX, VCL, WEB
-- [SpreadGrid](FMX/Grids%20and%20spreadsheets/SpreadGrid/README.md) - FMX, VCL, LCL
+- [SpreadGrid](FMX/Grids%20and%20spreadsheets/SpreadGrid/README.md) - FMX, VCL
 - [SpreadGrid Workbook](FMX/Grids%20and%20spreadsheets/SpreadGrid%20Workbook/README.md) - FMX, VCL
 
 ## Lists, trees and boards
 
 List controls, tree views and the Kanban board.
 
-- [Kanban Board](FMX/Lists%2C%20trees%20and%20boards/Kanban%20Board/README.md) - FMX, VCL, WEB, LCL
+- [Kanban Board](FMX/Lists%2C%20trees%20and%20boards/Kanban%20Board/README.md) - FMX, VCL, WEB
 - [Kanban Starter](Template/KanbanBoard/README.md) - starter (FMX)
-- [ListBox](FMX/Lists%2C%20trees%20and%20boards/ListBox/README.md) - FMX, VCL, WEB, LCL
-- [ListEditor](FMX/Lists%2C%20trees%20and%20boards/ListEditor/README.md) - FMX, VCL, LCL
+- [ListBox](FMX/Lists%2C%20trees%20and%20boards/ListBox/README.md) - FMX, VCL, WEB
+- [ListEditor](FMX/Lists%2C%20trees%20and%20boards/ListEditor/README.md) - FMX, VCL
 - [ListView](FMX/Lists%2C%20trees%20and%20boards/ListView/README.md) - FMX, VCL, WEB
 - [Repeater](FMX/Lists%2C%20trees%20and%20boards/Repeater/README.md) - FMX, VCL, WEB
-- [ResponsiveList](FMX/Lists%2C%20trees%20and%20boards/ResponsiveList/README.md) - FMX, VCL, LCL
-- [SearchList](FMX/Lists%2C%20trees%20and%20boards/SearchList/README.md) - FMX, VCL, LCL
-- [TableView](FMX/Lists%2C%20trees%20and%20boards/TableView/README.md) - FMX, VCL, LCL
+- [ResponsiveList](FMX/Lists%2C%20trees%20and%20boards/ResponsiveList/README.md) - FMX, VCL
+- [SearchList](FMX/Lists%2C%20trees%20and%20boards/SearchList/README.md) - FMX, VCL
+- [TableView](FMX/Lists%2C%20trees%20and%20boards/TableView/README.md) - FMX, VCL
 - [TileList](FMX/Lists%2C%20trees%20and%20boards/TileList/README.md) - FMX, VCL, WEB
-- [TreeView](FMX/Lists%2C%20trees%20and%20boards/TreeView/README.md) - FMX, VCL, LCL
+- [TreeView](FMX/Lists%2C%20trees%20and%20boards/TreeView/README.md) - FMX, VCL
 - [TreeView Database](FMX/Lists%2C%20trees%20and%20boards/TreeView%20Database/README.md) - FMX, VCL, WEB
 - [TreeView Database Adapter](FMX/Lists%2C%20trees%20and%20boards/TreeView%20Database%20Adapter/README.md) - FMX, VCL, WEB
 - [TreeView Starter](Template/TreeView/README.md) - starter (FMX)
@@ -144,11 +144,11 @@ Also listed here: [Project Board](FMX/Data%20binding%20and%20forms/Project%20Boa
 
 Planner, timeline, calendar and date pickers.
 
-- [Calendar and DatePicker](FMX/Planning%20and%20time/Calendar%20and%20DatePicker/README.md) - FMX, VCL, LCL
-- [Planner](FMX/Planning%20and%20time/Planner/README.md) - FMX, VCL, LCL
-- [Planner Database Adapter](FMX/Planning%20and%20time/Planner%20Database%20Adapter/README.md) - FMX, VCL, WEB, LCL
+- [Calendar and DatePicker](FMX/Planning%20and%20time/Calendar%20and%20DatePicker/README.md) - FMX, VCL
+- [Planner](FMX/Planning%20and%20time/Planner/README.md) - FMX, VCL
+- [Planner Database Adapter](FMX/Planning%20and%20time/Planner%20Database%20Adapter/README.md) - FMX, VCL, WEB
 - [Planner Starter](Template/Planner/README.md) - starter (FMX)
-- [Planner TV Guide](FMX/Planning%20and%20time/Planner%20TV%20Guide/README.md) - FMX, VCL, WEB, LCL
+- [Planner TV Guide](FMX/Planning%20and%20time/Planner%20TV%20Guide/README.md) - FMX, VCL, WEB
 - [Timeline Custom Drawing](FMX/Planning%20and%20time/Timeline%20Custom%20Drawing/README.md) - FMX, VCL, WEB
 - [Timeline Database Adapter](FMX/Planning%20and%20time/Timeline%20Database%20Adapter/README.md) - FMX, VCL
 - [Timeline Positions](FMX/Planning%20and%20time/Timeline%20Positions/README.md) - FMX, VCL, WEB
@@ -164,17 +164,17 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 - [GroupBox and Expander](FMX/Navigation%20and%20layout/GroupBox%20and%20Expander/README.md) - FMX, VCL, WEB
 - [HeaderControl](FMX/Navigation%20and%20layout/HeaderControl/README.md) - FMX, VCL, WEB
 - [MenuBar](FMX/Navigation%20and%20layout/MenuBar/README.md) - FMX, VCL, WEB
-- [NavigationPanel](FMX/Navigation%20and%20layout/NavigationPanel/README.md) - FMX, VCL, LCL
+- [NavigationPanel](FMX/Navigation%20and%20layout/NavigationPanel/README.md) - FMX, VCL
 - [PageSlider](FMX/Navigation%20and%20layout/PageSlider/README.md) - FMX, VCL, WEB
 - Popup Menu Appearance (Core demos)
 - Popup Menu Built in Code (Core demos)
 - Responsive Manager (Core demos)
-- [Ribbon](FMX/Navigation%20and%20layout/Ribbon/README.md) - FMX, VCL, LCL
+- [Ribbon](FMX/Navigation%20and%20layout/Ribbon/README.md) - FMX, VCL
 - [ScrollBox](FMX/Navigation%20and%20layout/ScrollBox/README.md) - FMX, VCL, WEB
 - [SplitView](FMX/Navigation%20and%20layout/SplitView/README.md) - FMX, VCL, WEB
 - [StackPanel and FlowPanel](FMX/Navigation%20and%20layout/StackPanel%20and%20FlowPanel/README.md) - FMX, VCL, WEB
 - [Stepper](FMX/Navigation%20and%20layout/Stepper/README.md) - FMX, VCL, WEB
-- [TabSet and PageControl](FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md) - FMX, VCL, LCL
+- [TabSet and PageControl](FMX/Navigation%20and%20layout/TabSet%20and%20PageControl/README.md) - FMX, VCL
 - [ToolBar Customizer](FMX/Navigation%20and%20layout/ToolBar%20Customizer/README.md) - FMX, VCL
 - [ToolBar Family](FMX/Navigation%20and%20layout/ToolBar%20Family/README.md) - FMX, VCL
 
@@ -183,7 +183,7 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 Buttons, editors, pickers, memo and rich editor, touch input.
 
 - [Buttons and Toggles](FMX/Input%20and%20editing/Buttons%20and%20Toggles/README.md) - FMX, VCL, WEB
-- [Control Picker](FMX/Input%20and%20editing/Control%20Picker/README.md) - FMX, VCL, WEB, LCL
+- [Control Picker](FMX/Input%20and%20editing/Control%20Picker/README.md) - FMX, VCL, WEB
 - [Input Forms](FMX/Input%20and%20editing/Input%20Forms/README.md) - FMX, VCL, WEB
 - [Knob](FMX/Input%20and%20editing/Knob/README.md) - FMX, VCL, WEB
 - [Label Maker](FMX/Input%20and%20editing/Label%20Maker/README.md) - FMX, VCL, WEB
@@ -192,14 +192,14 @@ Buttons, editors, pickers, memo and rich editor, touch input.
 - [Memo Language and Theme](FMX/Input%20and%20editing/Memo%20Language%20and%20Theme/README.md) - FMX, VCL, WEB
 - [Memo Sources](FMX/Input%20and%20editing/Memo%20Sources/README.md) - FMX, VCL, WEB
 - [NumberBox](FMX/Input%20and%20editing/NumberBox/README.md) - FMX, VCL, WEB
-- [Object Inspector](FMX/Input%20and%20editing/Object%20Inspector/README.md) - FMX, VCL, LCL
-- [PassLock](FMX/Input%20and%20editing/PassLock/README.md) - FMX, VCL, WEB, LCL
-- [Pickers](FMX/Input%20and%20editing/Pickers/README.md) - FMX, VCL, WEB, LCL
-- [RichEditor](FMX/Input%20and%20editing/RichEditor/README.md) - FMX, VCL, LCL
-- [SignatureCapture](FMX/Input%20and%20editing/SignatureCapture/README.md) - FMX, VCL, LCL
+- [Object Inspector](FMX/Input%20and%20editing/Object%20Inspector/README.md) - FMX, VCL
+- [PassLock](FMX/Input%20and%20editing/PassLock/README.md) - FMX, VCL, WEB
+- [Pickers](FMX/Input%20and%20editing/Pickers/README.md) - FMX, VCL, WEB
+- [RichEditor](FMX/Input%20and%20editing/RichEditor/README.md) - FMX, VCL
+- [SignatureCapture](FMX/Input%20and%20editing/SignatureCapture/README.md) - FMX, VCL
 - [TagEdit](FMX/Input%20and%20editing/TagEdit/README.md) - FMX, VCL, WEB
 - [Touch Keyboard](FMX/Input%20and%20editing/Touch%20Keyboard/README.md) - FMX, VCL, WEB
-- [TrackBar](FMX/Input%20and%20editing/TrackBar/README.md) - FMX, VCL, LCL
+- [TrackBar](FMX/Input%20and%20editing/TrackBar/README.md) - FMX, VCL
 
 ## Messages and feedback
 
@@ -208,16 +208,16 @@ Toasts, dialogs, avatars, skeletons, progress and chat.
 - [Avatar](FMX/Messages%20and%20feedback/Avatar/README.md) - FMX, VCL, WEB
 - [Chat Client](FMX/Messages%20and%20feedback/Chat%20Client/README.md) - FMX, VCL, WEB
 - [Chat Server](FMX/Messages%20and%20feedback/Chat%20Server/README.md) - FMX, VCL, WEB
-- [ProgressBar and Rating](FMX/Messages%20and%20feedback/ProgressBar%20and%20Rating/README.md) - FMX, VCL, WEB, LCL
+- [ProgressBar and Rating](FMX/Messages%20and%20feedback/ProgressBar%20and%20Rating/README.md) - FMX, VCL, WEB
 - [Skeleton](FMX/Messages%20and%20feedback/Skeleton/README.md) - FMX, VCL, WEB
-- [TaskDialog](FMX/Messages%20and%20feedback/TaskDialog/README.md) - FMX, VCL, LCL
+- [TaskDialog](FMX/Messages%20and%20feedback/TaskDialog/README.md) - FMX, VCL
 - [Toast](FMX/Messages%20and%20feedback/Toast/README.md) - FMX, VCL, WEB
 
 ## Graphics, HTML, PDF and printing
 
 HTML engine, SVG, images, PDF library and printing.
 
-- [HotSpotImage](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/HotSpotImage/README.md) - FMX, VCL, WEB, LCL
+- [HotSpotImage](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/HotSpotImage/README.md) - FMX, VCL, WEB
 - HTML Engine (Core demos)
 - [HTML in the UI](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/HTML%20in%20the%20UI/README.md) - FMX, VCL, WEB
 - [PDF BMI Calculator](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20BMI%20Calculator/README.md) - FMX, VCL, WEB
@@ -227,8 +227,8 @@ HTML engine, SVG, images, PDF library and printing.
 - PDF Manipulation (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
-- [Printing](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printing/README.md) - FMX, VCL, WEB, LCL
-- [SVG Images](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Images/README.md) - FMX, VCL, WEB, LCL
+- [Printing](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printing/README.md) - FMX, VCL, WEB
+- [SVG Images](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Images/README.md) - FMX, VCL, WEB
 - SVG VirtualImageList (Core demos)
 
 ## AI

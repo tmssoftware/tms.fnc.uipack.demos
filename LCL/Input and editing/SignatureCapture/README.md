@@ -28,4 +28,4 @@ Sign with the mouse, a pen or your finger.
 - [Touch Keyboard](../../../FMX/Input%20and%20editing/Touch%20Keyboard/README.md)
 - [TrackBar](../TrackBar/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

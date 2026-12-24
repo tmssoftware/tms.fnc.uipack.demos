@@ -28,4 +28,4 @@ Type to filter the lists, with a result limit and filtering on the description.
 
 - [Project Board](../../Data%20binding%20and%20forms/Project%20Board/README.md) (Data binding and forms)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

@@ -28,4 +28,4 @@ Pick a control: the inspector shows its properties and edits them live.
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 - [TrackBar](../TrackBar/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

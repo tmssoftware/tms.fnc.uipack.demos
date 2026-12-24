@@ -28,4 +28,4 @@ Time, date/time, fill and stroke kind, color and font pickers and selectors.
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 - [TrackBar](../TrackBar/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

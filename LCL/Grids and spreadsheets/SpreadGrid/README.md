@@ -13,4 +13,4 @@ A spreadsheet grid with formulas, named cells and ranges, and file import.
 - [Grid](../../../FMX/Grids%20and%20spreadsheets/Grid/README.md)
 - [SpreadGrid Workbook](../../../FMX/Grids%20and%20spreadsheets/SpreadGrid%20Workbook/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

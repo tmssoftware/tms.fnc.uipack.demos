@@ -17,4 +17,4 @@ Every rating moves the progress bar; a full bar enables Submit.
 - [TaskDialog](../TaskDialog/README.md)
 - [Toast](../../../FMX/Messages%20and%20feedback/Toast/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

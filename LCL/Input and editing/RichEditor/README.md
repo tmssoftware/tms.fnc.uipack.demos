@@ -28,4 +28,4 @@ Edit formatted text, load a sample, find and replace, save as HTML or RTF, expor
 - [Touch Keyboard](../../../FMX/Input%20and%20editing/Touch%20Keyboard/README.md)
 - [TrackBar](../TrackBar/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

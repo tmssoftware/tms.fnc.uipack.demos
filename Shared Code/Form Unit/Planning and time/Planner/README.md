@@ -19,4 +19,4 @@ Day, week and month views with resources: drag, resize and double-click items, s
 - [Timeline Positions](../Timeline%20Positions/README.md)
 - [Timeline Timetable](../../../../FMX/Planning%20and%20time/Timeline%20Timetable/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

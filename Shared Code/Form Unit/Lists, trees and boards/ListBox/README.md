@@ -28,4 +28,4 @@ A mail client: folders with badges and tinted icons, a message list with filter 
 
 - [Project Board](../../Data%20binding%20and%20forms/Project%20Board/README.md) (Data binding and forms)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

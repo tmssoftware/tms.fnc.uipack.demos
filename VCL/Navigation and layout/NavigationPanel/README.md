@@ -29,4 +29,4 @@ Pick an entry to show a grid, tree view or image; collapse the panel to its comp
 - [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

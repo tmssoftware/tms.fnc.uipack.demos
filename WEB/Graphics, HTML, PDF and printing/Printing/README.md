@@ -23,4 +23,4 @@ Print a grid as a graphic or print the data grid itself, with footer and page nu
 - [SVG Images](../SVG%20Images/README.md)
 - SVG VirtualImageList (Core demos)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

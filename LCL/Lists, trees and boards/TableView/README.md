@@ -28,4 +28,4 @@ Swipe an item to the left for options, click it for details.
 
 - [Project Board](../../../FMX/Data%20binding%20and%20forms/Project%20Board/README.md) (Data binding and forms)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

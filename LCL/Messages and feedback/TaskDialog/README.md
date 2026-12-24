@@ -17,4 +17,4 @@ Design a dialog with the options, or show a ready-made one.
 - [Skeleton](../../../FMX/Messages%20and%20feedback/Skeleton/README.md)
 - [Toast](../../../FMX/Messages%20and%20feedback/Toast/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

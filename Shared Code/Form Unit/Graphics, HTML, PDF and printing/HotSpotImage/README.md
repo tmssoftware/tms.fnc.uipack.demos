@@ -23,4 +23,4 @@ Click Start, then click the country that belongs to the capital you are asked fo
 - [SVG Images](../SVG%20Images/README.md)
 - SVG VirtualImageList (Core demos)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

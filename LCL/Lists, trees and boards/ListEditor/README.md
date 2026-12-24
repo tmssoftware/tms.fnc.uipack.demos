@@ -28,4 +28,4 @@ Edit lists of items inline, or click an item in the read-only list to see its de
 
 - [Project Board](../../../FMX/Data%20binding%20and%20forms/Project%20Board/README.md) (Data binding and forms)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

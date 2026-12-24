@@ -19,4 +19,4 @@ A TClientDataSet behind the planner: edit an item and it is saved, reconnect to 
 - [Timeline Positions](../Timeline%20Positions/README.md)
 - [Timeline Timetable](../../../../FMX/Planning%20and%20time/Timeline%20Timetable/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

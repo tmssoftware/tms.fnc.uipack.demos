@@ -29,4 +29,4 @@ Close, insert and reorder tabs, open the tab list; the pages hold a data grid, t
 - [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

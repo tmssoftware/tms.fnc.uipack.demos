@@ -28,4 +28,4 @@ Pick values from any control: a tree view, a list editor, a native list box or a
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 - [TrackBar](../../../FMX/Input%20and%20editing/TrackBar/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

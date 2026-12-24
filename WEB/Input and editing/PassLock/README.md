@@ -28,4 +28,4 @@ Enter the code 1456, or try the options.
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 - [TrackBar](../../../FMX/Input%20and%20editing/TrackBar/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

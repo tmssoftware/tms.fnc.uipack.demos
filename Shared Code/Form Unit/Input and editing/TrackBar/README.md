@@ -28,4 +28,4 @@ Drag the thumbs and try the options of both sliders.
 - [TagEdit](../TagEdit/README.md)
 - [Touch Keyboard](../Touch%20Keyboard/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

@@ -30,4 +30,4 @@ with a double click or F2, a details pane that edits the selected card and Delet
 
 - [Project Board](../../../FMX/Data%20binding%20and%20forms/Project%20Board/README.md) (Data binding and forms)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

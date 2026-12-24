@@ -23,4 +23,4 @@ Compare a vector (SVG) image with its PNG: pick an icon on either side.
 - [Printing](../Printing/README.md)
 - SVG VirtualImageList (Core demos)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

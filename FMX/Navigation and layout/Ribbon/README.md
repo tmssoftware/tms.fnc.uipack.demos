@@ -29,4 +29,4 @@ A ribbon form with tabs, groups, large and small buttons, a quick access toolbar
 - [ToolBar Customizer](../ToolBar%20Customizer/README.md)
 - [ToolBar Family](../ToolBar%20Family/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL
