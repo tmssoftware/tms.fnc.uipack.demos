@@ -168,6 +168,7 @@ inherited Form1: TForm1
             '0'
             '1'
             '2')
+          Style = csDropDownList
           ItemIndex = 1
           OnChange = SettingChange
         end
@@ -214,6 +215,7 @@ inherited Form1: TForm1
             '0'
             '1'
             '2')
+          Style = csDropDownList
           ItemIndex = 1
           OnChange = SettingChange
         end
@@ -254,6 +256,7 @@ inherited Form1: TForm1
         'None'
         'Customer'
         'Customer, Street')
+      Style = csDropDownList
       ItemIndex = 1
       OnChange = SettingChange
     end
@@ -340,6 +343,7 @@ inherited Form1: TForm1
       Options.Selection.Mode = gsmSingleRow
       OnAfterMoveColumnGroup = GridAfterMoveColumnGroup
       OnColumnDropped = GridColumnDropped
+      OnGetCellLayout = GridGetCellLayout
     end
   end
 end

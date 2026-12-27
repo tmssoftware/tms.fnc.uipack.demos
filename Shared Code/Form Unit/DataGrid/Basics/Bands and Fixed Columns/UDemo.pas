@@ -10,21 +10,21 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
-  VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataGrid,
+  VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
-  FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid,
+  FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCell,
   {$ENDIF}
   UDemoFrame;
 
@@ -49,8 +49,10 @@ type
     procedure FormCreate(Sender: TObject);
     procedure SettingChange(Sender: TObject);
     procedure GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
+    procedure GridGetCellLayout(Sender: TObject; ACell: TTMSFNCDataGridCell);
     procedure GridColumnDropped(Sender: TObject; AFromColumn, AToColumn: Integer);
   private
+    FUpdating: Boolean;
     procedure ShowFreezeItems;
     procedure ShowMoved(const AText: string; AColumn: Integer);
   end;
@@ -75,7 +77,7 @@ const
   { the columns: 0 the number, 1-5 a text of Customers, 6-7 the sales of a half year, 8 their total }
   FirstHalf = 6;
   Total = 8;
-  Customers: array[1..8, 1..5] of string = (
+  Customers: array[1..8, 1..FirstHalf - 1] of string = (
     ('Brunner Interiors', 'Seestrasse 14', 'Zurich', 'Switzerland', 'Lena Brunner'),
     ('Studio Lindqvist', 'Storgatan 8', 'Malmo', 'Sweden', 'Eva Lindqvist'),
     ('Hotel Marisol', 'Calle del Mar 21', 'Valencia', 'Spain', 'Pablo Marin'),
@@ -95,16 +97,12 @@ begin
   for R := Low(Customers) to High(Customers) do
   begin
     Grid.Ints[0, R] := R;
-    for C := Low(Customers[R]) to High(Customers[R]) do
+    for C := 1 to FirstHalf - 1 do
       Grid.Strings[C, R] := Customers[R, C];
     Grid.Ints[FirstHalf, R] := Sales[R, FirstHalf];
     Grid.Ints[FirstHalf + 1, R] := Sales[R, FirstHalf + 1];
     Grid.Ints[Total, R] := Sales[R, FirstHalf] + Sales[R, FirstHalf + 1];
-    Grid.FontStyles[Total, R] := [TFontStyle.fsBold];
   end;
-  for R := 0 to High(Customers) do
-    for C := FirstHalf to Total do
-      Grid.TextAligns[C, R] := gtaTrailing;
   Grid.EndUpdate;
   ShowFreezeItems;
 end;
@@ -113,7 +111,7 @@ procedure TForm1.SettingChange(Sender: TObject);
 var
   I: Integer;
 begin
-  if csLoading in ComponentState then
+  if FUpdating or (csLoading in ComponentState) then
     Exit;
   Grid.BeginUpdate;
   for I := 0 to Grid.ColumnGroups.Count - 1 do
@@ -136,11 +134,26 @@ end;
 { the choices of the frozen columns: the first columns after the left ones, by their headers }
 procedure TForm1.ShowFreezeItems;
 var
+  frozen: Integer;
   first: string;
 begin
+  FUpdating := True;
+  frozen := FreezeCombo.ItemIndex;
   first := Grid.Strings[Grid.FixedColumnCount, 0];
   FreezeCombo.Items[1] := first;
   FreezeCombo.Items[2] := first + ', ' + Grid.Strings[Grid.FixedColumnCount + 1, 0];
+  FreezeCombo.ItemIndex := frozen;
+  FUpdating := False;
+end;
+
+{ the columns with numbers are aligned right, also after they are moved: they are found by their header }
+procedure TForm1.GridGetCellLayout(Sender: TObject; ACell: TTMSFNCDataGridCell);
+var
+  header: string;
+begin
+  header := Grid.Strings[ACell.Column, 0];
+  if (header = 'Half 1') or (header = 'Half 2') or (header = 'Total') then
+    ACell.Layout.TextAlign := gtaTrailing;
 end;
 
 procedure TForm1.GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
