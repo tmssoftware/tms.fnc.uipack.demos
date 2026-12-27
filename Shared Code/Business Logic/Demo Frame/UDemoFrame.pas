@@ -9,15 +9,17 @@
       theme family (in the theme panel of the FNC Showcase, UDemoThemes) and Light / Dark / Auto
       (ThemeModeSelector);
     the settings panel on the left (SettingsPanel, 260 wide) with the last action at its bottom (ShowLastAction);
-    the content area for the subject of the demo (DemoContent);
+    the content area for the subject of the demo (DemoContent), with the card "The code" at its bottom (CodeCard) when
+      CodeText holds lines;
     the About pane over the right of the content: the demo's README with the other demos of its family.
 
   A demo sets in its form file the caption, the texts of DemoCrumb, DemoTitle and DemoDescription, its settings as
-  children of SettingsPanel and its subject as children of DemoContent. Its code handles its own events and calls
-  ShowLastAction.
+  children of SettingsPanel, its subject as children of DemoContent and in the Text of CodeText the two or three lines of
+  code that matter, as they stand in a unit (lines apart with #13#10, at most 100 characters each). Its code handles its
+  own events and calls ShowLastAction.
 
   LCL has no theme manager: there the frame has no theme switch (ThemeManager, ThemeModeSelector, ThemeFamilyButton
-  and the theme pop-up are left out of the class and of UDemoFrame.lfm). }
+  and the theme pop-up are left out of the class and of UDemoFrame.lfm) and no code card. }
 
 interface
 
@@ -76,6 +78,12 @@ type
     LastActionCaption: TTMSFNCHTMLText;
     LastActionText: TTMSFNCHTMLText;
     DemoContent: TTMSFNCPanel;
+    {$IFNDEF LCL}
+    CodeCard: TTMSFNCPanel;
+    CodeCaption: TTMSFNCHTMLText;
+    CodeBox: TTMSFNCPanel;
+    CodeText: TTMSFNCHTMLText;
+    {$ENDIF}
     AboutPane: TTMSFNCPanel;
     AboutHeader: TTMSFNCPanel;
     AboutCloseButton: TTMSFNCButton;
@@ -106,6 +114,7 @@ type
     FLinks: TStringList;
     FReadmeLoaded: Boolean;
     {$IFNDEF LCL}
+    FCodeShown: Boolean;
     FSyncing: Boolean;
     {$ENDIF}
     {$IFNDEF WEBLIB}
@@ -118,6 +127,8 @@ type
     procedure ShowPlatformShortcuts;
     {$ENDIF}
     {$IFNDEF LCL}
+    procedure ShowCode;
+    procedure CodeThemeChanged(Sender: TObject);
     procedure ShowThemeFamilyName;
     procedure ShowThemeFamilyWindow;
     {$ENDIF}
@@ -152,10 +163,13 @@ implementation
 
 uses
   {$IFDEF VCL}
-  System.NetEncoding, VCL.TMSFNCUtils,
+  System.NetEncoding, VCL.TMSFNCUtils, VCL.TMSFNCLooks,
   {$ENDIF}
   {$IFDEF FMX}
-  System.NetEncoding, FMX.TMSFNCUtils,
+  System.NetEncoding, FMX.TMSFNCUtils, FMX.TMSFNCLooks,
+  {$ENDIF}
+  {$IFDEF WEBLIB}
+  WEBLib.TMSFNCLooks,
   {$ENDIF}
   {$IFDEF LCL}
   httpprotocol, LCLTMSFNCUtils;
@@ -260,6 +274,10 @@ end;
 
 destructor TDemoFrameForm.Destroy;
 begin
+  {$IFNDEF LCL}
+  if FCodeShown then
+    TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}CodeThemeChanged);
+  {$ENDIF}
   FLinks.Free;
   inherited;
 end;
@@ -276,6 +294,8 @@ begin
     {$ENDIF}
   end;
   {$IFNDEF LCL}
+  if not FCodeShown and (CodeText.Text <> '') then
+    ShowCode;
   ShowThemeFamilyName;
   ShowThemeFamilyWindow;
   {$ENDIF}
@@ -381,9 +401,36 @@ begin
   {$ENDIF}
 end;
 
+{$IFNDEF LCL}
+{ the code }
+
+{ the card "The code" with the lines of CodeText, their spaces and line ends kept, under everything else in DemoContent }
+procedure TDemoFrameForm.ShowCode;
+var
+  html: string;
+begin
+  html := StringReplace(Plain(CodeText.Text), ' ', '&nbsp;', [rfReplaceAll]);
+  html := StringReplace(html, #13, '', [rfReplaceAll]);
+  CodeText.Text := StringReplace(html, #10, '<br>', [rfReplaceAll]);
+  CodeText.Font.Name := TTMSFNCThemeDefaults.CodeFontFamily;
+  CodeCard.{$IFDEF FMX}Position.Y{$ELSE}Top{$ENDIF} := DemoContent.Height;
+  CodeCard.Visible := True;
+  TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}CodeThemeChanged);
+  FCodeShown := True;
+  CodeThemeChanged(nil);
+end;
+
+procedure TDemoFrameForm.CodeThemeChanged(Sender: TObject);
+var
+  t: TTMSFNCResolvedTheme;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if Assigned(t) then
+    CodeBox.Fill.Color := t[ttSurfaceAlt];
+end;
+
 { theme }
 
-{$IFNDEF LCL}
 procedure TDemoFrameForm.ShowThemeFamilyName;
 var
   I: Integer;

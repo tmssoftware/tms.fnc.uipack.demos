@@ -224,6 +224,73 @@ object DemoFrameForm: TDemoFrameForm
     Header.Visible = False
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
+    object CodeCard: TTMSFNCPanel
+      Align = Bottom
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 488.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 128.000000000000000000
+      Size.PlatformDefault = False
+      Header.Visible = False
+      TabOrder = 0
+      TabStop = False
+      Visible = False
+      object CodeCaption: TTMSFNCHTMLText
+        Align = Top
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TabStop = False
+        Font.Size = 13.000000000000000000
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>The code</b>'
+      end
+      object CodeBox: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 84.000000000000000000
+        Size.PlatformDefault = False
+        Header.Visible = False
+        TabOrder = 1
+        TabStop = False
+        object CodeText: TTMSFNCHTMLText
+          Align = Client
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 6.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 6.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 756.000000000000000000
+          Size.Height = 70.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TabStop = False
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaCenter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = ''
+        end
+      end
+    end
   end
   object AboutPane: TTMSFNCPanel
     Anchors = [akTop, akRight, akBottom]

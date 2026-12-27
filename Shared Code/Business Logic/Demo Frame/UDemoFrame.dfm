@@ -235,6 +235,77 @@ object DemoFrameForm: TDemoFrameForm
     Header.Visible = False
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
+    object CodeCard: TTMSFNCPanel
+      Align = alBottom
+      Left = 0
+      Top = 488
+      Width = 804
+      Height = 128
+      AlignWithMargins = True
+      Margins.Left = 0
+      Margins.Top = 12
+      Margins.Right = 0
+      Margins.Bottom = 0
+      Header.Visible = False
+      TabOrder = 0
+      TabStop = False
+      Visible = False
+      object CodeCaption: TTMSFNCHTMLText
+        Align = alTop
+        Left = 12
+        Top = 8
+        Width = 780
+        Height = 20
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 8
+        Margins.Right = 12
+        Margins.Bottom = 0
+        TabOrder = 0
+        TabStop = False
+        Font.Height = -13
+        HorizontalTextAlign = gtaLeading
+        Trimming = gttCharacter
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Text = '<b>The code</b>'
+      end
+      object CodeBox: TTMSFNCPanel
+        Align = alClient
+        Left = 12
+        Top = 32
+        Width = 780
+        Height = 84
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 4
+        Margins.Right = 12
+        Margins.Bottom = 12
+        Header.Visible = False
+        TabOrder = 1
+        TabStop = False
+        object CodeText: TTMSFNCHTMLText
+          Align = alClient
+          Left = 12
+          Top = 6
+          Width = 756
+          Height = 70
+          AlignWithMargins = True
+          Margins.Left = 12
+          Margins.Top = 6
+          Margins.Right = 12
+          Margins.Bottom = 6
+          TabOrder = 0
+          TabStop = False
+          Font.Height = -12
+          HorizontalTextAlign = gtaLeading
+          VerticalTextAlign = gtaCenter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = ''
+        end
+      end
+    end
   end
   object AboutPane: TTMSFNCPanel
     Anchors = [akTop, akRight, akBottom]
