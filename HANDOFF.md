@@ -3,6 +3,7 @@
 Done: code card in the demo frame; demos Bands and Fixed Columns and Kanban Database (FMX, VCL, WEB). READMEs, root index and sibling lists updated.
 Half done: nothing.
 Results: compiled with Delphi 13 and 12, win32 and win64 and WEB, no hints or warnings; walked at 100 and 150 %, light and dark.
+Existing demos without code lines (Merging and Kanban Board, FMX and VCL) are pixel-identical to the start of the branch.
 Pitfalls: the demo table demo_families.json of the harness needs the rows of the new demos, else a full README run removes the links.
 Findings for the products (no workaround in the demos):
 - TTMSFNCDataGrid: cells with TextAligns[c, r] keep the fill and text colour of the previous theme after a theme switch.
