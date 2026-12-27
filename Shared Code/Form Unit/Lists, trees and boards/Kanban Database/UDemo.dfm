@@ -240,9 +240,9 @@ inherited Form1: TForm1
     end
     object TablePanel: TTMSFNCPanel
       Align = alBottom
-      Top = 284
+      Top = 292
       Width = 804
-      Height = 192
+      Height = 184
       AlignWithMargins = True
       Margins.Left = 0
       Margins.Top = 12
@@ -303,14 +303,14 @@ inherited Form1: TForm1
         Align = alClient
         Top = 34
         Width = 802
-        Height = 157
+        Height = 149
         AlignWithMargins = True
         Margins.Left = 1
         Margins.Top = 0
         Margins.Right = 1
         Margins.Bottom = 1
         DataOptions.NewRowLine = False
-        DefaultRowHeight = 25
+        DefaultRowHeight = 24
         Options.Editing.Enabled = False
         Options.Selection.Mode = gsmSingleRow
         OnGetCellLayout = GridGetCellLayout
@@ -321,7 +321,7 @@ inherited Form1: TForm1
       Align = alClient
       Top = 0
       Width = 804
-      Height = 272
+      Height = 280
       TabStop = False
       Header.Visible = False
       object Board: TTMSFNCKanbanBoard
@@ -329,7 +329,7 @@ inherited Form1: TForm1
         Left = 8
         Top = 8
         Width = 788
-        Height = 256
+        Height = 264
         AlignWithMargins = True
         Margins.Left = 8
         Margins.Top = 8

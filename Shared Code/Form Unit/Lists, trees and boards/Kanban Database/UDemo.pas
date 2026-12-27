@@ -248,7 +248,7 @@ begin
   AGraphics.Stroke.Width := FrameWidth;
   AGraphics.Stroke.Color := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current)[ttAccent];
   R := ACell.Rect;
-  InflateRectEx(R, -FrameWidth, -FrameWidth);
+  InflateRectEx(R, -FrameWidth / 2, -FrameWidth / 2);
   AGraphics.DrawRectangle(R);
 end;
 

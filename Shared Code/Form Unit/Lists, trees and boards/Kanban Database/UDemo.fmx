@@ -228,9 +228,9 @@ inherited Form1: TForm1
     object TablePanel: TTMSFNCPanel
       Align = Bottom
       Margins.Top = 12.000000000000000000
-      Position.Y = 284.000000000000000000
+      Position.Y = 292.000000000000000000
       Size.Width = 804.000000000000000000
-      Size.Height = 192.000000000000000000
+      Size.Height = 184.000000000000000000
       Size.PlatformDefault = False
       TabStop = False
       Header.Visible = False
@@ -285,10 +285,10 @@ inherited Form1: TForm1
         Margins.Bottom = 1.000000000000000000
         Position.Y = 34.000000000000000000
         Size.Width = 802.000000000000000000
-        Size.Height = 157.000000000000000000
+        Size.Height = 149.000000000000000000
         Size.PlatformDefault = False
         DataOptions.NewRowLine = False
-        DefaultRowHeight = 25
+        DefaultRowHeight = 24
         Options.Editing.Enabled = False
         Options.Selection.Mode = gsmSingleRow
         OnGetCellLayout = GridGetCellLayout
@@ -299,7 +299,7 @@ inherited Form1: TForm1
       Align = Client
       Position.Y = 0.000000000000000000
       Size.Width = 804.000000000000000000
-      Size.Height = 272.000000000000000000
+      Size.Height = 280.000000000000000000
       Size.PlatformDefault = False
       TabStop = False
       Header.Visible = False
@@ -312,7 +312,7 @@ inherited Form1: TForm1
         Position.X = 8.000000000000000000
         Position.Y = 8.000000000000000000
         Size.Width = 788.000000000000000000
-        Size.Height = 256.000000000000000000
+        Size.Height = 264.000000000000000000
         Size.PlatformDefault = False
         Adapter = Adapter
         ColumnsAppearance.Stretch = True
