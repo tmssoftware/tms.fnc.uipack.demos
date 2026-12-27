@@ -17,6 +17,7 @@ Click Start, then click the country that belongs to the capital you are asked fo
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [Printing](../Printing/README.md)

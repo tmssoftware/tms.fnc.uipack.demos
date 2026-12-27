@@ -31,6 +31,7 @@ Every DataGrid demo, in groups.
 ### Basics
 
 - [AutoFill](FMX/DataGrid/Basics/AutoFill/README.md) - FMX, VCL, WEB
+- [Bands and Fixed Columns](FMX/DataGrid/Basics/Bands%20and%20Fixed%20Columns/README.md) - FMX, VCL, WEB
 - [Cell Controls](FMX/DataGrid/Basics/Cell%20Controls/README.md) - FMX, VCL, WEB
 - [Conditional Formatting](FMX/DataGrid/Basics/Conditional%20Formatting/README.md) - FMX, VCL, WEB
 - [Grouping](FMX/DataGrid/Basics/Grouping/README.md) - FMX, VCL, WEB
@@ -124,6 +125,7 @@ TTMSFNCGrid (in maintenance) and the spreadsheet grids.
 List controls, tree views and the Kanban board.
 
 - [Kanban Board](FMX/Lists%2C%20trees%20and%20boards/Kanban%20Board/README.md) - FMX, VCL, WEB
+- [Kanban Database](FMX/Lists%2C%20trees%20and%20boards/Kanban%20Database/README.md) - FMX, VCL, WEB
 - [Kanban Starter](Template/KanbanBoard/README.md) - starter (FMX)
 - [ListBox](FMX/Lists%2C%20trees%20and%20boards/ListBox/README.md) - FMX, VCL, WEB
 - [ListEditor](FMX/Lists%2C%20trees%20and%20boards/ListEditor/README.md) - FMX, VCL
@@ -225,6 +227,7 @@ HTML engine, SVG, images, PDF library and printing.
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [Printing](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printing/README.md) - FMX, VCL, WEB

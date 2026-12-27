@@ -18,6 +18,7 @@ Print a grid as a graphic or print the data grid itself, with footer and page nu
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [SVG Images](../SVG%20Images/README.md)

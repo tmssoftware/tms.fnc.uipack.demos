@@ -17,6 +17,7 @@ Calculate the body mass index, see it on the gauge and in the table, export the 
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [Printing](../../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printing/README.md)

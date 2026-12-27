@@ -18,6 +18,7 @@ Compare a vector (SVG) image with its PNG: pick an icon on either side.
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [Printing](../Printing/README.md)

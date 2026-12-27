@@ -11,6 +11,7 @@ Swipe an item to the left for options, click it for details.
 ## Same family: Lists, trees and boards
 
 - [Kanban Board](../Kanban%20Board/README.md)
+- [Kanban Database](../Kanban%20Database/README.md)
 - [Kanban Starter](../../../Template/KanbanBoard/README.md)
 - [ListBox](../ListBox/README.md)
 - [ListEditor](../ListEditor/README.md)

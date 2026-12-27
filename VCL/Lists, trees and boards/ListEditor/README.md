@@ -11,6 +11,7 @@ Edit lists of items inline, or click an item in the read-only list to see its de
 ## Same family: Lists, trees and boards
 
 - [Kanban Board](../Kanban%20Board/README.md)
+- [Kanban Database](../Kanban%20Database/README.md)
 - [Kanban Starter](../../../Template/KanbanBoard/README.md)
 - [ListBox](../ListBox/README.md)
 - [ListView](../ListView/README.md)

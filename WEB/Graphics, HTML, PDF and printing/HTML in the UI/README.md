@@ -17,6 +17,7 @@ HTML with CSS in an HTML text, in list box items and in grid cells; theme colour
 - PDF Form Fields (Core demos)
 - PDF Library (Core demos)
 - PDF Manipulation (Core demos)
+- PDF Outline (Core demos)
 - PDF Watermark (Core demos)
 - Printer (Core demos)
 - [Printing](../Printing/README.md)

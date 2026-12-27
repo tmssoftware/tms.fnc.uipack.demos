@@ -11,6 +11,7 @@ A mail client: folders with badges and tinted icons, a message list with filter 
 ## Same family: Lists, trees and boards
 
 - [Kanban Board](../Kanban%20Board/README.md)
+- [Kanban Database](../Kanban%20Database/README.md)
 - [Kanban Starter](../../../Template/KanbanBoard/README.md)
 - [ListEditor](../ListEditor/README.md)
 - [ListView](../ListView/README.md)
