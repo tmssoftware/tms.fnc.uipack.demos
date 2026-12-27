@@ -24,7 +24,8 @@ uses
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
-  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCell,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore,
+  WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCell,
   {$ENDIF}
   UDemoFrame;
 

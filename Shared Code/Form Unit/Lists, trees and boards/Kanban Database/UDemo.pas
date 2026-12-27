@@ -28,7 +28,7 @@ uses
   SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCButton, WEBLib.TMSFNCKanbanBoard,
-  WEBLib.TMSFNCKanbanBoardDatabaseAdapter, WEBLib.TMSFNCDataGrid,
+  WEBLib.TMSFNCKanbanBoardDatabaseAdapter, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid,
   {$ENDIF}
   UDemoFrame, UDemoData;
 
