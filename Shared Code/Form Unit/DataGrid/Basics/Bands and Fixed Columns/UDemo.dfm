@@ -314,11 +314,11 @@ inherited Form1: TForm1
         end
         item
           Header = 'Country'
-          Width = 120
+          Width = 112
         end
         item
           Header = 'Name'
-          Width = 150
+          Width = 136
         end
         item
           Header = 'Half 1'
@@ -333,8 +333,8 @@ inherited Form1: TForm1
           Width = 90
         end>
       ColumnCount = 9
-      RowCount = 9
-      DefaultRowHeight = 36
+      RowCount = 12
+      DefaultRowHeight = 35
       FixedColumnCount = 1
       FixedRightColumnCount = 1
       FreezeColumnCount = 1
@@ -344,6 +344,7 @@ inherited Form1: TForm1
       OnAfterMoveColumnGroup = GridAfterMoveColumnGroup
       OnColumnDropped = GridColumnDropped
       OnGetCellLayout = GridGetCellLayout
+      OnAfterDrawCell = GridAfterDrawCell
     end
   end
 end

@@ -10,20 +10,20 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms,
-  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  System.SysUtils, System.Types, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCTheme, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
   VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  System.SysUtils, System.Types, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCTheme, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
   FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
+  SysUtils, Types, Classes, System.UITypes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCTheme, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore,
   WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCell,
   {$ENDIF}
@@ -51,6 +51,7 @@ type
     procedure SettingChange(Sender: TObject);
     procedure GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
     procedure GridGetCellLayout(Sender: TObject; ACell: TTMSFNCDataGridCell);
+    procedure GridAfterDrawCell(Sender: TObject; AGraphics: TTMSFNCGraphics; ACell: TTMSFNCDataGridCell);
     procedure GridColumnDropped(Sender: TObject; AFromColumn, AToColumn: Integer);
   private
     FUpdating: Boolean;
@@ -76,9 +77,10 @@ implementation
 const
   OnOff: array[Boolean] of string = ('off', 'on');
   { the columns: 0 the number, 1-5 a text of Customers, 6-7 the sales of a half year, 8 their total }
+  City = 3;
   FirstHalf = 6;
   Total = 8;
-  Customers: array[1..8, 1..FirstHalf - 1] of string = (
+  Customers: array[1..11, 1..FirstHalf - 1] of string = (
     ('Brunner Interiors', 'Seestrasse 14', 'Zurich', 'Switzerland', 'Lena Brunner'),
     ('Studio Lindqvist', 'Storgatan 8', 'Malmo', 'Sweden', 'Eva Lindqvist'),
     ('Hotel Marisol', 'Calle del Mar 21', 'Valencia', 'Spain', 'Pablo Marin'),
@@ -86,9 +88,13 @@ const
     ('Atelier Fontaine', 'Rue des Ateliers 3', 'Lyon', 'France', 'Claire Fontaine'),
     ('Harbor Books', 'Quay Street 40', 'Bristol', 'England', 'Tom Hughes'),
     ('Nordlys Design', 'Strandgaten 17', 'Bergen', 'Norway', 'Ida Solberg'),
-    ('Casa Verde', 'Rua das Flores 9', 'Porto', 'Portugal', 'Rui Costa'));
-  Sales: array[1..8, FirstHalf..FirstHalf + 1] of Integer = (
-    (214, 188), (163, 171), (587, 402), (91, 118), (64, 72), (142, 97), (205, 233), (78, 104));
+    ('Casa Verde', 'Rua das Flores 9', 'Porto', 'Portugal', 'Rui Costa'),
+    ('Maple Dental', 'King Street 112', 'Toronto', 'Canada', 'Anna Reid'),
+    ('Alpine Outdoor', 'Bergweg 6', 'Innsbruck', 'Austria', 'Max Huber'),
+    ('Lumen Optics', 'Keizerslaan 30', 'Brussels', 'Belgium', 'Sofie Peeters'));
+  Sales: array[1..11, FirstHalf..FirstHalf + 1] of Integer = (
+    (214, 188), (163, 171), (587, 402), (91, 118), (64, 72), (142, 97), (205, 233), (78, 104),
+    (156, 149), (98, 127), (311, 286));
 
 procedure TForm1.FormCreate(Sender: TObject);
 var
@@ -105,6 +111,7 @@ begin
     Grid.Ints[Total, R] := Sales[R, FirstHalf] + Sales[R, FirstHalf + 1];
   end;
   Grid.EndUpdate;
+  Grid.LeftColumn := City;
   ShowFreezeItems;
 end;
 
@@ -155,6 +162,31 @@ begin
   header := Grid.Strings[ACell.Column, 0];
   if (header = 'Half 1') or (header = 'Half 2') or (header = 'Total') then
     ACell.Layout.TextAlign := gtaTrailing;
+  if (header = 'Total') and (ACell.Row > 0) then
+  begin
+    { the text of the rows, not the smaller one of the fixed cells }
+    ACell.Layout.Font.Assign(Grid.CellAppearance.NormalLayout.Font);
+    ACell.Layout.Font.Style := [TFontStyle.fsBold];
+  end;
+end;
+
+{ a line where the columns that stay meet the ones that scroll }
+procedure TForm1.GridAfterDrawCell(Sender: TObject; AGraphics: TTMSFNCGraphics; ACell: TTMSFNCDataGridCell);
+var
+  stay: Integer;
+  X: Single;
+begin
+  stay := Grid.FixedColumnCount + Grid.FreezeColumnCount;
+  if (stay > 0) and (ACell.Column = stay - 1) then
+    X := ACell.Rect.Right - 1
+  else if (Grid.FixedRightColumnCount > 0) and (ACell.Column = Grid.ColumnCount - Grid.FixedRightColumnCount) then
+    X := ACell.Rect.Left + 1
+  else
+    Exit;
+  AGraphics.Stroke.Kind := gskSolid;
+  AGraphics.Stroke.Width := 1;
+  AGraphics.Stroke.Color := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current)[ttBorderStrong];
+  AGraphics.DrawLine(PointF(X, ACell.Rect.Top), PointF(X, ACell.Rect.Bottom));
 end;
 
 procedure TForm1.GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
