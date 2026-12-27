@@ -11,24 +11,24 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Data.DB,
-  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  System.SysUtils, System.Types, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Data.DB,
+  VCL.TMSFNCTypes, VCL.TMSFNCTheme, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
   VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCButton, VCL.TMSFNCKanbanBoard,
-  VCL.TMSFNCKanbanBoardDatabaseAdapter, VCL.TMSFNCDataGrid,
+  VCL.TMSFNCKanbanBoardDatabaseAdapter, VCL.TMSFNCDataGrid, VCL.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
-  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  System.SysUtils, System.Types, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, Data.DB,
+  FMX.TMSFNCTypes, FMX.TMSFNCTheme, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
   FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCButton, FMX.TMSFNCKanbanBoard,
-  FMX.TMSFNCKanbanBoardDatabaseAdapter, FMX.TMSFNCDataGrid,
+  FMX.TMSFNCKanbanBoardDatabaseAdapter, FMX.TMSFNCDataGrid, FMX.TMSFNCDataGridCell,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, DB,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
+  SysUtils, Types, Classes, System.UITypes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, DB,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCTheme, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
   WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCButton, WEBLib.TMSFNCKanbanBoard,
-  WEBLib.TMSFNCKanbanBoardDatabaseAdapter, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid,
+  WEBLib.TMSFNCKanbanBoardDatabaseAdapter, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid, WEBLib.TMSFNCDataGridCell,
   {$ENDIF}
   UDemoFrame, UDemoData;
 
@@ -62,15 +62,21 @@ type
     procedure DeleteClick(Sender: TObject);
     procedure BoardBeforeDrop(Sender: TObject; AFromColumn, AToColumn: TTMSFNCKanbanBoardColumn;
       AFromItem, AToItem: TTMSFNCKanbanBoardItem; var ACanDrop: Boolean);
+    procedure BoardCustomizeColumn(Sender: TObject; AColumn: TTMSFNCKanbanBoardColumn;
+      ATableView: TTMSFNCKanbanBoardTableView);
+    procedure GridGetCellLayout(Sender: TObject; ACell: TTMSFNCDataGridCell);
+    procedure GridAfterDrawCell(Sender: TObject; AGraphics: TTMSFNCGraphics; ACell: TTMSFNCDataGridCell);
     procedure AdapterItemToFields(Sender: TObject; AItem: TTMSFNCKanbanBoardItem; AFields: TFields);
     procedure AdapterItemUpdated(Sender: TObject; AItem: TTMSFNCKanbanBoardItem);
   private
     FTasks: TDemoDataSet;
     TasksSource: TDataSource;
     FLastID: Integer;
+    FWrittenID: string;
     procedure CreateData;
     procedure AddTask(const ATitle, AText: string; AColumn: Integer);
     procedure ShowCount;
+    function IsWrittenStatus(ACell: TTMSFNCDataGridCell): Boolean;
     procedure StatusGetText(Sender: TField; var Text: string; DisplayText: Boolean);
   end;
 
@@ -95,6 +101,8 @@ const
   ToDo = 0;
   Doing = 1;
   Done = 2;
+  { the column of the table after the one with the record mark }
+  IDColumn = 1;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -201,6 +209,49 @@ begin
     ShowLastAction(AToColumn.HeaderText + ' is full');
 end;
 
+{ the header of a column: the title at the left, the number of cards at the right }
+procedure TForm1.BoardCustomizeColumn(Sender: TObject; AColumn: TTMSFNCKanbanBoardColumn;
+  ATableView: TTMSFNCKanbanBoardTableView);
+var
+  count: string;
+begin
+  count := IntToStr(AColumn.Items.Count);
+  if AColumn.WIPLimit > 0 then
+    count := count + ' of ' + IntToStr(AColumn.WIPLimit);
+  ATableView.Header.Text := '<table width="100%"><tr><td>' + AColumn.HeaderText + '</td><td align="right">' + count +
+    '</td></tr></table>';
+end;
+
+{ the Status of the record that the board wrote last }
+function TForm1.IsWrittenStatus(ACell: TTMSFNCDataGridCell): Boolean;
+begin
+  Result := (ACell.Row > 0) and (FWrittenID <> '') and (Grid.Strings[IDColumn, ACell.Row] = FWrittenID) and
+    (Grid.Strings[ACell.Column, 0] = 'Status');
+end;
+
+procedure TForm1.GridGetCellLayout(Sender: TObject; ACell: TTMSFNCDataGridCell);
+begin
+  if IsWrittenStatus(ACell) then
+    ACell.Layout.Font.Style := [TFontStyle.fsBold];
+end;
+
+procedure TForm1.GridAfterDrawCell(Sender: TObject; AGraphics: TTMSFNCGraphics; ACell: TTMSFNCDataGridCell);
+const
+  FrameWidth = 2;
+var
+  R: TRectF;
+begin
+  if not IsWrittenStatus(ACell) then
+    Exit;
+  AGraphics.Fill.Kind := gfkNone;
+  AGraphics.Stroke.Kind := gskSolid;
+  AGraphics.Stroke.Width := FrameWidth;
+  AGraphics.Stroke.Color := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current)[ttAccent];
+  R := ACell.Rect;
+  InflateRectEx(R, -FrameWidth, -FrameWidth);
+  AGraphics.DrawRectangle(R);
+end;
+
 { the adapter writes the card to its record: Changed gets the time }
 procedure TForm1.AdapterItemToFields(Sender: TObject; AItem: TTMSFNCKanbanBoardItem; AFields: TFields);
 begin
@@ -209,6 +260,8 @@ end;
 
 procedure TForm1.AdapterItemUpdated(Sender: TObject; AItem: TTMSFNCKanbanBoardItem);
 begin
+  FWrittenID := AItem.DBKey;
+  Grid.Invalidate;
   ShowLastAction(Format('Record %s written: Status is %s', [AItem.DBKey, FTasks.FieldByName('Status').DisplayText]));
 end;
 

@@ -240,9 +240,9 @@ inherited Form1: TForm1
     end
     object TablePanel: TTMSFNCPanel
       Align = alBottom
-      Top = 264
+      Top = 284
       Width = 804
-      Height = 212
+      Height = 192
       AlignWithMargins = True
       Margins.Left = 0
       Margins.Top = 12
@@ -303,23 +303,25 @@ inherited Form1: TForm1
         Align = alClient
         Top = 34
         Width = 802
-        Height = 177
+        Height = 157
         AlignWithMargins = True
         Margins.Left = 1
         Margins.Top = 0
         Margins.Right = 1
         Margins.Bottom = 1
         DataOptions.NewRowLine = False
-        DefaultRowHeight = 28
+        DefaultRowHeight = 25
         Options.Editing.Enabled = False
         Options.Selection.Mode = gsmSingleRow
+        OnGetCellLayout = GridGetCellLayout
+        OnAfterDrawCell = GridAfterDrawCell
       end
     end
     object BoardPanel: TTMSFNCPanel
       Align = alClient
       Top = 0
       Width = 804
-      Height = 252
+      Height = 272
       TabStop = False
       Header.Visible = False
       object Board: TTMSFNCKanbanBoard
@@ -327,7 +329,7 @@ inherited Form1: TForm1
         Left = 8
         Top = 8
         Width = 788
-        Height = 236
+        Height = 256
         AlignWithMargins = True
         Margins.Left = 8
         Margins.Top = 8
@@ -343,19 +345,23 @@ inherited Form1: TForm1
         Interaction.EditTitleAndText = True
         Columns = <
           item
+            HeaderHorizontalTextAlign = gtaLeading
             HeaderText = 'To do'
             Width = 200
           end
           item
+            HeaderHorizontalTextAlign = gtaLeading
             HeaderText = 'Doing'
             WIPLimit = 3
             Width = 200
           end
           item
+            HeaderHorizontalTextAlign = gtaLeading
             HeaderText = 'Done'
             Width = 200
           end>
         OnBeforeDropItem = BoardBeforeDrop
+        OnCustomizeColumn = BoardCustomizeColumn
       end
     end
   end
