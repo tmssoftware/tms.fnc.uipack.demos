@@ -2,7 +2,7 @@ object DemoFrameForm: TDemoFrameForm
   Left = 0
   Top = 0
   Caption = 'TMS FNC UI Pack'
-  ClientHeight = 700
+  ClientHeight = 720
   ClientWidth = 1100
   Position = ScreenCenter
   FormFactor.Width = 320
@@ -12,7 +12,7 @@ object DemoFrameForm: TDemoFrameForm
   object DemoHeader: TTMSFNCPanel
     Align = Top
     Size.Width = 1100.000000000000000000
-    Size.Height = 72.000000000000000000
+    Size.Height = 92.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     Header.Visible = False
@@ -21,12 +21,11 @@ object DemoFrameForm: TDemoFrameForm
     object ThemeModeSelector: TTMSFNCThemeSelector
       Align = Right
       Margins.Left = 8.000000000000000000
-      Margins.Top = 20.000000000000000000
-      Margins.Right = 16.000000000000000000
-      Margins.Bottom = 20.000000000000000000
-      Position.X = 904.000000000000000000
-      Position.Y = 20.000000000000000000
-      Size.Width = 180.000000000000000000
+      Margins.Top = 30.000000000000000000
+      Margins.Bottom = 30.000000000000000000
+      Position.X = 748.000000000000000000
+      Position.Y = 30.000000000000000000
+      Size.Width = 196.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
@@ -35,11 +34,12 @@ object DemoFrameForm: TDemoFrameForm
     end
     object ThemeFamilyButton: TTMSFNCButton
       Align = Right
+      Margins.Right = 16.000000000000000000
       Margins.Left = 8.000000000000000000
-      Margins.Top = 20.000000000000000000
-      Margins.Bottom = 20.000000000000000000
-      Position.X = 764.000000000000000000
-      Position.Y = 20.000000000000000000
+      Margins.Top = 30.000000000000000000
+      Margins.Bottom = 30.000000000000000000
+      Position.X = 952.000000000000000000
+      Position.Y = 30.000000000000000000
       Size.Width = 132.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
@@ -52,10 +52,10 @@ object DemoFrameForm: TDemoFrameForm
     object AboutButton: TTMSFNCButton
       Align = Right
       Margins.Left = 16.000000000000000000
-      Margins.Top = 20.000000000000000000
-      Margins.Bottom = 20.000000000000000000
-      Position.X = 620.000000000000000000
-      Position.Y = 20.000000000000000000
+      Margins.Top = 30.000000000000000000
+      Margins.Bottom = 30.000000000000000000
+      Position.X = 604.000000000000000000
+      Position.Y = 30.000000000000000000
       Size.Width = 136.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
@@ -68,8 +68,8 @@ object DemoFrameForm: TDemoFrameForm
       Margins.Left = 24.000000000000000000
       Position.X = 24.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 580.000000000000000000
-      Size.Height = 72.000000000000000000
+      Size.Width = 564.000000000000000000
+      Size.Height = 92.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 3
       TabStop = False
@@ -78,11 +78,11 @@ object DemoFrameForm: TDemoFrameForm
       Stroke.Kind = gskNone
       object DemoCrumb: TTMSFNCHTMLText
         Align = Top
-        Margins.Top = 2.000000000000000000
+        Margins.Top = 12.000000000000000000
         Position.X = 0.000000000000000000
-        Position.Y = 2.000000000000000000
-        Size.Width = 580.000000000000000000
-        Size.Height = 22.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 564.000000000000000000
+        Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         TabStop = False
@@ -98,9 +98,10 @@ object DemoFrameForm: TDemoFrameForm
       end
       object DemoTitle: TTMSFNCHTMLText
         Align = Top
+        Margins.Top = 2.000000000000000000
         Position.X = 0.000000000000000000
-        Position.Y = 24.000000000000000000
-        Size.Width = 580.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 564.000000000000000000
         Size.Height = 27.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
@@ -115,10 +116,11 @@ object DemoFrameForm: TDemoFrameForm
       end
       object DemoDescription: TTMSFNCHTMLText
         Align = Top
+        Margins.Top = 3.000000000000000000
         Position.X = 0.000000000000000000
-        Position.Y = 51.000000000000000000
-        Size.Width = 580.000000000000000000
-        Size.Height = 18.000000000000000000
+        Position.Y = 62.000000000000000000
+        Size.Width = 564.000000000000000000
+        Size.Height = 20.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 2
         TabStop = False
@@ -137,7 +139,7 @@ object DemoFrameForm: TDemoFrameForm
     Margins.Left = 12.000000000000000000
     Margins.Bottom = 12.000000000000000000
     Position.X = 12.000000000000000000
-    Position.Y = 72.000000000000000000
+    Position.Y = 92.000000000000000000
     Size.Width = 260.000000000000000000
     Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
@@ -216,7 +218,7 @@ object DemoFrameForm: TDemoFrameForm
     Margins.Right = 12.000000000000000000
     Margins.Bottom = 12.000000000000000000
     Position.X = 284.000000000000000000
-    Position.Y = 72.000000000000000000
+    Position.Y = 92.000000000000000000
     Size.Width = 804.000000000000000000
     Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
@@ -295,7 +297,7 @@ object DemoFrameForm: TDemoFrameForm
   object AboutPane: TTMSFNCPanel
     Anchors = [akTop, akRight, akBottom]
     Position.X = 748.000000000000000000
-    Position.Y = 72.000000000000000000
+    Position.Y = 92.000000000000000000
     Size.Width = 340.000000000000000000
     Size.Height = 616.000000000000000000
     Size.PlatformDefault = False

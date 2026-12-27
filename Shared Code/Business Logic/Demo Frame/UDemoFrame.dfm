@@ -2,7 +2,7 @@ object DemoFrameForm: TDemoFrameForm
   Left = 0
   Top = 0
   Caption = 'TMS FNC UI Pack'
-  ClientHeight = 700
+  ClientHeight = 720
   ClientWidth = 1100
   Position = poScreenCenter
   Font.Height = -11
@@ -13,37 +13,37 @@ object DemoFrameForm: TDemoFrameForm
   object DemoHeader: TTMSFNCPanel
     Align = alTop
     Width = 1100
-    Height = 72
+    Height = 92
     TabOrder = 0
     Header.Visible = False
     Fill.Kind = gfkNone
     Stroke.Kind = gskNone
     object ThemeModeSelector: TTMSFNCThemeSelector
       Align = alRight
-      Left = 904
-      Top = 20
-      Width = 180
+      Left = 748
+      Top = 30
+      Width = 196
       Height = 32
       AlignWithMargins = True
       Margins.Left = 8
-      Margins.Top = 20
-      Margins.Right = 16
-      Margins.Bottom = 20
+      Margins.Top = 30
+      Margins.Right = 0
+      Margins.Bottom = 30
       TabOrder = 2
       Kind = tskModes
       ThemeManager = ThemeManager
     end
     object ThemeFamilyButton: TTMSFNCButton
       Align = alRight
-      Left = 764
-      Top = 20
+      Left = 952
+      Top = 30
       Width = 132
       Height = 32
       AlignWithMargins = True
       Margins.Left = 8
-      Margins.Top = 20
-      Margins.Right = 0
-      Margins.Bottom = 20
+      Margins.Top = 30
+      Margins.Right = 16
+      Margins.Bottom = 30
       TabOrder = 1
       Text = 'Fluent'
       Hint = 'Theme family'
@@ -52,15 +52,15 @@ object DemoFrameForm: TDemoFrameForm
     end
     object AboutButton: TTMSFNCButton
       Align = alRight
-      Left = 620
-      Top = 20
+      Left = 604
+      Top = 30
       Width = 136
       Height = 32
       AlignWithMargins = True
       Margins.Left = 16
-      Margins.Top = 20
+      Margins.Top = 30
       Margins.Right = 0
-      Margins.Bottom = 20
+      Margins.Bottom = 30
       TabOrder = 0
       Text = 'About this demo'
       OnClick = AboutButtonClick
@@ -69,8 +69,8 @@ object DemoFrameForm: TDemoFrameForm
       Align = alClient
       Left = 24
       Top = 0
-      Width = 580
-      Height = 72
+      Width = 564
+      Height = 92
       AlignWithMargins = True
       Margins.Left = 24
       Margins.Top = 0
@@ -84,12 +84,12 @@ object DemoFrameForm: TDemoFrameForm
       object DemoCrumb: TTMSFNCHTMLText
         Align = alTop
         Left = 0
-        Top = 2
-        Width = 580
-        Height = 22
+        Top = 12
+        Width = 564
+        Height = 18
         AlignWithMargins = True
         Margins.Left = 0
-        Margins.Top = 2
+        Margins.Top = 12
         Margins.Right = 0
         Margins.Bottom = 0
         TabOrder = 0
@@ -107,9 +107,14 @@ object DemoFrameForm: TDemoFrameForm
       object DemoTitle: TTMSFNCHTMLText
         Align = alTop
         Left = 0
-        Top = 24
-        Width = 580
+        Top = 32
+        Width = 564
         Height = 27
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 2
+        Margins.Right = 0
+        Margins.Bottom = 0
         TabOrder = 1
         TabStop = False
         Font.Height = -20
@@ -123,9 +128,14 @@ object DemoFrameForm: TDemoFrameForm
       object DemoDescription: TTMSFNCHTMLText
         Align = alTop
         Left = 0
-        Top = 51
-        Width = 580
-        Height = 18
+        Top = 62
+        Width = 564
+        Height = 20
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 3
+        Margins.Right = 0
+        Margins.Bottom = 0
         TabOrder = 2
         TabStop = False
         TextRole = gtrSecondary
@@ -141,7 +151,7 @@ object DemoFrameForm: TDemoFrameForm
   object SettingsPanel: TTMSFNCPanel
     Align = alLeft
     Left = 12
-    Top = 72
+    Top = 92
     Width = 260
     Height = 616
     AlignWithMargins = True
@@ -223,7 +233,7 @@ object DemoFrameForm: TDemoFrameForm
   object DemoContent: TTMSFNCPanel
     Align = alClient
     Left = 284
-    Top = 72
+    Top = 92
     Width = 804
     Height = 616
     AlignWithMargins = True
@@ -310,7 +320,7 @@ object DemoFrameForm: TDemoFrameForm
   object AboutPane: TTMSFNCPanel
     Anchors = [akTop, akRight, akBottom]
     Left = 748
-    Top = 72
+    Top = 92
     Width = 340
     Height = 616
     Visible = False
