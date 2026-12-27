@@ -1,0 +1,165 @@
+﻿unit UDemo;
+
+{ TMS FNC UI Pack - DataGrid Bands and Fixed Columns
+
+  Captions over several columns (ColumnGroups, made in the designer): drag a caption to move all its columns, drag a
+  column header to move one column. Fixed columns stay on the left and on the right, frozen columns stay after the left
+  ones; scroll to see the rest move under them. The settings switch each of these. }
+
+interface
+
+uses
+  {$IFDEF VCL}
+  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCPanel, VCL.TMSFNCHTMLText,
+  VCL.TMSFNCCheckBox, VCL.TMSFNCComboBox, VCL.TMSFNCDataGridCore, VCL.TMSFNCDataGridRenderer, VCL.TMSFNCDataGrid,
+  {$ENDIF}
+
+  {$IFDEF FMX}
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCPanel, FMX.TMSFNCHTMLText,
+  FMX.TMSFNCCheckBox, FMX.TMSFNCComboBox, FMX.TMSFNCDataGridCore, FMX.TMSFNCDataGridRenderer, FMX.TMSFNCDataGrid,
+  {$ENDIF}
+
+  {$IFDEF WEBLIB}
+  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCPanel, WEBLib.TMSFNCHTMLText,
+  WEBLib.TMSFNCCheckBox, WEBLib.TMSFNCComboBox, WEBLib.TMSFNCDataGridCore, WEBLib.TMSFNCDataGridRenderer, WEBLib.TMSFNCDataGrid,
+  {$ENDIF}
+  UDemoFrame;
+
+type
+  TForm1 = class(TDemoFrameForm)
+    CaptionsCaption: TTMSFNCHTMLText;
+    ShowCheck: TTMSFNCCheckBox;
+    MoveCheck: TTMSFNCCheckBox;
+    LeaveCheck: TTMSFNCCheckBox;
+    StickyCheck: TTMSFNCCheckBox;
+    StayCaption: TTMSFNCHTMLText;
+    StayRow: TTMSFNCPanel;
+    StayRowLeft: TTMSFNCPanel;
+    LeftLabel: TTMSFNCHTMLText;
+    LeftCombo: TTMSFNCComboBox;
+    StayRowRight: TTMSFNCPanel;
+    RightLabel: TTMSFNCHTMLText;
+    RightCombo: TTMSFNCComboBox;
+    FreezeLabel: TTMSFNCHTMLText;
+    FreezeCombo: TTMSFNCComboBox;
+    Grid: TTMSFNCDataGrid;
+    procedure FormCreate(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
+    procedure GridColumnDropped(Sender: TObject; AFromColumn, AToColumn: Integer);
+  private
+    procedure ShowFreezeItems;
+    procedure ShowMoved(const AText: string; AColumn: Integer);
+  end;
+
+var
+  Form1: TForm1;
+
+implementation
+
+{$IFDEF FMX}
+{$R *.fmx}
+{$ENDIF}
+{$IFDEF VCL}
+{$R *.dfm}
+{$ENDIF}
+{$IFDEF WEBLIB}
+{$R *.dfm}
+{$ENDIF}
+
+const
+  OnOff: array[Boolean] of string = ('off', 'on');
+  { the columns: 0 the number, 1-5 a text of Customers, 6-7 the sales of a half year, 8 their total }
+  FirstHalf = 6;
+  Total = 8;
+  Customers: array[1..8, 1..5] of string = (
+    ('Brunner Interiors', 'Seestrasse 14', 'Zurich', 'Switzerland', 'Lena Brunner'),
+    ('Studio Lindqvist', 'Storgatan 8', 'Malmo', 'Sweden', 'Eva Lindqvist'),
+    ('Hotel Marisol', 'Calle del Mar 21', 'Valencia', 'Spain', 'Pablo Marin'),
+    ('Dental Noord', 'Herestraat 55', 'Groningen', 'Netherlands', 'Joost Bakker'),
+    ('Atelier Fontaine', 'Rue des Ateliers 3', 'Lyon', 'France', 'Claire Fontaine'),
+    ('Harbor Books', 'Quay Street 40', 'Bristol', 'England', 'Tom Hughes'),
+    ('Nordlys Design', 'Strandgaten 17', 'Bergen', 'Norway', 'Ida Solberg'),
+    ('Casa Verde', 'Rua das Flores 9', 'Porto', 'Portugal', 'Rui Costa'));
+  Sales: array[1..8, FirstHalf..FirstHalf + 1] of Integer = (
+    (214, 188), (163, 171), (587, 402), (91, 118), (64, 72), (142, 97), (205, 233), (78, 104));
+
+procedure TForm1.FormCreate(Sender: TObject);
+var
+  C, R: Integer;
+begin
+  Grid.BeginUpdate;
+  for R := Low(Customers) to High(Customers) do
+  begin
+    Grid.Ints[0, R] := R;
+    for C := Low(Customers[R]) to High(Customers[R]) do
+      Grid.Strings[C, R] := Customers[R, C];
+    Grid.Ints[FirstHalf, R] := Sales[R, FirstHalf];
+    Grid.Ints[FirstHalf + 1, R] := Sales[R, FirstHalf + 1];
+    Grid.Ints[Total, R] := Sales[R, FirstHalf] + Sales[R, FirstHalf + 1];
+    Grid.FontStyles[Total, R] := [TFontStyle.fsBold];
+  end;
+  for R := 0 to High(Customers) do
+    for C := FirstHalf to Total do
+      Grid.TextAligns[C, R] := gtaTrailing;
+  Grid.EndUpdate;
+  ShowFreezeItems;
+end;
+
+procedure TForm1.SettingChange(Sender: TObject);
+var
+  I: Integer;
+begin
+  if csLoading in ComponentState then
+    Exit;
+  Grid.BeginUpdate;
+  for I := 0 to Grid.ColumnGroups.Count - 1 do
+    Grid.ColumnGroups[I].Visible := ShowCheck.Checked;
+  Grid.Options.ColumnGroups.Moving := MoveCheck.Checked;
+  Grid.Options.ColumnGroups.ColumnsLeave := LeaveCheck.Checked;
+  Grid.Options.ColumnGroups.StickyText := StickyCheck.Checked;
+  Grid.FixedColumnCount := LeftCombo.ItemIndex;
+  Grid.FixedRightColumnCount := RightCombo.ItemIndex;
+  Grid.FreezeColumnCount := FreezeCombo.ItemIndex;
+  Grid.EndUpdate;
+  if Sender is TTMSFNCCheckBox then
+    ShowLastAction((Sender as TTMSFNCCheckBox).Text + ': ' + OnOff[(Sender as TTMSFNCCheckBox).Checked])
+  else
+    ShowLastAction(Format('Columns that stay: %d left, %d right, %d frozen',
+      [Grid.FixedColumnCount, Grid.FixedRightColumnCount, Grid.FreezeColumnCount]));
+  ShowFreezeItems;
+end;
+
+{ the choices of the frozen columns: the first columns after the left ones, by their headers }
+procedure TForm1.ShowFreezeItems;
+var
+  first: string;
+begin
+  first := Grid.Strings[Grid.FixedColumnCount, 0];
+  FreezeCombo.Items[1] := first;
+  FreezeCombo.Items[2] := first + ', ' + Grid.Strings[Grid.FixedColumnCount + 1, 0];
+end;
+
+procedure TForm1.GridAfterMoveColumnGroup(Sender: TObject; AGroup: TTMSFNCDataGridColumnGroup);
+begin
+  ShowMoved(AGroup.Text, Grid.ColumnGroupColumns(AGroup)[0]);
+end;
+
+procedure TForm1.GridColumnDropped(Sender: TObject; AFromColumn, AToColumn: Integer);
+begin
+  ShowMoved(Grid.Strings[AToColumn, 0], AToColumn);
+end;
+
+procedure TForm1.ShowMoved(const AText: string; AColumn: Integer);
+begin
+  if AColumn > 0 then
+    ShowLastAction(AText + ' moved after ' + Grid.Strings[AColumn - 1, 0])
+  else
+    ShowLastAction(AText + ' moved to the front');
+  ShowFreezeItems;
+end;
+
+end.

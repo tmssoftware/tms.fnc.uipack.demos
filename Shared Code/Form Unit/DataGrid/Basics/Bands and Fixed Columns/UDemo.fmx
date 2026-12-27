@@ -1,0 +1,328 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC UI Pack - DataGrid Bands and Fixed Columns'
+  OnCreate = FormCreate
+  inherited DemoHeader: TTMSFNCPanel
+    inherited DemoTexts: TTMSFNCPanel
+      inherited DemoCrumb: TTMSFNCHTMLText
+        Text = 'UI Pack / DataGrid / Basics'
+      end
+      inherited DemoTitle: TTMSFNCHTMLText
+        Text = 'Bands and Fixed Columns'
+      end
+      inherited DemoDescription: TTMSFNCHTMLText
+        Text = 'A caption over several columns, and columns that stay in view while the rest scrolls.'
+      end
+    end
+  end
+  inherited SettingsPanel: TTMSFNCPanel
+    object CaptionsCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Captions</b>'
+    end
+    object ShowCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Show the captions'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object MoveCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Drag a caption to move it'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object LeaveCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Columns may leave a caption'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object StickyCheck: TTMSFNCCheckBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Keep captions in view'
+      WordWrapping = True
+      OnChange = SettingChange
+    end
+    object StayCaption: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 162.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Font.Size = 13.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = '<b>Columns that stay</b>'
+    end
+    object StayRow: TTMSFNCPanel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 50.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      Header.Visible = False
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      object StayRowLeft: TTMSFNCPanel
+        Align = Left
+        Position.X = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 50.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object LeftLabel: TTMSFNCHTMLText
+          Align = Top
+          Position.Y = 0.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Left'
+        end
+        object LeftCombo: TTMSFNCComboBox
+          Align = Top
+          Margins.Top = 2.000000000000000000
+          Position.Y = 20.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          Items.Strings = (
+            '0'
+            '1'
+            '2')
+          ItemIndex = 1
+          OnChange = SettingChange
+        end
+      end
+      object StayRowRight: TTMSFNCPanel
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Position.X = 120.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 50.000000000000000000
+        Size.PlatformDefault = False
+        TabStop = False
+        Header.Visible = False
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        object RightLabel: TTMSFNCHTMLText
+          Align = Top
+          Position.Y = 0.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TabStop = False
+          TextRole = gtrSecondary
+          Font.Size = 12.000000000000000000
+          HorizontalTextAlign = gtaLeading
+          Trimming = gttCharacter
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Text = 'Right'
+        end
+        object RightCombo: TTMSFNCComboBox
+          Align = Top
+          Margins.Top = 2.000000000000000000
+          Position.Y = 20.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          Items.Strings = (
+            '0'
+            '1'
+            '2')
+          ItemIndex = 1
+          OnChange = SettingChange
+        end
+      end
+    end
+    object FreezeLabel: TTMSFNCHTMLText
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 246.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabStop = False
+      TextRole = gtrSecondary
+      Font.Size = 12.000000000000000000
+      HorizontalTextAlign = gtaLeading
+      Trimming = gttCharacter
+      Fill.Kind = gfkNone
+      Stroke.Kind = gskNone
+      Text = 'Frozen after the left ones'
+    end
+    object FreezeCombo: TTMSFNCComboBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 266.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        'None'
+        'Customer'
+        'Customer, Street')
+      ItemIndex = 1
+      OnChange = SettingChange
+    end
+  end
+  inherited DemoContent: TTMSFNCPanel
+    inherited CodeCard: TTMSFNCPanel
+      inherited CodeBox: TTMSFNCPanel
+        inherited CodeText: TTMSFNCHTMLText
+          Text = 'Grid.ColumnGroups.Add(''Address'', [''Street'', ''City'', ''Country'']);'#13#10'Grid.FreezeColumnCount := 1;'#13#10'Grid.FixedRightColumnCount := 1;'
+        end
+      end
+    end
+    object Grid: TTMSFNCDataGrid
+      Align = Client
+      Size.Width = 804.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      ColumnGroups = <
+        item
+          Name = 'Address'
+          Text = 'Address'
+          Columns.Strings = (
+            'Street'
+            'City'
+            'Country')
+        end
+        item
+          Name = 'Contact'
+          Text = 'Contact'
+          Columns.Strings = (
+            'Name')
+        end
+        item
+          Name = 'Sales'
+          Text = 'Sales'
+          Columns.Strings = (
+            'Half 1'
+            'Half 2')
+        end>
+      Columns = <
+        item
+          Header = 'No'
+          Width = 44
+        end
+        item
+          Header = 'Customer'
+          Width = 150
+        end
+        item
+          Header = 'Street'
+          Width = 160
+        end
+        item
+          Header = 'City'
+          Width = 110
+        end
+        item
+          Header = 'Country'
+          Width = 120
+        end
+        item
+          Header = 'Name'
+          Width = 150
+        end
+        item
+          Header = 'Half 1'
+          Width = 80
+        end
+        item
+          Header = 'Half 2'
+          Width = 80
+        end
+        item
+          Header = 'Total'
+          Width = 90
+        end>
+      ColumnCount = 9
+      RowCount = 9
+      DefaultRowHeight = 36
+      FixedColumnCount = 1
+      FixedRightColumnCount = 1
+      FreezeColumnCount = 1
+      Options.Mouse.ColumnDragging = True
+      Options.Mouse.ColumnDragModes = [gcdmReorder]
+      Options.Selection.Mode = gsmSingleRow
+      OnAfterMoveColumnGroup = GridAfterMoveColumnGroup
+      OnColumnDropped = GridColumnDropped
+    end
+  end
+end
