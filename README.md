@@ -108,6 +108,7 @@ Data-aware forms, navigators, data links and filter rules.
 - [Mobile Field Service](FMX/Data%20binding%20and%20forms/Mobile%20Field%20Service/README.md) - FMX, VCL, WEB
 - [Orders Data Form](FMX/Data%20binding%20and%20forms/Orders%20Data%20Form/README.md) - FMX, VCL, WEB
 - [Project Board](FMX/Data%20binding%20and%20forms/Project%20Board/README.md) - FMX, VCL, WEB
+- [Record as a List](FMX/Data%20binding%20and%20forms/Record%20as%20a%20List/README.md) - FMX, VCL, WEB
 - [XData Board](FMX/Data%20binding%20and%20forms/XData%20Board/README.md) - FMX, VCL
 
 Also listed here: [Input Forms](FMX/Input%20and%20editing/Input%20Forms/README.md) (Input and editing) &middot; [TreeView Database Adapter](FMX/Lists%2C%20trees%20and%20boards/TreeView%20Database%20Adapter/README.md) (Lists, trees and boards)
