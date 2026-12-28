@@ -30,6 +30,7 @@ Retry. Another server address: change `BaseURL` in `Demo.data.json` (per profile
 - [Mobile Field Service](../Mobile%20Field%20Service/README.md)
 - [Orders Data Form](../Orders%20Data%20Form/README.md)
 - [Project Board](../Project%20Board/README.md)
+- [Record as a List](../Record%20as%20a%20List/README.md)
 
 ## Also see
 

@@ -20,6 +20,7 @@ The Mobile preset of Quick setup applied in code (44 px rows, touch scrolling, f
 - Filter Rules (panel) (Core demos)
 - [Orders Data Form](../Orders%20Data%20Form/README.md)
 - [Project Board](../Project%20Board/README.md)
+- [Record as a List](../Record%20as%20a%20List/README.md)
 - [XData Board](../XData%20Board/README.md)
 
 ## Also see

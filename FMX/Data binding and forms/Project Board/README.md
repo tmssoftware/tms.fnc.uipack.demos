@@ -18,6 +18,7 @@ One tasks dataset on a Kanban board, a planner and a timeline with write-back: c
 - Filter Rules (panel) (Core demos)
 - [Mobile Field Service](../Mobile%20Field%20Service/README.md)
 - [Orders Data Form](../Orders%20Data%20Form/README.md)
+- [Record as a List](../Record%20as%20a%20List/README.md)
 - [XData Board](../XData%20Board/README.md)
 
 ## Also see
